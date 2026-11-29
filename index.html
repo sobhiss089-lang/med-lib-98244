@@ -1,1 +1,131 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>مكتبة الطب الأساسي</title><style>:root{--bg:#f4f7f9;--card:#fff;--txt:#1e293b;--sub:#64748b;--acc:#0284c7;--accl:#e0f2fe;--brd:#e2e8f0;--ok:#16a34a;--no:#dc2626}[data-theme=dark]{--bg:#0f172a;--card:#1e293b;--txt:#f8fafc;--sub:#94a3b8;--acc:#38bdf8;--accl:#0c4a6e;--brd:#334155}*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}body{background:var(--bg);color:var(--txt);padding-bottom:60px}header{background:var(--card);padding:14px 16px;border-bottom:1px solid var(--brd);position:sticky;top:0;z-index:99;display:flex;justify-content:space-between;align-items:center}.brand{font-size:1.1rem;font-weight:700;color:var(--acc)}.acts button{background:var(--bg);border:1px solid var(--brd);color:var(--txt);padding:6px 10px;border-radius:8px;cursor:pointer;margin-right:5px}.box{max-width:900px;margin:auto;padding:16px}.srch{width:100%;padding:12px;border-radius:10px;border:1px solid var(--brd);background:var(--card);color:var(--txt);margin-bottom:16px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.card{background:var(--card);border:1px solid var(--brd);border-radius:12px;padding:14px;cursor:pointer}.ctitle{font-weight:700;color:var(--acc);margin-bottom:4px}.tabs{display:flex;gap:6px;margin:14px 0;overflow-x:auto}.tbtn{flex:1;padding:10px;border-radius:8px;border:1px solid var(--brd);background:var(--card);color:var(--txt);font-weight:600;cursor:pointer;white-space:nowrap}.tbtn.act{background:var(--acc);color:#fff}.sec{background:var(--card);padding:14px;border-radius:10px;border:1px solid var(--brd);margin-bottom:12px;line-height:1.6}.sec h3{color:var(--acc);margin-bottom:8px;font-size:1rem}.sec ul{padding-right:18px}.scard{background:var(--card);border:1px solid var(--brd);border-radius:10px;overflow:hidden;margin-bottom:14px}.swrap{background:#000;text-align:center}.swrap img{max-width:100%;max-height:340px;transition:.3s;cursor:zoom-in}.swrap img.zm{transform:scale(1.8);cursor:zoom-out}.scap{padding:10px 14px;display:flex;justify-content:space-between;align-items:center}.blur{filter:blur(6px);user-select:none}.qopt{display:block;width:100%;text-align:right;padding:10px;margin-top:6px;border-radius:8px;border:1px solid var(--brd);background:var(--bg);color:var(--txt);cursor:pointer}.qopt.ok{background:rgba(22,163,74,.15);border-color:var(--ok);color:var(--ok);font-weight:700}.qopt.no{background:rgba(220,38,38,.15);border-color:var(--no);color:var(--no)}.exp{margin-top:8px;padding:8px;border-radius:6px;background:var(--accl);font-size:.85rem;display:none}.bdg{background:var(--ok);color:#fff;font-size:.7rem;padding:2px 6px;border-radius:12px;margin-right:6px}.hid{display:none!important}</style></head><body><header><div class="brand">🔬 مكتبة الطب الأساسي</div><div class="acts"><button id="bk" class="hid" onclick="hm()">← الرئيسية</button><button onclick="thm()" id="tb">🌙</button></div></header><div class="box"><div id="ld" style="text-align:center;padding:30px;color:var(--sub)">جاري تحميل المكتبة...</div><div id="hv" class="hid"><input id="si" class="srch" placeholder="ابحث عن محاضرة..." onkeyup="flt()"><div id="sc"></div></div><div id="lv" class="hid"><div class="sec"><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="lt" style="font-size:1.15rem;color:var(--acc)"></h2><button onclick="cmp()" id="cb" style="padding:5px 10px;border-radius:6px;border:1px solid var(--ok);background:0;color:var(--ok);cursor:pointer;font-size:.8rem">✓ مكتملة</button></div><p id="ls" style="margin-top:6px;font-size:.88rem;color:var(--sub)"></p></div><div class="tabs"><button class="tbtn act" onclick="sw('nt',this)">📖 الشرح</button><button class="tbtn" onclick="sw('sl',this)">🔬 الشرائح</button><button class="tbtn" onclick="sw('qz',this)">📝 الاختبار</button></div><div id="t-nt"></div><div id="t-sl" class="hid"></div><div id="t-qz" class="hid"></div></div></div><script>const URL="./index.json";let lib,cid,dn=JSON.parse(localStorage.getItem('mc')||'[]');if(localStorage.getItem('mt')==='dark'){document.documentElement.setAttribute('data-theme','dark');document.getElementById('tb').textContent='☀️'}function thm(){const d=document.documentElement.getAttribute('data-theme')==='dark';document.documentElement.setAttribute('data-theme',d?'light':'dark');localStorage.setItem('mt',d?'light':'dark');document.getElementById('tb').textContent=d?'🌙':'☀️'}async function init(){try{const r=await fetch(URL+'?t='+Date.now());if(!r.ok)throw new Error();lib=await r.json();rhm()}catch(e){document.getElementById('ld').innerHTML='<p style="color:var(--no)">⚠️ تأكد من تنسيق ملف index.json</p>'}}function rhm(){document.getElementById('ld').classList.add('hid');document.getElementById('hv').classList.remove('hid');const c=document.getElementById('sc');c.innerHTML='';lib.subjects.forEach(s=>{const d=document.createElement('div');d.style.marginBottom='20px';let h=!s.lectures||!s.lectures.length?'<div class="card" style="opacity:.7"><div style="font-size:.85rem;color:var(--sub)">لا توجد محاضرات بعد.</div></div>':'<div class="grid">'+s.lectures.map(l=>`<div class="card li" data-t="${l.title}" onclick="opn('${l.id}','${l.file_url}')"><div class="ctitle">${l.title}${dn.includes(l.id)?'<span class="bdg">مكتملة</span>':''}</div><div style="font-size:.8rem;color:var(--sub)">${s.name}</div></div>`).join('')+'</div>';d.innerHTML=`<h3 style="margin-bottom:10px;border-right:4px solid var(--acc);padding-right:8px">${s.name}</h3>${h}`;c.appendChild(d)})}function flt(){const q=document.getElementById('si').value.toLowerCase();document.querySelectorAll('.li').forEach(c=>c.style.display=c.getAttribute('data-t').toLowerCase().includes(q)?'block':'none')}async function opn(id,u){cid=id;document.getElementById('hv').classList.add('hid');document.getElementById('ld').classList.remove('hid');try{const r=await fetch(u+'?t='+Date.now()),l=await r.json();document.getElementById('ld').classList.add('hid');document.getElementById('lv').classList.remove('hid');document.getElementById('bk').classList.remove('hid');document.getElementById('lt').textContent=l.title;document.getElementById('ls').textContent=l.summary||'';ucb();document.getElementById('t-nt').innerHTML=(l.sections||[]).map(s=>`<div class="sec"><h3>${s.heading}</h3><ul>${(s.points||[]).map(p=>`<li>${p}</li>`).join('')}</ul></div>`).join('');const sl=(l.sections||[]).filter(s=>s.image_url&&s.image_url.trim());document.getElementById('t-sl').innerHTML=!sl.length?'<div class="sec" style="text-align:center;color:var(--sub)">لا توجد شرائح مرفقة.</div>':'<div style="margin-bottom:10px;text-align:left"><button onclick="bld()" style="padding:6px 10px;border-radius:6px;border:1px solid var(--acc);background:var(--accl);color:var(--acc);cursor:pointer;font-size:.8rem">👁️ إخفاء التسميات</button></div>'+sl.map(s=>`<div class="scard"><div class="swrap"><img src="${s.image_url}" loading="lazy" onclick="this.classList.toggle('zm')"></div><div class="scap"><span class="slb" style="font-weight:600;font-size:.9rem">${s.image_caption||s.heading}</span><span style="font-size:.75rem;color:var(--sub)">المس للتكبير</span></div></div>`).join('');document.getElementById('t-qz').innerHTML=!l.quiz||!l.quiz.length?'<div class="sec" style="text-align:center;color:var(--sub)">لا توجد أسئلة بعد.</div>':l.quiz.map((q,i)=>`<div class="sec" id="q${i}"><div style="font-weight:700;margin-bottom:6px">${i+1}. ${q.question}</div>${q.options.map((o,j)=>`<button class="qopt" onclick="chk(${i},${j},${q.correct_index},this)">${o}</button>`).join('')}<div class="exp" id="e${i}">💡 ${q.explanation||''}</div></div>`).join('');sw('nt',document.querySelector('.tbtn'))}catch(e){document.getElementById('ld').innerHTML='<p style="color:var(--no)">خطأ في فتح المحاضرة</p>'}}function sw(t,b){['nt','sl','qz'].forEach(x=>document.getElementById('t-'+x).classList.add('hid'));document.getElementById('t-'+t).classList.remove('hid');document.querySelectorAll('.tbtn').forEach(x=>x.classList.remove('act'));if(b)b.classList.add('act')}function bld(){document.querySelectorAll('.slb').forEach(e=>e.classList.toggle('blur'))}function chk(i,s,c,b){const bs=document.getElementById('q'+i).querySelectorAll('.qopt');bs.forEach(x=>x.disabled=1);if(s===c)b.classList.add('ok');else{b.classList.add('no');bs[c].classList.add('ok')}document.getElementById('e'+i).style.display='block'}function cmp(){dn=dn.includes(cid)?dn.filter(x=>x!==cid):[...dn,cid];localStorage.setItem('mc',JSON.stringify(dn));ucb()}function ucb(){const b=document.getElementById('cb'),d=dn.includes(cid);b.textContent=d?'✓ مكتملة':'تحديد كمكتملة';b.style.background=d?'var(--ok)':'transparent';b.style.color=d?'#fff':'var(--ok)'}function hm(){document.getElementById('lv').classList.add('hid');document.getElementById('bk').classList.add('hid');rhm()}init()</script></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكتبة الطب الأساسي</title>
+<style>
+:root{--bg:#f8fafc;--card:#ffffff;--text:#0f172a;--sub:#475569;--primary:#0284c7;--border:#e2e8f0;--success:#16a34a;--danger:#dc2626}
+body.dark{--bg:#0f172a;--card:#1e293b;--text:#f8fafc;--sub:#94a3b8;--primary:#38bdf8;--border:#334155}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);transition:.2s}
+header{background:var(--card);border-bottom:1px solid var(--border);padding:1rem;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.container{max-width:850px;margin:auto;padding:1.5rem 1rem}
+button{cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--text);padding:.5rem 1rem;border-radius:8px;font-weight:600;transition:.2s}
+button:hover{border-color:var(--primary)}
+button.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin-bottom:1rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.lec-card{cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.lec-card:hover{border-color:var(--primary)}
+.tabs{display:flex;gap:.5rem;margin-bottom:1.25rem;flex-wrap:wrap}
+.en{direction:ltr;text-align:left;unicode-bidi:plaintext}
+.badge{background:var(--primary);color:#fff;padding:.2rem .6rem;border-radius:99px;font-size:.8rem}
+.opt{display:block;width:100%;text-align:left;direction:ltr;margin:.5rem 0;padding:.75rem;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text)}
+.opt.correct{background:#dcfce7;border-color:var(--success);color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:var(--danger);color:#7f1d1d}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div><strong>🔬 مكتبة الطب الأساسي</strong></div>
+  <div style="display:flex;gap:.5rem">
+    <button id="backBtn" class="hidden" onclick="showHome()">← الرئيسية</button>
+    <button onclick="document.body.classList.toggle('dark')">🌙</button>
+  </div>
+</header>
+
+<div class="container">
+  <div id="status" class="card">جاري تحميل المكتبة...</div>
+  <div id="homeView" class="hidden"></div>
+  <div id="lectureView" class="hidden">
+    <div class="card">
+      <h2 id="lecTitle" style="margin:0 0 .5rem"></h2>
+      <div id="lecMeta" style="color:var(--sub);font-size:.9rem"></div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('summary',this)">📖 الشرح</button>
+      <button class="tab-btn" onclick="switchTab('slides',this)">🔬 الشرائح</button>
+      <button class="tab-btn" onclick="switchTab('quiz',this)">📝 الاختبار</button>
+    </div>
+    <div id="tabContent"></div>
+  </div>
+</div>
+
+<script>
+let db = null, currentLec = null;
+async function init() {
+  try {
+    const res = await fetch('./index.json?v=' + Date.now());
+    if (!res.ok) throw new Error();
+    db = await res.json();
+    document.getElementById('status').classList.add('hidden');
+    renderHome();
+  } catch (e) {
+    document.getElementById('status').innerHTML = '⚠️ تعذر تحميل ملف <b>index.json</b>. تأكد من رفعه بجانب index.html.';
+  }
+}
+function renderHome() {
+  const home = document.getElementById('homeView');
+  home.classList.remove('hidden');
+  document.getElementById('lectureView').classList.add('hidden');
+  document.getElementById('backBtn').classList.add('hidden');
+  home.innerHTML = `<h3 style="margin-top:0">📚 ${db.subject}</h3>` + db.lectures.map((l, i) => `
+    <div class="card lec-card" onclick="openLecture(${i})">
+      <div>
+        <div style="font-weight:700;font-size:1.1rem">${l.title}</div>
+        <div style="color:var(--sub);font-size:.85rem;margin-top:.25rem">${l.doctor} • ${l.slides.length} شريحة • ${l.quiz.length} سؤال</div>
+      </div>
+      <span class="badge">فتح ←</span>
+    </div>`).join('');
+}
+function openLecture(i) {
+  currentLec = db.lectures[i];
+  document.getElementById('homeView').classList.add('hidden');
+  document.getElementById('lectureView').classList.remove('hidden');
+  document.getElementById('backBtn').classList.remove('hidden');
+  document.getElementById('lecTitle').textContent = currentLec.title;
+  document.getElementById('lecMeta').textContent = `${db.subject} | ${currentLec.doctor}`;
+  switchTab('summary', document.querySelector('.tab-btn'));
+}
+function showHome() { renderHome(); }
+function switchTab(type, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const box = document.getElementById('tabContent');
+  if (type === 'summary') {
+    box.innerHTML = currentLec.summary.map(s => `
+      <div class="card">
+        <h3 style="margin-top:0;color:var(--primary)">${s.heading}</h3>
+        <p style="line-height:1.7">${s.ar}</p>
+        <div class="en" style="color:var(--sub);font-size:.9rem;border-top:1px solid var(--border);padding-top:.5rem">${s.en}</div>
+      </div>`).join('');
+  } else if (type === 'slides') {
+    box.innerHTML = currentLec.slides.map(sl => `
+      <div class="card en">
+        <span class="badge">Slide ${sl.num}</span>
+        <h4 style="margin:.75rem 0 .5rem">${sl.title}</h4>
+        <p style="white-space:pre-line;line-height:1.6;margin:0">${sl.content}</p>
+      </div>`).join('');
+  } else if (type === 'quiz') {
+    box.innerHTML = currentLec.quiz.map((q, qi) => `
+      <div class="card en">
+        <div style="font-weight:700;margin-bottom:.75rem">Q${qi+1}. ${q.q}</div>
+        ${q.options.map((o, oi) => `<button class="opt" onclick="checkAns(this,${oi},${q.ans},'exp-${qi}')">${o}</button>`).join('')}
+        <div id="exp-${qi}" class="hidden" style="margin-top:.75rem;padding:.75rem;border-radius:8px;background:var(--bg);font-size:.9rem;direction:rtl;text-align:right">💡 ${q.exp}</div>
+      </div>`).join('');
+  }
+}
+function checkAns(btn, chosen, correct, expId) {
+  const parent = btn.parentElement;
+  if (parent.dataset.answered) return;
+  parent.dataset.answered = "1";
+  const opts = parent.querySelectorAll('.opt');
+  opts[correct].classList.add('correct');
+  if (chosen !== correct) btn.classList.add('wrong');
+  document.getElementById(expId).classList.remove('hidden');
+}
+init();
+</script>
+</body>
+</html>
