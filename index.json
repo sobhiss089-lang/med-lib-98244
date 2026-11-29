@@ -1,11 +1,286 @@
 {
-  "library_name": "مكتبة الطب الأساسي",
-  "subjects": [
+  "subject": "علم الأنسجة 1 (Histology 1)",
+  "lectures": [
     {
-      "id": "histology-1",
-      "name": "علم الأنسجة 1 (Histology 1)",
-      "lectures": []
+      "title": "المحاضرة 1: الخلية والسيتوبلازم (The Cell and The Cytoplasm)",
+      "doctor": "د. علياء العيتوني (Dr. Aliaa Alaitouni)",
+      "summary": [
+        {
+          "heading": "1. مقدمة في الخلية والأنسجة (Introduction to Cell & Tissue)",
+          "ar": "الخلية هي الوحدة البنائية والوظيفية الأساسية في جسم الإنسان. عندما تجتمع الخلايا المتشابهة في الشكل لتؤدي وظيفة مشتركة تُشكّل النسيج (Tissue)، ويكتمل علم الأنسجة (Histology) مع علم التشريح العياني لفهم وظائف الأعضاء. جميع خلايا الثدييات تتكون من غشاء بلازمي وسيتوبلازم ونواة، باستثناء كريات الدم الحمراء الناضجة التي تخلو من النواة.",
+          "en": "The cell is the basic structural and functional unit of the body. Similar cells form a tissue. Except for mature red blood cells (RBCs), all mammalian cells consist of a plasma membrane, cytoplasm, and a nucleus."
+        },
+        {
+          "heading": "2. الغشاء البلازمي: التركيب والوظائف (Plasma Membrane)",
+          "ar": "يتكون الغشاء البلازمي من طبقة مزدوجة من الفوسفوليبيدات (رأس محب للماء يتجه للخارج والداخل، وذيل كاره للماء يتجه لمركز الغشاء) بالإضافة إلى الكوليسترول والبروتينات (مدمجة Integral ومحيطية Peripheral) والكربوهيدرات التي تشكل المعطف السكري الخارجي (Glycocalyx) المهم للتعرف الخلوي والالتصاق. يعمل الغشاء كحاجز فيزيائي، وينظم النفاذية الانتقائية، ويحافظ على التدرج الكهروكيميائي، وينقل الإشارات الخلوية.",
+          "en": "Composed of a phospholipid bilayer (hydrophilic heads and hydrophobic tails), cholesterol, integral and peripheral proteins, and an outer carbohydrate coat (glycocalyx) for cell recognition and adhesion. Key functions: physical barrier, selective permeability, electrochemical gradients, and signal transduction."
+        },
+        {
+          "heading": "3. النقل الحويصلي: الإدخال والإخراج الخلوي (Vesicular Transport)",
+          "ar": "تستخدم الخلية الإخراج الخلوي (Exocytosis) لطرح المواد خارجها، والإدخال الخلوي (Endocytosis) لإدخال المواد، ويشمل ثلاثة أشكال رئيسية: الاحتساء الخلوي (Pinocytosis) لشرب السوائل، والبلعمة (Phagocytosis) لابتلاع الجزيئات الصلبة الكبيرة كالميكروبات، والإدخال المتواسط بالمستقبلات (Receptor-mediated endocytosis) الذي يستخدم حفر مغلفة بالـ Clathrin لإدخال جزيئات محددة مثل الإنسولين والبروتينات الدهنية منخفضة الكثافة (LDL).",
+          "en": "Exocytosis releases material out of the cell, while endocytosis brings material in via: Pinocytosis (extracellular fluid), Phagocytosis (large solid particles), and Receptor-mediated endocytosis (via clathrin-coated pits, e.g., uptake of LDL and insulin)."
+        },
+        {
+          "heading": "4. العضيات الخلوية (Cellular Organelles)",
+          "ar": "تضم السيتوبلازم عضيات متخصصة: الميتوكوندريا (توليد الطاقة ATP)، الريبوسومات (ترجمة mRNA إلى سلاسل ببتيدية)، الشبكة الإندوبلازمية الخشنة RER (عليها ريبوسومات وتصنع بروتينات الإفراز والغشاء)، الشبكة الإندوبلازمية الملساء SER (تخلو من الريبوسومات وتصنع الليبيدات وتستقلب الغليكوجين وتزيل سمية الأدوية وتنظم الكالسيوم)، جهاز غولجي (تعديل وتعبئة وتوجيه البروتينات)، الجسيمات الحالة Lysosomes (تفكيك المواد الغريبة)، والحويصلات (عزل الجزيئات عن السيتوسول).",
+          "en": "Mitochondria generate ATP; Ribosomes translate mRNA; RER synthesizes secretory/membrane proteins; SER handles lipid synthesis, glycogen metabolism, drug detoxification, and Ca2+ regulation; Golgi modifies and packages proteins; Lysosomes degrade extraneous material; Vesicles segregate molecules."
+        },
+        {
+          "heading": "5. الهيكل الخلوي والأهمية التشخيصية (Cytoskeleton & Tumor Markers)",
+          "ar": "يتكون الهيكل الخلوي من 3 عناصر: (1) الخيوط الدقيقة Microfilaments (الأرفع، من الأكتين، في الزغيبات الدقيقة والتقلص العضلي)، (2) الأنبيبات الدقيقة Microtubules (الأكبر، من ألفا وبيتا توبولين، تشكل الأهداب والسياط ومغزل الانقسام وتغيب في الكريات الحمر)، (3) الخيوط المتوسطة Intermediate Filaments وهي واسمات نسيجية تشخيصية للأورام النقيلية: الكيراتين في الخلايا الظهارية (يؤكد سرطانة Carcinoma)، الفيمينتين في خلايا اللحمة المتوسطة (يؤكد ساركوما Sarcoma)، الديسمين في العضلات، الخيوط العصبية في العصبونات، الخيوط الدبقية في الخلايا النجمية، واللامينات في الغلاف النووي.",
+          "en": "Includes Microfilaments (actin, thinnest, microvilli & muscle contraction), Microtubules (alpha/beta tubulin, largest, cilia, flagella & mitotic spindle), and Intermediate Filaments (tissue-specific markers: Keratin confirms Carcinoma; Vimentin confirms Sarcoma; Desmin in muscle; Neurofilaments in neurons; Glial filaments in astrocytes; Lamins in nuclear envelope)."
+        },
+        {
+          "heading": "6. النواة وتمايز الخلايا (Nucleus & Cell Differentiation)",
+          "ar": "تُحاط النواة بغلاف نووي مزدوج تتخلله ثقوب نووية تنظم حركة الجزيئات، وتحتوي على النوية (لتصنيع rRNA وتجميع الريبوسومات) والكروماتين بنوعيه: الكروماتين الغامق (Heterochromatin) المتكثف وغير النشط نسخياً، والكروماتين الحقيقي الفاتح (Euchromatin) المبعثر والنشط نسخياً. أما التمايز الخلوي (Cell Differentiation) فهو تطور الخلايا الجذعية الأقل تخصصاً لتكتسب شكلاً ووظيفة متخصصة.",
+          "en": "Surrounded by a double nuclear envelope with nuclear pores. Contains the nucleolus (rRNA synthesis), Heterochromatin (darkly stained, condensed, inactive), and Euchromatin (lightly stained, dispersed, active). Cell differentiation transforms stem cells into specialized cell types."
+        },
+        {
+          "heading": "7. تحضير الأنسجة والتلوين بصبغة H&E (Tissue Preparation & Staining)",
+          "ar": "يمر تحضير الشرائح النسيجية بخطوات متسلسلة: التثبيت بالفورمالين (لمنع التحلل الذاتي عبر ربط البروتينات وتثبيط الإنزيمات) ← التجفيف بالكحول والترويق بالمذيبات العضوية ← الطمر بشمع البارافين ← التقطيع بجهاز الميكروتوم (Microtome) ← التلوين. أشهر صبغة هي الهيماتوكسيلين والإيوزين (H&E): الهيماتوكسيلين صبغة قاعدية تصبغ التراكيب الحامضية سالبة الشحنة كـ DNA و RNA بلون أزرق/بنفسجي وتسمى أسسة القعد (Basophilic)، بينما الإيوزين صبغة حامضية تصبغ البروتينات السيتوبلازمية والكولاجين موجبة الشحنة بلون وردي وتسمى أليفة الحمض (Acidophilic).",
+          "en": "Steps: Fixation (formalin prevents autolysis) -> Dehydration (alcohol) & Clearing -> Embedding (paraffin wax) -> Sectioning (microtome) -> Staining. H&E stain: Hematoxylin (basic dye) stains anionic DNA/RNA (basophilic); Eosin (acidic dye) stains cationic collagen and cytoplasmic proteins (acidophilic)."
+        }
+      ],
+      "slides": [
+        {
+          "num": 1,
+          "title": "Title Slide",
+          "content": "The Cell and The Cytoplasm\nDr. Aliaa Alaitouni"
+        },
+        {
+          "num": 2,
+          "title": "Introduction to Cells & Histology",
+          "content": "• The cell is the basic structural and functional unit of the body.\n• Groups of cells that are similar in structure and perform a common or related functions are called TISSUE.\n• The study of tissue, or histology, complements the study of gross anatomy. Together they provide the structural basis for understanding organ physiology."
+        },
+        {
+          "num": 3,
+          "title": "General Cell Structure",
+          "content": "• Except for the mature red blood cells, all mammalian cells are composed of plasma membrane, cytoplasm, and a nucleus.\n• Key visible structures: Nucleus, Nucleolus, RER, SER, Free ribosomes, Golgi apparatus, Mitochondrion, Lysosome, Peroxisome, Endosome, Cytoskeleton, Microtubules, Centrioles."
+        },
+        {
+          "num": 4,
+          "title": "The Plasma Membrane",
+          "content": "• Composed of lipid (bilayer) arranged as a phospholipid bilayer + proteins + carbohydrates (glycolipids or glycoproteins).\n• Phospholipid molecule: hydrophilic head oriented toward extracellular/intracellular compartments, and hydrophobic tail toward the inside of the membrane.\n• Membrane Proteins: Integral (transmembrane channels, pumps) and Peripheral proteins.\n• Glycocalyx: Outer carbohydrate coat essential for cell recognition and cell-to-cell adhesion."
+        },
+        {
+          "num": 5,
+          "title": "Membrane Molecular Organization (Diagram)",
+          "content": "• Visualizes lipid rafts, glycosphingolipids, carbohydrates, peripheral & integral proteins, cholesterol molecules, hydrophobic fatty-acid chains, and hydrophilic polar heads."
+        },
+        {
+          "num": 6,
+          "title": "Functions of Plasma Membrane (Overview)",
+          "content": "1. Physical barrier: Flexible boundary, protects cellular contents, separates inside and outside.\n2. Selective permeability: Regulates entry and exit of ions, nutrients, and waste.\n3. Electrochemical gradients: Maintains electrical charge difference across the membrane.\n4. Communication: Contains receptors that recognize and respond to molecular signals."
+        },
+        {
+          "num": 7,
+          "title": "Functions of Plasma Membrane (Part 1)",
+          "content": "1. Protect the structural integrity of the cell.\n2. Controlling movements of substances in and out of the cell (selective permeability).\n3. Regulating cell-cell interactions.\n4. Recognition of antigens and foreign cells via receptors."
+        },
+        {
+          "num": 8,
+          "title": "Functions of Plasma Membrane (Part 2)",
+          "content": "5. Establishing transport systems for specific molecules.\n6. Signal transduction.\n7. Membrane modifications help to form cellular junctions, microvilli, and cilia.\n8. Endocytosis, Phagocytosis, pinocytosis, and exocytosis."
+        },
+        {
+          "num": 9,
+          "title": "Vesicular Transport Types",
+          "content": "• Exocytosis: release of material from the cell.\n• Endocytosis: ingestion of extracellular material into the cell.\n• Pinocytosis: ingestion of extracellular fluid.\n• Phagocytosis: uptake of large, solid particles.\n• Receptor-mediated endocytosis: involves receptors on cell membrane and formation of clathrin-coated pits (e.g., uptake of LDL and insulin)."
+        },
+        {
+          "num": 10,
+          "title": "Endocytosis, Exocytosis & Phagocytosis Pathways (Diagram)",
+          "content": "• Shows carrier & channel transport, caveolae-mediated & clathrin receptor-mediated endocytosis (coated pit -> coated vesicle -> early/late endosome -> lysosome fusion), receptor recycling, exocytosis, and phagocytosis (microbe -> phagosome -> phagolysosome)."
+        },
+        {
+          "num": 11,
+          "title": "Cellular Organelles (Part 1)",
+          "content": "• Mitochondria: Generate ATP and contribute to synthesis of some molecules.\n• Ribosome: Translates mRNA to polypeptides.\n• Rough endoplasmic reticulum (RER): Studded with ribosomes; synthesizes secretory and membrane proteins."
+        },
+        {
+          "num": 12,
+          "title": "Cellular Organelles (Part 2)",
+          "content": "• Smooth endoplasmic reticulum (SER): Lacks ribosomes; functions in lipid synthesis, glycogen metabolism, drug detoxification, and calcium regulation.\n• Golgi complex: Modifies, packages, and traffics proteins.\n• Lysosome: Degrades extraneous material.\n• Vesicles: Segregate molecules from cytosol."
+        },
+        {
+          "num": 13,
+          "title": "Cytoskeleton: Microfilaments",
+          "content": "• Cytoskeleton: Organized network including microfilaments, intermediate filaments, and microtubules.\n• Microfilaments: Thinnest; Subunit: Actin; Locations: Cell membrane peripheral regions, core of microvilli & terminal web, muscle tissues (with myosin); Functions: Shapes cells, cell/organelle movement, anchors at cell junctions, drives muscle contraction."
+        },
+        {
+          "num": 14,
+          "title": "Intermediate Filaments (Cell-Specific Markers)",
+          "content": "• Keratin: Epithelial cells (stabilize cell junctions).\n• Vimentin: Mesenchymal cells.\n• Desmin: Smooth and striated muscles.\n• Neurofilaments: Nerve cells (axons/dendrites).\n• Glial Filaments: Astrocytic glial cells.\n• Lamins: Inner layer of nuclear membrane.\n• Diagnostic Utility in Metastatic Tumors: Keratin Positivity confirms Carcinoma (Epithelial origin); Vimentin Positivity confirms Sarcoma (Mesenchymal origin)."
+        },
+        {
+          "num": 15,
+          "title": "Cytoskeleton: Microtubules",
+          "content": "• Microtubules: Largest; Subunits: alpha and beta tubulin.\n• Locations: Almost all cells (except RBCs), radiate from centrosome/centrioles, core component of cilia & flagella.\n• Functions: Dictates overall cell shape, intracellular transport of granules/organelles, forms mitotic spindles for chromosome movement."
+        },
+        {
+          "num": 16,
+          "title": "Nucleus and Nuclear Envelope",
+          "content": "• Nucleus contains chromatin, nucleoli, nuclear matrix, and cellular DNA.\n• Surrounded by a double membrane called the nuclear envelope.\n• Functions: Synthesizes all types of RNA; replicates its DNA."
+        },
+        {
+          "num": 17,
+          "title": "Chromatin, Nucleolus & Nuclear Pores",
+          "content": "• Heterochromatin: Darkly stained, transcriptionally inactive, highly condensed DNA.\n• Euchromatin: Lightly stained, transcriptionally active, dispersed DNA.\n• Nucleolus: Produces ribosomal RNA (rRNA); assembles ribosome particles.\n• Nuclear envelope: Segregates DNA from cytoplasmic constituents.\n• Nuclear pore: Controls access of molecules moving between nucleus and cytoplasm."
+        },
+        {
+          "num": 18,
+          "title": "Cell Differentiation",
+          "content": "• Cell differentiation is the process in which a less specialized cell (stem cell) develops to acquire a more specialized form and function."
+        },
+        {
+          "num": 19,
+          "title": "Preparation of Tissues for Study",
+          "content": "• Chemical fixatives (e.g., formalin): Preserve tissue structure by cross-linking/denaturing proteins, inactivating enzymes, and preventing cell autolysis.\n• Dehydration in alcohol and clearing in organic solvents prepare tissue for embedding.\n• Embedding in paraffin wax allows cutting thin sections with a microtome.\n• Mounting on glass slides for staining to reveal components under the microscope."
+        },
+        {
+          "num": 20,
+          "title": "H&E Staining (Basophilia vs. Acidophilia)",
+          "content": "• Most common method: H&E (Hematoxylin = basic dye; Eosin = acidic dye).\n• Anionic (negatively charged) substances like DNA and RNA react with hematoxylin -> called 'basophilic'.\n• Cationic substances like collagen and many cytoplasmic proteins react with eosin -> called 'acidophilic'."
+        },
+        {
+          "num": 21,
+          "title": "Slide Preparation: Fixation & Processing",
+          "content": "• Laboratory demonstration of tissue grossing and automated tissue processor."
+        },
+        {
+          "num": 22,
+          "title": "Slide Preparation: Embedding & Microtomy",
+          "content": "• Paraffin embedding station, paraffin tissue blocks, and the rotary microtome."
+        },
+        {
+          "num": 23,
+          "title": "Slide Preparation: Water Bath & Mounting",
+          "content": "• Floating ribbons on a warm water bath and mounting unstained standard sections on glass slides."
+        },
+        {
+          "num": 24,
+          "title": "Slide Preparation: Staining & Coverslipping",
+          "content": "• Staining racks for Hematoxylin & Eosin, mounting coverslips, and finished stained histology slides."
+        },
+        {
+          "num": 25,
+          "title": "Conclusion",
+          "content": "Thank you! | Questions & Answers"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Which of the following mammalian cells lacks a nucleus at maturity?",
+          "options": [
+            "Astrocytes",
+            "Mature red blood cells",
+            "Epithelial cells",
+            "Mesenchymal cells"
+          ],
+          "ans": 1,
+          "exp": "جميع خلايا الثدييات تحتوي على غشاء بلازمي وسيتوبلازم ونواة باستثناء كريات الدم الحمراء الناضجة (Mature RBCs)."
+        },
+        {
+          "q": "Which structure forms the outer carbohydrate coat essential for cell recognition and cell-to-cell adhesion?",
+          "options": [
+            "Glycocalyx",
+            "Cholesterol",
+            "Lamins",
+            "Caveolin"
+          ],
+          "ans": 0,
+          "exp": "المعطف السكري (Glycocalyx) هو الغلاف الكربوهيدراتي الخارجي المسؤول عن التعرف الخلوي والالتصاق بين الخلايا."
+        },
+        {
+          "q": "Uptake of low-density lipoproteins (LDL) and insulin occurs primarily via:",
+          "options": [
+            "Phagocytosis",
+            "Exocytosis",
+            "Receptor-mediated endocytosis",
+            "Simple diffusion"
+          ],
+          "ans": 2,
+          "exp": "يتم إدخال الـ LDL والإنسولين عبر الإدخال الخلوي المتواسط بالمستقبلات (Receptor-mediated endocytosis) باستخدام الحفر المغلفة بالـ Clathrin."
+        },
+        {
+          "q": "Which cellular organelle is responsible for lipid synthesis, drug detoxification, and calcium regulation?",
+          "options": [
+            "Rough endoplasmic reticulum (RER)",
+            "Golgi complex",
+            "Smooth endoplasmic reticulum (SER)",
+            "Lysosome"
+          ],
+          "ans": 2,
+          "exp": "الشبكة الإندوبلازمية الملساء (SER) تخلو من الريبوسومات وتختص بتصنيع الليبيدات، استقلاب الغليكوجين، إزالة سمية الأدوية، وتنظيم الكالسيوم."
+        },
+        {
+          "q": "A metastatic tumor stains strongly positive for Vimentin. This confirms what tissue origin?",
+          "options": [
+            "Carcinoma (Epithelial origin)",
+            "Sarcoma (Mesenchymal origin)",
+            "Glioma (Astrocytic origin)",
+            "Neuroblastoma (Neural origin)"
+          ],
+          "ans": 1,
+          "exp": "إيجابية الفيمينتين (Vimentin) تؤكد الساركوما ذات المنشأ اللحموي المتوسط (Mesenchymal origin)، بينما الكيراتين يؤكد الـ Carcinoma."
+        },
+        {
+          "q": "Which cytoskeletal element is the thinnest, composed of actin, and forms the core of microvilli?",
+          "options": [
+            "Microtubules",
+            "Microfilaments",
+            "Desmin",
+            "Neurofilaments"
+          ],
+          "ans": 1,
+          "exp": "الخيوط الدقيقة (Microfilaments) هي الأرفع، تتكون من بروتين الأكتين، وتشكل لبّ الزغيبات الدقيقة (Microvilli)."
+        },
+        {
+          "q": "Microtubules are the core component of cilia, flagella, and mitotic spindles, and are composed of:",
+          "options": [
+            "Actin and myosin",
+            "Keratin subunits",
+            "Alpha and beta tubulin",
+            "Nuclear lamins"
+          ],
+          "ans": 2,
+          "exp": "تتكون الأنبيبات الدقيقة (Microtubules) من وحدات ألفا وبيتا توبولين (α and β tubulin) وهي العنصر الأكبر حجماً في الهيكل الخلوي."
+        },
+        {
+          "q": "Transcriptionally active, lightly stained, and dispersed DNA in the nucleus is termed:",
+          "options": [
+            "Heterochromatin",
+            "Euchromatin",
+            "Nucleolus",
+            "Nuclear matrix"
+          ],
+          "ans": 1,
+          "exp": "الكروماتين الحقيقي (Euchromatin) يكون فاتح الصبغة ومبعثراً ونشطاً في عملية النسخ، بعكس الكروماتين الغامق (Heterochromatin)."
+        },
+        {
+          "q": "Why is formalin used as the first step in preparing tissues for microscopic study?",
+          "options": [
+            "To cut thin tissue slices",
+            "To stain anionic DNA blue",
+            "To cross-link proteins and prevent cell autolysis",
+            "To dissolve paraffin wax"
+          ],
+          "ans": 2,
+          "exp": "يُستخدم الفورمالين كمثبت كيميائي لحفظ بنية النسيج عبر ربط البروتينات وتثبيط الإنزيمات ومنع التحلل الذاتي (Autolysis)."
+        },
+        {
+          "q": "In H&E staining, DNA and RNA react strongly with hematoxylin because they are anionic, making them:",
+          "options": [
+            "Acidophilic",
+            "Basophilic",
+            "Hydrophobic",
+            "Unstained"
+          ],
+          "ans": 1,
+          "exp": "المواد ذات الشحنة السالبة مثل DNA و RNA تتفاعل بقوة مع صبغة الهيماتوكسيلين القاعدية وتوصف بأنها أسسة القعد (Basophilic)."
+        }
+      ]
     }
-  ]
+  ],
+  "footnote": "This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes."
 }
-
