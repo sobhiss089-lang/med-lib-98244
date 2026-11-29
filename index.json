@@ -1,1 +1,11 @@
 
+{
+  "library_name": "مكتبة الطب الأساسي",
+  "subjects": [
+    {
+      "id": "histology-1",
+      "name": "علم الأنسجة 1 (Histology 1)",
+      "lectures": []
+    }
+  ]
+}
