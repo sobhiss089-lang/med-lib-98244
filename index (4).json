@@ -1,0 +1,2371 @@
+{
+  "subject": "علم الأنسجة العام (General Histology)",
+  "lectures": [
+    {
+      "id": "lec1",
+      "title": "المحاضرة 1: الخلية والسيتوبلازم (The Cell and The Cytoplasm)",
+      "doctor": "د. علياء العيتوني (Dr. Aliaa Alaitouni)",
+      "summary": [
+        {
+          "heading": "1. مقدمة في الخلية والأنسجة (Introduction to Cells & Tissues)",
+          "ar": "الخلية هي الوحدة البنيوية والوظيفية الأساسية في الجسم، ومجموعات الخلايا المتشابهة في البنية والتي تؤدي وظيفة مشتركة تُسمّى النسيج (Tissue). يكمّل علم الأنسجة (Histology) دراسة التشريح العياني لتوفير الأساس البنيوي لفهم فيزيولوجيا الأعضاء. باستثناء كريات الدم الحمراء الناضجة (Mature RBCs)، تتكوّن جميع خلايا الثدييات من غشاء بلازمي وسيتوبلازم ونواة.",
+          "en": "The cell is the basic structural and functional unit of the body, and groups of similar cells performing a common function form a tissue. Histology complements gross anatomy to explain organ physiology. Except for mature red blood cells, all mammalian cells consist of a plasma membrane, cytoplasm, and a nucleus."
+        },
+        {
+          "heading": "2. الغشاء البلازمي ووظائفه (Plasma Membrane & Functions)",
+          "ar": "يتكوّن الغشاء البلازمي من طبقة مزدوجة من الفوسفوليبيدات (رؤوس محبّة للماء للخارج والداخل، وذيول كارهة للماء لداخل الغشاء)، وبروتينات مندمجة (Integral: قنوات ومضخات عابرة للغشاء) وطرفية (Peripheral)، وكربوهيدرات (شحوم وبروتينات سكرية) تشكّل الغلاف السكري (Glycocalyx) الضروري للتعرّف الخلوي والالتصاق. من وظائفه الثمانية: حماية السلامة البنيوية، النفاذية الاصطفائية، تنظيم التفاعلات بين الخلايا، التعرّف على المستضدات عبر المستقبلات، أنظمة النقل، نقل الإشارة، تكوين الارتباطات الخلوية والزغيبات والأهداب، والنقل الحويصلي.",
+          "en": "The plasma membrane consists of a phospholipid bilayer (hydrophilic heads facing extracellular/intracellular sides and hydrophobic tails inward), integral and peripheral proteins, and carbohydrates forming the glycocalyx for cell recognition and adhesion. Its 8 key functions include structural integrity, selective permeability, cell-cell interactions, antigen recognition, specific transport systems, signal transduction, surface modifications (junctions, microvilli, cilia), and vesicular transport."
+        },
+        {
+          "heading": "3. النقل الحويصلي: الإدخال والإخراج الخلوي (Endocytosis & Exocytosis)",
+          "ar": "الإخراج الخلوي (Exocytosis) هو طرح المواد من الخلية للخارج، بينما الإدخال الخلوي (Endocytosis) هو إدخال المواد خارج الخلوية ويشمل: الشرب الخلوي (Pinocytosis) للسوائل، والبلعمة (Phagocytosis) للجسيمات الصلبة الكبيرة، والإدخال المتواسط بالمستقبلات (Receptor-mediated endocytosis) عبر وهدات مغطاة بالكلاثرين (Clathrin-coated pits) كما في قبط الـ LDL والأنسولين.",
+          "en": "Exocytosis releases material from the cell, whereas endocytosis ingests extracellular material via pinocytosis (fluid), phagocytosis (large solid particles), or receptor-mediated endocytosis using clathrin-coated pits (e.g., uptake of LDL and insulin)."
+        },
+        {
+          "heading": "4. العضيات الخلوية والهيكل الخلوي (Organelles & Cytoskeleton)",
+          "ar": "تشمل العضيات: الميتوكوندريا (توليد ATP)، الريبوزومات (ترجمة mRNA إلى عديدات ببتيد)، الشبكة الإندوبلازمية الخشنة RER (تصنيع البروتينات الإفرازية والغشائية)، الملساء SER (تصنيع الشحوم، استقلاب الغليكوجين، إزالة سميّة الأدوية، وتنظيم الكالسيوم)، جهاز غولجي (تعديل وتغليف وتوجيه البروتينات)، الجسيمات الحالة Lysosomes (تخريب المواد الغريبة)، والحويصلات. أما الهيكل الخلوي فيتكوّن من الخيوط الدقيقة، الخيوط المتوسطة، والأنابيب الدقيقة.",
+          "en": "Key organelles include mitochondria (ATP generation), ribosomes (mRNA translation), RER (secretory/membrane protein synthesis), SER (lipid synthesis, glycogen metabolism, drug detoxification, Ca2+ regulation), Golgi complex (modification, packaging, trafficking), lysosomes (degradation), and vesicles. The cytoskeleton comprises microfilaments, intermediate filaments, and microtubules."
+        },
+        {
+          "heading": "5. الخيوط المتوسطة وأهميتها التشخيصية للأورام (Intermediate Filaments & Tumor Markers)",
+          "ar": "تتميّز الخيوط المتوسطة بكونها نوعية لكل نسيج وتبقى موجودة في الخلايا الورمية النقيلية: الكيراتين (الخلايا الظهارية — إيجابيته تؤكد السرطانة Carcinoma)، الفيمنتين (الخلايا الميزنشيمية — إيجابيته تؤكد الساركوما Sarcoma)، الديسمين (العضلات الملساء والمخططة)، الخيوط العصبية (العصبونات)، الخيوط الدبقية (الخلايا النجمية)، واللامينات (الطبقة الداخلية للغلاف النووي).",
+          "en": "Intermediate filaments are tissue-specific diagnostic markers retained in metastatic tumors: Keratin (epithelial cells; positivity confirms Carcinoma), Vimentin (mesenchymal cells; positivity confirms Sarcoma), Desmin (smooth and striated muscle), Neurofilaments (neurons), Glial filaments (astrocytes), and Lamins (inner nuclear envelope)."
+        },
+        {
+          "heading": "6. النواة وتحضير المحضرات النسيجية وصبغة H&E (Nucleus & Tissue Preparation)",
+          "ar": "تحاط النواة بغلاف نووي مزدوج مثقّب بمسام نووية، وتحتوي على الكروماتين المتغاير (Heterochromatin: غامق، متكثف، غير نشط انتساخياً) والكروماتين الحقيقي (Euchromatin: فاتح، مبعثر، نشط انتساخياً) والنويّة (تصنيع rRNA وتجميع الريبوزومات). لتحضير الأنسجة: التثبيت بالفورمالين (منع التحلل الذاتي)، التجفيف بالكحول، الترويق بمذيبات عضوية، الطمر بالبارافين، التقطيع بالمشراح الدقيق (Microtome)، ثم الصبغ بـ H&E: الهيماتوكسيلين (قاعدي يصبغ المواد سالبة الشحنة مثل DNA/RNA فتُسمى Basophilic) والإيوزين (حامضي يصبغ المواد موجبة الشحنة مثل الكولاجين وبروتينات السيتوبلازم فتُسمى Acidophilic).",
+          "en": "The nucleus is enclosed by a double nuclear envelope with nuclear pores and contains condensed inactive heterochromatin, dispersed active euchromatin, and the nucleolus (rRNA synthesis). Tissue preparation involves formalin fixation, alcohol dehydration, clearing, paraffin embedding, microtome sectioning, and H&E staining: basic hematoxylin stains anionic DNA/RNA (basophilic), while acidic eosin stains cationic collagen and cytoplasmic proteins (acidophilic)."
+        }
+      ],
+      "slides": [
+        {
+          "num": 1,
+          "title": "The Cell and The Cytoplasm",
+          "content": "The Cell and The Cytoplasm\nDr.Aliaa Alaitouni",
+          "image": null
+        },
+        {
+          "num": 2,
+          "title": "The cell is the basic structural and functional unit of the body",
+          "content": "• The cell is the basic structural and functional unit of the body\n• Groups of cells that are similar in structure and perform a common or\nrelated functions are called TISSUE\n• The study of tissue, or histology, complements the study of gross\nanatomy. Together they provide the structural basis for understanding\norgan physiology.",
+          "image": null
+        },
+        {
+          "num": 3,
+          "title": "Except for the mature",
+          "content": "• Except for the mature\nred blood cells, all\nmammalian cells\ncomposed of plasma\nmembrane , cytoplasm\nand a nucleus.",
+          "image": "images/lec1/slide3.jpg"
+        },
+        {
+          "num": 4,
+          "title": "The plasma Membrane",
+          "content": "The plasma Membrane:\n• Composed of lipid (bilayer) arranged as a phospholipid bilayer + proteins +\ncarbohydrates (glycolipids or glycoproteins).\n• The phospholipid molecule has a hydrophilic head oriented toward\nextracellular or intracellular compartments, and a\nhydrophobic head oriented toward the inside of the membrane\n• Membrane Proteins: Integral (transmembrane channels, pumps) and\nPeripheral proteins.\n• Glycocalyx: Outer carbohydrate coat essential for cell recognition and cell-\nto-cell adhesion.",
+          "image": null
+        },
+        {
+          "num": 5,
+          "title": "The Cell and The Cytoplasm - Slide 5",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec1/slide5.jpg"
+        },
+        {
+          "num": 6,
+          "title": "The Cell and The Cytoplasm - Slide 6",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec1/slide6.jpg"
+        },
+        {
+          "num": 7,
+          "title": "Functions of plasma membrane",
+          "content": "Functions of plasma membrane :\n1. Protect the structural integrity of the cell.\n2. Controlling movements of substances in and out of the cell\n(selective permeability).\n3. Regulating cell-cell interactions.\n4. Recognition of antigens, foreign cells via receptors.",
+          "image": null
+        },
+        {
+          "num": 8,
+          "title": "5. Establishing transport systems for specific molecules.",
+          "content": "5. Establishing transport systems for specific molecules.\n6. Signal transduction.\n7. Membrane modifications help to form cellular junctions, microvilli,\nand cilia.\n8. Endocytosis, Phagocytosis, pinocytosis, and exocytosis.",
+          "image": null
+        },
+        {
+          "num": 9,
+          "title": "Exocytosis is release of material from the cell",
+          "content": "• Exocytosis is release of material from the cell\n• Endocytosis is ingestion of extracellular material into the cell\n• Pinocytosis is ingestion of extracellular fluid\n• Phagocytosis is uptake of large, solid particles\n• Receptor-mediated endocytosis involves pinocytosis or\nphagocytosis via receptors on cell membrane and formation\nof clathrin-coated pits\n• Uptake of low-density lipoproteins and insulin as example\nof receptor-mediated endocytosis",
+          "image": null
+        },
+        {
+          "num": 10,
+          "title": "The Cell and The Cytoplasm - Slide 10",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec1/slide10.jpg"
+        },
+        {
+          "num": 11,
+          "title": "Cellular Organelles",
+          "content": "Cellular Organelles:\n▪ Mitochondria: Generate ATP and contribute to synthesis of some\nmolecules.\n■ Ribosome: Translates mRNA to polypeptides.\n■ Rough endoplasmic reticulum (RER):\nStudded with ribosomes; synthesizes secretory and membrane proteins.",
+          "image": null
+        },
+        {
+          "num": 12,
+          "title": "■ Smooth endoplasmic reticulum (SER)",
+          "content": "■ Smooth endoplasmic reticulum (SER):\nLacks ribosomes; functions in lipid synthesis, glycogen metabolism,\ndrug detoxification and calcium regulation.\n■ Golgi complex: Modifies, packages, and traffics proteins.\n■ Lysosome: Degrades extraneous material.\n■ Vesicles: Segregate molecules from cytosol.",
+          "image": null
+        },
+        {
+          "num": 13,
+          "title": "Cytoskeleton",
+          "content": "Cytoskeleton\n• Organized network including microfilaments, intermediate filaments,\nand microtubules",
+          "image": "images/lec1/slide13.jpg"
+        },
+        {
+          "num": 14,
+          "title": "Intermediate Filaments (Cell-Specific Markers)",
+          "content": "• Intermediate Filaments (Cell-Specific Markers):\n• Keratin: Located in epithelial cells (e.g., skin cells) to stabilize cell junctions.\n• Vimentin: Found in mesenchymal cells.\n• Desmin: Present in both smooth and striated muscles.\n• Neurofilaments: Found in nerve cells and their axons/dendrites.\n• Glial Filaments: Found in astrocytic glial cells of the nervous system.\n• Lamins: Form the inner layer of the nuclear membrane\n• Diagnostic Utility: Intermediate Filaments are tissue-specific and remain\npresent in metastatic tumor cells.\n• Keratin Positivity: Confirms Carcinoma (Epithelial origin).\n• Vimentin Positivity: Confirms Sarcoma (Mesenchymal origin).",
+          "image": null
+        },
+        {
+          "num": 15,
+          "title": "The Cell and The Cytoplasm - Slide 15",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec1/slide15.jpg"
+        },
+        {
+          "num": 16,
+          "title": "Nucleus and Nuclear Envelope",
+          "content": "Nucleus and Nuclear Envelope\n• Nucleus contains chromatin, nucleoli, nuclear matrix, and\ncellular DNA\n• Double membrane called the nuclear envelope surrounds\nthe nucleus\n• Nucleus: Synthesizes all types of RNA; replicates its DNA.",
+          "image": null
+        },
+        {
+          "num": 17,
+          "title": "Heterochromatin: Darkly stained, transcriptionally inactive and highly",
+          "content": "• Heterochromatin: Darkly stained, transcriptionally inactive and highly\ncondensed DNA\n• Euchromatin: Lightly stained, transcriptionally active and dispersed\nDNA.\n• Nucleolus: Produces ribosomal RNA; assembles ribosome particles.\n• Nuclear envelope: Segregates DNA from cytoplasmic constituents.\n• Nuclear pore: Controls access of molecules that move between the\nnucleus and the cytoplasm",
+          "image": null
+        },
+        {
+          "num": 18,
+          "title": "The Cell and The Cytoplasm - Slide 18",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec1/slide18.jpg"
+        },
+        {
+          "num": 19,
+          "title": "Preparation of Tissues for Study",
+          "content": "Preparation of Tissues for Study\nChemical fixatives such as formalin are used to preserve tissue structure by\ncross-linking and denaturing proteins, inactivating enzymes, and preventing cell\nautolysis or self-digestion.\nDehydration of the fixed tissue in alcohol and clearing in organic solvents\nprepare it for embedding and sectioning.\nEmbedding in paraffin wax allows the tissue to be cut into very thin sections\n(slices) with a microtome.\nSections are mounted on glass slides for staining, which is required to reveal\nspecific cellular and tissue components with the microscope.",
+          "image": null
+        },
+        {
+          "num": 20,
+          "title": "The most commonly used staining method is a combination of the",
+          "content": "• The most commonly used staining method is a combination of the\nstains H&E, which act as basic and acidic dyes, respectively.\n• Cell substances with a net negative (anionic) charge, such as DNA and\nRNA, react strongly with hematoxylin and basic stains; such material\nis said to be “basophilic.”\n• Cationic substances, such as collagen and many cytoplasmic proteins\nreact with eosin and other acidic stains and are said to be\n“acidophilic.",
+          "image": null
+        },
+        {
+          "num": 21,
+          "title": "Slide Preparation",
+          "content": "Slide Preparation",
+          "image": "images/lec1/slide21.jpg"
+        },
+        {
+          "num": 22,
+          "title": "Slide preparation",
+          "content": "Slide preparation",
+          "image": "images/lec1/slide22.jpg"
+        },
+        {
+          "num": 23,
+          "title": "Slide Preparation",
+          "content": "Slide Preparation",
+          "image": "images/lec1/slide23.jpg"
+        },
+        {
+          "num": 24,
+          "title": "Slide Preparation",
+          "content": "Slide Preparation",
+          "image": "images/lec1/slide24.jpg"
+        },
+        {
+          "num": 25,
+          "title": "Thank you! | Questions & Answers",
+          "content": "Thank you! | Questions & Answers",
+          "image": null
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Which mammalian cell type is an exception to having a plasma membrane, cytoplasm, and nucleus?",
+          "options": [
+            "Hepatocyte",
+            "Mature red blood cell",
+            "Astrocyte",
+            "Smooth muscle cell"
+          ],
+          "ans": 1,
+          "exp": "باستثناء كريات الدم الحمراء الناضجة (Mature RBCs) التي تفتقر للنواة، تتكوّن جميع خلايا الثدييات من غشاء بلازمي وسيتوبلازم ونواة."
+        },
+        {
+          "q": "Uptake of low-density lipoproteins (LDL) and insulin is a classic example of which process?",
+          "options": [
+            "Simple diffusion",
+            "Exocytosis",
+            "Receptor-mediated endocytosis via clathrin-coated pits",
+            "Autolysis"
+          ],
+          "ans": 2,
+          "exp": "قبط الـ LDL والأنسولين مثال كلاسيكي على الإدخال المتواسط بالمستقبلات (Receptor-mediated endocytosis) عبر وهدات مغطاة بالكلاثرين."
+        },
+        {
+          "q": "Which organelle is primarily responsible for lipid synthesis, drug detoxification, glycogen metabolism, and calcium regulation?",
+          "options": [
+            "Rough endoplasmic reticulum (RER)",
+            "Smooth endoplasmic reticulum (SER)",
+            "Lysosome",
+            "Nucleolus"
+          ],
+          "ans": 1,
+          "exp": "الشبكة الإندوبلازمية الملساء (SER) تخلو من الريبوزومات وتقوم بتصنيع الشحوم واستقلاب الغليكوجين وإزالة سمية الأدوية وتنظيم الكالسيوم."
+        },
+        {
+          "q": "In metastatic tumor diagnostics, positivity for Keratin intermediate filaments confirms which tumor origin?",
+          "options": [
+            "Sarcoma (mesenchymal origin)",
+            "Carcinoma (epithelial origin)",
+            "Glioma (astrocytic origin)",
+            "Myoma (muscle origin)"
+          ],
+          "ans": 1,
+          "exp": "الكيراتين نوعي للخلايا الظهارية، وإيجابيته في الورم تؤكد أنه سرطانة (Carcinoma)، بينما إيجابية الفيمنتين تؤكد الساركوما (Sarcoma)."
+        },
+        {
+          "q": "Which intermediate filament forms the inner layer of the nuclear membrane?",
+          "options": [
+            "Desmin",
+            "Vimentin",
+            "Lamins",
+            "Neurofilaments"
+          ],
+          "ans": 2,
+          "exp": "اللامينات (Lamins) تشكّل الطبقة الداخلية للغلاف النووي."
+        },
+        {
+          "q": "How is transcriptionally active, lightly stained, dispersed DNA in the nucleus classified?",
+          "options": [
+            "Heterochromatin",
+            "Euchromatin",
+            "Glycocalyx",
+            "Nucleolus"
+          ],
+          "ans": 1,
+          "exp": "الكروماتين الحقيقي (Euchromatin) يكون مبعثراً وفاتح الصبغ ونشطاً انتساخياً، على عكس الكروماتين المتغاير (Heterochromatin) الغامق والمتكثف."
+        },
+        {
+          "q": "In H&E staining, why do DNA and RNA stain strongly with hematoxylin?",
+          "options": [
+            "They are cationic and acidophilic",
+            "They have a net negative (anionic) charge and are basophilic",
+            "They dissolve in paraffin wax",
+            "They are composed of collagen fibers"
+          ],
+          "ans": 1,
+          "exp": "يمتلك DNA وRNA شحنة سالبة (Anionic) فيتفاعلان بقوة مع الهيماتوكسيلين القاعدي وتُوصف هذه البنى بأنها محبّة للقاعدة (Basophilic)."
+        },
+        {
+          "q": "What is the primary purpose of chemical fixatives such as formalin during tissue preparation?",
+          "options": [
+            "To dissolve membrane lipids",
+            "To stain acidic proteins pink",
+            "To cross-link proteins, inactivate enzymes, and prevent autolysis",
+            "To dehydrate tissue with alcohol"
+          ],
+          "ans": 2,
+          "exp": "المثبتات الكيميائية مثل الفورمالين تحفظ بنية النسيج عبر ربط البروتينات وتعطيل الإنزيمات ومنع التحلل الذاتي (Autolysis)."
+        }
+      ]
+    },
+    {
+      "id": "lec2",
+      "title": "المحاضرة 2: النسيج الظهاري 1 (The Epithelial Tissue 1)",
+      "doctor": "د. علياء العيتوني (Dr. Aliaa Alaitouni)",
+      "summary": [
+        {
+          "heading": "1. الخصائص العامة للنسيج الظهاري (General Features of Epithelium)",
+          "ar": "النسيج الظهاري نسيج لا وعائي (Avascular) يغطي السطوح الخارجية للجسم ويبطّن التجاويف والأنابيب الداخلية ويشكّل البرانشيم الإفرازي للغدد وقنواتها. يحتوي على مادة بين خلوية قليلة جداً أو معدومة، وتلتصق خلاياه بقوة عبر ارتباطات خلوية متخصصة، وتستند إلى غشاء قاعدي (Basement membrane) يفصلها عن النسيج الضام، وتبدي قطبية واضحة (سطح قمّي وقاعدي وجانبيان)، وتصلها المغذيات بالانتشار (Diffusion).",
+          "en": "Epithelium is an avascular tissue covering exterior surfaces, lining internal cavities/tubes, and forming glandular parenchyma and ducts. Cells are tightly packed with minimal intercellular material, rest on a basement membrane separating them from connective tissue, exhibit clear polarity (apical, basal, lateral), and receive nutrients via diffusion."
+        },
+        {
+          "heading": "2. الارتباطات بين الخلوية (Intercellular Junctions)",
+          "ar": "تشمل خمسة أنماط رئيسية: (1) الارتباطات المحكمة (Tight/Occluding junctions) من بروتينات Claudin وOccludin لإغلاق المسافة بين الخلايا وفصل النطاق القمي عن القاعدي الجانبي؛ (2) الارتباطات الملتصقة (Adherent junctions) من عائلة Cadherins (وفقدان E-cadherin في السرطانات يعزز الغزو والخباثة)؛ (3) الجسيمات الرابطة (Desmosomes/Macula adherens) بـ Desmogleins وDesmocollins لربط الخيوط المتوسطة بقوة كـ «لحام نقطي»؛ (4) أنصاف الجسيمات الرابطة (Hemidesmosomes) بـ Integrins لربط السطح القاعدي بالصفيحة القاعدية؛ (5) الارتباطات الفجوية (Gap junctions/Nexus) من Connexins للتواصل المباشر ونقل الأيونات والجزيئات الصغيرة.",
+          "en": "Five major junctions exist: Tight junctions (claudin, occludin) seal cells and separate membrane domains; Adherent junctions (cadherins; loss of E-cadherin promotes carcinoma invasion); Desmosomes (desmogleins, desmocollins) spot-weld intermediate filaments; Hemidesmosomes (integrins) anchor basal surfaces to basal lamina; and Gap junctions (connexins) permit direct transfer of ions and small molecules."
+        },
+        {
+          "heading": "3. تصنيف الظهارة والتخصصات السطحية (Classification & Apical Projections)",
+          "ar": "تُصنّف الظهارة بناءً على عدد الطبقات (بسيطة Simple = طبقة واحدة، مطبّقة Stratified = أكثر من طبقة، مطبّقة كاذبة Pseudostratified = طبقة واحدة توحي بتعدد الطبقات) وشكل الخلايا (حرشفية Squamous، مكعبة Cuboidal، عمودية Columnar، انتقالية Transitional). كما توجد استطالات مجهرية سطحية: الزغيبات (Microvilli) والأهداب الساكنة (Stereocilia) تساعد أساساً في الامتصاص، بينما الأهداب (Cilia) مصممة للحركة.",
+          "en": "Epithelia are classified by cell layers (simple, stratified, pseudostratified) and cell shape (squamous, cuboidal, columnar, transitional). Apical projections include microvilli and stereocilia (primarily for absorption) and cilia (designed for movement)."
+        },
+        {
+          "heading": "4. الظهارة البسيطة والمطبّقة الكاذبة (Simple & Pseudostratified Epithelia)",
+          "ar": "• الحرشفية البسيطة (Simple Squamous): تشمل الظهارة المتوسطة (Mesothelium على السطوح الخارجية لأعضاء الهضم والرئة والقلب) والبطانة (Endothelium داخل حجرات القلب والأوعية الدموية واللمفية) والأسناخ الرئوية ومحفظة بومان، لوظائف الرشح والانتشار وتقليل الاحتكاك.\n• المكعبة البسيطة (Simple Cuboidal): نوى كروية مركزية، للإفراز والامتصاص، تغطي المبيض وتبطن نبيبات الكلية وقنوات البنكرياس والكبد.\n• العمودية البسيطة (Simple Columnar): نوى بمستوى واحد قرب القاعدة، تبطن الرحم والمعدة والأمعاء (مع زغيبات/حافة فرجونية للامتصاص).\n• العمودية المطبّقة الكاذبة (Pseudostratified Columnar): كل الخلايا تصل للغشاء القاعدي مع خلايا كأسية وأهداب، تبطن الطرق التنفسية لالتقاط الغبار والجراثيم.",
+          "en": "Simple squamous forms mesothelium, endothelium, lung airspaces, and Bowman's capsule for filtration/diffusion. Simple cuboidal (central spherical nuclei) lines kidney tubules, ovary surface, and gland ducts for secretion/absorption. Simple columnar lines uterus and GI tract (microvilli brush border in small intestine). Pseudostratified ciliated columnar with goblet cells lines respiratory airways to trap and sweep dust and microbes."
+        },
+        {
+          "heading": "5. الظهارة المطبّقة والانتقالية (Stratified & Transitional Epithelia)",
+          "ar": "• الحرشفية المطبّقة (Stratified Squamous): تُسمّى حسب الطبقة السطحية المسطحة؛ غير المتقرنة (خلايا سطحية حية) تبطّن المريء والمهبل وجوف الفم، والمتقرنة (خلايا سطحية ميتة في الجلد) تحمي من السحج والجراثيم والجفاف.\n• المكعبة المطبّقة (Stratified Cuboidal): طبقتان إلى ثلاث، تبطّن القنوات الكبيرة للغدد الثديية والعرقية واللعابية والبنكرياس، وجريبات المبيض والنبيبات المنوية.\n• الانتقالية (Transitional): تتكيّف مع الشد والتمدد (تبدو أرق عند الامتلاء)، وتبطّن المثانة البولية والحالبين وجزءاً من الإحليل.",
+          "en": "Stratified squamous epithelium is named by its flat superficial layer: nonkeratinized (live surface cells in esophagus, vagina, oral cavity) and keratinized (dead surface layer in skin protecting against abrasion, bacteria, and desiccation). Stratified cuboidal (2-3 layers) lines large ducts of mammary, sweat, salivary glands, pancreas, ovarian follicles, and seminiferous tubules. Transitional epithelium stretches with tension and lines the urinary bladder, ureters, and part of the urethra."
+        }
+      ],
+      "slides": [
+        {
+          "num": 1,
+          "title": "The Epithelial Tissue 1",
+          "content": "The Epithelial Tissue 1\nDr.Aliaa Alaitouni",
+          "image": null
+        },
+        {
+          "num": 2,
+          "title": "The tissues of the human body include four major types: general",
+          "content": "The tissues of the human body include four major types: general\nfunction\nEpithelial: covering + glandular secretion\nConnective: support\nMuscle: movement\nNervous: control",
+          "image": null
+        },
+        {
+          "num": 3,
+          "title": "Epithelial Tissue",
+          "content": "Epithelial Tissue:\n• Epithelium is an avascular tissue composed of cells that cover\nthe exterior body surfaces and line internal closed\ncavities (including the vascular system) and body tubes.\n• Epithelium also forms the secretory portion (parenchyma) of glands\nand their ducts.\n• contains little /no intercellular material\n• They are closely adhere to one another by specific cell-to-cell\nadhesion molecules that form specialized cell junctions",
+          "image": null
+        },
+        {
+          "num": 4,
+          "title": "Epithelium rest on  Basement membrane which  separates epithelium from",
+          "content": "•Epithelium rest on  Basement membrane which  separates epithelium from\nconnective tissue\n• Cells show polarity (apical side facing a cavity or lumen , a basal side\nanchored to a basement membrane and 2 lateral sides )\n• All epithelia are nonvascular; delivery of nutrients to cells and removal of\nmetabolic waste occurs via diffusion\n• Classification based on\nnumber of cell layers and cell morphology",
+          "image": "images/lec2/slide4.jpg"
+        },
+        {
+          "num": 5,
+          "title": "Intercellular Junctions",
+          "content": "Intercellular Junctions\n• Tight or occluding junctions :\n▪ Formed by interacting transmembrane proteins such as claudin and\noccluding.\n▪ Seals adjacent cells to one another, controlling passage of molecules\nbetween them; separates apical and basolateral membrane domains\n• Adherent junctions\n▪ formed by interacting proteins of the cadherin family.\n▪ Provides points linking the cytoskeletons of adjacent cells; strengthens\nand stabilizes nearby tight junctions\nMedical significance\nLoss of E-cadherin in epithelial cell tumors (carcinomas) promotes tumor\ninvasion and the shift to malignancy",
+          "image": null
+        },
+        {
+          "num": 6,
+          "title": "Desmosome (Macula Adherens)",
+          "content": "• Desmosome (Macula Adherens)\n▪ Resembles a single “spot-weld” and does not form a belt around the\ncell.\n▪ Contain larger members of the cadherin family called desmogleins\nand desmocollins.\n▪ Provides points of strong intermediate filament coupling between\nadjacent cells, strengthening the tissue.\n• Hemidesmosome\n• attach the basal epithelial surface  to the basal lamina\n• the clustered transmembrane proteins that indirectly link to\ncytokeratin intermediate filaments are integrins.",
+          "image": null
+        },
+        {
+          "num": 7,
+          "title": "Gap Junction (Nexus)",
+          "content": "• Gap Junction (Nexus)\n▪ mediate intercellular communication rather than adhesion or\nocclusion between cells.\n▪ consist of aggregated transmembrane protein complexes that form\ncircular patches in the plasma membrane (Figure 4–7b).\n▪ The transmembrane gap junction proteins are connexins\n▪ Allow direct transfer of small molecules and ions from one cell to\nanother",
+          "image": null
+        },
+        {
+          "num": 8,
+          "title": "The Epithelial Tissue 1 - Slide 8",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec2/slide8.jpg"
+        },
+        {
+          "num": 9,
+          "title": "The Epithelial Tissue 1 - Slide 9",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec2/slide9.jpg"
+        },
+        {
+          "num": 10,
+          "title": "TYPES OF EPITHELIUM",
+          "content": "TYPES OF EPITHELIUM:\nClassification based on number of cell layers and cell morphology\n• Terms referring to the layers\nSimple = one layer\nStratified = more than one layer\nPseudostratified = false layered (appears to be more than one\nlayer, but only one); ciliated = with cilia\n• Terms referring to the cell shapes\nSquamous = flat\nCuboidal = cube\nColumnar = rectangular (column)\nTransitional = ability to change shape",
+          "image": null
+        },
+        {
+          "num": 11,
+          "title": "The Epithelial Tissue 1 - Slide 11",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec2/slide11.jpg"
+        },
+        {
+          "num": 12,
+          "title": "The Epithelial Tissue 1 - Slide 12",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec2/slide12.jpg"
+        },
+        {
+          "num": 13,
+          "title": "Each Epithelium Tissue is given two names.",
+          "content": "• Each Epithelium Tissue is given two names.\nThe first name indicates the number of cell layers present.\nSimple- one layer\nStratified- more than one layer\n• The second describes the shape of its cells\nSquamous, cuboidal, and columnar",
+          "image": null
+        },
+        {
+          "num": 14,
+          "title": "The Epithelial Tissue 1 - Slide 14",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec2/slide14.jpg"
+        },
+        {
+          "num": 15,
+          "title": "The Epithelial Tissue 1 - Slide 15",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec2/slide15.jpg"
+        },
+        {
+          "num": 16,
+          "title": "Simple Squamous Epithelium",
+          "content": "Simple Squamous Epithelium\n• Single layer of flat or squamous cells, includes mesothelium,\n endothelium , respiratory spaces in lung and Bowman capsule in\nkidney.\n• Mesothelium lines external surfaces of digestive organs,\nlung, and heart\n• Endothelium lines inside of heart chambers, blood vessels,\nand lymphatic vessels\n• Functions in filtration, diffusion, transport, secretion, and\nreduction of friction",
+          "image": null
+        },
+        {
+          "num": 17,
+          "title": "The Epithelial Tissue 1 - Slide 17",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec2/slide17.jpg"
+        },
+        {
+          "num": 18,
+          "title": "The Epithelial Tissue 1 - Slide 18",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec2/slide18.jpg"
+        },
+        {
+          "num": 19,
+          "title": "Simple Cuboidal Epithelium",
+          "content": "Simple Cuboidal Epithelium\n• This tissue consists of a single layer of cube-shaped cells. Usually have\na centrally located spherical nuclei\n• It carries on secretion and absorption. Secretes glandular products.\n• Covers the ovaries, lines the tubules in kidneys, tubules and ducts of\ncertain glands like pancreas and the liver.",
+          "image": null
+        },
+        {
+          "num": 20,
+          "title": "The Epithelial Tissue 1 - Slide 20",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec2/slide20.jpg"
+        },
+        {
+          "num": 21,
+          "title": "Simple Columnar Epithelium",
+          "content": "Simple Columnar Epithelium\n• composed of a single layer of elongated cells whose nuclei are usually at\nabout the same level, near the basement membrane.\n• Some have cilia some do not\n• This tissue lines uterus and portions of the digestive tract like small/large\nintestines and stomach.\n• The main function of the epithelium\nin the small intestine is absorption.\n•  This function is enhanced by the\n presence of microvilli(brush borders)",
+          "image": "images/lec2/slide21.jpg"
+        },
+        {
+          "num": 22,
+          "title": "The Epithelial Tissue 1 - Slide 22",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec2/slide22.jpg"
+        },
+        {
+          "num": 23,
+          "title": "The Epithelial Tissue 1 - Slide 23",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec2/slide23.jpg"
+        },
+        {
+          "num": 24,
+          "title": "The Epithelial Tissue 1 - Slide 24",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec2/slide24.jpg"
+        },
+        {
+          "num": 25,
+          "title": "Microvilli, cilia, and stereocilia are specialized microscopic projections",
+          "content": "Microvilli, cilia, and stereocilia are specialized microscopic projections\nextending from the cell surface.\nMicrovilli and stereocilia primarily aid in absorption, while cilia are designed\nfor movement",
+          "image": "images/lec2/slide25.jpg"
+        },
+        {
+          "num": 26,
+          "title": "Pseudostratified Columnar Epithelium",
+          "content": "Pseudostratified Columnar Epithelium\n• They appear stratified but are NOT, They appear to have two or\nmore nuclei but they each reach the basement level.\n• Goblet cells scattered throughout the tissue that secret mucus, which\nthe cilia sweep away.\n• It lines tubes of the respiratory system. The mucus and cilia created\nby this tissue trap the dust and microorganisms that enter the airway.",
+          "image": null
+        },
+        {
+          "num": 27,
+          "title": "The Epithelial Tissue 1 - Slide 27",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec2/slide27.jpg"
+        },
+        {
+          "num": 28,
+          "title": "The Epithelial Tissue 1 - Slide 28",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec2/slide28.jpg"
+        },
+        {
+          "num": 29,
+          "title": "Stratified Squamous Epithelium",
+          "content": "Stratified Squamous Epithelium\n• Named for the shape of the cells,…consists of many layers, relatively\nthick. Cells nearer the surface are flat where as the deeper are cuboidal\nand columnar.\n• the superficial cell layer determining epithelial type\n• Nonkeratinized squamous epithelium contains live superficial cell layer\n, forms moist and protective layer in esophagus, vagina, and oral cavity\n• Keratinized epithelium (skin) contains dead superficial cell layer,\nprovides protection against abrasion, bacterial invasion, and desiccation",
+          "image": null
+        },
+        {
+          "num": 30,
+          "title": "The Epithelial Tissue 1 - Slide 30",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec2/slide30.jpg"
+        },
+        {
+          "num": 31,
+          "title": "The Epithelial Tissue 1 - Slide 31",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec2/slide31.jpg"
+        },
+        {
+          "num": 32,
+          "title": "The Epithelial Tissue 1 - Slide 32",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec2/slide32.jpg"
+        },
+        {
+          "num": 33,
+          "title": "Stratified Cuboidal Epithelium",
+          "content": "Stratified Cuboidal Epithelium\nThis tissue is composed of two or thee layers of cube-shaped cells.\nIt lines the larger ducts of the mammary glands, sweat glands, salivary\nglands, and pancreas.\nForms the lining of ovarian follicles and seminiferous tubules",
+          "image": null
+        },
+        {
+          "num": 34,
+          "title": "Transitional Epithelium",
+          "content": "Transitional Epithelium\nThis tissue is specialized to change in response to tension..\nTransition epithelium is unstretched and consists of many layers when\nthe organs wall contract the tissue stretches and appears thinner when\nthe organ is distended.\nForms the lining of the urinary bladder and lines the ureters and part of\nthe urethra.",
+          "image": null
+        },
+        {
+          "num": 35,
+          "title": "The Epithelial Tissue 1 - Slide 35",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec2/slide35.jpg"
+        },
+        {
+          "num": 36,
+          "title": "The Epithelial Tissue 1 - Slide 36",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec2/slide36.jpg"
+        },
+        {
+          "num": 37,
+          "title": "The Epithelial Tissue 1 - Slide 37",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec2/slide37.jpg"
+        },
+        {
+          "num": 38,
+          "title": "The Epithelial Tissue 1 - Slide 38",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec2/slide38.jpg"
+        },
+        {
+          "num": 39,
+          "title": "Thank you! | Questions & Answers",
+          "content": "Thank you! | Questions & Answers",
+          "image": null
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Loss of which cell adhesion molecule in epithelial tumors (carcinomas) promotes tumor invasion and malignancy?",
+          "options": [
+            "Connexin",
+            "E-cadherin",
+            "Integrin",
+            "Claudin"
+          ],
+          "ans": 1,
+          "exp": "فقدان E-cadherin (الموجود في الارتباطات الملتصقة Adherent junctions) في السرطانات الظهارية يعزز غزو الورم وتحوله للخباثة."
+        },
+        {
+          "q": "Which transmembrane proteins cluster in hemidesmosomes to anchor the basal epithelial surface to the basal lamina?",
+          "options": [
+            "Connexins",
+            "Claudins",
+            "Integrins",
+            "Desmogleins"
+          ],
+          "ans": 2,
+          "exp": "تعمل الإنتغرينات (Integrins) في أنصاف الجسيمات الرابطة (Hemidesmosomes) على ربط السطح القاعدي للخلية بالصفيحة القاعدية والكيراتين الخلوي."
+        },
+        {
+          "q": "Which intercellular junction is formed by connexins and mediates direct transfer of small molecules and ions?",
+          "options": [
+            "Tight junction",
+            "Desmosome (Macula adherens)",
+            "Gap junction (Nexus)",
+            "Adherent junction"
+          ],
+          "ans": 2,
+          "exp": "الارتباط الفجوي (Gap junction / Nexus) يتكون من بروتينات Connexins ويسمح بالانتقال المباشر للأيونات والجزيئات الصغيرة بين الخلايا."
+        },
+        {
+          "q": "Endothelium lining heart chambers, blood vessels, and lymphatic vessels is an example of which epithelium?",
+          "options": [
+            "Simple cuboidal",
+            "Simple squamous",
+            "Stratified cuboidal",
+            "Transitional"
+          ],
+          "ans": 1,
+          "exp": "البطانة (Endothelium) والظهارة المتوسطة (Mesothelium) كلاهما من الظهارة الحرشفية البسيطة (Simple squamous epithelium)."
+        },
+        {
+          "q": "What is the primary functional difference between microvilli/stereocilia and cilia?",
+          "options": [
+            "Microvilli are for movement; cilia are for absorption",
+            "Microvilli and stereocilia aid absorption; cilia are designed for movement",
+            "All three only secrete mucus",
+            "Stereocilia are only found in skin"
+          ],
+          "ans": 1,
+          "exp": "الزغيبات (Microvilli) والأهداب الساكنة (Stereocilia) تساعد أساساً في الامتصاص، بينما الأهداب (Cilia) مصممة للحركة."
+        },
+        {
+          "q": "Which epithelium lines the esophagus, vagina, and oral cavity?",
+          "options": [
+            "Keratinized stratified squamous",
+            "Nonkeratinized stratified squamous",
+            "Pseudostratified ciliated columnar",
+            "Transitional epithelium"
+          ],
+          "ans": 1,
+          "exp": "الظهارة الحرشفية المطبقة غير المتقرنة (بخلايا سطحية حية رطبة) تبطن المريء والمهبل وجوف الفم."
+        },
+        {
+          "q": "In pseudostratified columnar epithelium of the respiratory tract, which statement is true?",
+          "options": [
+            "Only basal cells touch the basement membrane",
+            "Every cell reaches the basement membrane despite appearing multilayered",
+            "It contains keratinized dead cells",
+            "It lacks goblet cells"
+          ],
+          "ans": 1,
+          "exp": "في الظهارة العمودية المطبقة الكاذبة تصل جميع الخلايا إلى الغشاء القاعدي رغم تعدد مستويات النوى، وتحتوي على خلايا كأسية وأهداب."
+        },
+        {
+          "q": "Which specialized epithelium stretches and appears thinner when the urinary bladder distends?",
+          "options": [
+            "Simple columnar",
+            "Stratified cuboidal",
+            "Transitional epithelium",
+            "Simple squamous"
+          ],
+          "ans": 2,
+          "exp": "الظهارة الانتقالية (Transitional epithelium) متخصصة للتغير استجابةً للشد وتبطن المثانة البولية والحالبين وجزءاً من الإحليل."
+        }
+      ]
+    },
+    {
+      "id": "lec3",
+      "title": "المحاضرة 3: الظهارة الغدية (Glandular Epithelium)",
+      "doctor": "د. علياء العيتوني (Dr. Aliaa Alaitouni)",
+      "summary": [
+        {
+          "heading": "1. مفهوم الظهارة الغدية ومعايير تصنيفها (Glandular Epithelium & Classification Criteria)",
+          "ar": "تنتج الخلايا الغدية وتفرز جزيئات ضخمة مثل البروتينات (البنكرياس)، الشحوم (الكظر والغدد الزهمية)، أو معقدات سكرية-بروتينية (الغدد اللعابية)، وتفرز الغدة الثديية الأنواع الثلاثة معاً، بينما تفرز الغدد العرقية أساساً الماء والشوارد. تُصنّف الغدد وفق 5 معايير: وجود القنوات (صماء/خارجية)، عدد الخلايا الإفرازية (وحيدة/عديدة)، طبيعة الإفراز (مصلي/مخاطي/مختلط/زهمي)، آلية الإفراز (فارزة/مفترزة/منفرزة)، وشكل الوحدات الإفرازية وتفرّع القنوات.",
+          "en": "Glandular epithelial cells synthesize and secrete proteins (pancreas), lipids (adrenal, sebaceous), glycoprotein complexes (salivary), all three (mammary), or mainly water and electrolytes (sweat glands). Glands are classified by 5 criteria: ducts, cell count, secretion nature, secretion mechanism, and secretory unit/duct arrangement."
+        },
+        {
+          "heading": "2. الغدد الصماء وخارجية الإفراز والخلايا العضلية الظهارية (Endocrine, Exocrine & Myoepithelial Cells)",
+          "ar": "• الغدد الصماء (Endocrine): بلا قنوات وغنية بالأوعية الشعرية، تطلق مفرزاتها للدم مباشرة (مثل النخامى والدرق وجارات الدرق والكظر والخلايا الصماوية المعوية والجزء الصماوي للبنكرياس).\n• الغدد خارجية الإفراز (Exocrine): تمتلك قنوات تفرغ إلى لمعة عضو أو سطح الجسم (الإنزيمات الهاضمة، اللعاب، الصملاخ)، وغالباً تحوي خلايا عضلية ظهارية (Myoepithelial cells) قابضة عند قاعدة العنبات لدفع المفرزات إلى القنوات.\n• الإفراز نظير الصماوي (Paracrine): يؤثر في خلايا مجاورة ضمن نفس الظهارة دون الوصول للدم.",
+          "en": "Endocrine glands are ductless and richly vascularized, releasing products directly into the bloodstream (pituitary, thyroid, parathyroid, adrenal, enteroendocrine, pancreatic islets). Exocrine glands have ducts and often possess basal contractile myoepithelial cells (sweat, salivary, mammary) to propel secretions. Paracrine cells act locally on adjacent cells within the same epithelium."
+        },
+        {
+          "heading": "3. عدد الخلايا وطبيعة الإفراز (Cell Count & Nature of Secretion)",
+          "ar": "وفق العدد: وحيدة الخلية (Unicellular مثل الخلايا الكأسية Goblet cells) وعديدة الخلايا (Multicellular). وفق طبيعة الإفراز:\n1. مصلية (Serous): سائل مائي غني بالبروتين؛ خلايا هرمية بنوى كروية مركزية وقاعدة شديدة الألفة للقاعدة (Basophilia) لغناها بالـ RER (النكفية، غدد فون إبنر في اللسان، البنكرياس، العرقية).\n2. مخاطية (Mucous): مخاط لزج (غليكوبروتين + ماء)؛ عنبات باهتة رغوية بنوى مسطحة مضغوطة للقاعدة وتنصبغ جيداً بصبغة PAS (الخلايا الكأسية، اللعابية، التنفسية).\n3. مختلطة (Mixed/Seromucous): تحت الفك وتحت اللسان.\n4. زهمية (Sebaceous): تنتج الشحوم في الجلد.",
+          "en": "Unicellular glands (e.g., goblet cells) contrast with multicellular glands. By secretion nature: Serous glands secrete watery proteinaceous fluid (pyramidal cells, central round nuclei, marked basal basophilia from RER; e.g., parotid, von Ebner, pancreas, sweat); Mucous glands secrete viscous glycoproteins (pale foamy acini, basally flattened nuclei, PAS-positive; e.g., goblet cells); Mixed glands (submandibular, sublingual); and Sebaceous glands (skin lipids)."
+        },
+        {
+          "heading": "4. آليات الإفراز وتفرّع القنوات (Secretion Mechanisms & Duct Arrangement)",
+          "ar": "آليات الإفراز الثلاث:\n1. الفارزة (Merocrine): الأشيع، تُطرح المفرزات بالإخراج الخلوي دون فقدان سيتوبلازم (مثال: البنكرياس الخارجي).\n2. المفترزة (Apocrine): يُطرح المفرز مع جزء من السيتوبلازم القمي (مثال: الغدة الثديية).\n3. المنفرزة (Holocrine): تتفكك الخلية بأكملها وتموت وتُعوّض من خلية قاعدية مجاورة (مثال: الغدد الزهمية).\nأما حسب شكل الوحدات والقنوات: تكون الوحدات عنبية/حويصلية (Acini/Alveoli) أو أنبوبية (Tubules)، والغدد بسيطة (Simple: قناة غير متفرعة) أو مركّبة (Compound: قنوات متفرعة تتجمع في قنوات أكبر).",
+          "en": "Three exocrine release pathways: Merocrine (most common; exocytosis with no cytoplasm loss, e.g., exocrine pancreas), Apocrine (secretion plus apical cytoplasm, e.g., mammary gland), and Holocrine (entire cell disintegrates and is replaced by basal cells, e.g., sebaceous glands). Secretory units are acini/alveoli or tubules, with simple (unbranched) or compound (branched) ducts."
+        }
+      ],
+      "slides": [
+        {
+          "num": 1,
+          "title": "كلية",
+          "content": "كلية:\nالطبالبشري\nمقرر:\nعلم الانسجة العام\nالرمز:  مدرس المقرر:\nد.علياء الأيتوني",
+          "image": "images/lec3/slide1.jpg"
+        },
+        {
+          "num": 2,
+          "title": "Glandular Epithelium",
+          "content": "Glandular Epithelium\nDr.Aliaa Alaitouni",
+          "image": null
+        },
+        {
+          "num": 3,
+          "title": "Epithelial cells that function mainly to produce and secrete",
+          "content": "• Epithelial cells that function mainly to produce and secrete\nvarious macromolecules may occur in epithelia with other\nmajor functions or comprise specialized organs called glands.\n• Secretory cells may synthesize, store, and release proteins (eg, in the\npancreas), lipids (eg, adrenal, sebaceous glands), or complexes of\ncarbohydrates and proteins (eg, salivary glands).\n• Epithelia of mammary glands secrete all three substances.\n• The cells of some glands (eg, sweat glands) have little synthetic activity\nand secrete mostly water and electrolytes (ions) transferred from the\nblood.",
+          "image": null
+        },
+        {
+          "num": 4,
+          "title": "Glandular Classification",
+          "content": "Glandular Classification:\nAccording to :\n✓Presence and absence of ducts (endocrine/exocrine glands)\n✓Number of secretory cells.(unicellular/multicellular glands)\n✓Nature of secretion.(serous/mucinous/mixed glands)\n✓Mechanism of secretion.(merocrine/apocrine/holocrine)\n✓Shape of secretory units & Arrangement of Duct (branching in\nexocrine structure).",
+          "image": null
+        },
+        {
+          "num": 5,
+          "title": "Glands can be classified as endocrine and exocrine according to how the",
+          "content": "Glands can be classified as endocrine and exocrine according to how the\nsecretory product leaves the gland.\n• Endocrine glands release their products into interstitial fluid or directly\ninto the bloodstream.(No duct)\n• Exocrine glands secrete their products either through ducts into\nthe lumen of an organ or directly onto the body surfaces. Exocrine\nglands can be classified into several categories according to\nvarious criteria.\n• In some epithelium, individual cells secrete a substance that does not\nreach the bloodstream but rather affects other cells within the same\nepithelium, this called paracrine glands",
+          "image": null
+        },
+        {
+          "num": 6,
+          "title": "Glandular Epithelium - Slide 6",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec3/slide6.jpg"
+        },
+        {
+          "num": 7,
+          "title": "Endocrine Glands",
+          "content": "Endocrine Glands:\n▪No ductal system\n▪Highly vascularized(rich capillary networks).\n▪Can be either individual cells (unicellular glands) as seen in\nthe digestive system organs (enteroendocrine cells) ,\nendocrine tissue in mixed glands (both endocrine and\nexocrine) as seen in pancreas, or as separate endocrine\norgans as the pituitary gland, thyroid glands, parathyroid\nglands, and adrenal glands",
+          "image": null
+        },
+        {
+          "num": 8,
+          "title": "Exocrine Glands",
+          "content": "Exocrine Glands:\n▪ Have ductal system.\n▪Release internally or externally.\n▪Secret ear-wax, digestive enzymes and saliva.\n▪Multicellular or unicellular.",
+          "image": "images/lec3/slide8.jpg"
+        },
+        {
+          "num": 9,
+          "title": "Glandular Epithelium - Slide 9",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec3/slide9.jpg"
+        },
+        {
+          "num": 10,
+          "title": "In addition to secretory cells, epithelia",
+          "content": "• In addition to secretory cells, epithelia\nof many exocrine glands (eg, sweat,,\nsalivary, and mammary glands) contain\ncontractile myoepithelial cells at the\nbasal ends of the secretory cells and\nductal cells.\n• Strong contractions in these cells serve\nto help propel secretory products from\nacini into the duct system",
+          "image": "images/lec3/slide10.jpg"
+        },
+        {
+          "num": 11,
+          "title": "Glandular Epithelium - Slide 11",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec3/slide11.jpg"
+        },
+        {
+          "num": 12,
+          "title": "2-Number of secretory cells",
+          "content": "2-Number of secretory cells:\n• UNICELLULAR GLANDS are composed of only single cells.\n✓The secretory products are released directly onto the\nsurface of an epithelium.\n✓Goblet cells are an example of this type of gland.\n• MULTICELLULAR GLANDS consist of numbers of secretory\ncells arranged in different organizations",
+          "image": null
+        },
+        {
+          "num": 13,
+          "title": "Glandular Epithelium - Slide 13",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec3/slide13.jpg"
+        },
+        {
+          "num": 14,
+          "title": "Glandular Epithelium - Slide 14",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec3/slide14.jpg"
+        },
+        {
+          "num": 15,
+          "title": "Glandular Epithelium - Slide 15",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec3/slide15.jpg"
+        },
+        {
+          "num": 16,
+          "title": "Glandular Epithelium - Slide 16",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec3/slide16.jpg"
+        },
+        {
+          "num": 17,
+          "title": "3-Nature of Secretion",
+          "content": "3-Nature of Secretion:\nExocrine glands can be classified as serous glands, mucous glands,\nmixed glands (seromucous), and sebaceous glands, depending on\nwhat type of secretion is produced.\n1- Serous glands :\n• secrete a watery proteinaceous fluid\n• The parotid gland, the gland of von Ebner of the tongue, the\npancreas, and sweat glands are examples of this type of gland.",
+          "image": null
+        },
+        {
+          "num": 18,
+          "title": "The serous cells are polyhedral or pyramidal, with central,",
+          "content": "• The serous cells are polyhedral or pyramidal, with central,\nrounded nuclei and well-defined polarity.\n• serous secreting cells show\nmarked basophilia in the basal\nportion of the cytoplasm\nowing to the presence of\nmany ribosomes, most\nattached to the rough\nendoplasmic reticulum.",
+          "image": "images/lec3/slide18.jpg"
+        },
+        {
+          "num": 19,
+          "title": "2- Mucous glands",
+          "content": "2- Mucous glands:\n• secrete mucus, a viscous mixture of glycoprotein and water\n• Goblet cells in the small and large intestines, respiratory\nepithelium and stomach epithelium ,salivary glands, and\ngenital tract are examples of mucous glands",
+          "image": null
+        },
+        {
+          "num": 20,
+          "title": "Mucous acini appear pale and foamy",
+          "content": "• Mucous acini appear pale and foamy\nbecause the water-soluble mucinogen\ngranules wash out during processing.\n• They feature columnar cells, distinctly\nvisible cell boundaries, and basally\ncompressed, flattened nuclei.\n• oligosaccharide components of mucus\nstain poorly with routine H&E but\nstain well with Periodic Acid Shiff\nstain.",
+          "image": "images/lec3/slide20.jpg"
+        },
+        {
+          "num": 21,
+          "title": "A:serous acinus B:mucous acinus                   c:seromucous acinus",
+          "content": "A:serous acinus B:mucous acinus                   c:seromucous acinus",
+          "image": "images/lec3/slide21.jpg"
+        },
+        {
+          "num": 22,
+          "title": "3- Mixed glands",
+          "content": "3- Mixed glands:\n• both serous and mucous\nsecretions .\n• include the submandibular\ngland, sublingual gland .",
+          "image": "images/lec3/slide22.jpg"
+        },
+        {
+          "num": 23,
+          "title": "4-Sebaceous glands",
+          "content": "4-Sebaceous glands\n• produce lipids\n• The sebaceous glands in the\nskin are good examples.",
+          "image": "images/lec3/slide23.jpg"
+        },
+        {
+          "num": 24,
+          "title": "4-Mechanisms of Secretion",
+          "content": "4-Mechanisms of Secretion\nExocrine glands can be classified into merocrine secretion,\napocrine secretion, and holocrine secretion based on the\npathway by which the secretory products are released from the\ncell..",
+          "image": null
+        },
+        {
+          "num": 25,
+          "title": "Glandular Epithelium - Slide 25",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec3/slide25.jpg"
+        },
+        {
+          "num": 26,
+          "title": "1-merocrine secretion",
+          "content": "1-merocrine secretion:\n• the secretory product is released from the cell by exocytosis\nwithout the loss of cell material (cytoplasm).\n• the most common mode.\n• Ex: secretion in exocrine part of pancreas",
+          "image": null
+        },
+        {
+          "num": 27,
+          "title": "2-apocrine secretion",
+          "content": "2-apocrine secretion:\n• the secretory product is released together with part of the\napical cytoplasm of the secretory cell.\n• Ex: mammary gland\n3-holocrine secretion:\n• the secretory product is released by disintegration of the\nentire cell.\n• The secretory cell dies and a new secretory cell is formed from\na nearby basal cell.\n• Ex: sebaceous glands",
+          "image": null
+        },
+        {
+          "num": 28,
+          "title": "5-Shape of secretory units & Arrangement of",
+          "content": "5-Shape of secretory units & Arrangement of\nDuct\n• The secretory portions of exocrine glands may form round, saclike\nacini (also called alveoli) or elongated tubules; both types of\nsecretory units may themselves branch",
+          "image": "images/lec3/slide28.jpg"
+        },
+        {
+          "num": 29,
+          "title": "Glands are also classified",
+          "content": "• Glands are also classified\nbased on their duct\nstructure\n• SIMPLE Glands : Ducts\nDo Not Branch\n• COMPOUND Glands :\nDucts from Several\nSecretory Units Converge\ninto Larger Ducts.\nSimple Tubular glands",
+          "image": "images/lec3/slide29.jpg"
+        },
+        {
+          "num": 30,
+          "title": "Glandular Epithelium - Slide 30",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec3/slide30.jpg"
+        },
+        {
+          "num": 31,
+          "title": "Glandular Epithelium - Slide 31",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec3/slide31.jpg"
+        },
+        {
+          "num": 32,
+          "title": "Glandular Epithelium - Slide 32",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec3/slide32.jpg"
+        },
+        {
+          "num": 33,
+          "title": "Thank you",
+          "content": "Thank you",
+          "image": null
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Which gland secretes all three major macromolecule classes (proteins, lipids, and carbohydrate-protein complexes)?",
+          "options": [
+            "Parotid gland",
+            "Mammary gland",
+            "Sebaceous gland",
+            "Sweat gland"
+          ],
+          "ans": 1,
+          "exp": "تفرز ظهارة الغدد الثديية (Mammary glands) المواد الثلاث معاً: البروتينات والشحوم ومعقدات الكربوهيدرات والبروتينات."
+        },
+        {
+          "q": "What is the role of myoepithelial cells located at the basal ends of secretory acini in sweat, salivary, and mammary glands?",
+          "options": [
+            "Synthesize mucinogen",
+            "Contract to propel secretory products into the duct system",
+            "Act as endocrine receptors",
+            "Produce lipid droplets"
+          ],
+          "ans": 1,
+          "exp": "الخلايا العضلية الظهارية (Myoepithelial cells) خلايا قابضة تساعد تقلصاتها القوية في دفع المفرزات من العنبات إلى نظام القنوات."
+        },
+        {
+          "q": "Why do serous-secreting cells show marked basophilia in the basal portion of their cytoplasm?",
+          "options": [
+            "Accumulation of lipid droplets",
+            "Washout of mucinogen granules",
+            "Abundance of ribosomes attached to rough endoplasmic reticulum (RER)",
+            "Presence of collagen fibers"
+          ],
+          "ans": 2,
+          "exp": "تظهر الألفة الشديدة للقاعدة (Basophilia) في قاعدة الخلايا المصلية بسبب وفرة الريبوزومات المرتبطة بالشبكة الإندوبلازمية الخشنة (RER)."
+        },
+        {
+          "q": "Which stain best highlights the oligosaccharide components of pale, foamy mucous acini?",
+          "options": [
+            "H&E alone",
+            "Periodic Acid-Schiff (PAS) stain",
+            "Silver salt only",
+            "Eosin alone"
+          ],
+          "ans": 1,
+          "exp": "تبدو العنبات المخاطية باهتة ورغوية بصبغة H&E وتنصبغ جيداً بصبغة PAS (Periodic Acid-Schiff) الغنية بتلوين السكريات القليلة في المخاط."
+        },
+        {
+          "q": "Which glands are classic examples of mixed (seromucous) exocrine glands?",
+          "options": [
+            "Parotid and pancreas",
+            "Submandibular and sublingual glands",
+            "Sebaceous and adrenal glands",
+            "Thyroid and pituitary glands"
+          ],
+          "ans": 1,
+          "exp": "الغدتان تحت الفك (Submandibular) وتحت اللسان (Sublingual) مثالان كلاسيكيان على الغدد المختلطة المصلية المخاطية."
+        },
+        {
+          "q": "In which mode of secretion does the entire secretory cell disintegrate to release its product, as seen in sebaceous glands?",
+          "options": [
+            "Merocrine secretion",
+            "Apocrine secretion",
+            "Holocrine secretion",
+            "Paracrine secretion"
+          ],
+          "ans": 2,
+          "exp": "الإفراز المنفرز (Holocrine) يتم بتفكك الخلية كاملة وموتها مع تعويضها من خلية قاعدية مجاورة، ومثاله الغدد الزهمية."
+        },
+        {
+          "q": "What defines a 'simple' exocrine gland as opposed to a 'compound' exocrine gland?",
+          "options": [
+            "It is always unicellular",
+            "Its duct does not branch",
+            "It lacks a ductal system",
+            "It only secretes water"
+          ],
+          "ans": 1,
+          "exp": "الغدد البسيطة (Simple glands) لا تتفرع قناتها، بينما في الغدد المركبة (Compound glands) تتجمع القنوات من عدة وحدات إفرازية في قنوات أكبر."
+        },
+        {
+          "q": "Which cell type is the classic example of a unicellular exocrine gland?",
+          "options": [
+            "Serous cell",
+            "Myoepithelial cell",
+            "Goblet cell",
+            "Enteroendocrine cell"
+          ],
+          "ans": 2,
+          "exp": "الخلية الكأسية (Goblet cell) هي المثال الكلاسيكي على الغدة خارجية الإفراز وحيدة الخلية."
+        }
+      ]
+    },
+    {
+      "id": "lec4",
+      "title": "المحاضرة 4: النسيج الضام (Connective Tissue)",
+      "doctor": "أ.د. فريز أحمد و د. كندا أسود (Prof. Fariz Ahmad & Dr. Kinda Aswad)",
+      "summary": [
+        {
+          "heading": "1. التعريف والمنشأ والمكوّن الرئيسي للنسيج الضام (Overview, Origin & ECM)",
+          "ar": "يوفّر النسيج الضام مطرقاً يدعم ويربط الأنسجة والأعضاء ويسهّل عبر سائله الخلالي انتشار المغذيات والفضلات، وتتمثل وظائفه في الحماية والدعم البنيوي والربط والنقل والمناعة. خلافاً للأنسجة الأخرى المكوّنة أساساً من خلايا، فإن المكوّن الرئيسي للنسيج الضام هو المطرق خارج الخلوي (ECM: ألياف بروتينية + مادة أساسية). تنشأ جميع الأنسجة الضامة (بما فيها العظم والغضروف) من الميزنشيم الجنيني (Embryonic mesenchyme) المشتق أساساً من الأديم المتوسط (Mesoderm).",
+          "en": "Connective tissue supports, binds, protects, transports, and provides immunity. Unlike epithelium, muscle, and nerve, its major constituent is the extracellular matrix (ECM: protein fibers + ground substance). All connective tissues (proper, bone, cartilage) originate from embryonic mesenchyme derived mainly from mesoderm."
+        },
+        {
+          "heading": "2. خلايا النسيج الضام المقيمة (Resident Cells: Fibroblasts & Adipocytes)",
+          "ar": "• الأرومات الليفية (Fibroblasts): الخلايا المقيمة الأساسية، نشطة متطاولة بنواة بيضوية وكروماتين متفرق، تصنّع ألياف الكولاجين والشبكية والمرنة والمادة الأساسية (GAGs وبروتيوغليكان وغليكوبروتينات). أما الخلايا الليفية (Fibrocytes) فهي الشكل الناضج المغزلي الأصغر والأقل نشاطاً.\n• الخلايا الشحمية (Adipocytes): خلايا كبيرة مشتقة من الميزنشيم تخزّن الشحوم المتعادلة، وتظهر في المحضرات بحلقة سيتوبلازمية ضيقة ونواة محيطية مسطحة مع فراغ كبير ناتج عن انحلال الشحم بالمذيبات.",
+          "en": "Fibroblasts are permanent mesenchymal residents that synthesize collagen, reticular, and elastic fibers plus ground substance (GAGs, proteoglycans, glycoproteins); fibrocytes are smaller, spindle-shaped, resting cells. Adipocytes store neutral lipids and appear in sections as empty spaces with a narrow cytoplasmic rim and flattened eccentric nucleus."
+        },
+        {
+          "heading": "3. الخلايا المناعية والعابرة (Macrophages, Mast Cells, Plasma Cells & Leukocytes)",
+          "ar": "• البالعات الكبيرة (Macrophages): قطرها 10–30 ميكرومتر بنواة محيطية كلوية، مشتقة من وحيدات الدم، تقدم المستضدات وتزيل البقايا، وتُسمى خلايا كوبفر (الكبد)، ناقضات العظم (العظم)، والدبق الصغير (الجهاز العصبي المركزي).\n• الخلايا البدينة (Mast cells): قطرها 7–20 ميكرومتر مملوءة بحبيبات قاعدية تخفي النواة؛ تفرز الهيبارين، الهستامين، بروتيازات السيرين، وعوامل جاذبة للحمضات والعدلات.\n• الخلايا البلازمية (Plasma cells): مشتقة من اللمفاويات، تنتج الأضداد، عمرها 10–20 يوماً، نواتها محيطية بمظهر «عجلة العربة» (Cartwheel) مع منطقة باهتة مجاورة للنواة (جهاز غولجي).\n• الكريات البيضاء (Leukocytes): تهاجر عبر الوريدات عند الالتهاب؛ تشمل اللمفاويات، الحمضات (نواة ثنائية الفصوص وحبيبات حامضية، تزداد في الطفيليات والحساسية)، والعدلات (نواة متعددة الفصوص تبلعم الجراثيم).",
+          "en": "Hematopoietic-derived cells include Macrophages (10-30 um, kidney-shaped nucleus, derived from monocytes; Kupffer cells in liver, osteoclasts in bone, microglia in CNS), Mast cells (7-20 um, basophilic granules containing heparin, histamine, serine proteases, chemotactic factors), Plasma cells (antibody-producing, 10-20 day lifespan, eccentric cartwheel nucleus with pale Golgi zone), and Leukocytes (lymphocytes, bilobed eosinophils in parasites/allergy, multilobed neutrophils destroying bacteria)."
+        },
+        {
+          "heading": "4. ألياف النسيج الضام (Collagen, Reticular & Elastic Fibers)",
+          "ar": "• الكولاجين (Collagen): أكثر بروتينات الجسم وفرةً (30% من الوزن الجاف)، يوجد 28 نوعاً في الفقاريات: الليفي (النوع I الأشيع في الأوتار والأدمة ومحافظ الأعضاء، II، III)، الشبكي/الصفائحي (النوع IV في الصفيحة القاعدية)، والمرسي/الرابط (النوع VII يربط النوع IV بالصفيحة الشبكية).\n• الألياف الشبكية (Reticular fibers): كولاجين نوع III (قطرها 0.5–2 ميكرومتر)، تدعم الأعضاء اللمفية والصفيحة الشبكية؛ لا ترى جيداً بـ H&E وتنصبغ بالأسود بأملاح الفضة فتُسمى أليفة الفضة (Argyrophilic).\n• الألياف المرنة (Elastic fibers): مكوّنة من الفيبريلين (350 kDa) المغمور في الإيلاستين المتصالب (60 kDa)، وتنتشر في الأعضاء القابلة للتمطط.",
+          "en": "Collagen represents 30% of human dry weight (28 vertebrate types): fibrillar (Types I, II, III; Type I forms dense eosinophilic bundles in tendons, capsules, dermis), network-forming (Type IV in basal laminae), and anchoring (Type VII linking Type IV to reticular lamina). Reticular fibers (Type III collagen, 0.5-2 um) are argyrophilic (stain black with silver salts). Elastic fibers combine fibrillin (350 kDa) microfibrils and cross-linked elastin (60 kDa)."
+        },
+        {
+          "heading": "5. المادة الأساسية وأنواع النسيج الضام الأصيل والخاص (Ground Substance & CT Types)",
+          "ar": "• المادة الأساسية (Ground substance): هلام نصف سائل غني بالماء يضم GAGs (أهمها حمض الهيالورونيك الذي تحلّله بعض الجراثيم لتقليل اللزوجة والانتشار)، وبروتيوغليكان، وغليكوبروتينات لاصقة مثل الفبرونكتين (Fibronectin).\n• النسيج الضام الرخو/الهلالي (Loose/Areolar): الأكثر انتشاراً، غني بالمادة الأساسية والخلايا، يحيط بالأوعية الصغيرة وتحت الظهارات.\n• النسيج الضام الكثيف المنتظم (Dense Regular): حزم كولاجين نوع I متوازية تقاوم الشد باتجاه واحد (الأوتار والأربطة).\n• النسيج الضام الكثيف غير المنتظم (Dense Irregular): حزم كولاجين نوع I عشوائية الاتجاه تقاوم القوى من عدة جهات.\n• النسيج الشبكي (Reticular tissue): شبكة كولاجين نوع III في الأعضاء اللمفية؛ والنسيج المخاطاني (Mucoid tissue): هلامي قليل الخلايا حول أوعية الحبل السري.",
+          "en": "Ground substance is a hydrated gel of GAGs (mainly hyaluronic acid, a barrier pathogens can hydrolyze), proteoglycans, and adhesive glycoproteins like fibronectin. Connective tissue proper includes Loose/Areolar CT (abundant ground substance and cells), Dense Regular CT (parallel Type I collagen in tendons/ligaments resisting uniaxial tension), and Dense Irregular CT (randomly oriented Type I collagen resisting multidirectional stress), plus Reticular tissue (lymphoid organs) and Mucoid tissue (umbilical cord)."
+        }
+      ],
+      "slides": [
+        {
+          "num": 1,
+          "title": "كلية",
+          "content": "كلية:\nالطب البشري\nمقرر:\nعلم الانسجة العام\nالرمز:\n\nمدرس المقرر:\nأ.د. فريز أحمد       د.كندا اسود",
+          "image": "images/lec4/slide1.jpg"
+        },
+        {
+          "num": 2,
+          "title": "Dr.Kinda Aswad",
+          "content": "Dr.Kinda Aswad",
+          "image": "images/lec4/slide2.jpg"
+        },
+        {
+          "num": 3,
+          "title": "Connective tissue provides a matrix that supports and",
+          "content": "- Connective tissue provides a matrix that supports and\nphysically connects other tissues and cells together to\nform the organs of the body.\n\n- The interstitial fluid of connective tissue gives\nmetabolic support to cells as the medium for diffusion of\nnutrients and waste products.",
+          "image": null
+        },
+        {
+          "num": 4,
+          "title": "Unlike the other tissue types (epithelium,",
+          "content": "Unlike the other tissue types (epithelium,\nmuscle, and nerve), which consist mainly of\ncells, the major constituent of connective\ntissue is the extracellular matrix (ECM).\n\nExtracellular matrix consist of different\ncombinations of protein fibers (collagen\nand elastic fibers) and ground substance.",
+          "image": null
+        },
+        {
+          "num": 5,
+          "title": "connective tissues originate",
+          "content": "connective tissues originate\nAll connective tissues originate from embryonic\nmesenchyme.\n A tissue developing mainly from the middle layer of the\nembryo, the mesoderm.\n\nthe embryonic mesenchyme includes stem cells for\nother tissues such as blood, the vascular endothelium,\nand muscle.\nproducing all types of connective tissue proper and the\nspecialized connective tissues bone and cartilage.",
+          "image": null
+        },
+        {
+          "num": 6,
+          "title": "Connective Tissue - Slide 6",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec4/slide6.jpg"
+        },
+        {
+          "num": 7,
+          "title": "Component of connective tissue",
+          "content": "Component of connective tissue",
+          "image": "images/lec4/slide7.jpg"
+        },
+        {
+          "num": 8,
+          "title": "Connective Tissue - Slide 8",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec4/slide8.jpg"
+        },
+        {
+          "num": 9,
+          "title": "Functions of connective tissue",
+          "content": "Functions of connective tissue\nProtect\nStructural support\nBind\nTransport\nImmunity",
+          "image": null
+        },
+        {
+          "num": 10,
+          "title": "CELLS OF CONNECTIVE TISSUE",
+          "content": "CELLS OF CONNECTIVE TISSUE\n- Fibroblasts\n- Adipocytes\n- macrophages\n- plasma cells\n- mast cells\n- Leukocytes",
+          "image": null
+        },
+        {
+          "num": 11,
+          "title": "Connective Tissue - Slide 11",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec4/slide11.jpg"
+        },
+        {
+          "num": 12,
+          "title": "Fibroblasts are the key cells in connective",
+          "content": "Fibroblasts are the key cells in connective\ntissue proper. Fibroblasts originate locally\n permanentand are cells  mesenchymalfrom\nresidents of connective tissue.\n\n Other cells, such as macrophages, plasma\ncells, and mast cells, originate from\nin bone marrow, hematopoietic stem cells\ncirculate in the blood, and then move into\nconnective tissue where they function. These\nand other white blood cells (leukocytes) are\nconnective tissues. of most  transient cells",
+          "image": null
+        },
+        {
+          "num": 13,
+          "title": "Fibroblasts",
+          "content": "Fibroblasts\n The two most common cell types in the\nconnective tissue are the active fibroblasts and\nthe inactive or resting fibroblasts, the\nfibrocytes.\n\nfibroblasts synthesize collagen, reticular, and\nelastic fibers and the extracellular ground\nsubstance as well as carbohydrates\nsuch as glycosaminoglycans, proteoglycans, and\nglycoproteins of the extracellular\nmatrix.",
+          "image": null
+        },
+        {
+          "num": 14,
+          "title": "The fibroblast is an elongated cell with",
+          "content": "The fibroblast is an elongated cell with\ncytoplasmic projections, an ovoid nucleus\nwith sparse chromatin.\n\n\nThe spindle-shaped fibrocytes are smaller\nthan the fibroblasts and are mature and less\nactive cells of the fibroblast line.",
+          "image": null
+        },
+        {
+          "num": 15,
+          "title": "Fibroblast",
+          "content": "Fibroblast",
+          "image": "images/lec4/slide15.jpg"
+        },
+        {
+          "num": 16,
+          "title": "Connective Tissue - Slide 16",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec4/slide16.jpg"
+        },
+        {
+          "num": 17,
+          "title": "Fibroblast",
+          "content": "Fibroblast",
+          "image": "images/lec4/slide17.jpg"
+        },
+        {
+          "num": 18,
+          "title": "Adipocytes",
+          "content": "Adipocytes\nor fat cells, are found in the connective tissue of many\norgans.\nThese large, mesenchymally derived cells are specialized\nfor cytoplasmic storage of lipid as neutral fats, or less\ncommonly for the production of heat.\n\nTissue with a large population of adipocytes, called\nadipose connective tissue, serves to cushion and insulate\nthe skin and other organs.",
+          "image": null
+        },
+        {
+          "num": 19,
+          "title": "Adipose cell",
+          "content": "Adipose cell\nadipose cell exhibits a\nnarrow rim of cytoplasm\nand a flattened, eccentric\nnucleus.\nIn histologic sections, the\nlarge fat globules of\nadipose cells have been\ndissolved by different\nchemicals, leaving a large,\nhighly characteristic empty\nspace.",
+          "image": "images/lec4/slide19.jpg"
+        },
+        {
+          "num": 20,
+          "title": "Macrophages & the Mononuclear",
+          "content": "Macrophages & the Mononuclear\nPhagocyte System\nMacrophages have highly developed phagocytic ability\nand specialize in turnover of protein fibers and removal of\napoptotic cells, tissue debris, or other particulate material.\n\nBeing especially abundant at sites of inflammation.\n\n Size and shape vary considerably, corresponding to their\nstate of functional activity”",
+          "image": null
+        },
+        {
+          "num": 21,
+          "title": "Macrophages are antigen-presenting cells to",
+          "content": "Macrophages are antigen-presenting cells to\nlymphocytes.\n\nThese cells are derived from circulating blood\nmonocytes that take up residence in the\nconnective tissue.\n\nMacrophages have specific names in\ndifferent organs. In liver, the macrophages are\ncalled Kupfer cells, in bone, osteoclasts, and in\nthe central nervous system, microglia.",
+          "image": null
+        },
+        {
+          "num": 22,
+          "title": "Macrophage",
+          "content": "Macrophage\nTypical macrophage\nmeasures between\n10 and 30 μm in\ndiameter and has an\necentrically located,\noval or kidney-\nshaped nucleus.",
+          "image": "images/lec4/slide22.jpg"
+        },
+        {
+          "num": 23,
+          "title": "Macrophages",
+          "content": "Macrophages",
+          "image": "images/lec4/slide23.jpg"
+        },
+        {
+          "num": 24,
+          "title": "Macrophages",
+          "content": "Macrophages",
+          "image": "images/lec4/slide24.jpg"
+        },
+        {
+          "num": 25,
+          "title": "Mast Cells",
+          "content": "Mast Cells\nMast cells are oval or irregularly shaped cells of\nconnective tissue, between 7 and 20 μm in diameter,\nfilled with basophilic secretory granules that often\nobscure the central nucleus\n\nMast cells produce:\nHeparin.\nHistamine,\nSerine proteases.\nEosinophil and neutrophil chemotactic factors.",
+          "image": null
+        },
+        {
+          "num": 26,
+          "title": "Mast cells",
+          "content": "Mast cells",
+          "image": "images/lec4/slide26.jpg"
+        },
+        {
+          "num": 27,
+          "title": "Plasma Cells",
+          "content": "Plasma Cells\nPlasma cells are lymphocyte-derived, antibody-\nproducing cells.\n\nThey are large, ovoid cells with basophilic cytoplasm rich\nin RER and a large Golgi apparatus near the nucleus that\nmay appear pale in routine histologic preparations.\n\nThe nucleus of the plasma cell is generally spherical but\neccentrically placed.\n\nTheir average life span is only 10-20 days.",
+          "image": null
+        },
+        {
+          "num": 28,
+          "title": "Plasma cell",
+          "content": "Plasma cell\nThe plasma cell exhibits a\nsmall, eccentrically placed\nnucleus with condensed,\ncoarse chromatin clumps\ndistributed peripherally in a\ncharacteristic radial\n(cartwheel) pattern and one\ncentral mass.\n\nA prominent, clear area in\nthe cytoplasm is adjacent to\nthe nucleus.",
+          "image": "images/lec4/slide28.jpg"
+        },
+        {
+          "num": 29,
+          "title": "Plasma cells",
+          "content": "Plasma cells",
+          "image": "images/lec4/slide29.jpg"
+        },
+        {
+          "num": 30,
+          "title": "Leukocytes",
+          "content": "Leukocytes\nDerived from circulating blood cells, they leave blood by\nmigrating between the endothelial cells of venules to\nenter connective tissue.\n\n This process increases greatly during inflammation",
+          "image": null
+        },
+        {
+          "num": 31,
+          "title": "lymphocytes are spherical cells that differ",
+          "content": "lymphocytes are spherical cells that differ\nprimarily in the greater amount of cytoplasm\nthat is present in the large lymphocyte. The\ndensestaining nuclei of all lymphocytes have\ncondensed chromatin but no nucleoli.\n\nLymphocytes mediate immune responses to\nantigens that enter these organs by producing\nantibodies and kill virus-infected cells by\ninducing cell death or apoptosis.",
+          "image": null
+        },
+        {
+          "num": 32,
+          "title": "Eosinophil is a large blood cell with a bilobed",
+          "content": "Eosinophil is a large blood cell with a bilobed\nnucleus and large, eosinophilic cytoplasmic\ngranules that fill the cytoplasm.\n\n\nEosinophils become active and increase in\nnumber after parasitic infections or allergic\nreactions. They phagocytize antigen-antibody\ncomplexes formed during allergic reactions.",
+          "image": null
+        },
+        {
+          "num": 33,
+          "title": "Neutrophil is also ablood cell, characterized",
+          "content": "Neutrophil is also ablood cell, characterized\nby a multilobed nucleus and a lack of stained\ngranules in the cytoplasm.\n\n\nNeutrophils are active and powerful\nphagocytes; they engulf and destroy bacteria\nat sites of infections.",
+          "image": null
+        },
+        {
+          "num": 34,
+          "title": "Leukocytes",
+          "content": "Leukocytes",
+          "image": "images/lec4/slide34.jpg"
+        },
+        {
+          "num": 35,
+          "title": "Function of cells in connective tissue",
+          "content": "Function of cells in connective tissue",
+          "image": "images/lec4/slide35.jpg"
+        },
+        {
+          "num": 36,
+          "title": "FIBERS",
+          "content": "FIBERS\n\nThe fibrous components of connective tissue are\nelongated structures formed from proteins that\npolymerize after secretion from fibroblasts.\n, collagenthree main types of fibers include The\n.elastic fibers, and reticular\n\nfibers are both formed by Collagen and reticular\nproteins of the collagen family\nElastic fibers are composed mainly of the protein\nelastin.",
+          "image": null
+        },
+        {
+          "num": 37,
+          "title": "Collagen",
+          "content": "Collagen\nThe collagens constitute a family of proteins that can\nform various extracellular fibers, sheets, and networks,\nall of which extremely strong and resistant to normal\nshearing and tearing forces.\n\nCollagen is a key element of all connective tissues, as\nwell as epithelial basement membranes and the external\nlaminae of muscle and nerve cells.",
+          "image": null
+        },
+        {
+          "num": 38,
+          "title": "Collagen is the most abundant protein in the",
+          "content": "Collagen is the most abundant protein in the\nhuman body, representing 30% of its dry\nweight.\n\nA major product of fibroblasts, collagens are\nalso secreted by several other cell types.\n\nfamily of 28 collagens exists in vertebrates,\nThey can be categorized according to the\nstructures formed by their interacting α-\nchains subunits.",
+          "image": null
+        },
+        {
+          "num": 39,
+          "title": "collagen , notably collagens Fibrillar -1",
+          "content": "collagen , notably collagens Fibrillar -1\ntypes I, II, and III.\n\nCollagen type I, the most abundant and\nwidely distributed collagen, forms large,\neosinophilic bundles usually called collagen\nfibers.\n\n These often densely fill the connective tissue,\ntendons, organ such as  structuresforming\n capsules, and dermis.",
+          "image": null
+        },
+        {
+          "num": 40,
+          "title": "forming collagens -or sheetNetwork",
+          "content": "forming collagens -or sheetNetwork\nsuch as type IV collagen ,they are major\nand   laminaeexternal structural proteins of\n.laminaeall epithelial basal\n\n\n such asLinking/anchoring collagens\nType VII collagen binds type IV collagen\nand anchors the basal lamina to the\nunderlying reticular lamina in basement\nmembranes).",
+          "image": null
+        },
+        {
+          "num": 41,
+          "title": "Type of collagens",
+          "content": "Type of collagens",
+          "image": "images/lec4/slide41.jpg"
+        },
+        {
+          "num": 42,
+          "title": "Connective Tissue - Slide 42",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec4/slide42.jpg"
+        },
+        {
+          "num": 43,
+          "title": "Connective Tissue - Slide 43",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec4/slide43.jpg"
+        },
+        {
+          "num": 44,
+          "title": "Reticular Fibers",
+          "content": "Reticular Fibers\nFound in delicate connective tissue of many organs,\nnotably in the immune system.\n\nReticular fibers consist mainly of collagen type III,\nwhich forms an extensive network (reticulum) of thin\n(diameter 0.5-2 μm) fibers for the support of many\ndifferent cells.\n\noccur in the produced by fibroblasts Reticular fibers\nreticular lamina of basement membranes and typically\nalso surround adipocytes, smooth muscle and nerve\n.fibers, and small blood vessels",
+          "image": null
+        },
+        {
+          "num": 45,
+          "title": "Reticular fibers",
+          "content": "Reticular fibers\nReticular fibers are\nseldom visible in\nhematoxylin and\neosin (H&E)\npreparations but are\ncharacteristically\nstained black after\nimpregnation with\nsilver salts  and are\nthus termed\nargyrophilic",
+          "image": "images/lec4/slide45.jpg"
+        },
+        {
+          "num": 46,
+          "title": "Reticular fibers",
+          "content": "Reticular fibers",
+          "image": "images/lec4/slide46.jpg"
+        },
+        {
+          "num": 47,
+          "title": "Elastic Fibers",
+          "content": "Elastic Fibers\nElastic fibers are also thinner than the type I collagen\nfibers and form sparse networks interspersed with\ncollagen bundles in many organs, particularly those\nsubject to regular stretching or bending.\n\nElastic fibers (and lamellae) are a composite of fibrillin\n(350 kDa), which forms a network of microfibrils,\nembedded in a larger mass of cross-linked elastin (60\nkDa).\nBoth proteins are secreted from fibroblasts (and smooth\nmuscle cells in vascular walls)",
+          "image": null
+        },
+        {
+          "num": 48,
+          "title": "Elastic fibers",
+          "content": "Elastic fibers",
+          "image": "images/lec4/slide48.jpg"
+        },
+        {
+          "num": 49,
+          "title": "Connective Tissue - Slide 49",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec4/slide49.jpg"
+        },
+        {
+          "num": 50,
+          "title": "Connective Tissue - Slide 50",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec4/slide50.jpg"
+        },
+        {
+          "num": 51,
+          "title": "Connective Tissue - Slide 51",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec4/slide51.jpg"
+        },
+        {
+          "num": 52,
+          "title": "Connective Tissue - Slide 52",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec4/slide52.jpg"
+        },
+        {
+          "num": 53,
+          "title": "GROUND SUBSTANCE",
+          "content": "GROUND SUBSTANCE\n\nConsists of extracellular matrix, a semifluid gel with high\nwater content.\n\nContains polysaccharide chains of glycosaminoglycans,\nproteoglycans, and adhesive glycoproteins.\n\nHyaluronic acid is main glycosaminoglycan.\n\nOther glycosaminoglycans form proteoglycan aggregates\n,which attract water.",
+          "image": null
+        },
+        {
+          "num": 54,
+          "title": "Facilitates diffusion between cells and blood",
+          "content": "Facilitates diffusion between cells and blood\nvessels.\n\nBarrier to spread of pathogens.\n\nBacteria can hydrolyze hyaluronic acid and\nreduce barrier viscocity.\n\nContains several adhesive glycoproteins,\nsuch as fibronectin, that bind cells to fibers.",
+          "image": null
+        },
+        {
+          "num": 55,
+          "title": "Connective Tissue - Slide 55",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec4/slide55.jpg"
+        },
+        {
+          "num": 56,
+          "title": "TYPES OF CONNECTIVE TISSUE",
+          "content": "TYPES OF CONNECTIVE TISSUE\n\nDifferent combinations and densities of the cells, fibers,\nand other ECM components produce graded variations\nin histological structure within connective tissue.\n\n:Tissue Proper Connective\nConnective tissue proper is broadly classified as\n               Loose Connective tissue\n               Dense Connective tissue\n terms that refer to the amount of collagen present",
+          "image": null
+        },
+        {
+          "num": 57,
+          "title": "Loose connective tissue",
+          "content": "Loose connective tissue\nAlso called areolar tissue.\n\n- More prevalent in body and exhibits loose, irregular\narrangement of cells and fibers.\n- Abundant ground substance.\n-Collagen fibers, fibroblasts, adipose cells, mast cells,\nand macrophages predominate.\n\nsurrounds small blood vessels and occupies areas\nadjacent to other types of epithelia.",
+          "image": null
+        },
+        {
+          "num": 58,
+          "title": "Loose connective tissue",
+          "content": "Loose connective tissue",
+          "image": "images/lec4/slide58.jpg"
+        },
+        {
+          "num": 59,
+          "title": "Loose connective Tissue with blood vessels & adipose tissue",
+          "content": "Loose connective Tissue with blood vessels & adipose tissue",
+          "image": "images/lec4/slide59.jpg"
+        },
+        {
+          "num": 60,
+          "title": "Loose connective Tissue,areolar tissue",
+          "content": "Loose connective Tissue,areolar tissue",
+          "image": "images/lec4/slide60.jpg"
+        },
+        {
+          "num": 61,
+          "title": "Dense Regular Connective Tissue",
+          "content": "Dense Regular Connective Tissue\n-  Fibers(collagen typeI)  densely packed with regular,\nparallel orientation\n- Present in tendons and ligaments that are attached to\nbones\n- Great resistance to forces pulling along single axis or\ndirection\n- Minimal ground substance; predominant cell is\nfibroblast",
+          "image": null
+        },
+        {
+          "num": 62,
+          "title": "Dense Regular Connective Tissue",
+          "content": "Dense Regular Connective Tissue",
+          "image": "images/lec4/slide62.jpg"
+        },
+        {
+          "num": 63,
+          "title": "Dense regular connective tissue,Tendon",
+          "content": "Dense regular connective tissue,Tendon",
+          "image": "images/lec4/slide63.jpg"
+        },
+        {
+          "num": 64,
+          "title": "Dense regular connective tissue,Tendon",
+          "content": "Dense regular connective tissue,Tendon",
+          "image": "images/lec4/slide64.jpg"
+        },
+        {
+          "num": 65,
+          "title": "Connective Tissue - Slide 65",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec4/slide65.jpg"
+        },
+        {
+          "num": 66,
+          "title": "Dense Irregular Connective Tissue",
+          "content": "Dense Irregular Connective Tissue\n- Consists primarily of fibroblasts, and thick and densely\npacked collagen fibers (type I collagen), with some\nelastic fibers\n- Fewer other cell types and minimal ground substance\n- Collagen fibers exhibit random orientation and provide\nstrong tissue support\n- Concentrated in areas where resistance to forces from\ndifferernt directions is needed",
+          "image": null
+        },
+        {
+          "num": 67,
+          "title": "Dense irregular connective tissue",
+          "content": "Dense irregular connective tissue",
+          "image": "images/lec4/slide67.jpg"
+        },
+        {
+          "num": 68,
+          "title": "Dense irregular & loose irregular connective tissue,",
+          "content": "Dense irregular & loose irregular connective tissue,",
+          "image": "images/lec4/slide68.jpg"
+        },
+        {
+          "num": 69,
+          "title": "Dense irregular & loose irregular connective tissue,",
+          "content": "Dense irregular & loose irregular connective tissue,\nVerhoeff elastin stain",
+          "image": "images/lec4/slide69.jpg"
+        },
+        {
+          "num": 70,
+          "title": "Connective Tissue - Slide 70",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec4/slide70.jpg"
+        },
+        {
+          "num": 71,
+          "title": "Reticular tissue consists of delicate networks",
+          "content": "Reticular tissue consists of delicate networks\nof type III collagen and is most abundant in\ncertain lymphoid organs where the fibers form\nattachment sites for lymphocytes and other\nimmune cells.\n\n\nMucoid tissue is a gel-like connective tissue\nwith few cells found most abundantly around\nblood vessels in the umbilical cord.",
+          "image": null
+        },
+        {
+          "num": 72,
+          "title": "Reticular tissue",
+          "content": "Reticular tissue",
+          "image": "images/lec4/slide72.jpg"
+        },
+        {
+          "num": 73,
+          "title": "Mucoid tissue",
+          "content": "Mucoid tissue",
+          "image": "images/lec4/slide73.jpg"
+        },
+        {
+          "num": 74,
+          "title": "Thank you",
+          "content": "Thank you",
+          "image": null
+        }
+      ],
+      "quiz": [
+        {
+          "q": "What is the major constituent of connective tissue, distinguishing it from epithelial, muscle, and nerve tissues?",
+          "options": [
+            "Tightly packed cells",
+            "Extracellular matrix (ECM)",
+            "Basement membrane only",
+            "Myoepithelial cells"
+          ],
+          "ans": 1,
+          "exp": "خلافاً للظهارة والعضلات والأعصاب المكونة أساساً من خلايا، فإن المكوّن الرئيسي للنسيج الضام هو المطرق خارج الخلوي (ECM)."
+        },
+        {
+          "q": "What are resident macrophages called in the liver, bone, and central nervous system, respectively?",
+          "options": [
+            "Fibrocytes, chondroblasts, astrocytes",
+            "Kupffer cells, osteoclasts, microglia",
+            "Mast cells, plasma cells, neutrophils",
+            "Adipocytes, osteoblasts, Schwann cells"
+          ],
+          "ans": 1,
+          "exp": "تُسمى البالعات الكبيرة في الكبد خلايا كوبفر (Kupffer cells)، وفي العظم ناقضات العظم (Osteoclasts)، وفي الجهاز العصبي المركزي الدبق الصغير (Microglia)."
+        },
+        {
+          "q": "Which connective tissue cell has an average lifespan of 10-20 days and an eccentric nucleus with a radial 'cartwheel' chromatin pattern?",
+          "options": [
+            "Macrophage",
+            "Mast cell",
+            "Plasma cell",
+            "Fibroblast"
+          ],
+          "ans": 2,
+          "exp": "الخلية البلازمية (Plasma cell) عمرها الوسطي 10-20 يوماً وتتميز بنواة محيطية ذات كروماتين بمظهر عجلة العربة (Cartwheel) ومنطقة غولجي باهتة مجاورة."
+        },
+        {
+          "q": "Which mediators are produced by mast cells (7-20 um, basophilic granules)?",
+          "options": [
+            "Collagen type I and elastin",
+            "Heparin, histamine, serine proteases, and chemotactic factors",
+            "Antibodies and perforin",
+            "Fibrillin and fibronectin"
+          ],
+          "ans": 1,
+          "exp": "تنتج الخلايا البدينة الهيبارين والهستامين وبروتيازات السيرين والعوامل الجاذبة للحمضات والعدلات."
+        },
+        {
+          "q": "Which collagen type forms epithelial basal laminae (network-forming), and which anchors basal lamina to reticular lamina?",
+          "options": [
+            "Type I and Type III",
+            "Type IV and Type VII",
+            "Type II and Type I",
+            "Type III and Type II"
+          ],
+          "ans": 1,
+          "exp": "الكولاجين من النوع IV يشكل الصفيحة القاعدية، بينما الكولاجين من النوع VII (المرسي) يربط النوع IV بالصفيحة الشبكية."
+        },
+        {
+          "q": "Reticular fibers consist mainly of which collagen type and are classically termed 'argyrophilic' because they stain black with what?",
+          "options": [
+            "Type I collagen; eosin",
+            "Type III collagen; silver salts",
+            "Type II collagen; hematoxylin",
+            "Type IV collagen; PAS"
+          ],
+          "ans": 1,
+          "exp": "الألياف الشبكية مكوّنة أساساً من الكولاجين النوع III (قطرها 0.5-2 ميكرومتر) وتنصبغ بالأسود بأملاح الفضة فتسمى أليفة الفضة (Argyrophilic)."
+        },
+        {
+          "q": "Elastic fibers are a composite of which two proteins?",
+          "options": [
+            "Fibrillin (350 kDa) and cross-linked elastin (60 kDa)",
+            "Keratin and vimentin",
+            "Aggrecan and chondronectin",
+            "Actin and myosin"
+          ],
+          "ans": 0,
+          "exp": "تتألف الألياف المرنة من شبكة لييفات دقيقة من الفيبريلين (350 kDa) مغمورة في كتلة من الإيلاستين المتصالب (60 kDa)."
+        },
+        {
+          "q": "Which type of connective tissue is found predominantly in tendons and ligaments, resisting pulling forces along a single axis?",
+          "options": [
+            "Loose (areolar) connective tissue",
+            "Dense regular connective tissue",
+            "Dense irregular connective tissue",
+            "Mucoid connective tissue"
+          ],
+          "ans": 1,
+          "exp": "النسيج الضام الكثيف المنتظم (Dense regular CT) يحوي حزم كولاجين نوع I متوازية في الأوتار والأربطة لمقاومة الشد باتجاه واحد."
+        }
+      ]
+    },
+    {
+      "id": "lec5",
+      "title": "المحاضرة 5: النسيج الشحمي (Adipose Tissue)",
+      "doctor": "د. كندا أسود و د. علياء العيتوني (Dr. Kinda Aswad & Dr. Aliaa Alaitouni)",
+      "summary": [
+        {
+          "heading": "1. التعريف والوظائف العامة للنسيج الشحمي (Adipose Tissue Overview & Triglycerides)",
+          "ar": "النسيج الشحمي نسيج ضام تسود فيه الخلايا الشحمية (Adipocytes) المشتقة من الميزنشيم لتخزين الطاقة على شكل شحوم ثلاثية (Triglycerides). يشكّل عادةً 15–20% من وزن الجسم عند الرجال وأكثر قليلاً عند النساء. الشحوم الثلاثية غير ذوابة بالماء فلا تسبب أثر أسموزي، وكثافتها الحرورية (9.3 kcal/g) ضعف البروتينات أو الكربوهيدرات. يؤدي النسيج الشحمي دوراً استقلابياً وصماوياً وعازلاً حرارياً ومثبّتاً ووسادة ميكانيكية (الراحتين والعقبين). تحاط كل خلية شحمية بصفيحة خارجية رقيقة تحوي كولاجين نوع IV.",
+          "en": "Adipose tissue consists predominantly of mesenchymal adipocytes storing triglycerides (9.3 kcal/g caloric density, water-insoluble with no osmotic effect), forming 15-20% of male body weight and slightly more in females. It functions as an active endocrine organ, thermal insulator, organ cushion, and mechanical shock pad. Each adipocyte is surrounded by an external lamina containing type IV collagen."
+        },
+        {
+          "heading": "2. الوظيفة الصماوية للنسيج الشحمي الأبيض (Endocrine Function of WAT)",
+          "ar": "يتواصل النسيج الشحمي الأبيض مع الدماغ والأعضاء المحيطية عبر أديبوكينات رئيسية:\n1. اللبتين (Leptin — هرمون الشبع، 16 kDa): يستهدف النواة المقوّسة في الوطاء لكبح الشهية وزيادة استهلاك الطاقة؛ وعند معظم البدينين ترتفع مستوياته مما يشير لمقاومة اللبتين.\n2. الأديبونكتين (Adiponectin): يتناسب عكساً مع كتلة الشحم، مضاد للالتهاب والتصلب العصيدي ومحسّن لحساسية الأنسولين، وانخفاضه سمة للبدانة والسكري النمط 2.\n3. سيتوكينات محرضة للالتهاب (TNF-alpha وIL-6): خاصة في الشحم الحشوي، تسبب التهاباً مزمناً خفيفاً ومقاومة أنسولين.\n4. منظمات وعائية: PAI-1 (يعزز الخثار) والأنجيوتنسينوجين (يربط البدانة بجملة RAAS وارتفاع الضغط).",
+          "en": "WAT secretes key adipokines: Leptin (16-kDa satiety hormone acting on the hypothalamic arcuate nucleus; high in obesity due to leptin resistance), Adiponectin (inversely proportional to fat mass; anti-inflammatory, insulin-sensitizing; low in obesity/T2DM), pro-inflammatory cytokines (TNF-alpha, IL-6 from visceral fat driving chronic low-grade inflammation and insulin resistance), PAI-1 (thrombotic risk), and Angiotensinogen (RAAS/hypertension)."
+        },
+        {
+          "heading": "3. النسيج الشحمي الأبيض واستقلاب الشحوم وتكوينه (White Adipose Tissue, Lipoproteins & Beige Fat)",
+          "ar": "الخلايا الشحمية البيضاء وحيدة الفجوة (Unilocular)، قطرها 50–150 ميكرومتر، تحوي قطيرة شحمية ضخمة تدفع النواة والعضيات للمحيط. تخزن الشحوم الثلاثية من 3 مصادر: الدقائق الكيلوسية (Chylomicrons: حتى 1200 nm من الأمعاء الدقيقة)، VLDLs (30–80 nm من الكبد)، والتصنيع الذاتي داخل الخلية. يحلّل إنزيم الليباز البروتيني الشحمي (Lipoprotein lipase) الموجود على لمعة الشعيرات الدقائق الكيلوسية وVLDL لتدخل الحموض الدسمة الحرة وتُعاد أسترتها مع غليسرول فوسفات. وتوجد ضمن الشحم الأبيض خلايا «بيج» (Beige adipocytes) تتحول عكوساً عند البرد لسمات تشبه الشحم البني وتولد الحرارة. الأورام: الحميدة Lipomas، والخبيثة النادرة Liposarcomas، وأورام الشحم البني الجنيني Hibernomas.",
+          "en": "White (unilocular) adipocytes (50-150 um) contain a single large lipid droplet pushing the nucleus peripherally. Triglycerides arrive via chylomicrons (up to 1200 nm, intestine), VLDLs (30-80 nm, liver) hydrolyzed by capillary lipoprotein lipase, or de novo synthesis. Beige adipocytes within WAT reversibly adopt brown-fat thermogenic features during cold adaptation. Tumors include benign lipomas, rare malignant liposarcomas, and brown-fat hibernomas."
+        },
+        {
+          "heading": "4. النسيج الشحمي البني وتوليد الحرارة (Brown Adipose Tissue & Thermogenesis)",
+          "ar": "يشكّل الشحم البني 2–5% من وزن الوليد (الظهر والعنق والكتفين)، ويقل كثيراً مع النمو ليبقى عند البالغين حول الكليتين والكظر والأبهر والمنصف (ويزداد نشاطه عند النحيلين وعند التكيّف مع البرد). خلاياه متعددة الفجوات (Multilocular) مضلعة أصغر بنوى مركزية أكثر، ويعود لونه البني لوفرة الميتوكوندريا الغنية بصبغة السيتوكروم وكثافة الشعيرات الدموية. يتلقى تعصيباً ودياً مباشراً ينشّط الليباز الحساس للهرمونات، ووظيفته الرئيسية توليد الحرارة غير الارتعاشي (Nonshivering thermogenesis) بفضل بروتين فك الارتباط-1 (UCP1 / Thermogenin) في الغشاء الميتوكوندري الداخلي الذي يحوّل أكسدة الحموض الدسمة إلى حرارة بدلاً من ATP.",
+          "en": "Brown (multilocular) adipose tissue forms 2-5% of newborn body weight (back, neck, shoulders) and persists in adults around kidneys, adrenals, aorta, and mediastinum. Its brown color comes from abundant cytochrome-rich mitochondria and rich capillaries. Sympathetic innervation activates hormone-sensitive lipase, and inner mitochondrial Uncoupling Protein-1 (UCP1/thermogenin) drives nonshivering thermogenesis by dissipating fatty acid oxidation energy as heat instead of ATP."
+        }
+      ],
+      "slides": [
+        {
+          "num": 1,
+          "title": "ةيلك",
+          "content": "ةيلك :\nبطلا بطشبلا\nررلم:\nميع بسنالك بطعلا\nبطلرا  :\n\nررمم بطقرلم:\nد.ةدرب بوسد            د.ميللع\nبوتيسنا",
+          "image": null
+        },
+        {
+          "num": 2,
+          "title": "Adipose Tissue - Slide 2",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec5/slide2.jpg"
+        },
+        {
+          "num": 3,
+          "title": "Adipose Tissue",
+          "content": "Adipose Tissue\nConnective tissue in which fat-storing cells or\nadipocytes predominate is called adipose tissue.\nThe defining cells of adipose tissue (fat), adipocytes,\nare very large cells derived from mesenchyme\nSpecialized for energy storage in lipid droplet(s)\nwith triglycerides.",
+          "image": null
+        },
+        {
+          "num": 4,
+          "title": "These large cells are typically found",
+          "content": "- These large cells are typically found:\n       *isolated or in small groups within loose or\ndense irregular connective tissue.\n       *large aggregates in adipose tissue or “fat” in\nmany organs and body regions.\n-Adipose tissue normally represents 15%-20% of the\n body weight in men, somewhat more in women.",
+          "image": null
+        },
+        {
+          "num": 5,
+          "title": "Adipose Tissue - Slide 5",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec5/slide5.jpg"
+        },
+        {
+          "num": 6,
+          "title": "Adipose Tissue - Slide 6",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec5/slide6.jpg"
+        },
+        {
+          "num": 7,
+          "title": "Function of Adipose Tissue",
+          "content": "Function of Adipose Tissue\n- Adipocytes are active cells metabolically,\nresponding to both nervous and hormonal stimuli.\n- They release hormones and various other\nimportant substances and adipose tissue is now\nrecognized as an endocrine organ at the center of\nnutritional  homeostasis.",
+          "image": null
+        },
+        {
+          "num": 8,
+          "title": "Tissue rich in fat conducts heat poorly and provides",
+          "content": "- Tissue rich in fat conducts heat poorly and provides\nthermal insulation for the body.\n- Adipose tissue also fills spaces between other tissues,\nhelping to keep some organs in place.\n- Subcutaneous layers of adipose tissue help shape the\nbody surface, and cushion regions subject to repeated\nmechanical stress such as the palms, heels, and toe\npads.",
+          "image": null
+        },
+        {
+          "num": 9,
+          "title": "The Endocrine function of White",
+          "content": " The Endocrine function of White\nAdipose Tissue (WAT)\n-Adipose tissue communicates with the central nervous\nsystem and peripheral organs to regulate whole-body\nenergy homeostasis, metabolism, vascular tone, and\nimmune responses.\n- Key endocrine and paracrine products secreted by\nadipocytes include:",
+          "image": null
+        },
+        {
+          "num": 10,
+          "title": "1. Leptin (The Satiety Hormone)",
+          "content": "1. Leptin (The Satiety Hormone)\n- (Gr. leptos, thin), a\n“satiety factor” 16-kDa\npolypeptide hormone.\n- One of the first major\nadipokines discovered.\n- Produced by white\nadipocytes.",
+          "image": "images/lec5/slide10.jpg"
+        },
+        {
+          "num": 11,
+          "title": "Have target cells in the arcuate nucleus of the",
+          "content": "- Have target cells in the arcuate nucleus of the\nhypothalamus, other brain regions, and peripheral\norgans, which helps suppressing appetite and\nstimulating energy expenditureunder normal conditions\n and participates in regulating the formation of new\nadipose tissue.\n- Paradoxically, in most obese individuals, circulating\nleptin levels are high, indicating a state of leptin\nresistance.",
+          "image": null
+        },
+        {
+          "num": 12,
+          "title": "2. Adiponectin",
+          "content": "2. Adiponectin:\n- Unlike most other adipokines, adiponectin secretion is\ninversely proportional to body fat mass (levels decrease\nas fat mass increases)\n- It exhibits anti-inflammatory, anti-atherogenic, and\ninsulin-sensitizing properties.\n- It enhances fatty acid oxidation in skeletal muscle and\nreduces hepatic glucose production.\n- Low adiponectin is a hallmark of obesity, type 2\ndiabetes, and metabolic syndrome.",
+          "image": null
+        },
+        {
+          "num": 13,
+          "title": "3. Inflammatory and Immune",
+          "content": "3. Inflammatory and Immune\nModulators:\n-Adipose tissue—especially in the context of expanding\nvisceral fat depots—recruits macrophages and secretes\npro-inflammatory cytokines:\nTumor Necrosis Factor-alpha (TNFa) and Interleukin-6\n(IL-6)\n-Promote systemic low-grade chronic inflammation\nassociated with obesity-induced insulin resistance.",
+          "image": null
+        },
+        {
+          "num": 14,
+          "title": "4. Vascular and Extracellular Regulators",
+          "content": "4. Vascular and Extracellular Regulators:\nPlasminogen Activator Inhibitor-1 (PAI-1): Promotes\nblood clot formation, linking obesity to a higher\ncardiovascular thrombotic risk.\nAngiotensinogen: Part of the local and systemic renin-\nangiotensin-aldosterone system (RAAS), directly\nconnecting adipose mass to blood pressure regulation\nand hypertension.",
+          "image": null
+        },
+        {
+          "num": 15,
+          "title": "MEDICAL APPLICATION",
+          "content": "MEDICAL APPLICATION\n In addition to leptin, white adipose tissue secretes\nnumerous other cytokines and other factors with\nparacrine and autocrine activity, including many\nproinflammatory cytokines.\n With its increased amounts of white adipose tissue,\nobesity is characterized by a state of chronic mild\ninflammation ,endothelial dysfunction, and\nmetabolic syndrome.\n Proinflammatory factors released from visceral fat are\nbeing investigated for links to the inflammation-\nrelated disorders associated with obesity, such as\ndiabetes and heart disease.",
+          "image": null
+        },
+        {
+          "num": 16,
+          "title": "Adipose Tissue - Slide 16",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec5/slide16.jpg"
+        },
+        {
+          "num": 17,
+          "title": "Besides serving as storage depots for neutral fats,",
+          "content": "Besides serving as storage depots for neutral fats,\nchiefly triglycerides (long-chain fatty acyl esters of\nglycerol), adipocytes function as key regulators of the\nbody’s overall energy metabolism.",
+          "image": null
+        },
+        {
+          "num": 18,
+          "title": "Triglyceride lipids",
+          "content": "Triglyceride lipids\n- Insoluble in water.\n-  can be concentrated with no adverse osmotic effects\non cells.\n-  the caloric density (9.3 kcal/g) is twice that of proteins\nor carbohydrates, including glycogen, making these\nsimple lipids the most efficient means of storing\ncalories.\n\n Adipocytes specialize in concentrating triglycerides as\nlipid droplet(s), with other cells normally accumulating\nrelatively little lipid.",
+          "image": null
+        },
+        {
+          "num": 19,
+          "title": "Adipose Tissue - Slide 19",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec5/slide19.jpg"
+        },
+        {
+          "num": 20,
+          "title": "Types of adipose tissue",
+          "content": "Types of adipose tissue\nTwo major  types:\n  *White adipose tissue.\n   *Brown adipose tissue.\nThe two types have different locations, structures, colors,\nand functions.\n- Both types of adipose tissue have a rich blood supply and\n the adipocytes.\n- Individually surrounded by a thin external lamina\ncontaining type IV collagen.",
+          "image": null
+        },
+        {
+          "num": 21,
+          "title": "White adipose tissue",
+          "content": "White adipose tissue:\n     *the more common type\n     *specialized for fat storage.\n     *consists of cells each containing one large\n            cytoplasmic droplet of whitish-yellow fat.\nBrown adipose tissue:\n      *contains cells with multiple lipid droplets\ninterspersed among abundant mitochondria\n     *helps give this tissue a darker appearance.\n     *release heat and function to warm the blood.",
+          "image": null
+        },
+        {
+          "num": 22,
+          "title": "Adipose Tissue - Slide 22",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec5/slide22.jpg"
+        },
+        {
+          "num": 23,
+          "title": "Adipose Tissue - Slide 23",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec5/slide23.jpg"
+        },
+        {
+          "num": 24,
+          "title": "MEDICAL APPLICATION",
+          "content": "MEDICAL APPLICATION\n• Unilocular adipocytes can generate benign tumors\ncalled lipomas that are relatively common, although\nmalignant adipose tumors (liposarcomas) occur\ninfrequently.\n• Fetal lipomas of brown fat are sometimes called\nhibernomas.",
+          "image": null
+        },
+        {
+          "num": 25,
+          "title": "WHITE ADIPOSE TISSUE",
+          "content": "WHITE ADIPOSE TISSUE\nWhite adipose tissue is found in many organs of the\nbody, typically forming about 20% of the body weight in\nadults.\nSpecialized for relatively long-term energy storage.\nAdipocytes of white adipose tissue are spherical when\nisolated but are polyhedral when closely packed in situ.",
+          "image": null
+        },
+        {
+          "num": 26,
+          "title": "When completely developed, a white adipocyte is very",
+          "content": "When completely developed, a white adipocyte is very\nlarge, between 50 and 150 μm in diameter.\n* Contains a single huge droplet of lipid filling almost the\nentire cell, causing the nucleus and remaining cytoplasm\nto be pushed against the plasmalemma.\n* White adipocytes are also called unilocular.",
+          "image": null
+        },
+        {
+          "num": 27,
+          "title": "Most cytoplasmic organelles in a white adipocyte are",
+          "content": "Most cytoplasmic organelles in a white adipocyte are\nnear the peripheral nucleus, including\nmitochondria, a small Golgi apparatus.\na few cisternae of RER, and free polyribosomes\nThe thin, submembranous layer of cytoplasm\nsurrounding the lipid droplet contains cisternae of\nsmooth ER (SER) and pinocytotic vesicles.",
+          "image": null
+        },
+        {
+          "num": 28,
+          "title": "Adipose Tissue - Slide 28",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec5/slide28.jpg"
+        },
+        {
+          "num": 29,
+          "title": "Adipose Tissue - Slide 29",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec5/slide29.jpg"
+        },
+        {
+          "num": 30,
+          "title": "Adipose Tissue - Slide 30",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec5/slide30.jpg"
+        },
+        {
+          "num": 31,
+          "title": "Adipose Tissue - Slide 31",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec5/slide31.jpg"
+        },
+        {
+          "num": 32,
+          "title": "Storage & Mobilization of Lipids",
+          "content": "Storage & Mobilization of Lipids\nWhite adipocytes can store triglycerides derived from\nthree sources:\n1- Dietary fats brought to the cells via the circulation as\nchylomicrons,\n2- Lipids synthesized in the liver and transported in\nblood with very low-density lipoproteins (VLDLs),\n3- Free fatty acids and glycerol synthesized by\nthe .adipocytes",
+          "image": null
+        },
+        {
+          "num": 33,
+          "title": "In adipose tissue both chylomicrons and VLDLs are",
+          "content": "In adipose tissue both chylomicrons and VLDLs are\nhydrolyzed at the luminal surfaces of blood capillaries\n by lipoprotein lipase.\nFree fatty acids then enter the adipocytes by both\nactive transport and diffusion.\nlipoprotein lipase\nan enzyme synthesized by the adipocytes and\ntransferred to the capillary cell membrane.",
+          "image": null
+        },
+        {
+          "num": 34,
+          "title": "Within the adipocytes, the fatty acids combine with",
+          "content": "Within the adipocytes, the fatty acids combine with\nglycerol phosphate, supplied by glucose metabolism, to\nagain form triglycerides, which are then deposited in the\ngrowing lipid droplet.\nWhen adipocytes are stimulated by nerves or various\nhormones, stored lipids are mobilized and cells release\nfatty acids and glycerol.",
+          "image": null
+        },
+        {
+          "num": 35,
+          "title": "Chylomicrons",
+          "content": "Chylomicrons\n (Gr. chylos, juice + micros, small) are particles of\nvariable size, up to 1200 nm in diameter.\n formed from ingested lipids in epithelial cells lining the\nsmall intestine and transported in the blood and lymph.\n They consist of a core containing mainly triglycerides,\nsurrounded by a stabilizing monolayer of phospholipids,\n cholesterol, and several apolipoproteins.",
+          "image": null
+        },
+        {
+          "num": 36,
+          "title": "VLDLs",
+          "content": "VLDLs\n\u0000ٍmaller complexes (30-80 nm, providing a greater\nsurface-to-volume ratio), of similar lipid and protein\ncomposition to chylomicrons.\nSynthesized from lipids in liver cells.\nLevels of circulating lipoproteins are routinely measured\n in clinical tests for blood lipids, after fasting to allow\ndepletion of chylomicrons.\n Varying levels of apoproteins and triglycerides in the\ncomplexes allow their categorization according to\ndensity, from VLDL to high-density lipoprotein (HDL).",
+          "image": null
+        },
+        {
+          "num": 37,
+          "title": "Adipose Tissue - Slide 37",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec5/slide37.jpg"
+        },
+        {
+          "num": 38,
+          "title": "Adipose Tissue - Slide 38",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec5/slide38.jpg"
+        },
+        {
+          "num": 39,
+          "title": "Histogenesis of White Adipose Tissue",
+          "content": "Histogenesis of White Adipose Tissue\nAdipocytes develop from mesenchymal stem cells.\n - Adipose development first produces preadipocytes,\nwhich look rather like larger fibroblasts with\ncytoplasmic lipid droplets.\n - Initially, the droplets of white adipocytes are isolated\nfrom one another but soon fuse to form the single large\ndroplet.",
+          "image": null
+        },
+        {
+          "num": 40,
+          "title": "white adipocytes develop together with a smaller",
+          "content": "white adipocytes develop together with a smaller\npopulation of cells termed beige adipocytes, which remain\nwithin white adipose tissue and have histological and\nmetabolic features generally intermediate between white\nand brown adipocytes.\n With adaptation to cold temperatures beige adipocytes\nchange reversibly, forming many more small lipid droplets,\nadopting a gene expression profile more like that of brown\nfat, and begin to release heat",
+          "image": null
+        },
+        {
+          "num": 41,
+          "title": "Adipose Tissue - Slide 41",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec5/slide41.jpg"
+        },
+        {
+          "num": 42,
+          "title": "Adipose Tissue - Slide 42",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec5/slide42.jpg"
+        },
+        {
+          "num": 43,
+          "title": "BROWN ADIPOSE TISSUE",
+          "content": "BROWN ADIPOSE TISSUE\n- Brown adipose tissue constitutes 2%-5% of the newborn\nbody weight.\n- located mainly in the back, neck, and shoulders.\n- It is greatly reduced during childhood and adolescence.\n In adults it is found only in scattered areas, especially\naround the kidneys, adrenal glands, aorta, and\nmediastinum.\n- The color of brown fat is due to both the very abundant\nmitochondria (containing cytochrome pigment) scattered\namong the lipid droplets of the fat cells and the large\nnumber of blood capillaries in this tissue.",
+          "image": null
+        },
+        {
+          "num": 44,
+          "title": "Adipose Tissue - Slide 44",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec5/slide44.jpg"
+        },
+        {
+          "num": 45,
+          "title": "Cells of brown fat are polygonal and generally smaller",
+          "content": "- Cells of brown fat are polygonal and generally smaller\n than white adipocytes.\n- Their smaller lipid droplets allow the nucleus to be\nmore centrally located .\n- Brown adipocytes are often closely packed around\nlarge capillaries.\n- The tissue is subdivided by connective tissue\npartitions into lobules that are better delineated than\nthe lobules of white adipose tissue.",
+          "image": null
+        },
+        {
+          "num": 46,
+          "title": "Brown adipocytes contain many small lipid",
+          "content": "- Brown adipocytes contain many small lipid\ninclusions and are therefore called multilocular.\n- The small lipid droplets, abundant mitochondria,\nand rich vasculature all help mediate this tissue’s\nprincipal function of heat production and warming\nthe blood.\n- Cells receive direct sympathetic innervation, which\nregulates their metabolic activity.",
+          "image": null
+        },
+        {
+          "num": 47,
+          "title": "Adipose Tissue - Slide 47",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec5/slide47.jpg"
+        },
+        {
+          "num": 48,
+          "title": "Histogenesis of Brown Adipose Tissue",
+          "content": "Histogenesis of Brown Adipose Tissue\n- Brown adipose tissue also develops from mesenchyme.\n- It involves preadipocytes in a different embryonic\nlocation (paraxial).\n- Brown adipocytes emerge earlier than white fat\nduring fetal development.\n- The number of brown adipocytes increases during\ncold adaptation .\n-- The amount of brown fat is maximal relative to body\n weight at birth.\n- In adults the amount and activity of brown fat are\nhigher in lean individuals.",
+          "image": null
+        },
+        {
+          "num": 49,
+          "title": "Function of Brown Adipocytes",
+          "content": "Function of Brown Adipocytes\nThe main function is to produce heat by\nnonshivering thermogenesis.\nThermogenesis is the process of heat production.\nAs in white fat, this neurotransmitter activates the\nhormone-sensitive lipase of adipocytes, promoting\nhydrolysis of triglycerides to fatty acids and glycerol.",
+          "image": null
+        },
+        {
+          "num": 50,
+          "title": "Heat production in brown adipocytes is greater than",
+          "content": "Heat production in brown adipocytes is greater than\nthat of other cells because their inner mitochondrial\nmembranes have greatly upregulated levels of the\ntransmembrane protein uncoupling protein-1 (UCP1)\nor thermogenin.\nFatty acids released in adipocytes of brown fat are\nmetabolized in mitochondria of these cells for\nthermogenesis rather than ATP synthesis, using\nuncoupling protein-1.",
+          "image": null
+        },
+        {
+          "num": 51,
+          "title": "Adipose Tissue - Slide 51",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec5/slide51.jpg"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "What is the approximate caloric density of triglyceride lipids stored in adipocytes?",
+          "options": [
+            "2.1 kcal/g",
+            "4.0 kcal/g",
+            "9.3 kcal/g",
+            "15.5 kcal/g"
+          ],
+          "ans": 2,
+          "exp": "تبلغ الكثافة الحرورية للشحوم الثلاثية 9.3 kcal/g أي ضعف كثافة البروتينات أو الكربوهيدرات."
+        },
+        {
+          "q": "Which adipokine's secretion is inversely proportional to body fat mass and exhibits insulin-sensitizing, anti-inflammatory effects?",
+          "options": [
+            "Leptin",
+            "Adiponectin",
+            "TNF-alpha",
+            "PAI-1"
+          ],
+          "ans": 1,
+          "exp": "الأديبونكتين (Adiponectin) يتناسب عكساً مع كتلة الشحم (ينخفض في البدانة والسكري النمط 2) وله خصائص مضادة للالتهاب ومحسّنة لحساسية الأنسولين."
+        },
+        {
+          "q": "Where are the primary target cells of leptin (16-kDa satiety hormone) located in the brain?",
+          "options": [
+            "Cerebellar cortex",
+            "Arcuate nucleus of the hypothalamus",
+            "Substantia nigra",
+            "Medulla oblongata"
+          ],
+          "ans": 1,
+          "exp": "يستهدف اللبتين (16 kDa) الخلايا في النواة المقوّسة في الوطاء (Arcuate nucleus of the hypothalamus) لكبح الشهية وتحفيز صرف الطاقة."
+        },
+        {
+          "q": "Which enzyme, synthesized by adipocytes and transferred to capillary luminal membranes, hydrolyzes chylomicrons and VLDLs?",
+          "options": [
+            "Amylase",
+            "Lipoprotein lipase",
+            "Pepsin",
+            "Matrix metalloproteinase"
+          ],
+          "ans": 1,
+          "exp": "الليباز البروتيني الشحمي (Lipoprotein lipase) يُصنّع في الخلايا الشحمية وينتقل لغشاء الشعيرات الدموية لتحليل الدقائق الكيلوسية وVLDLs."
+        },
+        {
+          "q": "How do chylomicrons compare in diameter to VLDLs?",
+          "options": [
+            "Chylomicrons up to 1200 nm; VLDLs 30-80 nm",
+            "Chylomicrons 30-80 nm; VLDLs up to 1200 nm",
+            "Both are 50-150 um",
+            "Both are under 10 nm"
+          ],
+          "ans": 0,
+          "exp": "الدقائق الكيلوسية (Chylomicrons) يصل قطرها إلى 1200 نانومتر، بينما VLDLs أصغر (30-80 نانومتر)."
+        },
+        {
+          "q": "What are benign tumors of white unilocular adipocytes and fetal tumors of brown fat called, respectively?",
+          "options": [
+            "Chondromas and sarcomas",
+            "Lipomas and hibernomas",
+            "Carcinomas and liposarcomas",
+            "Adenomas and fibromas"
+          ],
+          "ans": 1,
+          "exp": "الأورام الحميدة للشحم الأبيض تُسمى Lipomas، وأورام الشحم البني الجنيني تُسمى أحياناً Hibernomas (بينما الخبيثة Liposarcomas)."
+        },
+        {
+          "q": "Which inner mitochondrial membrane protein enables brown adipocytes to generate heat instead of ATP?",
+          "options": [
+            "Connexin-43",
+            "Uncoupling protein-1 (UCP1 / thermogenin)",
+            "Chondronectin",
+            "Fibrillin"
+          ],
+          "ans": 1,
+          "exp": "بروتين فك الارتباط-1 (UCP1 أو Thermogenin) في الغشاء الداخلي لميتوكوندريا الشحم البني يوجّه استقلاب الحموض الدسمة لتوليد الحرارة غير الارتعاشي بدلاً من تصنيع ATP."
+        },
+        {
+          "q": "Which adipocyte population residing within white adipose tissue reversibly adopts brown-fat thermogenic features upon cold adaptation?",
+          "options": [
+            "Preadipocytes only",
+            "Beige adipocytes",
+            "Fibrocytes",
+            "Macrophages"
+          ],
+          "ans": 1,
+          "exp": "الخلايا الشحمية البيج (Beige adipocytes) توجد ضمن الشحم الأبيض وتتحول عكوساً عند التعرّض للبرد لتكوين قطيرات شحمية صغيرة وتوليد الحرارة."
+        }
+      ]
+    },
+    {
+      "id": "lec6",
+      "title": "المحاضرة 6: النسيج الغضروفي (Cartilage Tissue)",
+      "doctor": "د. كندا أسود (Dr. Kinda Aswad)",
+      "summary": [
+        {
+          "heading": "1. الخصائص العامة للغضروف والسمحاق الغضروفي (Cartilage Overview & Perichondrium)",
+          "ar": "الغضروف نسيج ضام قاسٍ ومرن يدعم الأنسجة الرخوة (خاصة الطرق التنفسية) ويوفر سطوحاً مفصلية منخفضة الاحتكاك ويمتص الصدمات بفضل الماء المرتبط بالـ GAGs سلبية الشحنة والهيالورونان المحصورة ضمن شبكة كولاجين نوع II. يخلو الغضروف دائماً من الأوعية الدموية واللمفية والأعصاب، وتتغذى خلاياه بالانتشار من السمحاق الغضروفي (Perichondrium: طبقة خارجية ليفية وعائية بكولاجين نوع I وطبقة داخلية مولّدة للغضروف تعطي أرومات غضروفية). يفتقر الغضروف المفصلي للسمحاق الغضروفي فيتغذى من السائل الزليلي.",
+          "en": "Cartilage is a tough, resilient, avascular connective tissue lacking blood vessels, lymphatics, and nerves. Its semi-rigid shock-absorbing consistency stems from water bound to negatively charged hyaluronan and sulfated GAGs within a type II collagen meshwork. Perichondrium (outer vascular type I collagen layer + inner chondrogenic layer) covers hyaline and elastic cartilage, whereas articular cartilage lacks perichondrium and is nourished by synovial fluid."
+        },
+        {
+          "heading": "2. الغضروف الزجاجي: المطرق والخلايا والتطبيقات السريرية (Hyaline Cartilage & Clinical Notes)",
+          "ar": "الأكثر شيوعاً، نصف شفاف زجاجي؛ يوجد في السطوح المفصلية ونهايات الأضلاع والأنف والحنجرة والرغامى والقصبات، ويشكّل الهيكل المؤقت للجنين الذي يُستبدل بالعظم بالتعظّم داخل الغضروف (Endochondral ossification). يشكّل الكولاجين (أساساً نوع II) نحو 40% من وزنه الجاف، والماء المرتبط بالـ GAGs يشكّل 60–80% من وزنه الطازج. أهم بروتيوغليكان هو الأجريكان (Aggrecan, 250 kDa مع ~150 سلسلة كوندرويتين وكيراتان سلفات)، والبروتين اللاصق هو الكوندرونكتين (Chondronectin). تظهر الخلايا الغضروفية في فجوات (Lacunae) وبمجموعات متماثلة (Isogenous groups حتى 8 خلايا) يحفّزها هرمون النمو عبر السوماتوميدينات (IGFs) من الكبد.\nالتطبيقات السريرية: الفصال العظمي (Osteoarthritis بتفعيل MMPs من البالعات)، قابلية التكلّس مع التقدم بالعمر (خاصة الغضاريف الضلعية)، والأورام (الحميد Chondroma والخبيث بطيء النمو Chondrosarcoma).",
+          "en": "Hyaline cartilage is the most common type (articular surfaces, rib ends, nose, larynx, trachea, bronchi, fetal skeleton via endochondral ossification). Its basophilic matrix is ~40% dry-weight collagen (mostly type II), 60-80% fresh-weight bound water, Aggrecan (250 kDa, ~150 chondroitin/keratan sulfate chains), and Chondronectin. Chondrocytes occupy lacunae and form isogenous groups (up to 8 cells), regulated by pituitary GH via liver IGFs/somatomedins. Clinical notes: osteoarthritis (MMP-mediated degradation), aging calcification (costal cartilage), and neoplasms (chondroma, chondrosarcoma)."
+        },
+        {
+          "heading": "3. الغضروف المرن والغضروف الليفي (Elastic Cartilage & Fibrocartilage)",
+          "ar": "• الغضروف المرن (Elastic cartilage): يشبه الزجاجي مع شبكة غزيرة من الألياف المرنة المتفرعة تمنحه مرونة ولوناً مصفرّاً؛ يوجد في صيوان الأذن، نفير أوستاش، لسان المزمار، والحنجرة؛ محاط دائماً بسمحاق غضروفي ولا يتكلّس.\n• الغضروف الليفي (Fibrocartilage): مزيج من غضروف زجاجي مع حزم كثيفة من كولاجين نوع I وأرومات ليفية، مطرقه أكثر ألفة للحمض (Acidophilic) لقلة البروتيوغليكان، ولا يحيط به سمحاق غضروفي؛ يوجد في الأقراص بين الفقرات، ارتفاق العانة، ومرتكزات بعض الأربطة لمقاومة الانضغاط والشد الشديد.",
+          "en": "Elastic cartilage adds dense branching elastic fibers to a type II collagen matrix (yellowish, flexible); found in external ear, auditory tube, epiglottis, and larynx; always has perichondrium and does not calcify. Fibrocartilage combines sparse hyaline matrix/chondrocytes with dense type I collagen bundles and fibroblasts (more acidophilic, no perichondrium); found in intervertebral discs, pubic symphysis, and ligament attachments."
+        },
+        {
+          "heading": "4. التشكّل والنمو والترميم الغضروفي (Formation, Growth & Repair)",
+          "ar": "تنشأ جميع الغضاريف من الميزنشيم الجنيني (من المركز للخارج). ينمو الغضروف بطريقتين: النمو الخلالي (Interstitial growth: انقسام الخلايا الغضروفية داخل الفجوات، مهم لإطالة العظام الطويلة) والنمو التراكمي/التوضّعي (Appositional growth: تكوين أرومات غضروفية جديدة من السمحاق الغضروفي، أهم بعد الولادة). يفتقر الغضروف المفصلي للنمو التوضّعي لغياب السمحاق. ترميم الغضروف التالف بطيء وناقص بسبب لاوعائيته وانخفاض استقلابه، وغالباً يُنتج السمحاق ندبة من نسيج ضام كثيف بدلاً من غضروف جديد.",
+          "en": "Cartilage develops from embryonic mesenchyme (center outward) and grows via interstitial growth (mitosis within lacunae, key in long bone lengthening) and appositional growth (new chondroblasts from perichondrium, dominant postnatally). Because cartilage is avascular with a low metabolic rate, repair in adults is slow and incomplete, often forming a dense connective tissue scar from the perichondrium."
+        }
+      ],
+      "slides": [
+        {
+          "num": 1,
+          "title": "Dr.Kinda Aswad",
+          "content": "Dr.Kinda Aswad",
+          "image": "images/lec6/slide1.jpg"
+        },
+        {
+          "num": 2,
+          "title": "Cartilage Tissue",
+          "content": "Cartilage Tissue\n- Cartilage is a tough, resilient type of connective tissue\nthat structurally supports certain soft tissues.\n- Notably in the respiratory tract, and provides\ncushioned, low-friction surfaces in joints.\n\n- Cartilage consists of cells and extracellular matrix\nwith high concentrations of GAGs and proteoglycans,\ninteracting with collagen and elastic fibers",
+          "image": null
+        },
+        {
+          "num": 3,
+          "title": "The physical properties of cartilage depend on",
+          "content": "The physical properties of cartilage depend on\nelectrostatic bonds between type II collagen fibrils,\nhyaluronan, and the sulfated GAGs on densely packed\nproteoglycans.\n\nIts semi-rigid consistency is attributable to water bound\nto the negatively charged hyaluronan and GAG chains\nextending from proteoglycan core proteins, which in\nturn are enclosed within a dense meshwork of thin type\nII collagen fibrils.",
+          "image": null
+        },
+        {
+          "num": 4,
+          "title": "Cartilage always lacks blood vessels, lymphatics, and",
+          "content": "- Cartilage always lacks blood vessels, lymphatics, and\nnerves.\n\n- Chondrocytes receive nutrients by diffusion from\ncapillaries in surrounding connective tissue ,the\nperichondrium.",
+          "image": null
+        },
+        {
+          "num": 5,
+          "title": "Perichondrium",
+          "content": "Perichondrium\n- Found on peripheries of hyaline and elastic cartilage.\n- Peripheral layer is dense vascular connective tissue with\ntype I collagen\n-Inner layer is chondrogenic and gives rise to chondroblasts\nthat secrete cartilage matrix.\n\n- Articular cartilage lacks perichondrium and is sustained\nby the diffusion of oxygen and nutrients from the synovial\nfluid.",
+          "image": null
+        },
+        {
+          "num": 6,
+          "title": "Distribution of cartilage in adults",
+          "content": "Distribution of cartilage in adults",
+          "image": "images/lec6/slide6.jpg"
+        },
+        {
+          "num": 7,
+          "title": "Cells of cartilage",
+          "content": "Cells of cartilage\n-Primitive mesenchyme cells differentiate into\nchondroblasts.\nchondrocytes.cartilage cells, Mature  -\n\n- Chondrocytes synthesize and maintain all ECM\ncomponents.\n- Chondrocytes exhibit low metabolic activity.\nlacunae.located in matrix cavities called  -",
+          "image": null
+        },
+        {
+          "num": 8,
+          "title": "Some lacunae may contain more than one",
+          "content": "- Some lacunae may contain more than one\nchondrocyte; these groups of chondrocytes are called\n. groups isogenous\n\n- ECM which unlike connective tissue proper\ncontains no other cell types.\n\n- Cartilage cells and matrix may shrink slightly during\nroutine histologic preparation, resulting in both the\nirregular shape of the chondrocytes and their\nretraction from the matrix.",
+          "image": null
+        },
+        {
+          "num": 9,
+          "title": "ECM",
+          "content": "ECM\n- Produced and maintained by chondrocytes and\nchondroblasts.\n\nas  ),(type IIcollagen ECM typically includes Cartilage  -\n, aggrecan, notably proteoglycanswell as abundant\nwhich bind a large amount of water.\nbinds cells and  chondronectinglycoprotein Adhesive  -\nfibrils to surrounding matrix.\n\nThe high content of bound water allows cartilage to\nserve as a shock absorber, an important functional role.",
+          "image": null
+        },
+        {
+          "num": 10,
+          "title": "Cartilage Tissue - Slide 10",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec6/slide10.jpg"
+        },
+        {
+          "num": 11,
+          "title": "Cartilage Types",
+          "content": "Cartilage Types:\nThere are three major forms of cartilage:\n (1) Hyaline cartilage.\n (2) Elastic cartilage.\n (3) Fibrocartilage.\nTheir classification is based on the amount and types of\nconnective tissue fibers that are present in the ECM.",
+          "image": null
+        },
+        {
+          "num": 12,
+          "title": "Hyaline Cartilage",
+          "content": "Hyaline Cartilage\nHyaline (glass) cartilage.\n - The most common of the three types\n - Homogeneous and semitransparent in the fresh state.\n - In adults, present on articular surfaces of bones, ends\nof ribs, nose, larynx, trachea, and bronchi\n\n\n - In the embryo, hyaline cartilage forms the temporary\nskeleton that is gradually replaced by bone by a process\ncalled endochondral ossification.",
+          "image": null
+        },
+        {
+          "num": 13,
+          "title": "Matrix",
+          "content": "Matrix\nThe dry weight of hyaline cartilage is nearly 40%\ncollagen embedded in a firm, hydrated gel of\nproteoglycans and structural glycoproteins.\n\nIn routine histology preparations, the proteoglycans\nmake the matrix generally basophilic\n\n, type IIin hyaline cartilage is of the collagen Most\nalthough small amounts of minor collagens are also\npresent.",
+          "image": null
+        },
+        {
+          "num": 14,
+          "title": "The ECM of hyaline cartilage is homogenous and",
+          "content": "- The ECM of hyaline cartilage is homogenous and\n aggrecanand II collagen , rich in fibrils of type glassy\ncomplexes with bound water.\nStaining variations within the matrix reflect local\ndifferences in its molecular composition.\n\n\nImmediately surrounding each chondrocyte, the ECM is\nrelatively richer in GAGs than collagen, often causing\nthese areas of territorial matrix to stain differently from\nthe intervening areas of interterritorial matrix",
+          "image": null
+        },
+        {
+          "num": 15,
+          "title": "Aggrecan",
+          "content": ": Aggrecan\n(250 kDa), with approximately 150 GAG side chains\nof chondroitin sulfate and keratan sulfate, is the\nmost abundant proteoglycan of hyaline cartilage.\nHundreds of these proteoglycans are bound\nnoncovalently by link proteins to long polymers of\nhyaluronan.\n\nThese proteoglycan complexes bind further to the\nsurface of type II collagen fibrils .\n\nWater bound to GAGs in the proteoglycans\nconstitutes up to 60%-80% of the weight of fresh\nhyaline cartilage.",
+          "image": null
+        },
+        {
+          "num": 16,
+          "title": "Chondronectin",
+          "content": "Chondronectin\n\nImportant component of cartilage matrix is the structural\nmultiadhesive glycoprotein.\n\nLike fibronectin in connective tissues,chondronectin\nbinds specifically to GAGs, collagen, and integrins,\nmediating the adherence of chondrocytes to the ECM.",
+          "image": null
+        },
+        {
+          "num": 17,
+          "title": "Cartilage Tissue - Slide 17",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec6/slide17.jpg"
+        },
+        {
+          "num": 18,
+          "title": "Cells & Matrix, Hyaline Cartilage",
+          "content": "Cells & Matrix, Hyaline Cartilage",
+          "image": "images/lec6/slide18.jpg"
+        },
+        {
+          "num": 19,
+          "title": "Chondrocytes",
+          "content": "Chondrocytes\nCells occupy relatively little of the hyaline cartilage mass.\n\nAt the periphery of the cartilage, young chondrocytes or\nchondroblasts have an elliptic shape, with the long axes\nparallel to the surface .\n\nDeeper in the cartilage, they are round and may appear in\ngroups of up to eight cells that originate from mitotic\ndivisions of a single chondroblast and are called\nisogenous aggregates.",
+          "image": null
+        },
+        {
+          "num": 20,
+          "title": "As the chondrocytes become more active in secreting",
+          "content": "As the chondrocytes become more active in secreting\ncollagens and other ECM components, the aggregated cells\nare pushed apart and occupy separate lacunae.\n\n\nCartilage cells and matrix may shrink slightly during routine\nhistologic preparation, resulting in both the irregular\nshape of the chondrocytes and their retraction from the\nmatrix.\n\nliving tissue chondrocytes fill their lacunae In\n .completely",
+          "image": null
+        },
+        {
+          "num": 21,
+          "title": "Chondrocyte synthesis of sulfated GAGs and secretion",
+          "content": "Chondrocyte synthesis of sulfated GAGs and secretion\nof proteoglycans are accelerated by many hormones\nand growth factors.\n\nmajor regulator of hyaline cartilage growth is the A\nderived protein called growth hormone or -pituitary\n.somatotropin\n\n This hormone acts indirectly, promoting the endocrine\nrelease from the liver of insulin-like growth factors, or\nsomatomedins, which directly stimulate the cells of\nhyaline cartilage.",
+          "image": null
+        },
+        {
+          "num": 22,
+          "title": "Cells, Hyaline Cartilage",
+          "content": "Cells, Hyaline Cartilage",
+          "image": "images/lec6/slide22.jpg"
+        },
+        {
+          "num": 23,
+          "title": "Perichondrium",
+          "content": "Perichondrium\n\nbut not at the hyaline cartilage of , usually presentis\nor the epiphyses of growing long articular surfaces\nbones.\n\n\nwhich covers the ends of bones in , cartilageArticular\nmovable joints and which erodes in the course of\nsustained by the diffusion of is , arthritic degeneration\noxygen and nutrients from the synovial fluid.",
+          "image": null
+        },
+        {
+          "num": 24,
+          "title": "Hyaline Cartilage, trachea",
+          "content": "Hyaline Cartilage, trachea",
+          "image": "images/lec6/slide24.jpg"
+        },
+        {
+          "num": 25,
+          "title": "Cartilage Tissue - Slide 25",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec6/slide25.jpg"
+        },
+        {
+          "num": 26,
+          "title": "1- Osteoarthritis",
+          "content": "1- Osteoarthritis\nChronic condition that commonly occurs during aging,\ninvolves the gradual loss or changed physical properties of\nthe hyaline cartilage that lines the articular ends of bones in\njoints.\nJoints that are weight-bearing (knees, hips) or heavily used\n(wrist, fingers) are most prone to cartilage degeneration.\nFragments released by wear-and-tear to the articular\ncartilage trigger secretion of matrix metalloproteinases and\nother factors from macrophages in adjacent tissues, which\nexacerbate damage and cause pain and inflammation within\nthe joint\nMEDICAL APPLICATION",
+          "image": null
+        },
+        {
+          "num": 27,
+          "title": "2- Calcification ability",
+          "content": " 2- Calcification ability\n\nIn contrast to other forms of cartilage and most other\ntissues, hyaline cartilage is susceptible to partial or\nisolated regions of calcification during aging, especially\nin the costal carti-lage adjacent to the ribs.\n\nCalcification of the hyaline matrix, accompanied by\ndegenerative changes in the chondrocytes, is a common\npart of the aging process and in many respects resembles\nendochondral ossification by which bone is formed.",
+          "image": null
+        },
+        {
+          "num": 28,
+          "title": "3- Neoplasm",
+          "content": "3- Neoplasm\n\nCells of cartilage can give rise to either benign (chondroma)\nor slow-growing, malignant (chondrosarcoma) tumors in\nwhich cells produce normal matrix components.\n\n\nChondrosarcomas seldom metastasize and are generally\nremoved surgically",
+          "image": null
+        },
+        {
+          "num": 29,
+          "title": "Elastic cartilage",
+          "content": "Elastic cartilage\nElastic cartilage generally resembles hyaline cartilage in\nits chondrocytes and major ECM components.\n\n- Its matrix includes abundant branching elastic\nfibers, which increase the tissue’s flexibility ,\nin addition to a meshwork of collagen type II fibrils\nwhich give fresh elastic cartilage a yellowish color.\n\nWith appropriate staining the elastic fibers usually\nappear as dark bundles distributed unevenly through the\nmatrix .",
+          "image": null
+        },
+        {
+          "num": 30,
+          "title": "Found in external ear, auditory tube, epiglottis, and",
+          "content": "- Found in external ear, auditory tube, epiglottis, and\nlarynx.\n\n- It is always surrounded by perichondrium.\n- The matrix of elastic cartilage does not calcify",
+          "image": null
+        },
+        {
+          "num": 31,
+          "title": "Cartilage Tissue - Slide 31",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec6/slide31.jpg"
+        },
+        {
+          "num": 32,
+          "title": "as in hyaline cartilage,",
+          "content": "as in hyaline cartilage,\nlarger chondrocytes in\nlacunae (3, 8) are more\nprevalent in the\ninterior of the plate.\n\n The smaller and flatter\nchondrocytes are located\nperipherally in the inner\nchondrogenic layer of\nperichondrium (2)",
+          "image": "images/lec6/slide32.jpg"
+        },
+        {
+          "num": 33,
+          "title": "cartilage: Elastic",
+          "content": "cartilage: Elastic\nepiglottis. Stain: silver\n\n\na section of an\nepiglottis shows that\nthis type of structure is\ncharacterized\nby the presence of a\ncartilage with\nfine, branching elastic\nfibers (2)\nin its matrix (5),\nin addition to distinct\nchondrocytes (3) and\nlacunae (4)",
+          "image": "images/lec6/slide33.jpg"
+        },
+        {
+          "num": 34,
+          "title": "Fibrocartilage",
+          "content": "Fibrocartilage\nFibrocartilage takes various forms in different\nstructures but is essentially contains varying\ncombinations of hyaline cartilage in small amounts\nof dense connective tissue.\n\n- Histologically it consists of small chondrocytes in a\nhyaline matrix, usually layered with larger areas of dense\nwith type I collagen  bundles of coarse collagen\n.fibroblastsscattered",
+          "image": null
+        },
+        {
+          "num": 35,
+          "title": "The collagen fibers normally orient themselves",
+          "content": "- The collagen fibers normally orient themselves\ninto the direction of functional stress.\n\n- Fibrocartilage provides very tough, strong support\nand resists compression.\n\n\n- Found in intervertebral disks, in attachments of certain\nligaments , symphysis pubis, and certain joints,\nall places where it serves as very tough, yet cushioning\nsupport tissue for bone",
+          "image": null
+        },
+        {
+          "num": 36,
+          "title": "Chondrocytes of fibrocartilage occur singly and often in",
+          "content": "Chondrocytes of fibrocartilage occur singly and often in\naligned isogenous aggregates.\n\nThey produce type II collagen and other ECM\ncomponents.\n\n Although the matrix around these chondrocytes is\ntypically sparse. Areas with chondrocytes and hyaline\nmatrix are separated by other regions with fibroblasts and\ndense bundles of type I collagen which confer extra tensile\nstrength to this tissue .\n\n.",
+          "image": null
+        },
+        {
+          "num": 37,
+          "title": "The relative scarcity of proteoglycans overall makes",
+          "content": "The relative scarcity of proteoglycans overall makes\nfibrocartilage matrix more acidophilic than that of\nhyaline or elastic cartilage.\n\nThere is no distinct surrounding perichondrium in\nfibrocartilage.\n\n\nIntervertebral discs of the spinal column are composed\nprimarily of fibrocartilage and act as lubricated\ncushions and shock absorbers preventing damage to\nadjacent vertebrae from abrasive forces or impacts.\nHeld in place by ligaments",
+          "image": null
+        },
+        {
+          "num": 38,
+          "title": "Cartilage Tissue - Slide 38",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec6/slide38.jpg"
+        },
+        {
+          "num": 39,
+          "title": "Cartilage Tissue - Slide 39",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec6/slide39.jpg"
+        },
+        {
+          "num": 40,
+          "title": "Cartilage Tissue - Slide 40",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec6/slide40.jpg"
+        },
+        {
+          "num": 41,
+          "title": "Cartilage Formation, Growth, & Repair",
+          "content": "Cartilage Formation, Growth, & Repair\n-All forms of cartilage form from embryonic mesenchyme.\n\n-n The first indication of cell differentiation is the rounding\nup of the mesenchymal cells, which retract their\nextensions, multiply rapidly, and become more densely\npacked together.\n\nIn general the terms “chondroblasts” and “chondrocytes”\nrespectively refer to the cartilage cells during and after the\nperiod of rapid proliferation.",
+          "image": null
+        },
+        {
+          "num": 42,
+          "title": "At both stages the cells have basophilic cytoplasm rich",
+          "content": "- At both stages the cells have basophilic cytoplasm rich\nin RER for collagen synthesis .\n\n\n- Production of the ECM encloses the cells in their\nlacunae and then gradually separates chondroblasts from\none another.\n\n- During embryonic development, the cartilage\ndifferentiation takes place primarily from the center\nhave the central cells outward; therefore the more\nwhereas the  ,chondrocytescharacteristics of\n. chondroblastsare typical peripheral cells",
+          "image": null
+        },
+        {
+          "num": 43,
+          "title": "The superficial mesenchyme develops as the",
+          "content": "The superficial mesenchyme develops as the\nperichondrium.\n\n\n- Cartilaginous structures grow by mitosis of existing\nchondroblasts in lacunae (interstitial growth) or\nformation of new chondroblasts peripherally from\nprogenitor cells in the perichondrium (appositional\ngrowth).",
+          "image": null
+        },
+        {
+          "num": 44,
+          "title": "In both cases",
+          "content": "In both cases:\n the synthesis of matrix contributes greatly to the\ngrowth of the cartilage.\n\nAppositional growth of cartilage is more\nimportant during postnatal development,\ninterstitial growth in cartilaginous regions\nwithin long bones is important in increasing the\nlength of these structures.",
+          "image": null
+        },
+        {
+          "num": 45,
+          "title": "In articular cartilage, cells and matrix near the",
+          "content": "In articular cartilage, cells and matrix near the\narticulating surface are gradually worn away and must\nbe replaced from within, because there is no\nperichondrium to add cells by appositional growth.",
+          "image": null
+        },
+        {
+          "num": 46,
+          "title": "Except in young children, damaged cartilage",
+          "content": "Except in young children, damaged cartilage\nundergoes slow and often incomplete repair,\nprimarily dependent on cells in the perichondrium\nwhich invade the injured area and produce new\ncartilage.\n\nIn damaged areas the perichondrium produces a scar\nof dense connective tissue instead of forming new\ncartilage..",
+          "image": null
+        },
+        {
+          "num": 47,
+          "title": "The poor capacity of cartilage for repair or",
+          "content": "The poor capacity of cartilage for repair or\nand  avascularityis due in part to its  regeneration\nlow metabolic rate",
+          "image": null
+        },
+        {
+          "num": 48,
+          "title": "Cartilage Tissue - Slide 48",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec6/slide48.jpg"
+        },
+        {
+          "num": 49,
+          "title": "Cartilage Tissue - Slide 49",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec6/slide49.jpg"
+        },
+        {
+          "num": 50,
+          "title": "Cartilage Tissue - Slide 50",
+          "content": "(شريحة مصوّرة / Illustrated Slide)",
+          "image": "images/lec6/slide50.jpg"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Which collagen type predominates in hyaline cartilage matrix, and what percentage of fresh hyaline cartilage weight is bound water?",
+          "options": [
+            "Type I collagen; 10-20%",
+            "Type II collagen; 60-80%",
+            "Type III collagen; 40%",
+            "Type IV collagen; 95%"
+          ],
+          "ans": 1,
+          "exp": "يسود الكولاجين النوع II في الغضروف الزجاجي، ويشكل الماء المرتبط بالـ GAGs في البروتيوغليكان 60% إلى 80% من وزن الغضروف الزجاجي الطازج."
+        },
+        {
+          "q": "Which multiadhesive glycoprotein in cartilage matrix functions like fibronectin by binding GAGs, collagen, and integrins?",
+          "options": [
+            "Aggrecan",
+            "Chondronectin",
+            "Fibrillin",
+            "Laminin"
+          ],
+          "ans": 1,
+          "exp": "الكوندرونكتين (Chondronectin) هو البروتين السكري اللاصق الذي يربط الخلايا الغضروفية والألياف بالمطرق المحيط."
+        },
+        {
+          "q": "How does pituitary growth hormone (somatotropin) stimulate hyaline cartilage growth?",
+          "options": [
+            "Directly by lysing perichondrium",
+            "Indirectly by promoting liver release of insulin-like growth factors (IGFs / somatomedins)",
+            "By stimulating calcification",
+            "By activating UCP1"
+          ],
+          "ans": 1,
+          "exp": "يعمل هرمون النمو بشكل غير مباشر عبر تحفيز الكبد على إفراز عوامل النمو الشبيهة بالأنسولين (IGFs / Somatomedins) التي تنشّط خلايا الغضروف الزجاجي مباشرة."
+        },
+        {
+          "q": "Which type of cartilage is always surrounded by perichondrium and does NOT calcify with aging?",
+          "options": [
+            "Hyaline costal cartilage",
+            "Elastic cartilage",
+            "Fibrocartilage",
+            "Articular hyaline cartilage"
+          ],
+          "ans": 1,
+          "exp": "الغضروف المرن (Elastic cartilage) محاط دائماً بسمحاق غضروفي ومطرقه لا يتكلّس، على عكس الغضروف الزجاجي القابل للتكلس مع العمر."
+        },
+        {
+          "q": "Which cartilage type lacks a distinct perichondrium, has a more acidophilic matrix, and contains dense bundles of type I collagen?",
+          "options": [
+            "Hyaline cartilage",
+            "Elastic cartilage",
+            "Fibrocartilage",
+            "Tracheal cartilage"
+          ],
+          "ans": 2,
+          "exp": "الغضروف الليفي (Fibrocartilage) يفتقر لسمحاق غضروفي مميز ويحوي حزم كولاجين نوع I كثيفة ومطرقه أكثر ألفة للحمض، ويوجد في الأقراص بين الفقرات وارتفاق العانة."
+        },
+        {
+          "q": "How is articular cartilage nourished since it lacks a perichondrium?",
+          "options": [
+            "Through internal arterioles",
+            "By diffusion of oxygen and nutrients from synovial fluid",
+            "Via lymphatic capillaries inside lacunae",
+            "By adipose tissue diffusion"
+          ],
+          "ans": 1,
+          "exp": "يفتقر الغضروف المفصلي للسمحاق الغضروفي ويتغذى بانتشار الأكسجين والمغذيات من السائل الزليلي (Synovial fluid)."
+        },
+        {
+          "q": "What are the two modes of cartilage growth?",
+          "options": [
+            "Merocrine and holocrine growth",
+            "Interstitial growth (within lacunae) and appositional growth (from perichondrium)",
+            "Endocytosis and exocytosis",
+            "Calcification and ossification"
+          ],
+          "ans": 1,
+          "exp": "ينمو الغضروف بالنمو الخلالي (انقسام الخلايا داخل الفجوات) والنمو التوضّعي/التراكمي (تكوين أرومات جديدة من السمحاق الغضروفي)."
+        },
+        {
+          "q": "Why does damaged adult cartilage have poor capacity for regeneration and repair?",
+          "options": [
+            "Excessive blood supply causes bleeding",
+            "Avascularity and low metabolic rate of chondrocytes",
+            "Absence of type II collagen",
+            "Overproduction of elastic fibers"
+          ],
+          "ans": 1,
+          "exp": "ضعف قدرة الغضروف على الترميم يعود إلى افتقاره للأوعية الدموية وانخفاض المعدل الاستقلابي لخلاياه، فينتج السمحاق غالباً ندبة ليفية."
+        }
+      ]
+    }
+  ]
+}
