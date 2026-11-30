@@ -1,0 +1,2298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الكيمياء الحيوية الطبية (1) - الإنزيمات: تعريفها وخصائصها وبنيتها | جامعة الشام الخاصة</title>
+
+  <!-- Google Fonts: Cairo & IBM Plex Sans Arabic for crisp Arabic medical typography, Inter & JetBrains Mono for English terms & formulas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'sans-serif'],
+            en: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            clinical: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              300: '#5eead4',
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+              950: '#042f2e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Mermaid.js for rendering all lecture mindmaps and flowcharts -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+
+  <style>
+    /* Custom scrollbar & utility animations while keeping primary layout in Tailwind */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(13, 148, 136, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(13, 148, 136, 0.65);
+    }
+
+    /* Ensure Mermaid SVG diagrams scale smoothly and stay legible */
+    .mermaid-wrapper svg {
+      max-width: 100%;
+      height: auto !important;
+      margin: 0 auto;
+      font-family: 'Cairo', 'Inter', sans-serif !important;
+    }
+
+    /* Scientific SVG styling & smooth hover transitions */
+    .bio-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Search match highlight */
+    mark.search-hit {
+      background-color: #fde047;
+      color: #0f172a;
+      padding: 0 3px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    /* Subtle pulse for interactive badges */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .float-anim {
+      animation: gentleFloat 3.6s ease-in-out infinite;
+    }
+
+    /* Print optimization for students exporting PDF */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; color: black !important; }
+      section { break-inside: avoid-page; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-clinical-200 selection:text-clinical-950 dark:selection:bg-clinical-800 dark:selection:text-clinical-50 transition-colors duration-300">
+
+  <!-- Reading Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-1.5 bg-slate-200/70 dark:bg-slate-800/70 z-50 no-print">
+    <div id="readingProgress" class="h-full bg-gradient-to-l from-clinical-500 via-emerald-400 to-sky-500 w-0 transition-all duration-150"></div>
+  </div>
+
+  <!-- Top Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-lg border-b border-slate-200/80 dark:border-slate-800/80 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand / Course Badge -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="mobileMenuBtn" type="button" aria-label="فتح الفهرس" class="lg:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-clinical-100 dark:hover:bg-clinical-900/50 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-clinical-600 to-emerald-500 flex items-center justify-center text-white shadow-md shadow-clinical-500/20 shrink-0">
+          <!-- Enzyme Icon -->
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 1 0 9 9c0-1.5-1.5-2-2.5-1.2L16 12.5a2 2 0 0 1-2.8-.2L11.5 10a2 2 0 0 1 .2-2.8L13.8 5.5C14.6 4.7 13.5 3 12 3z"/>
+            <circle cx="17.5" cy="6.5" r="2.2" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div class="truncate">
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white truncate">الكيمياء الحيوية الطبية (1)</span>
+            <span class="hidden sm:inline-block font-mono text-[11px] font-semibold px-2 py-0.5 rounded-full bg-clinical-100 dark:bg-clinical-900/60 text-clinical-800 dark:text-clinical-200">MEBC 317</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">الإنزيمات: تعريفها وخصائصها وبنيتها • الجزء 1</p>
+        </div>
+      </div>
+
+      <!-- Search & Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Quick Search -->
+        <div class="relative hidden md:block">
+          <input id="searchInput" type="text" placeholder="ابحث في المحاضرة (مثلاً: الريبوزيم، Holoenzyme)..." class="w-56 lg:w-64 pr-9 pl-3 py-1.5 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-clinical-500 transition" />
+          <svg class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+        </div>
+
+        <!-- Font size adjust -->
+        <div class="hidden sm:flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl p-1 border border-slate-200 dark:border-slate-700">
+          <button id="fontDecBtn" type="button" title="تصغير الخط" class="px-2 py-1 text-xs font-bold rounded-lg hover:bg-white dark:hover:bg-slate-700 transition">A-</button>
+          <button id="fontIncBtn" type="button" title="تكبير الخط" class="px-2 py-1 text-xs font-bold rounded-lg hover:bg-white dark:hover:bg-slate-700 transition">A+</button>
+        </div>
+
+        <!-- Quick Quiz Jump -->
+        <a href="#interactive-quiz" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 hover:bg-amber-200 dark:hover:bg-amber-900/70 transition">
+          <span>اختبار سريع</span>
+        </a>
+
+        <!-- Print Button -->
+        <button onclick="window.print()" type="button" title="طباعة / حفظ PDF" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-clinical-100 dark:hover:bg-clinical-900/50 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggleBtn" type="button" title="تبديل الوضع الليلي / النهاري" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-300 hover:bg-clinical-100 dark:hover:bg-slate-700 transition">
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Sidebar Drawer Overlay -->
+  <div id="mobileDrawerBackdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden lg:hidden no-print"></div>
+  <aside id="mobileDrawer" class="fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-white dark:bg-slate-900 z-50 transform translate-x-full transition-transform duration-300 lg:hidden shadow-2xl overflow-y-auto p-5 no-print">
+    <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
+      <span class="font-extrabold text-clinical-700 dark:text-clinical-400">فهرس المحاضرة</span>
+      <button id="closeDrawerBtn" type="button" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <!-- Mobile search -->
+    <div class="mt-4">
+      <input id="mobileSearchInput" type="text" placeholder="ابحث داخل المحاضرة..." class="w-full px-3 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-clinical-500" />
+    </div>
+    <nav id="mobileTocList" class="mt-4 space-y-1.5 text-sm"></nav>
+  </aside>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-gradient-to-bl from-clinical-900 via-slate-900 to-indigo-950 text-white border-b border-clinical-800/40">
+    <!-- Subtle molecular background pattern -->
+    <div class="absolute inset-0 opacity-15 pointer-events-none">
+      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="hexGrid" width="56" height="48.5" patternUnits="userSpaceOnUse" patternTransform="scale(1.3)">
+            <path d="M28 0L56 16.17v32.33L28 64.67 0 48.5V16.17z" fill="none" stroke="#5eead4" stroke-width="0.7"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#hexGrid)"/>
+      </svg>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-5">
+          <!-- Academic Institution Pills -->
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+            <span class="px-3 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm">🏛️ جامعة الشام الخاصة <span class="font-en text-clinical-200">(Al-Sham Private University)</span></span>
+            <span class="px-3 py-1.5 rounded-full bg-clinical-500/20 border border-clinical-400/30 text-clinical-200">🩺 كلية الطب البشري</span>
+            <span class="px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-200">الجزء 1 (Part 1)</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl lg:text-[2.6rem] font-black leading-tight tracking-tight">
+            المحاضرة: الإنزيمات — <span class="text-transparent bg-clip-text bg-gradient-to-l from-clinical-300 to-emerald-200">تعريفها وخصائصها وبنيتها</span>
+          </h1>
+
+          <!-- Course Info Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5 backdrop-blur-sm">
+              <div class="text-[11px] text-clinical-200 font-semibold">المقرر الدراسي</div>
+              <div class="font-bold text-sm mt-0.5">الكيمياء الحيوية الطبية (1)</div>
+              <div class="font-mono text-xs text-clinical-300 mt-0.5">MEBC 317</div>
+            </div>
+            <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5 backdrop-blur-sm">
+              <div class="text-[11px] text-clinical-200 font-semibold">مدرس المقرر</div>
+              <div class="font-bold text-sm mt-0.5">د. فاديا حمادة</div>
+              <div class="text-xs text-slate-300 mt-0.5">كلية الطب البشري</div>
+            </div>
+            <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5 backdrop-blur-sm">
+              <div class="text-[11px] text-clinical-200 font-semibold">هيكل المحاضرة</div>
+              <div class="font-bold text-sm mt-0.5">6 محاور رئيسية متكاملة</div>
+              <div class="text-xs text-slate-300 mt-0.5">خرائط • جداول • رسومات • ذاكرة</div>
+            </div>
+          </div>
+
+          <!-- Tags preserved from frontmatter -->
+          <div class="flex flex-wrap items-center gap-1.5 pt-1">
+            <span class="text-xs text-slate-300 ml-1">الوسوم:</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700 text-clinical-300">#biochemistry</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700 text-clinical-300">#MEBC-317</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700 text-clinical-300">#enzymes</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700 text-clinical-300">#active-site</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700 text-clinical-300">#ribozymes</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700 text-clinical-300">#coenzymes</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700 text-clinical-300">#specificity</span>
+          </div>
+        </div>
+
+        <!-- Hero Scientific Visual (Enzyme-Substrate Catalytic Emblem) -->
+        <div class="lg:col-span-4 flex justify-center">
+          <div class="w-full max-w-xs sm:max-w-sm rounded-3xl bg-white/10 border border-white/15 backdrop-blur-md p-5 shadow-2xl float-anim">
+            <svg viewBox="0 0 320 230" class="w-full h-auto" aria-label="رسم توضيحي لمعقد الإنزيم والركيزة">
+              <defs>
+                <linearGradient id="heroEnz" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#2dd4bf"/>
+                  <stop offset="100%" stop-color="#0f766e"/>
+                </linearGradient>
+                <linearGradient id="heroSub" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fbbf24"/>
+                  <stop offset="100%" stop-color="#d97706"/>
+                </linearGradient>
+              </defs>
+              <!-- Globular Enzyme body with cleft -->
+              <path d="M55,120 C55,55 125,30 190,45 C235,55 262,82 262,112 L215,112 L195,95 L168,112 L195,130 L215,118 L262,126 C258,175 215,202 150,202 C90,202 55,168 55,120 Z" fill="url(#heroEnz)" stroke="#99f6e4" stroke-width="2.5"/>
+              <!-- Cofactor nested inside -->
+              <circle cx="145" cy="145" r="16" fill="#818cf8" stroke="#e0e7ff" stroke-width="2"/>
+              <text x="145" y="149" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="Inter">Mg²⁺</text>
+              <!-- Incoming Substrate matching the Active Site -->
+              <path d="M238,98 L218,112 L238,126 L288,126 C297,126 302,120 302,112 C302,104 297,98 288,98 Z" fill="url(#heroSub)" stroke="#fef3c7" stroke-width="2"/>
+              <text x="266" y="116" text-anchor="middle" fill="#451a03" font-size="11" font-weight="800" font-family="Inter">S</text>
+              <!-- Arrow -->
+              <path d="M210,112 L195,112" stroke="#fef08a" stroke-width="2.5" stroke-dasharray="3 2"/>
+              <!-- Labels -->
+              <text x="115" y="92" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" font-family="Cairo">الإنزيم (E)</text>
+              <text x="115" y="109" text-anchor="middle" fill="#ccfbf1" font-size="10" font-family="Inter">Globular Protein</text>
+              <text x="266" y="84" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="700" font-family="Cairo">الركيزة (S)</text>
+              <text x="195" y="76" text-anchor="middle" fill="#99f6e4" font-size="10" font-weight="700" font-family="Cairo">الموقع الفعال</text>
+              <rect x="65" y="208" width="190" height="20" rx="10" fill="rgba(15,23,42,0.75)"/>
+              <text x="160" y="222" text-anchor="middle" fill="#5eead4" font-size="11" font-weight="700" font-family="JetBrains Mono">E + S → ES → E + P</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace Layout: Sidebar TOC + Full Lecture Content -->
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Desktop Sticky Table of Contents Sidebar -->
+      <aside class="hidden lg:block lg:col-span-3 sticky top-24 space-y-4 no-print">
+        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3 pb-3 border-b border-slate-100 dark:border-slate-800">
+            <h2 class="font-extrabold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-clinical-500"></span>
+              محاور المحاضرة الستة
+            </h2>
+            <span class="text-[11px] font-mono text-slate-400">6 Axes</span>
+          </div>
+          <nav id="desktopTocList" class="space-y-1 text-sm">
+            <a href="#axis-1" class="toc-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-clinical-50 dark:hover:bg-clinical-950/60 hover:text-clinical-700 dark:hover:text-clinical-300 transition font-semibold">
+              <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-xs font-bold shrink-0">1</span>
+              <span class="truncate">تعريف الإنزيمات</span>
+            </a>
+            <a href="#axis-2" class="toc-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-clinical-50 dark:hover:bg-clinical-950/60 hover:text-clinical-700 dark:hover:text-clinical-300 transition font-semibold">
+              <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-xs font-bold shrink-0">2</span>
+              <span class="truncate">خصائص الإنزيمات والريبوزيمات</span>
+            </a>
+            <a href="#axis-3" class="toc-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-clinical-50 dark:hover:bg-clinical-950/60 hover:text-clinical-700 dark:hover:text-clinical-300 transition font-semibold">
+              <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-xs font-bold shrink-0">3</span>
+              <span class="truncate">الطبيعة الكيميائية والبنية 3D</span>
+            </a>
+            <a href="#axis-4" class="toc-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-clinical-50 dark:hover:bg-clinical-950/60 hover:text-clinical-700 dark:hover:text-clinical-300 transition font-semibold">
+              <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-xs font-bold shrink-0">4</span>
+              <span class="truncate">الإنزيمات البسيطة والمركبة</span>
+            </a>
+            <a href="#axis-5" class="toc-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-clinical-50 dark:hover:bg-clinical-950/60 hover:text-clinical-700 dark:hover:text-clinical-300 transition font-semibold">
+              <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-xs font-bold shrink-0">5</span>
+              <span class="truncate">الموقع الفعال ومكوناته</span>
+            </a>
+            <a href="#axis-6" class="toc-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-clinical-50 dark:hover:bg-clinical-950/60 hover:text-clinical-700 dark:hover:text-clinical-300 transition font-semibold">
+              <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-xs font-bold shrink-0">6</span>
+              <span class="truncate">نوعية الإنزيمات والفراغية</span>
+            </a>
+            <div class="my-2 border-t border-slate-100 dark:border-slate-800"></div>
+            <a href="#interactive-quiz" class="toc-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-amber-700 dark:text-amber-300 bg-amber-50/70 dark:bg-amber-950/30 hover:bg-amber-100 dark:hover:bg-amber-900/40 transition font-bold">
+              <span class="w-6 h-6 rounded-lg bg-amber-200/70 dark:bg-amber-900 flex items-center justify-center text-xs shrink-0">✓</span>
+              <span class="truncate">اختبار المراجعة الامتحانية</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Study Helper Card -->
+        <div class="rounded-3xl bg-gradient-to-br from-clinical-600 to-teal-700 text-white p-5 shadow-md">
+          <div class="text-xs font-bold text-clinical-100 mb-1">💡 نصيحة الاستخدام</div>
+          <p class="text-xs leading-relaxed text-clinical-50/95">
+            انقر على أي <strong>رسم توضيحي علمي</strong> أو <strong>مخطط ذهني</strong> لتكبيره بوضع ملء الشاشة ومراجعته بدقة عالية.
+          </p>
+        </div>
+      </aside>
+
+      <!-- Main Lecture Content Column -->
+      <main id="lectureContent" class="lg:col-span-9 space-y-10 text-[15px] sm:text-base leading-relaxed">
+
+        <!-- Search status banner (hidden unless searching) -->
+        <div id="searchBanner" class="hidden rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 px-4 py-3 flex items-center justify-between text-sm">
+          <span id="searchStats" class="font-semibold text-amber-900 dark:text-amber-200"></span>
+          <button id="clearSearchBtn" type="button" class="text-xs font-bold px-3 py-1 rounded-lg bg-amber-200 dark:bg-amber-800 text-amber-950 dark:text-amber-100 hover:opacity-90">مسح البحث</button>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- المحور الأول: تعريف الإنزيمات (Definition)                         -->
+        <!-- =================================================================== -->
+        <article id="axis-1" class="scroll-mt-24 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+          <!-- Axis Header -->
+          <div class="bg-gradient-to-l from-clinical-50 to-white dark:from-clinical-950/50 dark:to-slate-900 px-5 sm:px-8 py-6 border-b border-slate-200/70 dark:border-slate-800">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full bg-clinical-600 text-white">المحور الأول</span>
+              <span class="font-en text-xs font-semibold text-clinical-700 dark:text-clinical-300 bg-clinical-100 dark:bg-clinical-900/50 px-3 py-1 rounded-full">Definition</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-3">المحور الأول: تعريف الإنزيمات (Definition)</h2>
+            <p class="text-sm font-bold text-clinical-700 dark:text-clinical-400 mt-1">1.1 المفهوم الأساسي للإنزيمات ودورها الحيوي</p>
+          </div>
+
+          <div class="p-5 sm:p-8 space-y-7">
+            <!-- 1. الخريطة الذهنية للفقرة -->
+            <div class="space-y-4">
+              <h3 class="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
+                <span class="text-xl">🌳</span>
+                <span>الخريطة الذهنية للفقرة (الشرح الهيكلي الكامل)</span>
+              </h3>
+              <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70 p-5 space-y-4">
+                <div class="font-extrabold text-clinical-800 dark:text-clinical-300 text-base">الإنزيمات (<span class="font-en">Enzymes</span>):</div>
+                <ul class="space-y-3 pr-2">
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-2 h-2 rounded-full bg-clinical-500 mt-2.5 shrink-0"></span>
+                    <div><strong>التعريف العلمي:</strong> محفزات بلمرية بيولوجية (<em class="font-en text-clinical-700 dark:text-clinical-300 font-semibold">Biologic polymers</em>) مسؤولة عن تسريع جميع التفاعلات الكيميائية الحيوية.</div>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-2 h-2 rounded-full bg-clinical-500 mt-2.5 shrink-0"></span>
+                    <div class="space-y-2 w-full">
+                      <strong>الوظيفة الحيوية الكبرى:</strong>
+                      <ul class="space-y-1.5 pr-4 text-slate-700 dark:text-slate-300">
+                        <li class="flex items-start gap-2"><span class="text-clinical-500 font-bold">▪</span><span>إتمام التفاعلات الكيميائية الحيوية الضرورية للحياة والتكاثر الخلوي.</span></li>
+                        <li class="flex items-start gap-2"><span class="text-clinical-500 font-bold">▪</span><span>تسريع العديد من العمليات التي تحفظ <strong>الاستتباب (<span class="font-en">Homeostasis</span>)</strong>.</span></li>
+                        <li class="flex items-start gap-2"><span class="text-clinical-500 font-bold">▪</span><span>جعل الحياة بالصورة التي نعرفها ممكنة (<em class="font-en">Make life as we know it possible</em>).</span></li>
+                      </ul>
+                    </div>
+                  </li>
+                </ul>
+
+                <!-- Literal Reference Quote -->
+                <div class="rounded-xl bg-white dark:bg-slate-900 border-r-4 border-clinical-600 p-4 shadow-sm">
+                  <div class="text-xs font-bold text-clinical-700 dark:text-clinical-400 mb-1">النص المرجعي الحرفي:</div>
+                  <p dir="ltr" class="font-en italic text-sm sm:text-[15px] text-slate-800 dark:text-slate-200 leading-relaxed">
+                    "Enzymes are biologic polymers that catalyze the chemical reactions which make life as we know it possible."
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. جدول المقارنة -->
+            <div class="space-y-3">
+              <h3 class="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
+                <span class="text-xl">📊</span>
+                <span>جدول المقارنة (لتثبيت الفروقات)</span>
+              </h3>
+              <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
+                <table class="w-full text-sm text-right border-collapse">
+                  <thead class="bg-clinical-700 text-white">
+                    <tr>
+                      <th class="p-3.5 font-bold whitespace-nowrap">وجه المقارنة</th>
+                      <th class="p-3.5 font-bold">التفاعل غير المحفز (بدون إنزيم)</th>
+                      <th class="p-3.5 font-bold">التفاعل المحفز إنزيمياً (<span class="font-en">Enzymatic Reaction</span>)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 dark:divide-slate-700 bg-white dark:bg-slate-900">
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+                      <td class="p-3.5 font-bold text-slate-900 dark:text-white bg-slate-50/70 dark:bg-slate-800/40">الحاجة إلى محفز</td>
+                      <td class="p-3.5">يتم تلقائياً ببطء شديد أو قد لا يحدث عملياً ضمن شروط الخلية</td>
+                      <td class="p-3.5 text-clinical-800 dark:text-clinical-300 font-medium">يعتمد على محفز بلمري بيولوجي (الإنزيم)</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+                      <td class="p-3.5 font-bold text-slate-900 dark:text-white bg-slate-50/70 dark:bg-slate-800/40">ملاءمته للحياة والتكاثر الخلوي</td>
+                      <td class="p-3.5">غير كافٍ لدعم العمليات الحيوية أو حفظ الاستتباب</td>
+                      <td class="p-3.5 text-clinical-800 dark:text-clinical-300 font-medium">ضروري لإتمام التفاعلات الحيوية وحفظ الاستتباب والتكاثر الخلوي</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+                      <td class="p-3.5 font-bold text-slate-900 dark:text-white bg-slate-50/70 dark:bg-slate-800/40">السرعة</td>
+                      <td class="p-3.5">بطيئة جداً</td>
+                      <td class="p-3.5 text-clinical-800 dark:text-clinical-300 font-medium">مسرّعة بشكل هائل لتلبية متطلبات الخلية</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 3. الصور والرسومات التوضيحية + مخطط Mermaid -->
+            <div class="space-y-4">
+              <h3 class="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
+                <span class="text-xl">🎨</span>
+                <span>الرسومات التوضيحية والأشكال العلمية</span>
+              </h3>
+
+              <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
+                <!-- Custom Scientific SVG 1: Activation Energy & Homeostasis -->
+                <figure class="zoomable-figure group cursor-zoom-in rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 hover:border-clinical-500 transition">
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-extrabold text-clinical-700 dark:text-clinical-300">شكل توضيحي (1-أ): مقارنة طاقة التنشيط وسرعة التفاعل الحيوي</span>
+                    <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300 group-hover:bg-clinical-600 group-hover:text-white transition">🔍 تكبير</span>
+                  </div>
+                  <svg viewBox="0 0 480 280" class="bio-svg rounded-xl bg-white dark:bg-slate-900 p-2">
+                    <!-- Axes -->
+                    <line x1="55" y1="235" x2="450" y2="235" stroke="#64748b" stroke-width="2" />
+                    <line x1="55" y1="235" x2="55" y2="25" stroke="#64748b" stroke-width="2" />
+                    <polygon points="450,235 442,230 442,240" fill="#64748b"/>
+                    <polygon points="55,25 50,33 60,33" fill="#64748b"/>
+                    <text x="250" y="262" text-anchor="middle" fill="#64748b" font-size="12" font-weight="700" font-family="Cairo">مسار التفاعل الكيميائي الحيوي</text>
+                    <text x="22" y="130" text-anchor="middle" fill="#64748b" font-size="12" font-weight="700" font-family="Cairo" transform="rotate(-90 22 130)">الطاقة الحرة (Energy)</text>
+
+                    <!-- Reactants & Products baseline -->
+                    <line x1="65" y1="165" x2="145" y2="165" stroke="#0f766e" stroke-width="3" stroke-dasharray="4 3"/>
+                    <text x="105" y="156" text-anchor="middle" fill="#0f766e" font-size="11" font-weight="800" font-family="Cairo">المتفاعلات (S)</text>
+                    <line x1="350" y1="205" x2="435" y2="205" stroke="#0284c7" stroke-width="3" stroke-dasharray="4 3"/>
+                    <text x="392" y="196" text-anchor="middle" fill="#0284c7" font-size="11" font-weight="800" font-family="Cairo">النواتج (P)</text>
+
+                    <!-- Uncatalyzed curve (High barrier) -->
+                    <path d="M120,165 C180,165 190,42 250,42 C310,42 325,205 385,205" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="7 4"/>
+                    <text x="250" y="32" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="800" font-family="Cairo">تفاعل غير محفز (بطيء جداً — طاقة تنشيط مرتفعة)</text>
+
+                    <!-- Enzyme-catalyzed curve (Low barrier) -->
+                    <path d="M120,165 C175,165 195,112 250,112 C305,112 325,205 385,205" fill="none" stroke="#0d9488" stroke-width="3.5"/>
+                    <text x="250" y="132" text-anchor="middle" fill="#0d9488" font-size="11" font-weight="800" font-family="Cairo">تفاعل محفز إنزيمياً (سريع — يحفظ الاستتباب)</text>
+
+                    <!-- Vertical Ea reduction arrow -->
+                    <line x1="250" y1="48" x2="250" y2="106" stroke="#f59e0b" stroke-width="2.5"/>
+                    <polygon points="250,108 245,98 255,98" fill="#f59e0b"/>
+                    <rect x="260" y="64" width="136" height="24" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+                    <text x="328" y="80" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="800" font-family="Cairo">تخفيض طاقة التنشيط (Ea)</text>
+                  </svg>
+                </figure>
+
+                <!-- Mermaid Flowchart 1 (exact diagram from file) -->
+                <figure class="zoomable-figure group cursor-zoom-in rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 hover:border-clinical-500 transition flex flex-col">
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-extrabold text-clinical-700 dark:text-clinical-300">مخطط (1-ب): مسار الدور الحيوي للإنزيمات (Mermaid)</span>
+                    <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300 group-hover:bg-clinical-600 group-hover:text-white transition">🔍 تكبير</span>
+                  </div>
+                  <div dir="ltr" class="mermaid-wrapper flex-1 flex items-center justify-center rounded-xl bg-white dark:bg-slate-900 p-3 overflow-x-auto">
+                    <div class="mermaid" data-mermaid="flowchart TD
+    A[&quot;الإنزيمات (Enzymes)&quot;] --> B[&quot;محفزات بلمرية بيولوجية (Biologic Polymers)&quot;]
+    B --> C[&quot;تسريع التفاعلات الكيميائية الحيوية&quot;]
+    C --> D[&quot;دعم التكاثر الخلوي&quot;]
+    C --> E[&quot;حفظ الاستتباب (Homeostasis)&quot;]
+    D --> F[&quot;استمرارية الحياة&quot;]
+    E --> F"></div>
+                  </div>
+                </figure>
+              </div>
+            </div>
+
+            <!-- 4. صندوق الذاكرة الموسّع -->
+            <div class="rounded-2xl bg-gradient-to-l from-amber-50 to-orange-50/70 dark:from-amber-950/40 dark:to-slate-900 border border-amber-200/90 dark:border-amber-800/70 p-5 space-y-3">
+              <h3 class="flex items-center gap-2 text-base font-extrabold text-amber-900 dark:text-amber-300">
+                <span class="text-xl">🧠</span>
+                <span>صندوق الذاكرة الموسّع (مفاتيح الحفظ الذكية)</span>
+              </h3>
+              <ul class="space-y-2.5 text-sm text-slate-800 dark:text-slate-200">
+                <li class="flex items-start gap-2"><span class="px-2 py-0.5 rounded-md bg-amber-200/80 dark:bg-amber-900/80 text-amber-950 dark:text-amber-200 font-bold text-xs shrink-0 mt-0.5">شفرة الحفظ (Mnemonic)</span><span>تذكر كلمة <strong>"بـ لـ ح"</strong> = <strong>بـ</strong>لمرية، <strong>لـ</strong>لحياة والتكاثر، <strong>حـ</strong>فظ الاستتباب.</span></li>
+                <li class="flex items-start gap-2"><span class="px-2 py-0.5 rounded-md bg-sky-200/70 dark:bg-sky-900/70 text-sky-950 dark:text-sky-200 font-bold text-xs shrink-0 mt-0.5">التشبيه البصري</span><span>تخيل الإنزيمات مثل <strong>شرارة التشغيل</strong> في محرك السيارة؛ الوقود موجود (المتفاعلات)، لكن دون الشرارة (المحفز البيولوجي) لا يدور المحرك ولا تتحرك الحياة.</span></li>
+                <li class="flex items-start gap-2"><span class="px-2 py-0.5 rounded-md bg-emerald-200/70 dark:bg-emerald-900/70 text-emerald-950 dark:text-emerald-200 font-bold text-xs shrink-0 mt-0.5">رابط التذكر</span><span>كلمة <em class="font-en font-semibold">Biologic polymer</em> تذكرك بأن الإنزيمات جزيئات ضخمة متكررة الوحدات (أحماض أمينية غالباً، أو نكليوتيدات في الريبوزيمات).</span></li>
+                <li class="flex items-start gap-2"><span class="px-2 py-0.5 rounded-md bg-rose-200/80 dark:bg-rose-900/80 text-rose-950 dark:text-rose-200 font-bold text-xs shrink-0 mt-0.5">تنبيه امتحاني</span><span>ركّز على المصطلحين المفتاحيين في التعريف: <strong class="font-en">Biologic polymers</strong> و <strong class="font-en">Homeostasis</strong> (الاستتباب).</span></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- =================================================================== -->
+        <!-- المحور الثاني: خصائص الإنزيمات (Properties)                        -->
+        <!-- =================================================================== -->
+        <article id="axis-2" class="scroll-mt-24 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div class="bg-gradient-to-l from-indigo-50 to-white dark:from-indigo-950/40 dark:to-slate-900 px-5 sm:px-8 py-6 border-b border-slate-200/70 dark:border-slate-800">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full bg-indigo-600 text-white">المحور الثاني</span>
+              <span class="font-en text-xs font-semibold text-indigo-700 dark:text-indigo-300 bg-indigo-100 dark:bg-indigo-900/50 px-3 py-1 rounded-full">Properties</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-3">المحور الثاني: خصائص الإنزيمات (Properties)</h2>
+            <p class="text-sm font-bold text-indigo-700 dark:text-indigo-400 mt-1">2.1 الطبيعة البروتينية والحساسية والانتشار والسرعة والنوعية</p>
+          </div>
+
+          <div class="p-5 sm:p-8 space-y-7">
+            <!-- 1. الخريطة الذهنية للفقرة -->
+            <div class="space-y-4">
+              <h3 class="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
+                <span class="text-xl">🌳</span>
+                <span>الخريطة الذهنية للفقرة (الشرح الهيكلي الكامل)</span>
+              </h3>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Property 1 -->
+                <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 p-4 space-y-1.5">
+                  <div class="font-extrabold text-indigo-700 dark:text-indigo-300 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-900 flex items-center justify-center text-xs">1</span> الطبيعة البروتينية</div>
+                  <ul class="text-sm space-y-1 pr-3 text-slate-700 dark:text-slate-300">
+                    <li>• محفزات بروتينية (ذات طبيعة بروتينية).</li>
+                    <li>• <strong>الاستثناء الوحيد:</strong> الريبوزيمات (<strong class="font-en">Ribozymes</strong>).</li>
+                  </ul>
+                </div>
+
+                <!-- Property 2 -->
+                <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 p-4 space-y-1.5">
+                  <div class="font-extrabold text-indigo-700 dark:text-indigo-300 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-900 flex items-center justify-center text-xs">2</span> الحساسية العالية (<span class="font-en">Very Sensitive</span>)</div>
+                  <ul class="text-sm space-y-1 pr-3 text-slate-700 dark:text-slate-300">
+                    <li>• حساسة جداً لأي تغير في <strong>درجتي الحرارة والحموضة (<span class="font-mono">pH</span>)</strong>.</li>
+                    <li>• <strong>السبب:</strong> تتأثر بدرجة الحرارة بسبب طبيعتها البروتينية (الحرارة تخرب البروتين).</li>
+                    <li>• <strong>النتيجة/الشرط:</strong> على التفاعل أن يتم <strong>بشروط لطيفة</strong> من الحرارة ودرجة الحموضة أيضاً.</li>
+                  </ul>
+                </div>
+
+                <!-- Property 3: Ribozymes (Full Width Highlight) -->
+                <div class="md:col-span-2 rounded-2xl bg-violet-50/80 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-800/70 p-5 space-y-2.5">
+                  <div class="font-extrabold text-violet-900 dark:text-violet-300 flex flex-wrap items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-violet-200 dark:bg-violet-900 flex items-center justify-center text-xs">3</span>
+                    <span>الريبوزومات (الريبوزيمات) كحفاز إنزيمي (<span class="font-mono">RNA</span>) — <span class="font-en">Ribozyme (Ribonucleic Acid Enzymes)</span></span>
+                  </div>
+                  <ul class="text-sm space-y-2 pr-3 text-slate-800 dark:text-slate-200">
+                    <li>• تبدي بعض جزيئات الرنا (<span class="font-mono font-semibold">RNA</span>) (<strong>الإنزيمات الريباسية</strong> أو <strong>الريبوزومات</strong>) نشاطاً محفزاً نوعياً تجاه الركيزة.</li>
+                    <li>• تنطبق عليها <strong>كافة المعايير التقليدية للإنزيمات</strong>.</li>
+                    <li>• <strong>الركائز:</strong> معظم ركائزها مقتصرة على <strong>الروابط الفسفودايسترية</strong> في الرنا.</li>
+                    <li>• <strong>آلية التحفيز:</strong> تحفز <strong>الأسترة المفروقة</strong> لهذه الروابط ثم <strong>حلمهتها</strong> بتيسير من <strong>مجموعات الهيدروكسيل الحرة</strong> على <strong>ثمالات الغوانوزيل</strong> مثلاً.</li>
+                    <li>• <strong>الأدوار الحيوية للريبوزيمات:</strong>
+                      <ul class="pr-5 mt-1 space-y-1 text-violet-950 dark:text-violet-200">
+                        <li>▪ دور أساسي في <strong>تضفير الإنترونات</strong> خلال معالجة النسخة الأولية للرنا المرسال (<span class="font-mono font-semibold">pre-mRNA</span>) وإنضاجه.</li>
+                        <li>▪ دور أساسي في <strong>تشكيل الرابطة الببتيدية</strong> خلال تخليق البروتين.</li>
+                      </ul>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Property 4 -->
+                <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 p-4 space-y-1.5">
+                  <div class="font-extrabold text-indigo-700 dark:text-indigo-300 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-900 flex items-center justify-center text-xs">4</span> الانتشار الحيوي</div>
+                  <ul class="text-sm space-y-1 pr-3 text-slate-700 dark:text-slate-300">
+                    <li>• موجودة في <strong>الخلايا والأنسجة والسوائل الحيوية جميعها</strong>.</li>
+                    <li>• تحفز التفاعلات الكيميائية التي تسهم في قيام هذه الأجزاء من الكائن الحي بوظائفها؛ والعمليات المرتبطة بالحياة جميعها تقريباً تتطلب عمل الإنزيمات.</li>
+                  </ul>
+                </div>
+
+                <!-- Property 5 -->
+                <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 p-4 space-y-1.5">
+                  <div class="font-extrabold text-indigo-700 dark:text-indigo-300 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-900 flex items-center justify-center text-xs">5</span> آلية عملها (الكمية والثبات)</div>
+                  <ul class="text-sm space-y-1 pr-3 text-slate-700 dark:text-slate-300">
+                    <li>• يمكن أن تعمل بـ<strong>كميات قليلة جداً</strong>.</li>
+                    <li>• <strong>لا تتغير بعد انتهاء التفاعل</strong> بالرغم من التغير البنيوي الذي قد يطرأ عليها خلاله.</li>
+                    <li>• تدخل في التفاعل <strong>دون أن تشكل نواتج ثانوية</strong>.</li>
+                  </ul>
+                </div>
+
+                <!-- Property 6 -->
+                <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 p-4 space-y-1.5">
+                  <div class="font-extrabold text-indigo-700 dark:text-indigo-300 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-900 flex items-center justify-center text-xs">6</span> تسريع التفاعلات</div>
+                  <p class="text-sm pr-3 text-slate-700 dark:text-slate-300">
+                    • تزيد من سرعة التفاعل بمعدل يبدأ من <strong class="font-mono text-clinical-700 dark:text-clinical-300">100</strong> ويصل إلى <strong class="font-mono text-clinical-700 dark:text-clinical-300">10<sup>12</sup></strong> بالمقارنة مع سرعة التفاعل غير المحفز.
+                  </p>
+                </div>
+
+                <!-- Property 7 -->
+                <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 p-4 space-y-1.5">
+                  <div class="font-extrabold text-indigo-700 dark:text-indigo-300 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-900 flex items-center justify-center text-xs">7</span> النوعية والانتقائية</div>
+                  <ul class="text-sm space-y-1 pr-3 text-slate-700 dark:text-slate-300">
+                    <li>• عالية النوعية (<strong class="font-en">Specificity</strong>) ومتخصصة انتقائية (<strong class="font-en">Selectivity</strong>) للتفاعل الذي تحفزه ولركيزتها (<span class="font-mono font-bold">S</span>).</li>
+                    <li>• يعتمد التفاعل الكيميائي على تركيب الجزيء المتفاعل وشكل الإنزيم ويتطابق معه مثل <strong>القفل والمفتاح (<span class="font-en">Lock and Key</span>)</strong>، فهي نوعية فائقة للتفاعل الذي تقوم به ولركيزتها.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. جدول المقارنة -->
+            <div class="space-y-3">
+              <h3 class="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
+                <span class="text-xl">📊</span>
+                <span>جدول المقارنة (لتثبيت الفروقات)</span>
+              </h3>
+              <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
+                <table class="w-full text-sm text-right border-collapse">
+                  <thead class="bg-indigo-700 text-white">
+                    <tr>
+                      <th class="p-3.5 font-bold whitespace-nowrap">وجه المقارنة</th>
+                      <th class="p-3.5 font-bold">المحفز الحيوي (الإنزيم)</th>
+                      <th class="p-3.5 font-bold">المحفز المعدني (<span class="font-en">Inorganic / Metal Catalyst</span>)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 dark:divide-slate-700 bg-white dark:bg-slate-900">
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                      <td class="p-3.5 font-bold bg-slate-50/70 dark:bg-slate-800/40">نوعية المحفز</td>
+                      <td class="p-3.5">كل إنزيم خاص بتفاعل معين وركيزة محددة (نوعية فائقة)</td>
+                      <td class="p-3.5">المعادن ليست متخصصة بالتفاعلات، لذلك يمكن لمحفز معدني واحد تسريع العديد من التفاعلات</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                      <td class="p-3.5 font-bold bg-slate-50/70 dark:bg-slate-800/40">دوره في التفاعل</td>
+                      <td class="p-3.5 font-semibold text-indigo-800 dark:text-indigo-300"><strong>يُبدئ التفاعل</strong> حيث لا يتم التفاعل دونه، ويسرعه (<span class="font-mono">100</span> إلى <span class="font-mono">10<sup>12</sup></span> ضعف)</td>
+                      <td class="p-3.5"><strong>لا يُبدئ التفاعل</strong> بل يسرعه فقط</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                      <td class="p-3.5 font-bold bg-slate-50/70 dark:bg-slate-800/40">الطبيعة الكيميائية</td>
+                      <td class="p-3.5">بروتينية غالباً (عدا الريبوزيمات <span class="font-mono font-semibold">RNA</span>)</td>
+                      <td class="p-3.5">معادن غير عضوية</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                      <td class="p-3.5 font-bold bg-slate-50/70 dark:bg-slate-800/40">شروط العمل</td>
+                      <td class="p-3.5">شروط لطيفة من الحرارة ودرجة الحموضة (<span class="font-mono">pH</span>)</td>
+                      <td class="p-3.5">يتحمل ظروفاً قاسية من الحرارة والضغط والحموضة</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 3. الصور التوضيحية ومخطط Mindmap -->
+            <div class="space-y-4">
+              <h3 class="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
+                <span class="text-xl">🎨</span>
+                <span>الرسومات التوضيحية والأشكال العلمية</span>
+              </h3>
+
+              <!-- Custom Scientific SVG 2: Lock & Key + Ribozyme + Temp/pH Sensitivity -->
+              <figure class="zoomable-figure group cursor-zoom-in rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 hover:border-indigo-500 transition">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-extrabold text-indigo-700 dark:text-indigo-300">شكل توضيحي (2-أ): نموذج القفل والمفتاح، آلية الريبوزيم (RNA)، وحساسية الحرارة و pH</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300 group-hover:bg-indigo-600 group-hover:text-white transition">🔍 تكبير</span>
+                </div>
+                <svg viewBox="0 0 860 270" class="bio-svg rounded-xl bg-white dark:bg-slate-900 p-2">
+                  <!-- Panel 1: Lock and Key -->
+                  <rect x="10" y="10" width="265" height="250" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                  <text x="142" y="34" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="800" font-family="Cairo">نموذج القفل والمفتاح (Lock &amp; Key)</text>
+                  <!-- Lock (Enzyme) -->
+                  <path d="M40,120 C40,72 95,62 145,70 C185,75 205,92 205,112 L162,112 L148,96 L128,112 L148,132 L162,120 L205,126 C202,165 168,186 115,186 C65,186 40,158 40,120 Z" fill="#4f46e5" opacity="0.9"/>
+                  <text x="95" y="130" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" font-family="Cairo">الإنزيم</text>
+                  <text x="95" y="146" text-anchor="middle" fill="#c7d2fe" font-size="10" font-family="Inter">(Lock)</text>
+                  <!-- Key (Substrate) -->
+                  <path d="M214,98 L194,114 L214,132 L252,132 C260,132 264,124 264,115 C264,105 260,98 252,98 Z" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+                  <text x="234" y="119" text-anchor="middle" fill="#451a03" font-size="11" font-weight="800" font-family="Cairo">ركيزة</text>
+                  <text x="142" y="214" text-anchor="middle" fill="#4338ca" font-size="11" font-weight="700" font-family="Cairo">تطابق هندسي فائق النوعية (Specificity)</text>
+                  <text x="142" y="234" text-anchor="middle" fill="#64748b" font-size="10.5" font-family="Cairo">تسريع من 100 إلى 10¹² ضعف بلا نواتج ثانوية</text>
+
+                  <!-- Panel 2: Ribozyme (RNA Catalyst) -->
+                  <rect x="292" y="10" width="276" height="250" rx="16" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+                  <text x="430" y="34" text-anchor="middle" fill="#4c1d95" font-size="13" font-weight="800" font-family="Cairo">الريبوزيم (Ribozyme - RNA)</text>
+                  <!-- pre-mRNA strand with Exon - Intron - Exon -->
+                  <rect x="315" y="72" width="60" height="24" rx="6" fill="#0d9488"/>
+                  <text x="345" y="88" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="Inter">Exon 1</text>
+                  <rect x="380" y="72" width="100" height="24" rx="6" fill="#a855f7" stroke="#6b21a8" stroke-dasharray="3 2"/>
+                  <text x="430" y="88" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="Cairo">إنترون (Intron)</text>
+                  <rect x="485" y="72" width="60" height="24" rx="6" fill="#0d9488"/>
+                  <text x="515" y="88" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="Inter">Exon 2</text>
+                  <!-- Guanosyl OH attack -->
+                  <circle cx="430" cy="126" r="18" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+                  <text x="430" y="129" text-anchor="middle" fill="#713f12" font-size="9.5" font-weight="800" font-family="JetBrains Mono">G-OH</text>
+                  <path d="M412,120 Q382,115 378,98" fill="none" stroke="#dc2626" stroke-width="2"/>
+                  <polygon points="378,97 374,105 383,104" fill="#dc2626"/>
+                  <text x="430" y="162" text-anchor="middle" fill="#6b21a8" font-size="10.5" font-weight="700" font-family="Cairo">أسترة مفروقة ثم حلمهة الرابطة الفسفودايسترية</text>
+                  <!-- Mature mRNA result -->
+                  <rect x="355" y="178" width="73" height="22" rx="5" fill="#0d9488"/>
+                  <text x="391" y="193" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700" font-family="Inter">Exon 1</text>
+                  <rect x="430" y="178" width="73" height="22" rx="5" fill="#0d9488"/>
+                  <text x="466" y="193" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700" font-family="Inter">Exon 2</text>
+                  <text x="430" y="220" text-anchor="middle" fill="#4c1d95" font-size="10.5" font-weight="700" font-family="Cairo">1) تضفير الإنترونات (pre-mRNA)</text>
+                  <text x="430" y="238" text-anchor="middle" fill="#4c1d95" font-size="10.5" font-weight="700" font-family="Cairo">2) تشكيل الرابطة الببتيدية في البروتين</text>
+
+                  <!-- Panel 3: Sensitivity to Temp & pH -->
+                  <rect x="585" y="10" width="265" height="250" rx="16" fill="#fff7ed" stroke="#fed7aa" stroke-width="1.5"/>
+                  <text x="717" y="34" text-anchor="middle" fill="#9a3412" font-size="13" font-weight="800" font-family="Cairo">الحساسية للحرارة والـ pH</text>
+                  <!-- Bell Curve Axes -->
+                  <line x1="615" y1="190" x2="830" y2="190" stroke="#9a3412" stroke-width="1.8"/>
+                  <line x1="615" y1="190" x2="615" y2="62" stroke="#9a3412" stroke-width="1.8"/>
+                  <!-- Bell Curve -->
+                  <path d="M625,186 C665,182 685,78 722,78 C758,78 776,182 818,188" fill="rgba(234,88,12,0.15)" stroke="#ea580c" stroke-width="3"/>
+                  <!-- Optimum line -->
+                  <line x1="722" y1="78" x2="722" y2="190" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="4 3"/>
+                  <circle cx="722" cy="78" r="5" fill="#0d9488"/>
+                  <text x="722" y="66" text-anchor="middle" fill="#0f766e" font-size="10.5" font-weight="800" font-family="Cairo">شروط لطيفة مثلى</text>
+                  <!-- Denaturation arrow -->
+                  <text x="795" y="135" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="800" font-family="Cairo">تخرّب البروتين</text>
+                  <text x="795" y="149" text-anchor="middle" fill="#dc2626" font-size="9" font-family="Inter">(Denaturation)</text>
+                  <text x="722" y="212" text-anchor="middle" fill="#9a3412" font-size="11" font-weight="700" font-family="Cairo">درجة الحرارة / درجة الحموضة (pH)</text>
+                  <text x="722" y="234" text-anchor="middle" fill="#7c2d12" font-size="10" font-family="Cairo">تتأثر بالحرارة بسبب طبيعتها البروتينية</text>
+                </svg>
+              </figure>
+
+              <!-- Mermaid Mindmap 2 (exact mindmap from file) -->
+              <figure class="zoomable-figure group cursor-zoom-in rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 hover:border-indigo-500 transition">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-extrabold text-indigo-700 dark:text-indigo-300">مخطط (2-ب): الخريطة الذهنية الشاملة لخصائص الإنزيمات (Mermaid Mindmap)</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300 group-hover:bg-indigo-600 group-hover:text-white transition">🔍 تكبير</span>
+                </div>
+                <div dir="ltr" class="mermaid-wrapper rounded-xl bg-white dark:bg-slate-900 p-4 overflow-x-auto">
+                  <div class="mermaid" data-mermaid="mindmap
+  root((&quot;خصائص الإنزيمات&quot;))
+    &quot;الطبيعة البروتينية&quot;
+      &quot;كلها بروتينات&quot;
+      &quot;استثناء: الريبوزيمات RNA&quot;
+        &quot;الركيزة: روابط فسفودايسترية&quot;
+        &quot;الآلية: أسترة مفروقة ثم حلمهة بمساعدة OH على غوانوزيل&quot;
+        &quot;الدور: تضفير الإنترونات + تشكيل الرابطة الببتيدية&quot;
+    &quot;الحساسية العالية&quot;
+      &quot;حرارة&quot;
+      &quot;درجة الحموضة pH&quot;
+      &quot;تتطلب شروطاً لطيفة&quot;
+    &quot;الانتشار الحيوي&quot;
+      &quot;خلايا + أنسجة + سوائل حيوية&quot;
+    &quot;آلية العمل&quot;
+      &quot;كميات قليلة جداً&quot;
+      &quot;لا تتغير بعد التفاعل&quot;
+      &quot;بلا نواتج ثانوية&quot;
+    &quot;السرعة&quot;
+      &quot;100 إلى 10^12 ضعف&quot;
+    &quot;النوعية والانتقائية&quot;
+      &quot;Specificity &amp; Selectivity&quot;
+      &quot;نموذج القفل والمفتاح&quot;"></div>
+                </div>
+              </figure>
+            </div>
+
+            <!-- 4. صندوق الذاكرة الموسّع -->
+            <div class="rounded-2xl bg-gradient-to-l from-amber-50 to-orange-50/70 dark:from-amber-950/40 dark:to-slate-900 border border-amber-200/90 dark:border-amber-800/70 p-5 space-y-3">
+              <h3 class="flex items-center gap-2 text-base font-extrabold text-amber-900 dark:text-amber-300">
+                <span class="text-xl">🧠</span>
+                <span>صندوق الذاكرة الموسّع (مفاتيح الحفظ الذكية)</span>
+              </h3>
+              <ul class="space-y-2.5 text-sm text-slate-800 dark:text-slate-200">
+                <li class="flex items-start gap-2"><span class="px-2 py-0.5 rounded-md bg-amber-200/80 dark:bg-amber-900/80 text-amber-950 dark:text-amber-200 font-bold text-xs shrink-0 mt-0.5">شفرة الحفظ (Mnemonic)</span><span>احفظ الخصائص الـ 7 بجملة <strong>"بـ حـ ر أ عـ سـ ن"</strong>: <strong>بـ</strong>روتينية، <strong>حـ</strong>ساسة للحرارة والـ <span class="font-mono">pH</span>، <strong>ر</strong>يبوزيمات (الاستثناء)، <strong>أ</strong>نتشار حيوي شامل، <strong>عـ</strong>مل بكميات قليلة دون تغير أو نواتج ثانوية، <strong>سـ</strong>رعة (<span class="font-mono">100</span>–<span class="font-mono">10<sup>12</sup></span>)، <strong>نـ</strong>وعية (القفل والمفتاح).</span></li>
+                <li class="flex items-start gap-2"><span class="px-2 py-0.5 rounded-md bg-sky-200/70 dark:bg-sky-900/70 text-sky-950 dark:text-sky-200 font-bold text-xs shrink-0 mt-0.5">التشبيه البصري</span><span>تخيل الريبوزيم مثل <strong>رئيس عمال من الـ <span class="font-mono">RNA</span></strong> يمسك بمقص جزيئي (مجموعة <span class="font-mono">OH</span> الحرة على الغوانوزيل) ليقص الإنترونات ويلحم البروتينات (الرابطة الببتيدية) دون أن يكون بروتيناً بنفسه.</span></li>
+                <li class="flex items-start gap-2"><span class="px-2 py-0.5 rounded-md bg-emerald-200/70 dark:bg-emerald-900/70 text-emerald-950 dark:text-emerald-200 font-bold text-xs shrink-0 mt-0.5">رابط التذكر</span><span>تذكر دائماً الفرق الجوهري في جدول المقارنة: المحفز الحيوي <strong>يُبدئ التفاعل</strong> ولا يتم التفاعل دونه، بينما المحفز المعدني <strong>لا يُبدئ التفاعل</strong> بل يسرّع تفاعلاً قائماً أصلاً.</span></li>
+                <li class="flex items-start gap-2"><span class="px-2 py-0.5 rounded-md bg-rose-200/80 dark:bg-rose-900/80 text-rose-950 dark:text-rose-200 font-bold text-xs shrink-0 mt-0.5">تنبيه امتحاني</span><span>تذكّر الرقمين (<span class="font-mono font-bold">100</span> إلى <span class="font-mono font-bold">10<sup>12</sup></span> ضعف)، وأن الريبوزيمات تعمل على <strong>الروابط الفسفودايسترية</strong> حصراً في معظم ركائزها.</span></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- =================================================================== -->
+        <!-- المحور الثالث: الطبيعة الكيميائية للإنزيمات وبنيتها                -->
+        <!-- =================================================================== -->
+        <article id="axis-3" class="scroll-mt-24 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div class="bg-gradient-to-l from-sky-50 to-white dark:from-sky-950/40 dark:to-slate-900 px-5 sm:px-8 py-6 border-b border-slate-200/70 dark:border-slate-800">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full bg-sky-600 text-white">المحور الثالث</span>
+              <span class="font-en text-xs font-semibold text-sky-700 dark:text-sky-300 bg-sky-100 dark:bg-sky-900/50 px-3 py-1 rounded-full">Structure of Enzymes</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-3">المحور الثالث: الطبيعة الكيميائية للإنزيمات وبنيتها (Structure of Enzymes)</h2>
+            <p class="text-sm font-bold text-sky-700 dark:text-sky-400 mt-1">3.1 البنية ثلاثية الأبعاد، الركائز، الموقع الفعال، ومعقد إنزيم-ركيزة</p>
+          </div>
+
+          <div class="p-5 sm:p-8 space-y-7">
+            <!-- 1. الخريطة الذهنية للفقرة -->
+            <div class="space-y-4">
+              <h3 class="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
+                <span class="text-xl">🌳</span>
+                <span>الخريطة الذهنية للفقرة (الشرح الهيكلي الكامل)</span>
+              </h3>
+
+              <div class="space-y-4">
+                <!-- Item 1 -->
+                <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 p-4 space-y-2.5">
+                  <div class="font-extrabold text-sky-800 dark:text-sky-300">1. قواعد البنية البروتينية للإنزيمات:</div>
+                  <p class="text-sm">• تتبع الإنزيمات خصائص وقواعد جميع البروتينات: سلاسل خطية طويلة من <strong>الحموض الأمينية (<span class="font-en">Amino acids</span>)</strong> تلتف بعدة طرق مختلفة (<em class="font-en">Coiling and folding</em>) لتكوين بنيتها ثلاثية الأبعاد (<strong><span class="font-en">3D structure</span></strong>).</p>
+                  <p dir="ltr" class="font-en italic text-xs sm:text-sm bg-white dark:bg-slate-900 p-3 rounded-xl border-l-4 border-sky-500 text-slate-700 dark:text-slate-300">"Just like all proteins, enzymes follow the same rules like they are long, linear chains of amino acids that go through all the different kinds of coiling and folding to produce a 3D structure."</p>
+                  <p class="text-sm">• <strong>تسلسل فريد:</strong> في كل إنزيم يكون تسلسل الحموض الأمينية فريداً لا يشبه باقي الإنزيمات ← يكسبه بنيته النوعية الفريدة.</p>
+                  <p dir="ltr" class="font-en italic text-xs sm:text-sm bg-white dark:bg-slate-900 p-3 rounded-xl border-l-4 border-sky-500 text-slate-700 dark:text-slate-300">"Every amino acid sequence is unique which in turn gives that enzymes a specific structure."</p>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 p-4 space-y-2.5">
+                  <div class="font-extrabold text-sky-800 dark:text-sky-300">2. الشكل والحجم:</div>
+                  <p class="text-sm">• الإنزيمات جزيئات كبروية كروية (<strong><span class="font-en">Globular proteins</span></strong>)، وباستثناء الريبوزومات (الإنزيمات الريبية) التي هي جزيئات من <span class="font-mono font-semibold">RNA</span> تملك فعالية تحفيزية فهي كلها من طبيعة بروتينية.</p>
+                  <p class="text-sm">• <strong>الحجم النسبي:</strong> الإنزيمات نفسها <strong>أكبر بكثير</strong> من الركائز التي تعمل عليها.</p>
+                  <p dir="ltr" class="font-en italic text-xs sm:text-sm bg-white dark:bg-slate-900 p-3 rounded-xl border-l-4 border-sky-500 text-slate-700 dark:text-slate-300">"Enzymes in general are globular proteins and they themselves are much larger than the substrates that they act on."</p>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 p-4 space-y-2.5">
+                  <div class="font-extrabold text-sky-800 dark:text-sky-300">3. الركائز (<span class="font-en">Substrates</span>):</div>
+                  <p class="text-sm">• المواد التي تعمل عليها الإنزيمات في التفاعلات (الركيزة هي المادة التي تتفاعل مع الإنزيم).</p>
+                  <div class="text-sm">• <strong>نوعا العمل على الركيزة:</strong>
+                    <ul class="pr-5 mt-1 space-y-1">
+                      <li>▪ إما <strong>تفكيكها وتحفيز حلمهتها</strong> (<em class="font-en">Break it down</em>).</li>
+                      <li>▪ أو <strong>تجميع ركيزتين أو أكثر</strong> لتكوين جزيء أكبر (<em class="font-en">Bring two substrates together to form a larger molecule</em>).</li>
+                    </ul>
+                  </div>
+                  <p dir="ltr" class="font-en italic text-xs sm:text-sm bg-white dark:bg-slate-900 p-3 rounded-xl border-l-4 border-sky-500 text-slate-700 dark:text-slate-300">"Substrates are substances which the enzymes acts on, the enzyme can break it down or bring two substrates together to form a larger molecule."</p>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 p-4 space-y-2.5">
+                  <div class="font-extrabold text-sky-800 dark:text-sky-300">4. الموقع الفعال (<span class="font-en">Active Site</span>):</div>
+                  <p class="text-sm">• أهم موقع في الإنزيم حيث يحدث الارتباط مع الركيزة.</p>
+                  <p class="text-sm">• <strong>الشكل والبنية:</strong> يوجد كـ<strong>شق أو جيب (<span class="font-en">Cleft or pocket</span>)</strong> تشكله وتبطنه <strong>ثمالات الحموض الأمينية</strong> (أو <strong>النكليوتيدات</strong> في الريبوزومات).</p>
+                  <p class="text-sm">• <strong>الوظيفة:</strong> يتم في الموقع الفعال تمييز الركيزة وبدء التفاعل الكيميائي بعدها.</p>
+                  <p dir="ltr" class="font-en italic text-xs sm:text-sm bg-white dark:bg-slate-900 p-3 rounded-xl border-l-4 border-sky-500 text-slate-700 dark:text-slate-300">"The binding of the substrate happens in the most important location of the enzyme, it's the active site of the enzyme. The active site of an enzyme is found in a cleft or pocket that is lined by amino acid residues (otherwise known as nucleotides in ribozymes, a RNA enzyme which enables it to catalyze a reaction), these recognizes the substrate and commences the chemical reaction afterwards."</p>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 p-4 space-y-2.5">
+                  <div class="font-extrabold text-sky-800 dark:text-sky-300">5. معقد إنزيم-ركيزة (<span class="font-en">Enzyme-Substrate Complex - ES</span>):</div>
+                  <p class="text-sm">• يتشكل مباشرة عند ارتباط الإنزيم بالركيزة.</p>
+                  <p dir="ltr" class="font-en italic text-xs sm:text-sm bg-white dark:bg-slate-900 p-3 rounded-xl border-l-4 border-sky-500 text-slate-700 dark:text-slate-300">"When an enzyme binds its substrate it forms an enzyme-substrate complex."</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. جدول المقارنة -->
+            <div class="space-y-3">
+              <h3 class="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
+                <span class="text-xl">📊</span>
+                <span>جدول المقارنة (لتثبيت الفروقات)</span>
+              </h3>
+              <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
+                <table class="w-full text-sm text-right border-collapse">
+                  <thead class="bg-sky-700 text-white">
+                    <tr>
+                      <th class="p-3.5 font-bold whitespace-nowrap">وجه المقارنة</th>
+                      <th class="p-3.5 font-bold">الإنزيم البروتيني (<span class="font-en">Globular Protein Enzyme</span>)</th>
+                      <th class="p-3.5 font-bold">الريبوزيم (<span class="font-en">Ribozyme - RNA Enzyme</span>)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 dark:divide-slate-700 bg-white dark:bg-slate-900">
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                      <td class="p-3.5 font-bold bg-slate-50/70 dark:bg-slate-800/40">الوحدة البنائية الأساسية</td>
+                      <td class="p-3.5">سلاسل خطية طويلة من الحموض الأمينية</td>
+                      <td class="p-3.5">جزيئات من <span class="font-mono font-semibold">RNA</span></td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                      <td class="p-3.5 font-bold bg-slate-50/70 dark:bg-slate-800/40">بطانة الموقع الفعال (الشق/الجيب)</td>
+                      <td class="p-3.5">ثمالات الحموض الأمينية (<em class="font-en">Amino acid residues</em>)</td>
+                      <td class="p-3.5">النكليوتيدات (<em class="font-en">Nucleotides</em>)</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                      <td class="p-3.5 font-bold bg-slate-50/70 dark:bg-slate-800/40">الحجم مقارنة بالركيزة</td>
+                      <td class="p-3.5">جزيء كبروي ثلاثي الأبعاد أكبر بكثير من الركيزة</td>
+                      <td class="p-3.5">أكبر من ركيزته الفسفودايسترية</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                      <td class="p-3.5 font-bold bg-slate-50/70 dark:bg-slate-800/40">نوع التفاعل على الركيزة</td>
+                      <td class="p-3.5">تفكيك/حلمهة أو تجميع ركيزتين أو أكثر</td>
+                      <td class="p-3.5">أسترة مفروقة وحلمهة للروابط الفسفودايسترية (وتشكيل الرابطة الببتيدية)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 3. الصور التوضيحية + Mermaid -->
+            <div class="space-y-4">
+              <h3 class="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
+                <span class="text-xl">🎨</span>
+                <span>الرسومات التوضيحية والأشكال العلمية</span>
+              </h3>
+
+              <!-- Custom Scientific SVG 3: Protein Folding -> Active Site Cleft -> Catabolism vs Anabolism -->
+              <figure class="zoomable-figure group cursor-zoom-in rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 hover:border-sky-500 transition">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-extrabold text-sky-700 dark:text-sky-300">شكل توضيحي (3-أ): انطواء السلسلة الببتيدية إلى بنية ثلاثية الأبعاد، بطانة الشق الفعال، ونوعا عمل الإنزيم على الركيزة</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300 group-hover:bg-sky-600 group-hover:text-white transition">🔍 تكبير</span>
+                </div>
+                <svg viewBox="0 0 860 280" class="bio-svg rounded-xl bg-white dark:bg-slate-900 p-2">
+                  <!-- Left: Amino acid chain -> 3D Globular Enzyme -->
+                  <rect x="10" y="10" width="405" height="260" rx="16" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.5"/>
+                  <text x="212" y="34" text-anchor="middle" fill="#0369a1" font-size="13" font-weight="800" font-family="Cairo">من تسلسل الحموض الأمينية إلى الشق الفعال (Cleft / Pocket)</text>
+
+                  <!-- Amino acid bead chain -->
+                  <line x1="32" y1="88" x2="146" y2="88" stroke="#0284c7" stroke-width="3"/>
+                  <circle cx="38" cy="88" r="9" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/>
+                  <circle cx="62" cy="88" r="9" fill="#f472b6" stroke="#9d174d" stroke-width="1.5"/>
+                  <circle cx="86" cy="88" r="9" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+                  <circle cx="110" cy="88" r="9" fill="#34d399" stroke="#047857" stroke-width="1.5"/>
+                  <circle cx="134" cy="88" r="9" fill="#a78bfa" stroke="#5b21b6" stroke-width="1.5"/>
+                  <text x="86" y="114" text-anchor="middle" fill="#0c4a6e" font-size="10.5" font-weight="700" font-family="Cairo">سلسلة خطية فريدة</text>
+                  <text x="86" y="129" text-anchor="middle" fill="#475569" font-size="9.5" font-family="Inter">(Amino acid sequence)</text>
+
+                  <!-- Folding Arrow -->
+                  <path d="M154,88 L195,88" stroke="#0284c7" stroke-width="2.5"/>
+                  <polygon points="198,88 188,83 188,93" fill="#0284c7"/>
+                  <text x="176" y="76" text-anchor="middle" fill="#0284c7" font-size="9.5" font-weight="700" font-family="Cairo">التفاف وانطواء</text>
+
+                  <!-- Large 3D Globular Enzyme with amino acid residues lining cleft -->
+                  <path d="M210,130 C210,66 268,48 330,56 C375,62 396,86 396,114 L344,114 C332,102 314,102 308,124 C304,142 325,152 344,142 L396,144 C394,195 352,226 294,226 C238,226 210,185 210,130 Z" fill="#0284c7" opacity="0.88" stroke="#0369a1" stroke-width="2"/>
+                  <!-- Amino acid residues lining the cleft -->
+                  <circle cx="338" cy="112" r="5.5" fill="#fbbf24"/>
+                  <circle cx="320" cy="110" r="5.5" fill="#f472b6"/>
+                  <circle cx="312" cy="126" r="5.5" fill="#34d399"/>
+                  <circle cx="322" cy="142" r="5.5" fill="#a78bfa"/>
+                  <circle cx="340" cy="142" r="5.5" fill="#fbbf24"/>
+                  <text x="268" y="142" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800" font-family="Cairo">بروتين كبروي 3D</text>
+                  <text x="268" y="158" text-anchor="middle" fill="#bae6fd" font-size="9.5" font-family="Cairo">(أكبر بكثير من الركيزة)</text>
+                  <text x="348" y="246" text-anchor="middle" fill="#0369a1" font-size="10.5" font-weight="800" font-family="Cairo">شق/جيب مبطّن بثمالات الحموض الأمينية</text>
+                  <line x1="358" y1="232" x2="335" y2="148" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="3 2"/>
+
+                  <!-- Right: Two Modes of Action on Substrates -->
+                  <rect x="430" y="10" width="420" height="260" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                  <text x="640" y="34" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800" font-family="Cairo">نوعا عمل الإنزيم عبر معقد إنزيم-ركيزة (ES Complex)</text>
+
+                  <!-- Mode A: Breakdown (Hydrolysis) -->
+                  <rect x="448" y="48" width="384" height="98" rx="12" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.5"/>
+                  <text x="640" y="68" text-anchor="middle" fill="#be123c" font-size="11.5" font-weight="800" font-family="Cairo">1) تفكيك الركيزة وحلمهتها (Break it down)</text>
+                  <!-- Single large substrate -->
+                  <rect x="468" y="86" width="68" height="32" rx="10" fill="#fb7185" stroke="#be123c" stroke-width="1.5"/>
+                  <text x="502" y="106" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800" font-family="Cairo">ركيزة (S)</text>
+                  <path d="M544,102 L580,102" stroke="#be123c" stroke-width="2"/>
+                  <polygon points="582,102 574,97 574,107" fill="#be123c"/>
+                  <!-- ES Complex -->
+                  <rect x="588" y="80" width="84" height="44" rx="12" fill="#0d9488"/>
+                  <text x="630" y="106" text-anchor="middle" fill="#fff" font-size="11" font-weight="800" font-family="JetBrains Mono">ES</text>
+                  <path d="M678,102 L714,102" stroke="#be123c" stroke-width="2"/>
+                  <polygon points="716,102 708,97 708,107" fill="#be123c"/>
+                  <!-- Two smaller products -->
+                  <rect x="724" y="86" width="42" height="32" rx="8" fill="#fda4af" stroke="#be123c"/>
+                  <text x="745" y="106" text-anchor="middle" fill="#881337" font-size="10" font-weight="800" font-family="Inter">P₁</text>
+                  <rect x="774" y="86" width="42" height="32" rx="8" fill="#fda4af" stroke="#be123c"/>
+                  <text x="795" y="106" text-anchor="middle" fill="#881337" font-size="10" font-weight="800" font-family="Inter">P₂</text>
+
+                  <!-- Mode B: Synthesis (Join two substrates) -->
+                  <rect x="448" y="158" width="384" height="98" rx="12" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+                  <text x="640" y="178" text-anchor="middle" fill="#047857" font-size="11.5" font-weight="800" font-family="Cairo">2) تجميع ركيزتين أو أكثر لتكوين جزيء أكبر (Synthesis)</text>
+                  <!-- Two small substrates -->
+                  <rect x="462" y="198" width="38" height="32" rx="8" fill="#34d399" stroke="#047857"/>
+                  <text x="481" y="218" text-anchor="middle" fill="#064e3b" font-size="10" font-weight="800" font-family="Inter">S₁</text>
+                  <rect x="506" y="198" width="38" height="32" rx="8" fill="#6ee7b7" stroke="#047857"/>
+                  <text x="525" y="218" text-anchor="middle" fill="#064e3b" font-size="10" font-weight="800" font-family="Inter">S₂</text>
+                  <path d="M550,214 L580,214" stroke="#047857" stroke-width="2"/>
+                  <polygon points="582,214 574,209 574,219" fill="#047857"/>
+                  <!-- ES Complex -->
+                  <rect x="588" y="192" width="84" height="44" rx="12" fill="#0d9488"/>
+                  <text x="630" y="218" text-anchor="middle" fill="#fff" font-size="11" font-weight="800" font-family="JetBrains Mono">E-S₁S₂</text>
+                  <path d="M678,214 L714,214" stroke="#047857" stroke-width="2"/>
+                  <polygon points="716,214 708,209 708,219" fill="#047857"/>
+                  <!-- Larger Product -->
+                  <rect x="724" y="196" width="90" height="36" rx="10" fill="#10b981" stroke="#065f46" stroke-width="1.5"/>
+                  <text x="769" y="218" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800" font-family="Cairo">جزيء أكبر (P)</text>
+                </svg>
+              </figure>
+
+              <!-- Mermaid Flowchart 3 -->
+              <figure class="zoomable-figure group cursor-zoom-in rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 hover:border-sky-500 transition">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-extrabold text-sky-700 dark:text-sky-300">مخطط (3-ب): تدرج البنية الثلاثية الأبعاد وتشكيل معقد ES (Mermaid)</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300 group-hover:bg-sky-600 group-hover:text-white transition">🔍 تكبير</span>
+                </div>
+                <div dir="ltr" class="mermaid-wrapper rounded-xl bg-white dark:bg-slate-900 p-3 overflow-x-auto">
+                  <div class="mermaid" data-mermaid="flowchart LR
+    A[&quot;سلسلة خطية من الحموض الأمينية (تسلسل فريد)&quot;] --> B[&quot;التفاف وانطواء (Coiling &amp; Folding)&quot;]
+    B --> C[&quot;بنية ثلاثية الأبعاد 3D (بروتين كبروي أكبر من الركيزة)&quot;]
+    C --> D[&quot;شق / جيب = الموقع الفعال (مبطن بثمالات حموض أمينية)&quot;]
+    E[&quot;الركيزة (Substrate)&quot;] --> D
+    D --> F[&quot;معقد إنزيم-ركيزة (ES Complex)&quot;]
+    F --> G[&quot;تفكيك / حلمهة الركيزة أو تجميع ركيزتين&quot;]"></div>
+                </div>
+              </figure>
+            </div>
+
+            <!-- 4. صندوق الذاكرة الموسّع -->
+            <div class="rounded-2xl bg-gradient-to-l from-amber-50 to-orange-50/70 dark:from-amber-950/40 dark:to-slate-900 border border-amber-200/90 dark:border-amber-800/70 p-5 space-y-3">
+              <h3 class="flex items-center gap-2 text-base font-extrabold text-amber-900 dark:text-amber-300">
+                <span class="text-xl">🧠</span>
+                <span>صندوق الذاكرة الموسّع (مفاتيح الحفظ الذكية)</span>
+              </h3>
+              <ul class="space-y-2.5 text-sm text-slate-800 dark:text-slate-200">
+                <li class="flex items-start gap-2"><span class="px-2 py-0.5 rounded-md bg-amber-200/80 dark:bg-amber-900/80 text-amber-950 dark:text-amber-200 font-bold text-xs shrink-0 mt-0.5">شفرة الحفظ (Mnemonic)</span><span>تذكر عبارة <strong class="font-en">"Cleft = Catch"</strong>؛ الموقع الفعال هو <strong>شق (<span class="font-en">Cleft</span>)</strong> أو جيب يلتقط الركيزة ويبدأ التفاعل.</span></li>
+                <li class="flex items-start gap-2"><span class="px-2 py-0.5 rounded-md bg-sky-200/70 dark:bg-sky-900/70 text-sky-950 dark:text-sky-200 font-bold text-xs shrink-0 mt-0.5">التشبيه البصري</span><span>تخيل الإنزيم كـ<strong>ملعب ضخم</strong>، بينما الركيزة هي <strong>كرة قدم</strong> صغيرة، والموقع الفعال هو <strong>المرمى (الشق/الجيب)</strong> المبطّن بشبكة دقيقة من الحموض الأمينية لا تقبل إلا الكرة المطابقة تماماً.</span></li>
+                <li class="flex items-start gap-2"><span class="px-2 py-0.5 rounded-md bg-emerald-200/70 dark:bg-emerald-900/70 text-emerald-950 dark:text-emerald-200 font-bold text-xs shrink-0 mt-0.5">رابط التذكر</span><span>القاعدة الذهبية في الكيمياء الحيوية: <strong>التسلسل الأولي يحدد الشكل الثلاثي الأبعاد، والشكل يحدد الوظيفة</strong>؛ لذا فالتسلسل الفريد للحموض الأمينية هو سر نوعية الإنزيم.</span></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- =================================================================== -->
+        <!-- المحور الرابع: الإنزيمات البسيطة والمركبة والعوامل المساعدة        -->
+        <!-- =================================================================== -->
+        <article id="axis-4" class="scroll-mt-24 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div class="bg-gradient-to-l from-emerald-50 to-white dark:from-emerald-950/40 dark:to-slate-900 px-5 sm:px-8 py-6 border-b border-slate-200/70 dark:border-slate-800">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-600 text-white">المحور الرابع</span>
+              <span class="font-en text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900/50 px-3 py-1 rounded-full">Simple, Conjugated &amp; Cofactors</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-3">المحور الرابع: الإنزيمات البسيطة والمركبة والعوامل المساعدة</h2>
+            <p class="text-sm font-bold text-emerald-700 dark:text-emerald-400 mt-1">4.1 صميم الإنزيم، عميم الإنزيم، العوامل المساعدة، وتمائم الإنزيم</p>
+          </div>
+
+          <div class="p-5 sm:p-8 space-y-7">
+            <!-- 1. الخريطة الذهنية للفقرة -->
+            <div class="space-y-4">
+              <h3 class="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
+                <span class="text-xl">🌳</span>
+                <span>الخريطة الذهنية للفقرة (الشرح الهيكلي الكامل)</span>
+              </h3>
+
+              <div class="space-y-4 text-sm">
+                <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 p-4 space-y-2">
+                  <div class="font-extrabold text-emerald-800 dark:text-emerald-300 text-base">1. تصنيف الإنزيمات حسب التركيب:</div>
+                  <p>• <strong>إنزيمات بسيطة:</strong> تتكون من <strong>البروتينات فقط</strong>.</p>
+                  <p>• <strong>إنزيمات مركبة:</strong> تتكون من <strong>جزء بروتيني</strong> مع <strong>جزء غير بروتيني صغير نسبياً</strong> (يسمى <strong>عاملاً متمماً</strong> أو <strong>تميم العامل</strong> = جزيئات مساعدة تساعد الإنزيم في التحولات الحيوية).</p>
+                </div>
+
+                <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 p-4 space-y-2.5">
+                  <div class="font-extrabold text-emerald-800 dark:text-emerald-300 text-base">2. مفاهيم أساسية في الإنزيمات المركبة:</div>
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div class="rounded-xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-900/60 p-3.5">
+                      <div class="font-extrabold text-rose-700 dark:text-rose-400">صميم الإنزيم (<span class="font-en">Apoenzyme</span>)</div>
+                      <p class="mt-1">إنزيم <strong>بدون عامله المساعد</strong> ← <strong>غير فعال</strong>.</p>
+                      <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">أصل التسمية الإغريقية: <code class="font-mono bg-slate-100 dark:bg-slate-800 px-1 rounded">apo</code> ومعناها <code class="font-mono bg-slate-100 dark:bg-slate-800 px-1 rounded">Away</code> أي المبتعد عن موقعه.</p>
+                    </div>
+                    <div class="rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900/60 p-3.5">
+                      <div class="font-extrabold text-emerald-700 dark:text-emerald-400">عميم الإنزيم (<span class="font-en">Holoenzyme</span>)</div>
+                      <p class="mt-1">إنزيم <strong>مرافق لعامله المساعد</strong> (إنزيم مركب) ← <strong>فعال</strong>.</p>
+                      <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">أصل التسمية الإغريقية: <code class="font-mono bg-slate-100 dark:bg-slate-800 px-1 rounded">Holo</code> بمعنى <code class="font-mono bg-slate-100 dark:bg-slate-800 px-1 rounded">Whole</code> أي الشيء الكامل.</p>
+                    </div>
+                    <div class="rounded-xl bg-white dark:bg-slate-900 border border-violet-200 dark:border-violet-900/60 p-3.5">
+                      <div class="font-extrabold text-violet-700 dark:text-violet-400">تميم الإنزيم / المجموعة الضميمية</div>
+                      <p class="text-xs font-en text-violet-600 dark:text-violet-400 mb-1">(Coenzyme / Prosthetic group)</p>
+                      <p>عندما يكون العامل المساعد (الجزء غير البروتيني) مرتبطاً مع الإنزيم <strong>ارتباطاً تساهمياً</strong> ندعوه تميم الإنزيم أو المجموعة الضميمية.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 p-4 space-y-2">
+                  <div class="font-extrabold text-emerald-800 dark:text-emerald-300 text-base">3. طبيعة العامل المتمم وأهميته السريرية:</div>
+                  <p>• قد يكون <strong>عضوياً</strong> أو <strong>لاعضوياً بسيطاً</strong> لدرجة أنه قد يكون <strong>أيوناً معدنياً فلزياً</strong> مثل <strong>المغنزيوم</strong> أو <strong>الزنك</strong>.</p>
+                  <p>• <strong>الفيتامينات الذوابة في الماء:</strong> العديد من التمائم الإنزيمية هي من الفيتامينات الذوابة في الماء، ومعظم التظاهرات المرضية لأعواز هذه الفيتامينات تنجم عن <strong>نقص نشاط الإنزيمات</strong> التي تحتاجها كتمائم.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 p-4 space-y-2">
+                    <div class="font-extrabold text-emerald-800 dark:text-emerald-300">4. تصنيف المجموعات الضميمية (يمكن أن تتواجد إحداهما أو كلتاهما):</div>
+                    <p>• <strong>العوامل المساعدة (<span class="font-en">Cofactors</span>):</strong> أيونات معدنية لاعضوية بسيطة مثل <strong>الزنك والمغنزيوم والنحاس</strong> ترتبط <strong>بشكل ضعيف</strong>.</p>
+                    <p>• <strong>تميم الإنزيم (<span class="font-en">Coenzyme</span>):</strong> مركبات غير بروتينية منخفضة الوزن الجزيئي ترتبط <strong>بشكل قوي</strong> مثل <strong><span class="font-mono">NAD</span> و <span class="font-mono">FAD</span> و <span class="font-mono">NADP</span></strong> أو جزيئات عضوية صغيرة.</p>
+                  </div>
+
+                  <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 p-4 space-y-2">
+                    <div class="font-extrabold text-emerald-800 dark:text-emerald-300">5. الإنزيمات المعدنية والمنشطة بالمعادن:</div>
+                    <p>• <strong>الإنزيمات المعدنية/الفلزية (<span class="font-en">Metalloenzymes</span>):</strong> الإنزيمات التي يتطلب تركيبها معدناً ويرتبط بها بكل الحالات (<strong>الألفة بينهما عالية جداً</strong>).</p>
+                    <p>• <strong>الإنزيمات المنشطة بالمعادن (<span class="font-en">Metal-activated Enzymes</span>):</strong> الإنزيمات التي تكون <strong>ألفتها للمعادن منخفضة</strong>، ولكن عملها يتطلب وجوده، ويسمى المعدن هنا <strong>بالمفعل (<span class="font-en">Activator</span>)</strong>.</p>
+                  </div>
+                </div>
+
+                <div class="rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 p-4 space-y-2">
+                  <div class="font-extrabold text-emerald-900 dark:text-emerald-300">6. معادلة ومخطط تكوين عميم الإنزيم (الصفحة 4):</div>
+                  <div dir="ltr" class="font-mono text-xs sm:text-sm bg-white dark:bg-slate-900 p-3 rounded-xl border border-emerald-200 dark:border-emerald-800 text-center font-semibold text-emerald-900 dark:text-emerald-200 overflow-x-auto">
+                    Apoenzyme (protein portion, inactive) + Cofactor / Coenzyme (nonprotein portion, activator) ⟶ Holoenzyme (whole enzyme, active)
+                  </div>
+                  <p class="text-sm"><em>توضيح الأشكال:</em> يرتبط العامل المساعد (<strong><span class="font-en">Cofactor</span></strong>) وتميم الإنزيم (<strong><span class="font-en">Coenzyme</span></strong>) بصميم الإنزيم (<strong><span class="font-en">Apoenzyme</span></strong>) لتشكيل عميم الإنزيم الفعال (<strong><span class="font-en">Holoenzyme</span></strong>) المحتوي على الموقع الفعال/التحفيزي (<strong><span class="font-en">Active / Catalytic Site</span></strong>) الجاهز لاستقبال الركيزة (<strong><span class="font-en">Substrate</span></strong>).</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. جداول المقارنة الثلاثة -->
+            <div class="space-y-4">
+              <h3 class="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
+                <span class="text-xl">📊</span>
+                <span>جداول المقارنة (لتثبيت الفروقات)</span>
+              </h3>
+
+              <!-- Table 4A -->
+              <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
+                <table class="w-full text-sm text-right border-collapse">
+                  <thead class="bg-emerald-700 text-white">
+                    <tr>
+                      <th class="p-3 font-bold">وجه المقارنة</th>
+                      <th class="p-3 font-bold">صميم الإنزيم (<span class="font-en">Apoenzyme</span>)</th>
+                      <th class="p-3 font-bold">عميم الإنزيم (<span class="font-en">Holoenzyme</span>)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 dark:divide-slate-700 bg-white dark:bg-slate-900">
+                    <tr>
+                      <td class="p-3 font-bold bg-slate-50/70 dark:bg-slate-800/40">التركيب</td>
+                      <td class="p-3">الجزء البروتيني فقط (بدون العامل المساعد)</td>
+                      <td class="p-3">الجزء البروتيني + العامل المساعد / تميم الإنزيم</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-bold bg-slate-50/70 dark:bg-slate-800/40">الفعالية الحيوية</td>
+                      <td class="p-3 text-rose-700 dark:text-rose-400 font-bold">غير فعال (<span class="font-en">Inactive</span>)</td>
+                      <td class="p-3 text-emerald-700 dark:text-emerald-400 font-bold">فعال (<span class="font-en">Active</span>) وجاهز لاستقبال الركيزة</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-bold bg-slate-50/70 dark:bg-slate-800/40">الأصل الإغريقي</td>
+                      <td class="p-3"><code class="font-mono">apo</code> = <code class="font-mono">Away</code> (المبتعد عن موقعه)</td>
+                      <td class="p-3"><code class="font-mono">Holo</code> = <code class="font-mono">Whole</code> (الشيء الكامل)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Table 4B -->
+              <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
+                <table class="w-full text-sm text-right border-collapse">
+                  <thead class="bg-teal-700 text-white">
+                    <tr>
+                      <th class="p-3 font-bold">وجه المقارنة</th>
+                      <th class="p-3 font-bold">العوامل المساعدة (<span class="font-en">Cofactors</span>)</th>
+                      <th class="p-3 font-bold">تميم الإنزيم (<span class="font-en">Coenzyme</span>)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 dark:divide-slate-700 bg-white dark:bg-slate-900">
+                    <tr>
+                      <td class="p-3 font-bold bg-slate-50/70 dark:bg-slate-800/40">الطبيعة الكيميائية</td>
+                      <td class="p-3">أيونات معدنية لاعضوية بسيطة</td>
+                      <td class="p-3">مركبات عضوية غير بروتينية منخفضة الوزن الجزيئي</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-bold bg-slate-50/70 dark:bg-slate-800/40">قوة الارتباط بالإنزيم</td>
+                      <td class="p-3">ترتبط بشكل <strong>ضعيف</strong></td>
+                      <td class="p-3">ترتبط بشكل <strong>قوي</strong> (أو تساهمي كمجموعة ضميمية)</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-bold bg-slate-50/70 dark:bg-slate-800/40">الأمثلة</td>
+                      <td class="p-3">الزنك (<span class="font-mono">Zn</span>)، المغنزيوم (<span class="font-mono">Mg</span>)، النحاس (<span class="font-mono">Cu</span>)</td>
+                      <td class="p-3"><span class="font-mono">NAD</span>، <span class="font-mono">FAD</span>، <span class="font-mono">NADP</span>، والفيتامينات الذوابة في الماء</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Table 4C -->
+              <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
+                <table class="w-full text-sm text-right border-collapse">
+                  <thead class="bg-slate-700 text-white">
+                    <tr>
+                      <th class="p-3 font-bold">وجه المقارنة</th>
+                      <th class="p-3 font-bold">الإنزيمات المعدنية (<span class="font-en">Metalloenzymes</span>)</th>
+                      <th class="p-3 font-bold">الإنزيمات المنشطة بالمعادن (<span class="font-en">Metal-activated</span>)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 dark:divide-slate-700 bg-white dark:bg-slate-900">
+                    <tr>
+                      <td class="p-3 font-bold bg-slate-50/70 dark:bg-slate-800/40">الألفة للمعدن</td>
+                      <td class="p-3"><strong>عالية جداً</strong> (يرتبط بها في كل الحالات)</td>
+                      <td class="p-3"><strong>منخفضة</strong> (لكن عملها يتطلب وجوده)</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-bold bg-slate-50/70 dark:bg-slate-800/40">تسمية المعدن</td>
+                      <td class="p-3">جزء بنيوي ثابت من تركيب الإنزيم</td>
+                      <td class="p-3">يُسمى <strong>بالمفعّل (<span class="font-en">Activator</span>)</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 3. الصور التوضيحية (مخطط الصفحة 4) + Mermaid -->
+            <div class="space-y-4">
+              <h3 class="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
+                <span class="text-xl">🎨</span>
+                <span>الرسومات التوضيحية والأشكال العلمية (مخطط الصفحة 4)</span>
+              </h3>
+
+              <!-- Custom Scientific SVG 4: Apoenzyme + Cofactor/Coenzyme -> Holoenzyme + Substrate -->
+              <figure class="zoomable-figure group cursor-zoom-in rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 hover:border-emerald-500 transition">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-extrabold text-emerald-700 dark:text-emerald-300">شكل توضيحي (4-أ): تكوين عميم الإنزيم الفعال (Holoenzyme) من صميم الإنزيم والعوامل المساعدة وتمائم الإنزيم</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300 group-hover:bg-emerald-600 group-hover:text-white transition">🔍 تكبير</span>
+                </div>
+                <svg viewBox="0 0 860 290" class="bio-svg rounded-xl bg-white dark:bg-slate-900 p-2">
+                  <!-- Step 1: Apoenzyme -->
+                  <g transform="translate(15, 20)">
+                    <rect x="0" y="0" width="210" height="245" rx="16" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+                    <text x="105" y="26" text-anchor="middle" fill="#9f1239" font-size="13" font-weight="800" font-family="Cairo">صميم الإنزيم (Apoenzyme)</text>
+                    <text x="105" y="44" text-anchor="middle" fill="#e11d48" font-size="10.5" font-weight="700" font-family="Cairo">جزء بروتيني فقط — غير فعال</text>
+                    <!-- Apoenzyme shape with empty cofactor notch -->
+                    <path d="M35,140 C35,88 78,66 130,72 C164,76 184,96 184,118 L142,118 L130,136 L108,136 L98,154 L132,154 L144,142 L184,144 C182,186 148,208 102,208 C58,208 35,180 35,140 Z" fill="#f43f5e" opacity="0.85" stroke="#be123c" stroke-width="2"/>
+                    <text x="82" y="138" text-anchor="middle" fill="#fff" font-size="11" font-weight="800" font-family="Inter">Apo</text>
+                    <text x="105" y="232" text-anchor="middle" fill="#9f1239" font-size="10" font-weight="700" font-family="Cairo">الموقع غير مكتمل (لا يربط الركيزة)</text>
+                  </g>
+
+                  <!-- Plus Sign -->
+                  <text x="245" y="152" text-anchor="middle" fill="#0f766e" font-size="28" font-weight="900">+</text>
+
+                  <!-- Step 2: Cofactor + Coenzyme -->
+                  <g transform="translate(265, 20)">
+                    <rect x="0" y="0" width="215" height="245" rx="16" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.5"/>
+                    <text x="107" y="26" text-anchor="middle" fill="#3730a3" font-size="12.5" font-weight="800" font-family="Cairo">العامل المتمم (Nonprotein)</text>
+                    <text x="107" y="44" text-anchor="middle" fill="#4f46e5" font-size="10" font-weight="700" font-family="Cairo">أحدهما أو كلاهما</text>
+                    <!-- Cofactor box -->
+                    <rect x="18" y="62" width="178" height="72" rx="12" fill="#ffffff" stroke="#818cf8" stroke-width="1.5"/>
+                    <circle cx="48" cy="98" r="18" fill="#6366f1"/>
+                    <text x="48" y="102" text-anchor="middle" fill="#fff" font-size="10" font-weight="800" font-family="JetBrains Mono">Zn²⁺</text>
+                    <text x="128" y="88" text-anchor="middle" fill="#312e81" font-size="11" font-weight="800" font-family="Cairo">عامل مساعد (Cofactor)</text>
+                    <text x="128" y="106" text-anchor="middle" fill="#475569" font-size="9.5" font-family="Cairo">أيونات: Zn, Mg, Cu (ضعيف)</text>
+                    <!-- Coenzyme box -->
+                    <rect x="18" y="148" width="178" height="78" rx="12" fill="#ffffff" stroke="#a855f7" stroke-width="1.5"/>
+                    <polygon points="48,166 66,178 60,202 36,202 30,178" fill="#9333ea"/>
+                    <text x="48" y="191" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="800" font-family="JetBrains Mono">NAD</text>
+                    <text x="130" y="176" text-anchor="middle" fill="#581c87" font-size="11" font-weight="800" font-family="Cairo">تميم الإنزيم (Coenzyme)</text>
+                    <text x="130" y="194" text-anchor="middle" fill="#475569" font-size="9.5" font-family="Cairo">NAD, FAD, NADP (قوي)</text>
+                    <text x="130" y="211" text-anchor="middle" fill="#7e22ce" font-size="9" font-weight="700" font-family="Cairo">وفيتامينات ذوابة في الماء</text>
+                  </g>
+
+                  <!-- Arrow to Holoenzyme -->
+                  <path d="M490,142 L530,142" stroke="#059669" stroke-width="3.5"/>
+                  <polygon points="535,142 522,135 522,149" fill="#059669"/>
+
+                  <!-- Step 3: Holoenzyme + Substrate -->
+                  <g transform="translate(545, 20)">
+                    <rect x="0" y="0" width="300" height="245" rx="16" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2"/>
+                    <text x="150" y="26" text-anchor="middle" fill="#065f46" font-size="13.5" font-weight="800" font-family="Cairo">عميم الإنزيم (Holoenzyme)</text>
+                    <text x="150" y="44" text-anchor="middle" fill="#059669" font-size="10.5" font-weight="700" font-family="Cairo">إنزيم كامل (Whole) — فعال ونشط ✓</text>
+
+                    <!-- Complete Holoenzyme -->
+                    <path d="M26,140 C26,88 72,66 124,72 C158,76 178,96 178,118 L136,118 L124,136 L102,136 L92,154 L126,154 L138,142 L178,144 C176,186 142,208 96,208 C52,208 26,180 26,140 Z" fill="#10b981" stroke="#047857" stroke-width="2"/>
+                    <!-- Docked Cofactor & Coenzyme inside the cleft -->
+                    <circle cx="114" cy="145" r="12" fill="#6366f1" stroke="#fff" stroke-width="1.5"/>
+                    <text x="114" y="148" text-anchor="middle" fill="#fff" font-size="7.5" font-weight="800" font-family="JetBrains Mono">Mg</text>
+                    <rect x="128" y="128" width="22" height="22" rx="5" fill="#9333ea" stroke="#fff" stroke-width="1.5"/>
+                    <text x="139" y="142" text-anchor="middle" fill="#fff" font-size="7" font-weight="800" font-family="JetBrains Mono">NAD</text>
+
+                    <!-- Ready Active Site receiving Substrate -->
+                    <path d="M204,116 L186,130 L204,146 L268,146 C276,146 282,140 282,131 C282,122 276,116 268,116 Z" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+                    <text x="236" y="135" text-anchor="middle" fill="#451a03" font-size="11" font-weight="800" font-family="Cairo">الركيزة (S)</text>
+                    <path d="M184,131 L160,131" stroke="#d97706" stroke-width="2" stroke-dasharray="3 2"/>
+                    <polygon points="158,131 165,127 165,135" fill="#d97706"/>
+
+                    <text x="72" y="140" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800" font-family="Inter">Holo</text>
+                    <text x="150" y="230" text-anchor="middle" fill="#065f46" font-size="10.5" font-weight="800" font-family="Cairo">الموقع الفعال/التحفيزي جاهز لاستقبال الركيزة</text>
+                  </g>
+                </svg>
+              </figure>
+
+              <!-- Mermaid Flowchart 4 -->
+              <figure class="zoomable-figure group cursor-zoom-in rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 hover:border-emerald-500 transition">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-extrabold text-emerald-700 dark:text-emerald-300">مخطط (4-ب): آلية اتحاد صميم الإنزيم والعامل المتمم (Mermaid)</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300 group-hover:bg-emerald-600 group-hover:text-white transition">🔍 تكبير</span>
+                </div>
+                <div dir="ltr" class="mermaid-wrapper rounded-xl bg-white dark:bg-slate-900 p-3 overflow-x-auto">
+                  <div class="mermaid" data-mermaid="flowchart LR
+    A[&quot;صميم الإنزيم (Apoenzyme)&lt;br/&gt;جزء بروتيني - غير فعال&quot;] --> C[&quot;عميم الإنزيم (Holoenzyme)&lt;br/&gt;إنزيم كامل - فعال&quot;]
+    B[&quot;عامل متمم (Nonprotein Activator)&lt;br/&gt;Cofactor (Zn, Mg, Cu) أو Coenzyme (NAD, FAD, NADP)&quot;] --> C
+    C --> D[&quot;تشكيل الموقع الفعال / التحفيزي&quot;]
+    D --> E[&quot;استقبال الركيزة (Substrate)&quot;]"></div>
+                </div>
+              </figure>
+            </div>
+
+            <!-- 4. صندوق الذاكرة الموسّع -->
+            <div class="rounded-2xl bg-gradient-to-l from-amber-50 to-orange-50/70 dark:from-amber-950/40 dark:to-slate-900 border border-amber-200/90 dark:border-amber-800/70 p-5 space-y-3">
+              <h3 class="flex items-center gap-2 text-base font-extrabold text-amber-900 dark:text-amber-300">
+                <span class="text-xl">🧠</span>
+                <span>صندوق الذاكرة الموسّع (مفاتيح الحفظ الذكية)</span>
+              </h3>
+              <ul class="space-y-2.5 text-sm text-slate-800 dark:text-slate-200">
+                <li class="flex items-start gap-2">
+                  <span class="px-2 py-0.5 rounded-md bg-amber-200/80 dark:bg-amber-900/80 text-amber-950 dark:text-amber-200 font-bold text-xs shrink-0 mt-0.5">شفرات الحفظ (Mnemonics)</span>
+                  <div class="space-y-1">
+                    <div>• <strong class="font-en">Apo</strong>enzyme = <strong class="font-en">A</strong>way (بعيد عن عامله المساعد ← عاجز/غير فعال).</div>
+                    <div>• <strong class="font-en">Holo</strong>enzyme = <strong class="font-en">W</strong>hole (كامل ← فعال).</div>
+                    <div>• <strong class="font-en">Co</strong>factors = <strong class="font-en">C</strong>opper, Zinc, Magnesium (معادن بسيطة)، بينما <strong class="font-en">Co</strong>enzymes = <strong class="font-en">O</strong>rganic (<span class="font-mono">NAD</span>، <span class="font-mono">FAD</span>، <span class="font-mono">NADP</span> وفيتامينات ذوابة في الماء).</div>
+                  </div>
+                </li>
+                <li class="flex items-start gap-2"><span class="px-2 py-0.5 rounded-md bg-sky-200/70 dark:bg-sky-900/70 text-sky-950 dark:text-sky-200 font-bold text-xs shrink-0 mt-0.5">التشبيه البصري</span><span>تخيل صميم الإنزيم كـ<strong>مصباح يدوي بلا بطارية (<span class="font-en">Apoenzyme</span>)</strong>؛ لا يضيء مهما كان سليماً. بمجرد وضع البطارية (<strong><span class="font-en">Cofactor / Coenzyme</span></strong>)، يصبح المصباح كاملاً ومضيئاً (<strong><span class="font-en">Holoenzyme</span></strong>).</span></li>
+                <li class="flex items-start gap-2"><span class="px-2 py-0.5 rounded-md bg-emerald-200/70 dark:bg-emerald-900/70 text-emerald-950 dark:text-emerald-200 font-bold text-xs shrink-0 mt-0.5">رابط التذكر (سريري)</span><span>عند مريض يعاني نقص فيتامينات <span class="font-mono font-bold">B</span> (الذوابة في الماء)، تظهر الأعراض المرضية لأن هذه الفيتامينات هي <strong>تمائم إنزيمية (<span class="font-en">Coenzymes</span>)</strong>، وغيابها يحوّل الإنزيمات المركبة إلى <strong>صميم إنزيم غير فعال</strong>.</span></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- =================================================================== -->
+        <!-- المحور الخامس: الموقع الفعال (Active Site)                         -->
+        <!-- =================================================================== -->
+        <article id="axis-5" class="scroll-mt-24 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div class="bg-gradient-to-l from-amber-50 to-white dark:from-amber-950/30 dark:to-slate-900 px-5 sm:px-8 py-6 border-b border-slate-200/70 dark:border-slate-800">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full bg-amber-600 text-white">المحور الخامس</span>
+              <span class="font-en text-xs font-semibold text-amber-800 dark:text-amber-300 bg-amber-100 dark:bg-amber-900/50 px-3 py-1 rounded-full">Active Site</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-3">المحور الخامس: الموقع الفعال (Active Site)</h2>
+            <p class="text-sm font-bold text-amber-700 dark:text-amber-400 mt-1">5.1 البنية الوظيفية للموقع الفعال ومكوناته</p>
+          </div>
+
+          <div class="p-5 sm:p-8 space-y-7">
+            <!-- 1. الخريطة الذهنية للفقرة -->
+            <div class="space-y-4">
+              <h3 class="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
+                <span class="text-xl">🌳</span>
+                <span>الخريطة الذهنية للفقرة (الشرح الهيكلي الكامل)</span>
+              </h3>
+
+              <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 p-5 space-y-4 text-sm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <div class="font-extrabold text-amber-800 dark:text-amber-300 mb-1.5">1. التسميات المرادفة:</div>
+                    <ul class="space-y-1 pr-3">
+                      <li>• <strong>الموقع الفعال (<span class="font-en">Active Site</span>)</strong>.</li>
+                      <li>• <strong>الموقع التحفيزي (<span class="font-en">Catalytic site</span>)</strong>.</li>
+                      <li>• <strong>موقع الركيزة (<span class="font-en">Substrate site</span>)</strong>.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <div class="font-extrabold text-amber-800 dark:text-amber-300 mb-1.5">2. الدور العام:</div>
+                    <p class="pr-3">• هو مكان ارتباط الركيزة بالإنزيم.</p>
+                    <div class="font-extrabold text-amber-800 dark:text-amber-300 mt-3 mb-1">4. دور بقية بنية البروتين (<span class="font-en">Protein Structure</span>):</div>
+                    <p class="pr-3">• تعمل كـ<strong>هيكل داعم</strong> لحمل وتثبيت الموقع الفعال (<em class="font-en">Scaffold to support and position active site</em>).</p>
+                  </div>
+                </div>
+
+                <div class="border-t border-slate-200 dark:border-slate-700 pt-4 space-y-3">
+                  <div class="font-extrabold text-amber-800 dark:text-amber-300">3. الحجرتان المكونتان للموقع الفعال:</div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="rounded-xl bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-800 p-3.5">
+                      <div class="font-extrabold text-sky-700 dark:text-sky-300">أ. موقع الارتباط / الموقع النوعي</div>
+                      <div class="font-en text-xs text-slate-500 mb-1">(Binding Site / Specificity Site)</div>
+                      <p>يرتبط مع الركيزة المحددة ويوجهها (<em class="font-en">Bind and orient substrate(s)</em>).</p>
+                    </div>
+                    <div class="rounded-xl bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800 p-3.5">
+                      <div class="font-extrabold text-amber-700 dark:text-amber-300">ب. الموقع التحفيزي</div>
+                      <div class="font-en text-xs text-slate-500 mb-1">(Catalytic Site)</div>
+                      <p>يحفز التفاعل الكيميائي ويخفض <strong>طاقة التنشيط الكيميائية</strong> (<em class="font-en">Reduce chemical activation energy</em>).</p>
+                    </div>
+                  </div>
+                  <!-- Audit note preserved verbatim -->
+                  <div class="rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/80 p-3.5 text-xs sm:text-sm text-blue-950 dark:text-blue-200">
+                    <strong>📝 ملاحظة تدقيقية (الصفحة 5):</strong> ورد في السطر النصي تبديل لفظي بين الموقعين، بينما يوضح المخطط التوضيحي المعتمد في الصفحة نفسها التوزيع الصحيح: <strong class="font-en">Binding Sites</strong> للربط والتوجيه، و<strong class="font-en">Catalytic Site</strong> لخفض طاقة التنشيط.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. جدول المقارنة -->
+            <div class="space-y-3">
+              <h3 class="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
+                <span class="text-xl">📊</span>
+                <span>جدول المقارنة (لتثبيت الفروقات)</span>
+              </h3>
+              <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
+                <table class="w-full text-sm text-right border-collapse">
+                  <thead class="bg-amber-700 text-white">
+                    <tr>
+                      <th class="p-3.5 font-bold">المكون البنيوي</th>
+                      <th class="p-3.5 font-bold">الوظيفة الأساسية</th>
+                      <th class="p-3.5 font-bold">الآلية</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 dark:divide-slate-700 bg-white dark:bg-slate-900">
+                    <tr>
+                      <td class="p-3.5 font-bold bg-slate-50/70 dark:bg-slate-800/40">موقع الارتباط (<span class="font-en">Binding / Specificity Site</span>)</td>
+                      <td class="p-3.5">تمييز الركيزة المحددة والارتباط بها</td>
+                      <td class="p-3.5">ربط وتوجيه الركيزة/الركائز (<em class="font-en">Bind and orient substrate(s)</em>)</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-bold bg-slate-50/70 dark:bg-slate-800/40">الموقع التحفيزي (<span class="font-en">Catalytic Site</span>)</td>
+                      <td class="p-3.5">تنفيذ التفاعل الكيميائي وتحويل الركيزة</td>
+                      <td class="p-3.5">خفض طاقة التنشيط الكيميائية (<em class="font-en">Reduce chemical activation energy</em>)</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-bold bg-slate-50/70 dark:bg-slate-800/40">بنية البروتين الكلية (<span class="font-en">Protein Structure</span>)</td>
+                      <td class="p-3.5">دعم وحماية الهندسة الفراغية للموقع الفعال</td>
+                      <td class="p-3.5">هيكل داعم (<em class="font-en">Scaffold</em>) لتثبيت الموقع الفعال</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 3. الرسم التوضيحي للصفحة 5 + Mermaid -->
+            <div class="space-y-4">
+              <h3 class="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
+                <span class="text-xl">🎨</span>
+                <span>الرسومات التوضيحية والأشكال العلمية (مخطط الصفحة 5)</span>
+              </h3>
+
+              <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
+                <!-- Custom Scientific SVG 5: Active Site Architecture (Page 5 Diagram) -->
+                <figure class="zoomable-figure group cursor-zoom-in rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 hover:border-amber-500 transition">
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-extrabold text-amber-800 dark:text-amber-300">شكل توضيحي (5-أ): تشريح الموقع الفعال — الهيكل الداعم، موقع الارتباط، والموقع التحفيزي</span>
+                    <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300 group-hover:bg-amber-600 group-hover:text-white transition">🔍 تكبير</span>
+                  </div>
+                  <svg viewBox="0 0 480 290" class="bio-svg rounded-xl bg-white dark:bg-slate-900 p-2">
+                    <!-- Main Protein Scaffold -->
+                    <path d="M50,150 C50,68 125,35 215,44 C275,50 322,74 335,108 L266,108 C240,108 228,122 222,148 C218,176 244,192 270,188 L336,188 C320,236 266,262 190,262 C104,262 50,218 50,150 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/>
+                    <!-- Inner Scaffold label -->
+                    <text x="132" y="142" text-anchor="middle" fill="#1e293b" font-size="12.5" font-weight="800" font-family="Cairo">بنية البروتين (Scaffold)</text>
+                    <text x="132" y="160" text-anchor="middle" fill="#475569" font-size="10.5" font-family="Cairo">هيكل داعم لتثبيت الموقع الفعال</text>
+
+                    <!-- Binding Sites (Top & Bottom lining of cleft) -->
+                    <path d="M266,108 C248,108 236,115 228,128" fill="none" stroke="#0284c7" stroke-width="8" stroke-linecap="round"/>
+                    <path d="M270,188 C252,188 236,182 228,168" fill="none" stroke="#0284c7" stroke-width="8" stroke-linecap="round"/>
+
+                    <!-- Catalytic Site (Deep inner pocket) -->
+                    <path d="M228,128 C220,140 220,156 228,168" fill="none" stroke="#ea580c" stroke-width="10" stroke-linecap="round"/>
+
+                    <!-- Bound Substrate -->
+                    <path d="M236,134 L252,120 L318,120 C328,120 334,132 334,148 C334,164 328,176 318,176 L252,176 L236,162 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+                    <text x="285" y="152" text-anchor="middle" fill="#713f12" font-size="12" font-weight="800" font-family="Cairo">الركيزة (S)</text>
+
+                    <!-- Callout: Binding Sites -->
+                    <line x1="254" y1="104" x2="355" y2="56" stroke="#0284c7" stroke-width="1.8"/>
+                    <rect x="315" y="16" width="155" height="44" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+                    <text x="392" y="34" text-anchor="middle" fill="#0369a1" font-size="10.5" font-weight="800" font-family="Cairo">مواقع الارتباط (Binding Sites)</text>
+                    <text x="392" y="50" text-anchor="middle" fill="#0c4a6e" font-size="9.5" font-family="Cairo">تربط الركيزة وتوجهها بدقة</text>
+
+                    <!-- Callout: Catalytic Site -->
+                    <line x1="222" y1="148" x2="355" y2="236" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="4 2"/>
+                    <rect x="302" y="220" width="168" height="52" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+                    <text x="386" y="239" text-anchor="middle" fill="#9a3412" font-size="10.5" font-weight="800" font-family="Cairo">الموقع التحفيزي (Catalytic Site)</text>
+                    <text x="386" y="255" text-anchor="middle" fill="#7c2d12" font-size="9.5" font-family="Cairo">يخفض طاقة التنشيط الكيميائية</text>
+                  </svg>
+                </figure>
+
+                <!-- Mermaid Flowchart 5 -->
+                <figure class="zoomable-figure group cursor-zoom-in rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 hover:border-amber-500 transition flex flex-col">
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-extrabold text-amber-800 dark:text-amber-300">مخطط (5-ب): الهيكل الوظيفي للموقع الفعال (Mermaid)</span>
+                    <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300 group-hover:bg-amber-600 group-hover:text-white transition">🔍 تكبير</span>
+                  </div>
+                  <div dir="ltr" class="mermaid-wrapper flex-1 flex items-center justify-center rounded-xl bg-white dark:bg-slate-900 p-3 overflow-x-auto">
+                    <div class="mermaid" data-mermaid="flowchart TD
+    P[&quot;بنية البروتين (Protein Structure)&lt;br/&gt;هيكل داعم Scaffold لتثبيت الموقع الفعال&quot;] --> AS[&quot;الموقع الفعال (Active Site)&lt;br/&gt;= Catalytic Site / Substrate Site&quot;]
+    AS --> BS[&quot;موقع الارتباط / النوعي&lt;br/&gt;(Binding / Specificity Site)&lt;br/&gt;يربط ويوجه الركيزة&quot;]
+    AS --> CS[&quot;الموقع التحفيزي&lt;br/&gt;(Catalytic Site)&lt;br/&gt;يخفض طاقة التنشيط الكيميائية&quot;]"></div>
+                  </div>
+                </figure>
+              </div>
+            </div>
+
+            <!-- 4. صندوق الذاكرة الموسّع -->
+            <div class="rounded-2xl bg-gradient-to-l from-amber-50 to-orange-50/70 dark:from-amber-950/40 dark:to-slate-900 border border-amber-200/90 dark:border-amber-800/70 p-5 space-y-3">
+              <h3 class="flex items-center gap-2 text-base font-extrabold text-amber-900 dark:text-amber-300">
+                <span class="text-xl">🧠</span>
+                <span>صندوق الذاكرة الموسّع (مفاتيح الحفظ الذكية)</span>
+              </h3>
+              <ul class="space-y-2.5 text-sm text-slate-800 dark:text-slate-200">
+                <li class="flex items-start gap-2"><span class="px-2 py-0.5 rounded-md bg-amber-200/80 dark:bg-amber-900/80 text-amber-950 dark:text-amber-200 font-bold text-xs shrink-0 mt-0.5">شفرة الحفظ (Mnemonic)</span><span>الموقع الفعال يعمل بقاعدة <strong class="font-en">"B-C"</strong>: <strong class="font-en">B</strong>inding (ربط وتوجيه) ثم <strong class="font-en">C</strong>atalytic (خفض طاقة التنشيط والتحفيز).</span></li>
+                <li class="flex items-start gap-2"><span class="px-2 py-0.5 rounded-md bg-sky-200/70 dark:bg-sky-900/70 text-sky-950 dark:text-sky-200 font-bold text-xs shrink-0 mt-0.5">التشبيه البصري</span><span>تخيل الإنزيم كـ<strong>ميكانيكي سيارات</strong>؛ جسمه ويداه هما <strong>الهيكل الداعم (<span class="font-en">Scaffold</span>)</strong>، وأصابعه التي تمسك البرغي وتضبط زاويته هي <strong>موقع الارتباط (<span class="font-en">Binding Site</span>)</strong>، ومفتاح الشد الذي يدير البرغي بجهد أقل هو <strong>الموقع التحفيزي (<span class="font-en">Catalytic Site</span>)</strong> الذي يخفض الطاقة اللازمة للعمل.</span></li>
+                <li class="flex items-start gap-2"><span class="px-2 py-0.5 rounded-md bg-emerald-200/70 dark:bg-emerald-900/70 text-emerald-950 dark:text-emerald-200 font-bold text-xs shrink-0 mt-0.5">رابط التذكر</span><span>خفض طاقة التنشيط هو السبب الفيزيائي الكيميائي لزيادة سرعة التفاعل من <span class="font-mono font-bold">100</span> إلى <span class="font-mono font-bold">10<sup>12</sup></span> ضعف المذكورة في المحور الثاني.</span></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- =================================================================== -->
+        <!-- المحور السادس: نوعية الإنزيمات (Enzyme Specificity)                -->
+        <!-- =================================================================== -->
+        <article id="axis-6" class="scroll-mt-24 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div class="bg-gradient-to-l from-purple-50 to-white dark:from-purple-950/40 dark:to-slate-900 px-5 sm:px-8 py-6 border-b border-slate-200/70 dark:border-slate-800">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full bg-purple-600 text-white">المحور السادس</span>
+              <span class="font-en text-xs font-semibold text-purple-800 dark:text-purple-300 bg-purple-100 dark:bg-purple-900/50 px-3 py-1 rounded-full">Enzyme Specificity</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-3">المحور السادس: نوعية الإنزيمات (Enzyme Specificity)</h2>
+            <p class="text-sm font-bold text-purple-700 dark:text-purple-400 mt-1">6.1 معادلة التفاعل، التطابق التشكلي، والنوعية الفراغية</p>
+          </div>
+
+          <div class="p-5 sm:p-8 space-y-7">
+            <!-- 1. الخريطة الذهنية للفقرة -->
+            <div class="space-y-4">
+              <h3 class="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
+                <span class="text-xl">🌳</span>
+                <span>الخريطة الذهنية للفقرة (الشرح الهيكلي الكامل)</span>
+              </h3>
+
+              <div class="space-y-4 text-sm">
+                <!-- 1. Equation -->
+                <div class="rounded-2xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-800/70 p-4 space-y-2">
+                  <div class="font-extrabold text-purple-900 dark:text-purple-300">1. معادلة التفاعل الإنزيمي القياسية:</div>
+                  <div dir="ltr" class="font-mono text-sm sm:text-base font-bold text-center bg-white dark:bg-slate-900 py-3 px-4 rounded-xl border border-purple-200 dark:border-purple-800 text-purple-900 dark:text-purple-200">
+                    E + S ⟶ ES (Enzyme-Substrate Complex) ⟶ E + P
+                  </div>
+                  <p>• <span class="font-mono font-bold">E</span> = الإنزيم (<strong><span class="font-en">Enzymes</span></strong>)، <span class="font-mono font-bold">S</span> = الركيزة (<strong><span class="font-en">Substrate(s)</span></strong>)، <span class="font-mono font-bold">P</span> = الناتج (<strong><span class="font-en">Products</span></strong>).</p>
+                  <p>• تحفز الإنزيمات تحويل مادة (ركيزة) أو أكثر إلى ناتج واحد أو أكثر.</p>
+                </div>
+
+                <!-- 2 & 3. Efficiency & Definition -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 p-4 space-y-2">
+                    <div class="font-extrabold text-purple-800 dark:text-purple-300">2. الكفاءة والنوعية:</div>
+                    <p>• بالإضافة إلى كونها عالية الفعالية (<strong><span class="font-en">Highly Efficient</span></strong>)، فهي عالية النوعية (<strong><span class="font-en">Specific</span></strong>) لنوع التفاعل الذي تقوم به ولركيزتها التي قد تمتد لتشمل مجموعة صغيرة من المواد المرتبطة بنيوياً، على عكس معظم المحفزات المستخدمة في الكيمياء التخليقية.</p>
+                    <p dir="ltr" class="font-en italic text-xs bg-white dark:bg-slate-900 p-3 rounded-xl border-l-4 border-purple-500 text-slate-700 dark:text-slate-300">"Unlike most catalysts used in synthetic chemistry, enzymes are specific both for the type of reaction catalyzed and for a single substrate or a simple set of closely related substrates."</p>
+                  </div>
+
+                  <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 p-4 space-y-2">
+                    <div class="font-extrabold text-purple-800 dark:text-purple-300">3. تعريف نوعية الإنزيمات (<span class="font-en">Enzyme Specificity</span>) وأساسها:</div>
+                    <p>• <strong>التعريف:</strong> قدرة الإنزيم على اختيار ركيزة محددة، وتكون آلية التمييز هذه على <strong>المستوى الجزيئي</strong>.</p>
+                    <p dir="ltr" class="font-en italic text-xs bg-white dark:bg-slate-900 p-3 rounded-xl border-l-4 border-purple-500 text-slate-700 dark:text-slate-300"><strong>Enzyme Specificity:</strong> "The ability of an enzyme to choose exact substrate."</p>
+                    <p>• <strong>السبب البنيوي:</strong> تكمن النوعية في الترتيب الذي تتخذه المجموعات الوظيفية في <strong>الموقع التحفيزي (<span class="font-en">Catalytic Site</span>)</strong> للإنزيم، مما يسمح بارتباط ركيزة واحدة أو عدد صغير فقط وتنشيطها.</p>
+                  </div>
+                </div>
+
+                <!-- 4, 5, 6 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 p-4 space-y-1.5">
+                    <div class="font-extrabold text-purple-800 dark:text-purple-300">4. التكامل التشكلي (<span class="font-en">Conformational Complementarity</span>):</div>
+                    <p>• <strong>تماثل تشكيلي متطابق (<span class="font-en">Similar Conformational Symmetry</span>):</strong> يرتبط الإنزيم بالركيزة بنجاح.</p>
+                    <p>• <strong>عدم تماثل تشكيلي (<span class="font-en">Conformational Asymmetry</span>):</strong> لا يتطابق الشكل ولا يحدث الارتباط.</p>
+                  </div>
+
+                  <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 p-4 space-y-1.5">
+                    <div class="font-extrabold text-purple-800 dark:text-purple-300">5. النوعية الفراغية للإنزيمات (<span class="font-en">Stereospecificity</span>):</div>
+                    <p>• <strong>إنزيم <span class="font-en">α-Amylase</span>:</strong> يحفز الغلوكوز المرتبط بروابط <strong><span class="font-mono">α-1,4</span></strong> (النشاء — <strong><span class="font-en">Starch</span></strong>). <strong>لا يحفز</strong> الغلوكوز المرتبط بروابط <strong><span class="font-mono">β-1,4</span></strong> (السليلوز — <strong><span class="font-en">Cellulose</span></strong>).</p>
+                    <p>• <strong>إنزيم <span class="font-en">L-Alanine Oxidase</span>:</strong> يتطابق ويرتبط مع المصاوغ <strong><span class="font-en">L-Alanine</span></strong> (حيث ترتبط المجموعة <span class="font-mono">H<sub>3</sub>N<sup>+</sup></span> وذرة <span class="font-mono">H</span> بوضعية فراغية متوافقة مع جيب الإنزيم حول <span class="font-mono">C<sub>α</sub></span> مع <span class="font-mono">COO<sup>-</sup></span> و <span class="font-mono">R</span>). <strong>لا يرتبط</strong> مع المصاوغ <strong><span class="font-en">D-Alanine</span></strong> بسبب اختلاف التوزع الفراغي للمجموعات حول <span class="font-mono">C<sub>α</sub></span>.</p>
+                  </div>
+
+                  <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 p-4 space-y-1.5">
+                    <div class="font-extrabold text-purple-800 dark:text-purple-300">6. إنزيمات الغليكوزيداز (<span class="font-en">Glycosidases</span>) — تمثل كلا الحالتين:</div>
+                    <p>• <strong>التفاعل:</strong> تحفز حلمهة الروابط الغليكوزيدية بين السكر والكحول.</p>
+                    <p>• <strong>نوعية تماماً</strong> تجاه: <strong>الجزء السكري</strong> و<strong>نوع الارتباط (<span class="font-mono">α</span> أو <span class="font-mono">β</span>)</strong>.</p>
+                    <p>• <strong>غير نوعية نسبياً</strong> تجاه: <strong>الجزء غير السكري (<span class="font-en">Aglycone</span>)</strong>.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. جدول المقارنة -->
+            <div class="space-y-3">
+              <h3 class="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
+                <span class="text-xl">📊</span>
+                <span>جدول المقارنة (لتثبيت الفروقات)</span>
+              </h3>
+              <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
+                <table class="w-full text-sm text-right border-collapse">
+                  <thead class="bg-purple-700 text-white">
+                    <tr>
+                      <th class="p-3.5 font-bold">الإنزيم / الحالة</th>
+                      <th class="p-3.5 font-bold">ما يرتبط به ويحفزه (الركيزة المقبولة)</th>
+                      <th class="p-3.5 font-bold">ما يرفضه ولا يحفزه (الركيزة المرفوضة)</th>
+                      <th class="p-3.5 font-bold">نوع النوعية المفسرة</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 dark:divide-slate-700 bg-white dark:bg-slate-900">
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                      <td class="p-3.5 font-bold bg-slate-50/70 dark:bg-slate-800/40">التكامل التشكلي</td>
+                      <td class="p-3.5 text-emerald-700 dark:text-emerald-400">تماثل تشكيلي متطابق (<em class="font-en">Similar Conformational Symmetry</em>)</td>
+                      <td class="p-3.5 text-rose-700 dark:text-rose-400">عدم تماثل تشكيلي (<em class="font-en">Conformational Asymmetry</em>)</td>
+                      <td class="p-3.5">تطابق هندسي ثلاثي الأبعاد</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                      <td class="p-3.5 font-bold font-en bg-slate-50/70 dark:bg-slate-800/40">α-Amylase</td>
+                      <td class="p-3.5 text-emerald-700 dark:text-emerald-400">روابط <span class="font-mono font-bold">α-1,4</span> في الغلوكوز (<strong>النشاء - <span class="font-en">Starch</span></strong>)</td>
+                      <td class="p-3.5 text-rose-700 dark:text-rose-400">روابط <span class="font-mono font-bold">β-1,4</span> في الغلوكوز (<strong>السليلوز - <span class="font-en">Cellulose</span></strong>)</td>
+                      <td class="p-3.5">نوعية فراغية تجاه نمط الرابطة</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                      <td class="p-3.5 font-bold font-en bg-slate-50/70 dark:bg-slate-800/40">L-Alanine Oxidase</td>
+                      <td class="p-3.5 text-emerald-700 dark:text-emerald-400">المصاوغ <strong><span class="font-en">L-Alanine</span></strong> (توزع متوافق حول <span class="font-mono">C<sub>α</sub></span>)</td>
+                      <td class="p-3.5 text-rose-700 dark:text-rose-400">المصاوغ <strong><span class="font-en">D-Alanine</span></strong> (اختلاف التوزع الفراغي حول <span class="font-mono">C<sub>α</sub></span>)</td>
+                      <td class="p-3.5">نوعية فراغية تجاه المصاوغ الضوئي</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                      <td class="p-3.5 font-bold font-en bg-slate-50/70 dark:bg-slate-800/40">Glycosidases</td>
+                      <td class="p-3.5 text-emerald-700 dark:text-emerald-400">نوعية تماماً للجزء السكري + نوع الارتباط (<span class="font-mono">α</span> أو <span class="font-mono">β</span>)</td>
+                      <td class="p-3.5 text-slate-600 dark:text-slate-300">غير نوعية نسبياً للجزء غير السكري (<strong><span class="font-en">Aglycone</span></strong>)</td>
+                      <td class="p-3.5">نوعية مزدوجة (صارمة للسكر، مرنة للأغليكون)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 3. الصور التوضيحية الشاملة للنوعية والفراغية + Mermaid -->
+            <div class="space-y-4">
+              <h3 class="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
+                <span class="text-xl">🎨</span>
+                <span>الرسومات التوضيحية والأشكال العلمية (التكامل التشكلي والنوعية الفراغية)</span>
+              </h3>
+
+              <!-- Custom Scientific SVG 6A: Conformational Complementarity & Alpha-Amylase (Starch vs Cellulose) -->
+              <figure class="zoomable-figure group cursor-zoom-in rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 hover:border-purple-500 transition">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-extrabold text-purple-800 dark:text-purple-300">شكل توضيحي (6-أ): التكامل التشكلي (Conformational Complementarity) وخصوصية α-Amylase (النشاء مقابل السليلوز)</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300 group-hover:bg-purple-600 group-hover:text-white transition">🔍 تكبير</span>
+                </div>
+                <svg viewBox="0 0 860 280" class="bio-svg rounded-xl bg-white dark:bg-slate-900 p-2">
+                  <!-- Left Box: Conformational Complementarity -->
+                  <rect x="10" y="10" width="405" height="260" rx="16" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.5"/>
+                  <text x="212" y="34" text-anchor="middle" fill="#581c87" font-size="13" font-weight="800" font-family="Cairo">التكامل التشكلي (Conformational Complementarity)</text>
+
+                  <!-- Match -->
+                  <rect x="26" y="48" width="180" height="206" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+                  <text x="116" y="70" text-anchor="middle" fill="#065f46" font-size="11" font-weight="800" font-family="Cairo">تماثل تشكيلي متطابق ✓</text>
+                  <path d="M56,195 C56,145 80,130 116,130 L116,154 L138,140 L160,154 L160,130 C176,138 180,162 180,195 Z" fill="#10b981"/>
+                  <path d="M116,96 L160,96 L160,126 L138,112 L116,126 Z" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+                  <text x="116" y="218" text-anchor="middle" fill="#047857" font-size="10.5" font-weight="800" font-family="Cairo">ارتباط ناجح (ES)</text>
+                  <text x="116" y="236" text-anchor="middle" fill="#065f46" font-size="9" font-family="Inter">Similar Symmetry</text>
+
+                  <!-- Mismatch -->
+                  <rect x="220" y="48" width="180" height="206" rx="12" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+                  <text x="310" y="70" text-anchor="middle" fill="#9f1239" font-size="11" font-weight="800" font-family="Cairo">عدم تماثل تشكيلي ✗</text>
+                  <path d="M250,195 C250,145 274,130 310,130 L310,154 L332,140 L354,154 L354,130 C370,138 374,162 374,195 Z" fill="#94a3b8"/>
+                  <circle cx="332" cy="108" r="20" fill="#fb7185" stroke="#be123c" stroke-width="1.5"/>
+                  <line x1="316" y1="92" x2="348" y2="124" stroke="#881337" stroke-width="2.5"/>
+                  <text x="310" y="218" text-anchor="middle" fill="#be123c" font-size="10.5" font-weight="800" font-family="Cairo">لا يحدث ارتباط</text>
+                  <text x="310" y="236" text-anchor="middle" fill="#9f1239" font-size="9" font-family="Inter">Conformational Asymmetry</text>
+
+                  <!-- Right Box: alpha-Amylase (Starch vs Cellulose) -->
+                  <rect x="430" y="10" width="420" height="260" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                  <text x="640" y="34" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800" font-family="Cairo">النوعية الفراغية لإنزيم α-Amylase</text>
+
+                  <!-- Starch (alpha-1,4) -->
+                  <rect x="448" y="48" width="384" height="98" rx="12" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5"/>
+                  <text x="640" y="68" text-anchor="middle" fill="#065f46" font-size="11.5" font-weight="800" font-family="Cairo">النشاء (Starch) — روابط α-1,4 غليكوزيدية ✓ يُحفَّز ويُهضم</text>
+                  <!-- Two Glucose Hexagons connected downward (alpha) -->
+                  <polygon points="510,92 536,82 562,92 562,116 536,126 510,116" fill="#6ee7b7" stroke="#047857" stroke-width="2"/>
+                  <text x="536" y="108" text-anchor="middle" fill="#064e3b" font-size="10" font-weight="800" font-family="Inter">Glc</text>
+                  <path d="M562,114 L592,132 L622,114" fill="none" stroke="#059669" stroke-width="3"/>
+                  <circle cx="592" cy="130" r="8" fill="#059669"/>
+                  <text x="592" y="133" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="800">O</text>
+                  <text x="592" y="104" text-anchor="middle" fill="#047857" font-size="10" font-weight="800" font-family="JetBrains Mono">α-1,4</text>
+                  <polygon points="622,92 648,82 674,92 674,116 648,126 622,116" fill="#6ee7b7" stroke="#047857" stroke-width="2"/>
+                  <text x="648" y="108" text-anchor="middle" fill="#064e3b" font-size="10" font-weight="800" font-family="Inter">Glc</text>
+                  <rect x="700" y="88" width="116" height="36" rx="10" fill="#059669"/>
+                  <text x="758" y="110" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800" font-family="Cairo">قص ناجح ✂️</text>
+
+                  <!-- Cellulose (beta-1,4) -->
+                  <rect x="448" y="158" width="384" height="98" rx="12" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+                  <text x="640" y="178" text-anchor="middle" fill="#9f1239" font-size="11.5" font-weight="800" font-family="Cairo">السليلوز (Cellulose) — روابط β-1,4 غليكوزيدية ✗ لا يُحفَّز</text>
+                  <!-- Two Glucose Hexagons connected diagonally (beta) -->
+                  <polygon points="510,204 536,194 562,204 562,228 536,238 510,228" fill="#fecdd3" stroke="#be123c" stroke-width="2"/>
+                  <text x="536" y="220" text-anchor="middle" fill="#881337" font-size="10" font-weight="800" font-family="Inter">Glc</text>
+                  <path d="M562,204 L592,216 L622,228" fill="none" stroke="#e11d48" stroke-width="3"/>
+                  <circle cx="592" cy="216" r="8" fill="#e11d48"/>
+                  <text x="592" y="219" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="800">O</text>
+                  <text x="592" y="198" text-anchor="middle" fill="#be123c" font-size="10" font-weight="800" font-family="JetBrains Mono">β-1,4</text>
+                  <polygon points="622,204 648,194 674,204 674,228 648,238 622,228" fill="#fecdd3" stroke="#be123c" stroke-width="2"/>
+                  <text x="648" y="220" text-anchor="middle" fill="#881337" font-size="10" font-weight="800" font-family="Inter">Glc</text>
+                  <rect x="700" y="198" width="116" height="36" rx="10" fill="#e11d48"/>
+                  <text x="758" y="220" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800" font-family="Cairo">مرفوض 🚫</text>
+                </svg>
+              </figure>
+
+              <!-- Custom Scientific SVG 6B: L-Alanine Oxidase (L vs D) & Glycosidases (Sugar vs Aglycone) -->
+              <figure class="zoomable-figure group cursor-zoom-in rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 hover:border-purple-500 transition">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-extrabold text-purple-800 dark:text-purple-300">شكل توضيحي (6-ب): المصاوغ الفراغي في L-Alanine Oxidase (L مقابل D) والنوعية المزدوجة في Glycosidases</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300 group-hover:bg-purple-600 group-hover:text-white transition">🔍 تكبير</span>
+                </div>
+                <svg viewBox="0 0 860 290" class="bio-svg rounded-xl bg-white dark:bg-slate-900 p-2">
+                  <!-- Left: L-Alanine vs D-Alanine Oxidase -->
+                  <rect x="10" y="10" width="510" height="270" rx="16" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
+                  <text x="265" y="34" text-anchor="middle" fill="#115e59" font-size="13" font-weight="800" font-family="Cairo">إنزيم L-Alanine Oxidase — التمييز الفراغي حول ذرة Cα</text>
+
+                  <!-- L-Alanine (Accepted) -->
+                  <g transform="translate(26, 48)">
+                    <rect x="0" y="0" width="232" height="218" rx="12" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+                    <text x="116" y="22" text-anchor="middle" fill="#047857" font-size="11.5" font-weight="800" font-family="Inter">L-Alanine (يرتبط ✓)</text>
+                    <!-- Central C-alpha -->
+                    <circle cx="116" cy="95" r="16" fill="#0f172a"/>
+                    <text x="116" y="99" text-anchor="middle" fill="#fff" font-size="11" font-weight="800" font-family="JetBrains Mono">Cα</text>
+                    <!-- Top R group (CH3) -->
+                    <line x1="116" y1="79" x2="116" y2="52" stroke="#334155" stroke-width="2.5"/>
+                    <rect x="92" y="34" width="48" height="20" rx="6" fill="#e2e8f0"/>
+                    <text x="116" y="48" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="800" font-family="JetBrains Mono">R (CH₃)</text>
+                    <!-- Left H3N+ matching pocket 1 -->
+                    <line x1="100" y1="102" x2="54" y2="146" stroke="#334155" stroke-width="2.5"/>
+                    <circle cx="48" cy="152" r="17" fill="#3b82f6"/>
+                    <text x="48" y="156" text-anchor="middle" fill="#fff" font-size="9" font-weight="800" font-family="JetBrains Mono">H₃N⁺</text>
+                    <!-- Middle H matching pocket 2 -->
+                    <line x1="116" y1="111" x2="116" y2="146" stroke="#334155" stroke-width="2.5"/>
+                    <circle cx="116" cy="154" r="13" fill="#f59e0b"/>
+                    <text x="116" y="158" text-anchor="middle" fill="#fff" font-size="10" font-weight="800" font-family="JetBrains Mono">H</text>
+                    <!-- Right COO- matching pocket 3 -->
+                    <line x1="132" y1="102" x2="178" y2="146" stroke="#334155" stroke-width="2.5"/>
+                    <circle cx="184" cy="152" r="17" fill="#10b981"/>
+                    <text x="184" y="156" text-anchor="middle" fill="#fff" font-size="9" font-weight="800" font-family="JetBrains Mono">COO⁻</text>
+                    <!-- Enzyme surface with matching 3 pockets -->
+                    <path d="M18,175 L30,175 Q48,195 66,175 L100,175 Q116,192 132,175 L166,175 Q184,195 202,175 L214,175 L214,206 L18,206 Z" fill="#0d9488"/>
+                    <text x="116" y="199" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700" font-family="Cairo">توافق تام مع جيوب الموقع الفعال</text>
+                  </g>
+
+                  <!-- D-Alanine (Rejected) -->
+                  <g transform="translate(272, 48)">
+                    <rect x="0" y="0" width="232" height="218" rx="12" fill="#ffffff" stroke="#f43f5e" stroke-width="2"/>
+                    <text x="116" y="22" text-anchor="middle" fill="#be123c" font-size="11.5" font-weight="800" font-family="Inter">D-Alanine (لا يرتبط ✗)</text>
+                    <!-- Central C-alpha -->
+                    <circle cx="116" cy="95" r="16" fill="#0f172a"/>
+                    <text x="116" y="99" text-anchor="middle" fill="#fff" font-size="11" font-weight="800" font-family="JetBrains Mono">Cα</text>
+                    <!-- Top R group -->
+                    <line x1="116" y1="79" x2="116" y2="52" stroke="#334155" stroke-width="2.5"/>
+                    <rect x="92" y="34" width="48" height="20" rx="6" fill="#e2e8f0"/>
+                    <text x="116" y="48" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="800" font-family="JetBrains Mono">R (CH₃)</text>
+                    <!-- Swapped H & H3N+ causing mismatch -->
+                    <line x1="100" y1="102" x2="54" y2="146" stroke="#334155" stroke-width="2.5"/>
+                    <circle cx="48" cy="152" r="13" fill="#f59e0b"/>
+                    <text x="48" y="156" text-anchor="middle" fill="#fff" font-size="10" font-weight="800" font-family="JetBrains Mono">H</text>
+                    <line x1="116" y1="111" x2="116" y2="146" stroke="#334155" stroke-width="2.5"/>
+                    <circle cx="116" cy="152" r="17" fill="#3b82f6"/>
+                    <text x="116" y="156" text-anchor="middle" fill="#fff" font-size="9" font-weight="800" font-family="JetBrains Mono">H₃N⁺</text>
+                    <line x1="132" y1="102" x2="178" y2="146" stroke="#334155" stroke-width="2.5"/>
+                    <circle cx="184" cy="152" r="17" fill="#10b981"/>
+                    <text x="184" y="156" text-anchor="middle" fill="#fff" font-size="9" font-weight="800" font-family="JetBrains Mono">COO⁻</text>
+                    <!-- Enzyme surface -->
+                    <path d="M18,175 L30,175 Q48,195 66,175 L100,175 Q116,192 132,175 L166,175 Q184,195 202,175 L214,175 L214,206 L18,206 Z" fill="#94a3b8"/>
+                    <text x="82" y="166" text-anchor="middle" fill="#dc2626" font-size="16" font-weight="900">✕</text>
+                    <text x="116" y="199" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700" font-family="Cairo">توزع فراغي معاكس ← رفض الارتباط</text>
+                  </g>
+
+                  <!-- Right: Glycosidases (Strict Sugar+Bond, Flexible Aglycone) -->
+                  <rect x="535" y="10" width="315" height="270" rx="16" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+                  <text x="692" y="34" text-anchor="middle" fill="#92400e" font-size="13" font-weight="800" font-family="Cairo">إنزيمات الغليكوزيداز (Glycosidases)</text>
+                  <text x="692" y="52" text-anchor="middle" fill="#b45309" font-size="10.5" font-weight="700" font-family="Cairo">حلمهة الرابطة الغليكوزيدية (سكر — كحول)</text>
+
+                  <!-- Glycosidase pocket holding Sugar tightly, Aglycone open -->
+                  <path d="M565,180 C565,112 605,94 662,94 L662,124 L610,124 L610,176 L662,176 L662,202 C605,202 565,198 565,180 Z" fill="#d97706"/>
+                  <!-- Sugar hexagon tightly docked -->
+                  <polygon points="618,136 642,126 666,136 666,162 642,172 618,162" fill="#fef08a" stroke="#92400e" stroke-width="2"/>
+                  <text x="642" y="153" text-anchor="middle" fill="#78350f" font-size="10" font-weight="800" font-family="Cairo">سكر</text>
+                  <!-- Glycosidic bond alpha/beta -->
+                  <line x1="666" y1="150" x2="720" y2="150" stroke="#dc2626" stroke-width="3.5"/>
+                  <circle cx="693" cy="150" r="11" fill="#dc2626"/>
+                  <text x="693" y="154" text-anchor="middle" fill="#fff" font-size="9" font-weight="800" font-family="JetBrains Mono">α/β</text>
+                  <!-- Variable Aglycone hanging outside -->
+                  <rect x="722" y="128" width="106" height="44" rx="12" fill="#e0e7ff" stroke="#6366f1" stroke-width="2" stroke-dasharray="5 3"/>
+                  <text x="775" y="148" text-anchor="middle" fill="#3730a3" font-size="10.5" font-weight="800" font-family="Inter">Aglycone</text>
+                  <text x="775" y="164" text-anchor="middle" fill="#4338ca" font-size="9" font-family="Cairo">(الجزء غير السكري)</text>
+
+                  <!-- Annotations -->
+                  <rect x="554" y="214" width="134" height="50" rx="10" fill="#ecfdf5" stroke="#10b981"/>
+                  <text x="621" y="234" text-anchor="middle" fill="#065f46" font-size="10" font-weight="800" font-family="Cairo">نوعية تماماً ✓</text>
+                  <text x="621" y="252" text-anchor="middle" fill="#047857" font-size="9.5" font-family="Cairo">للسكر ورابطة α أو β</text>
+
+                  <rect x="698" y="214" width="136" height="50" rx="10" fill="#eef2ff" stroke="#6366f1"/>
+                  <text x="766" y="234" text-anchor="middle" fill="#312e81" font-size="10" font-weight="800" font-family="Cairo">غير نوعية نسبياً ~</text>
+                  <text x="766" y="252" text-anchor="middle" fill="#4338ca" font-size="9.5" font-family="Cairo">للجزء غير السكري</text>
+                </svg>
+              </figure>
+
+              <!-- Mermaid Flowchart 6 -->
+              <figure class="zoomable-figure group cursor-zoom-in rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 hover:border-purple-500 transition">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-extrabold text-purple-800 dark:text-purple-300">مخطط (6-ج): خريطة نوعية الإنزيمات والنوعية الفراغية (Mermaid)</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300 group-hover:bg-purple-600 group-hover:text-white transition">🔍 تكبير</span>
+                </div>
+                <div dir="ltr" class="mermaid-wrapper rounded-xl bg-white dark:bg-slate-900 p-3 overflow-x-auto">
+                  <div class="mermaid" data-mermaid="flowchart TD
+    Start[&quot;نوعية الإنزيمات (Enzyme Specificity)&quot;] --> Eq[&quot;E + S --&gt; ES --&gt; E + P&quot;]
+    Start --> Conf[&quot;التكامل التشكلي (Conformational Complementarity)&quot;]
+    Conf --> ConfYes[&quot;تماثل متطابق --&gt; ارتباط ناجح&quot;]
+    Conf --> ConfNo[&quot;عدم تماثل --&gt; لا ارتباط&quot;]
+    Start --> Stereo[&quot;النوعية الفراغية (Stereospecificity)&quot;]
+    Stereo --> Amylase[&quot;alpha-Amylase&lt;br/&gt;يحفز النشاء (alpha-1,4) ويرفض السليلوز (beta-1,4)&quot;]
+    Stereo --> Alanine[&quot;L-Alanine Oxidase&lt;br/&gt;يرتبط بـ L-Alanine ويرفض D-Alanine&quot;]
+    Start --> Glyco[&quot;Glycosidases&lt;br/&gt;نوعية للسكر ورابطة alpha/beta&lt;br/&gt;غير نوعية للـ Aglycone&quot;]"></div>
+                </div>
+              </figure>
+            </div>
+
+            <!-- 4. صندوق الذاكرة الموسّع -->
+            <div class="rounded-2xl bg-gradient-to-l from-amber-50 to-orange-50/70 dark:from-amber-950/40 dark:to-slate-900 border border-amber-200/90 dark:border-amber-800/70 p-5 space-y-3">
+              <h3 class="flex items-center gap-2 text-base font-extrabold text-amber-900 dark:text-amber-300">
+                <span class="text-xl">🧠</span>
+                <span>صندوق الذاكرة الموسّع (مفاتيح الحفظ الذكية)</span>
+              </h3>
+              <ul class="space-y-2.5 text-sm text-slate-800 dark:text-slate-200">
+                <li class="flex items-start gap-2">
+                  <span class="px-2 py-0.5 rounded-md bg-amber-200/80 dark:bg-amber-900/80 text-amber-950 dark:text-amber-200 font-bold text-xs shrink-0 mt-0.5">شفرة الحفظ (Mnemonic)</span>
+                  <div class="space-y-1">
+                    <div>تذكر قاعدة <strong>"ألفا للنشاء وL للألانين"</strong>:</div>
+                    <div>• <strong><span class="font-en">α-Amylase</span></strong> يهضم <strong><span class="font-mono">α-1,4</span> (<span class="font-en">Starch</span>)</strong> ويعجز عن هضم <strong><span class="font-mono">β-1,4</span> (<span class="font-en">Cellulose</span>)</strong> (لذلك الإنسان لا يهضم السليلوز!).</div>
+                    <div>• <strong><span class="font-en">L-Alanine Oxidase</span></strong> يقبل <strong><span class="font-en">L</span></strong> فقط ويرفض <strong><span class="font-en">D</span></strong> لأن القفاز اليساري لا يدخل في اليد اليمينية حول <span class="font-mono">C<sub>α</sub></span>.</div>
+                  </div>
+                </li>
+                <li class="flex items-start gap-2"><span class="px-2 py-0.5 rounded-md bg-sky-200/70 dark:bg-sky-900/70 text-sky-950 dark:text-sky-200 font-bold text-xs shrink-0 mt-0.5">التشبيه البصري</span><span>إنزيم <strong><span class="font-en">Glycosidases</span></strong> يشبه <strong>مصفاة دقيقة للرأس فقط</strong>؛ يفحص نوع السكر ورابطته (<span class="font-mono">α</span> أو <span class="font-mono">β</span>) بدقة مجهرية، ولا يكترث كثيراً بشكل أو طول الجزء غير السكري (<strong><span class="font-en">Aglycone</span></strong>).</span></li>
+                <li class="flex items-start gap-2"><span class="px-2 py-0.5 rounded-md bg-emerald-200/70 dark:bg-emerald-900/70 text-emerald-950 dark:text-emerald-200 font-bold text-xs shrink-0 mt-0.5">رابط التذكر</span><span>اربط مثال <span class="font-en font-semibold">α-Amylase</span> بدرس السكريات المتعددة: كلا النشاء والسليلوز مكونان من غلوكوز، والاختلاف الوحيد هو اتجاه الرابطة (<span class="font-mono">α</span> مقابل <span class="font-mono">β</span>)، وهو كافٍ لمنع الإنزيم من العمل!</span></li>
+                <li class="flex items-start gap-2"><span class="px-2 py-0.5 rounded-md bg-rose-200/80 dark:bg-rose-900/80 text-rose-950 dark:text-rose-200 font-bold text-xs shrink-0 mt-0.5">تنبيه امتحاني</span><span>تذكّر أن <strong><span class="font-en">Glycosidases</span></strong> تمثل <strong>كلا الحالتين</strong> (نوعية تماماً تجاه السكر والرابطة، وغير نوعية نسبياً تجاه <strong><span class="font-en">Aglycone</span></strong>).</span></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- =================================================================== -->
+        <!-- اختبار المراجعة الامتحانية التفاعلي (Interactive Self-Check Quiz)    -->
+        <!-- =================================================================== -->
+        <section id="interactive-quiz" class="scroll-mt-24 rounded-3xl bg-gradient-to-br from-slate-900 via-clinical-950 to-slate-900 text-white p-6 sm:p-8 shadow-xl border border-clinical-800/60 no-print">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-white/10">
+            <div>
+              <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 mb-2">تثبيت المعلومات الامتحانية</span>
+              <h2 class="text-xl sm:text-2xl font-black">اختبر فهمك في محاضرة الإنزيمات (الجزء 1)</h2>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1">أسئلة اختيار من متعدد مستخلصة مباشرة من التنبيهات الامتحانية وجداول المقارنة.</p>
+            </div>
+            <div class="rounded-2xl bg-white/10 border border-white/15 px-4 py-2.5 text-center">
+              <div class="text-[11px] text-clinical-200">النتيجة</div>
+              <div id="quizScoreBadge" class="font-mono text-lg font-black text-amber-300">0 / 6</div>
+            </div>
+          </div>
+
+          <div id="quizContainer" class="mt-6 space-y-5"></div>
+
+          <div class="mt-6 flex justify-end">
+            <button id="resetQuizBtn" type="button" class="px-5 py-2.5 rounded-xl bg-clinical-600 hover:bg-clinical-500 text-white font-bold text-sm transition shadow-lg">إعادة الاختبار ↺</button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-12 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+      <div class="text-center sm:text-right">
+        <strong class="text-slate-800 dark:text-slate-200">جامعة الشام الخاصة — كلية الطب البشري</strong> • الكيمياء الحيوية الطبية (1) (<span class="font-mono">MEBC 317</span>) • د. فاديا حمادة
+      </div>
+      <div>منصة عرض تعليمية تفاعلية — الجزء 1</div>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Lightbox Modal for Zooming Any Illustration / Mermaid Diagram -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-md p-3 sm:p-6 flex flex-col no-print">
+    <div class="flex items-center justify-between text-white pb-3 border-b border-white/15">
+      <h3 id="lightboxTitle" class="text-sm sm:text-base font-bold truncate pl-4">عرض الرسم التوضيحي</h3>
+      <button id="closeLightboxBtn" type="button" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-rose-600 text-white text-xs sm:text-sm font-bold transition">إغلاق ✕</button>
+    </div>
+    <div id="lightboxBody" class="flex-1 overflow-auto flex items-center justify-center p-4">
+      <div id="lightboxStage" class="w-full max-w-5xl bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-6 shadow-2xl"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Application Script -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. THEME MANAGEMENT (LIGHT / DARK) + MERMAID DYNAMIC RE-RENDERING
+      ===================================================================== */
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+
+      // Detect saved or system preference
+      function initTheme() {
+        const saved = localStorage.getItem('biochem-theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          htmlEl.classList.add('dark');
+        } else {
+          htmlEl.classList.remove('dark');
+        }
+      }
+
+      // Render all Mermaid diagrams cleanly for current theme
+      async function renderMermaidDiagrams() {
+        if (typeof mermaid === 'undefined') return;
+        const isDark = htmlEl.classList.contains('dark');
+        try {
+          mermaid.initialize({
+            startOnLoad: false,
+            securityLevel: 'loose',
+            theme: isDark ? 'dark' : 'default',
+            fontFamily: 'Cairo, Inter, sans-serif',
+            flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' },
+            themeVariables: isDark ? {
+              primaryColor: '#134e4a',
+              primaryTextColor: '#f8fafc',
+              primaryBorderColor: '#2dd4bf',
+              lineColor: '#5eead4',
+              secondaryColor: '#1e293b',
+              tertiaryColor: '#312e81'
+            } : {
+              primaryColor: '#ccfbf1',
+              primaryTextColor: '#0f172a',
+              primaryBorderColor: '#0d9488',
+              lineColor: '#0f766e',
+              secondaryColor: '#e0f2fe',
+              tertiaryColor: '#f3e8ff'
+            }
+          });
+
+          const nodes = document.querySelectorAll('.mermaid[data-mermaid]');
+          for (let i = 0; i < nodes.length; i++) {
+            const el = nodes[i];
+            const src = el.getAttribute('data-mermaid');
+            el.removeAttribute('data-processed');
+            el.innerHTML = '';
+            const id = 'mmd-' + i + '-' + Date.now();
+            try {
+              const { svg } = await mermaid.render(id, src);
+              el.innerHTML = svg;
+            } catch (err) {
+              // Fallback text if a specific Mermaid render fails
+              el.innerHTML = '<pre class="text-xs text-slate-500 p-2">' + src + '</pre>';
+            }
+          }
+        } catch (e) {
+          console.error('Mermaid init error:', e);
+        }
+      }
+
+      initTheme();
+      themeToggleBtn.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        localStorage.setItem('biochem-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+        renderMermaidDiagrams();
+      });
+
+      /* =====================================================================
+         2. READING PROGRESS BAR & SCROLL SPY TOC
+      ===================================================================== */
+      const progressBar = document.getElementById('readingProgress');
+      const sections = document.querySelectorAll('article[id^="axis-"], section#interactive-quiz');
+      const tocLinks = document.querySelectorAll('.toc-link');
+
+      // Mirror desktop TOC into mobile drawer
+      const desktopTocList = document.getElementById('desktopTocList');
+      const mobileTocList = document.getElementById('mobileTocList');
+      if (desktopTocList && mobileTocList) {
+        mobileTocList.innerHTML = desktopTocList.innerHTML;
+      }
+
+      function updateScrollUI() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        progressBar.style.width = pct + '%';
+
+        // Active section detection
+        let currentId = '';
+        sections.forEach(sec => {
+          const top = sec.offsetTop - 130;
+          if (scrollTop >= top) currentId = sec.id;
+        });
+
+        document.querySelectorAll('.toc-link').forEach(link => {
+          const href = link.getAttribute('href');
+          if (href === '#' + currentId) {
+            link.classList.add('bg-clinical-100', 'dark:bg-clinical-900/60', 'text-clinical-800', 'dark:text-clinical-200', 'ring-1', 'ring-clinical-300', 'dark:ring-clinical-700');
+          } else {
+            link.classList.remove('bg-clinical-100', 'dark:bg-clinical-900/60', 'text-clinical-800', 'dark:text-clinical-200', 'ring-1', 'ring-clinical-300', 'dark:ring-clinical-700');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      /* =====================================================================
+         3. MOBILE DRAWER NAVIGATION
+      ===================================================================== */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const mobileDrawerBackdrop = document.getElementById('mobileDrawerBackdrop');
+
+      function openDrawer() {
+        mobileDrawerBackdrop.classList.remove('hidden');
+        mobileDrawer.classList.remove('translate-x-full');
+      }
+      function closeDrawer() {
+        mobileDrawerBackdrop.classList.add('hidden');
+        mobileDrawer.classList.add('translate-x-full');
+      }
+
+      mobileMenuBtn.addEventListener('click', openDrawer);
+      closeDrawerBtn.addEventListener('click', closeDrawer);
+      mobileDrawerBackdrop.addEventListener('click', closeDrawer);
+      mobileTocList.addEventListener('click', (e) => {
+        if (e.target.closest('a')) closeDrawer();
+      });
+
+      /* =====================================================================
+         4. FONT SIZE ADJUSTMENT CONTROLS
+      ===================================================================== */
+      const lectureContent = document.getElementById('lectureContent');
+      let currentScale = 100;
+      document.getElementById('fontIncBtn').addEventListener('click', () => {
+        currentScale = Math.min(125, currentScale + 5);
+        lectureContent.style.fontSize = currentScale + '%';
+      });
+      document.getElementById('fontDecBtn').addEventListener('click', () => {
+        currentScale = Math.max(85, currentScale - 5);
+        lectureContent.style.fontSize = currentScale + '%';
+      });
+
+      /* =====================================================================
+         5. LECTURE SEARCH & HIGHLIGHT
+      ===================================================================== */
+      const searchInput = document.getElementById('searchInput');
+      const mobileSearchInput = document.getElementById('mobileSearchInput');
+      const searchBanner = document.getElementById('searchBanner');
+      const searchStats = document.getElementById('searchStats');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+      function removeHighlights() {
+        document.querySelectorAll('mark.search-hit').forEach(mark => {
+          const parent = mark.parentNode;
+          parent.replaceChild(document.createTextNode(mark.textContent), mark);
+          parent.normalize();
+        });
+      }
+
+      function performSearch(query) {
+        removeHighlights();
+        const trimmed = query.trim();
+        if (trimmed.length < 2) {
+          searchBanner.classList.add('hidden');
+          return;
+        }
+
+        const escaped = trimmed.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const regex = new RegExp(escaped, 'gi');
+        let hitCount = 0;
+        let firstMark = null;
+
+        // Walk only text nodes inside lecture articles (skip SVG & Mermaid diagrams)
+        const articles = lectureContent.querySelectorAll('article');
+        articles.forEach(article => {
+          const walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT, {
+            acceptNode(node) {
+              if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+              const parent = node.parentElement;
+              if (!parent || parent.closest('svg, .mermaid-wrapper, script, style')) {
+                return NodeFilter.FILTER_REJECT;
+              }
+              return NodeFilter.FILTER_ACCEPT;
+            }
+          });
+
+          const textNodes = [];
+          while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+          textNodes.forEach(textNode => {
+            const text = textNode.nodeValue;
+            if (!regex.test(text)) return;
+            regex.lastIndex = 0;
+
+            const frag = document.createDocumentFragment();
+            let lastIdx = 0;
+            let match;
+            while ((match = regex.exec(text)) !== null) {
+              if (match.index > lastIdx) {
+                frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+              }
+              const mark = document.createElement('mark');
+              mark.className = 'search-hit';
+              mark.textContent = match[0];
+              frag.appendChild(mark);
+              if (!firstMark) firstMark = mark;
+              hitCount++;
+              lastIdx = regex.lastIndex;
+            }
+            if (lastIdx < text.length) {
+              frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+            }
+            textNode.parentNode.replaceChild(frag, textNode);
+          });
+        });
+
+        searchBanner.classList.remove('hidden');
+        searchStats.textContent = hitCount > 0
+          ? `تم العثور على ${hitCount} نتيجة مطابقة لـ "${trimmed}"`
+          : `لم يتم العثور على نتائج لـ "${trimmed}"`;
+
+        if (firstMark) {
+          firstMark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+
+      let searchTimer = null;
+      function handleSearchInput(val) {
+        if (searchInput && searchInput.value !== val) searchInput.value = val;
+        if (mobileSearchInput && mobileSearchInput.value !== val) mobileSearchInput.value = val;
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => performSearch(val), 280);
+      }
+
+      if (searchInput) searchInput.addEventListener('input', e => handleSearchInput(e.target.value));
+      if (mobileSearchInput) mobileSearchInput.addEventListener('input', e => handleSearchInput(e.target.value));
+      clearSearchBtn.addEventListener('click', () => {
+        if (searchInput) searchInput.value = '';
+        if (mobileSearchInput) mobileSearchInput.value = '';
+        removeHighlights();
+        searchBanner.classList.add('hidden');
+      });
+
+      /* =====================================================================
+         6. LIGHTBOX MODAL FOR ZOOMING ILLUSTRATIONS & DIAGRAMS
+      ===================================================================== */
+      const lightboxModal = document.getElementById('lightboxModal');
+      const lightboxTitle = document.getElementById('lightboxTitle');
+      const lightboxStage = document.getElementById('lightboxStage');
+      const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+
+      function openLightbox(figureEl) {
+        const titleEl = figureEl.querySelector('span');
+        const svgEl = figureEl.querySelector('svg');
+        if (!svgEl) return;
+
+        lightboxTitle.textContent = titleEl ? titleEl.textContent : 'عرض الرسم التوضيحي';
+        lightboxStage.innerHTML = '';
+        const cloned = svgEl.cloneNode(true);
+        cloned.style.width = '100%';
+        cloned.style.height = 'auto';
+        cloned.style.maxHeight = '78vh';
+        lightboxStage.appendChild(cloned);
+        lightboxModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lightboxModal.classList.add('hidden');
+        lightboxStage.innerHTML = '';
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.zoomable-figure').forEach(fig => {
+        fig.addEventListener('click', () => openLightbox(fig));
+      });
+      closeLightboxBtn.addEventListener('click', closeLightbox);
+      lightboxModal.addEventListener('click', (e) => {
+        if (e.target === lightboxModal || e.target.id === 'lightboxBody') closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+      });
+
+      /* =====================================================================
+         7. INTERACTIVE MEDICAL SELF-CHECK QUIZ (BASED ON LECTURE EXAM ALERTS)
+      ===================================================================== */
+      const quizQuestions = [
+        {
+          q: '1. ما الاستثناء الوحيد للطبيعة البروتينية للإنزيمات، وما معظم ركائزه؟',
+          options: [
+            'الريبوزيمات (RNA) — ومعظم ركائزها الروابط الفسفودايسترية في الرنا',
+            'الأيونات المعدنية — ومعظم ركائزها الروابط الببتيدية',
+            'الفيتامينات الذوابة في الماء — ومعظم ركائزها السكريات',
+            'صميم الإنزيم — ومعظم ركائزه النشاء والسليلوز'
+          ],
+          correct: 0,
+          explain: 'الريبوزيمات (Ribozymes) هي جزيئات RNA ذات نشاط تحفيزي، ومعظم ركائزها مقتصرة على الروابط الفسفودايسترية، ولها دور أساسي في تضفير الإنترونات وتشكيل الرابطة الببتيدية.'
+        },
+        {
+          q: '2. ما الفرق الجوهري بين المحفز الحيوي (الإنزيم) والمحفز المعدني في دورهما بالتفاعل؟',
+          options: [
+            'كلاهما لا يُبدئ التفاعل بل يسرعه فقط',
+            'الإنزيم يُبدئ التفاعل ولا يتم التفاعل دونه ويسرعه 100 إلى 10¹² ضعف، بينما المعدني لا يُبدئه بل يسرعه فقط',
+            'المحفز المعدني أكثر نوعية من الإنزيم',
+            'الإنزيم يعمل في ظروف قاسية من الحرارة والحموضة'
+          ],
+          correct: 1,
+          explain: 'المحفز الحيوي يبدئ التفاعل ويسرعه (100 إلى 10¹² ضعف) بشروط لطيفة وبنوعية فائقة، بينما المحفز المعدني لا يبدئ التفاعل وليس متخصصاً.'
+        },
+        {
+          q: '3. أي مما يلي يصف عميم الإنزيم (Holoenzyme) بدقة؟',
+          options: [
+            'الجزء البروتيني فقط بدون العامل المساعد وهو غير فعال',
+            'إنزيم مرافق لعامله المساعد (كامل — Whole) وهو فعال وجاهز لاستقبال الركيزة',
+            'أيون معدني لاعضوي يرتبط بشكل ضعيف',
+            'الجزء غير السكري (Aglycone) في الروابط الغليكوزيدية'
+          ],
+          correct: 1,
+          explain: 'Holoenzyme (من Holo = Whole) هو الإنزيم المركب الكامل الفعال = Apoenzyme + Cofactor/Coenzyme.'
+        },
+        {
+          q: '4. وفقاً للمخطط المعتمد للموقع الفعال (الصفحة 5)، ما وظيفة كل من موقع الارتباط والموقع التحفيزي؟',
+          options: [
+            'موقع الارتباط يربط الركيزة ويوجهها، والموقع التحفيزي يخفض طاقة التنشيط الكيميائية',
+            'موقع الارتباط يخفض طاقة التنشيط، والموقع التحفيزي يدعم البروتين فقط',
+            'كلاهما يقتصر دوره على تكوين الهيكل الداعم (Scaffold)',
+            'الموقع التحفيزي خاص بالإنزيمات المعدنية فقط'
+          ],
+          correct: 0,
+          explain: 'قاعدة B-C: Binding/Specificity Site يربط ويوجه الركيزة، وCatalytic Site يخفض طاقة التنشيط الكيميائية، بينما بقية البروتين تعمل كهيكل داعم (Scaffold).'
+        },
+        {
+          q: '5. لماذا يحفز إنزيم α-Amylase هضم النشاء (Starch) ويرفض السليلوز (Cellulose)؟',
+          options: [
+            'لأن السليلوز لا يتكون من غلوكوز',
+            'لأن α-Amylase نوعي فراغياً لروابط α-1,4 في النشاء ولا يحفز روابط β-1,4 في السليلوز',
+            'لأن النشاء يحتوي على L-Alanine',
+            'بسبب غياب أيون الزنك في السليلوز'
+          ],
+          correct: 1,
+          explain: 'هذا مثال كلاسيكي على النوعية الفراغية (Stereospecificity): كلاهما غلوكوز، لكن α-Amylase يميز اتجاه الرابطة α-1,4 ويرفض β-1,4.'
+        },
+        {
+          q: '6. كيف توصف نوعية إنزيمات الغليكوزيداز (Glycosidases) التي تمثل كلا الحالتين؟',
+          options: [
+            'غير نوعية للسكر ونوعية تماماً للـ Aglycone',
+            'نوعية تماماً تجاه الجزء السكري ونوع الارتباط (α أو β)، وغير نوعية نسبياً تجاه الجزء غير السكري (Aglycone)',
+            'نوعية تجاه المصاوغ D-Alanine فقط',
+            'غير نوعية تجاه أي جزء من الركيزة'
+          ],
+          correct: 1,
+          explain: 'تمثل Glycosidases كلا الحالتين: نوعية صارمة تجاه الجزء السكري ورابطته (α أو β)، وغير نوعية نسبياً تجاه الجزء غير السكري (Aglycone).'
+        }
+      ];
+
+      const quizContainer = document.getElementById('quizContainer');
+      const quizScoreBadge = document.getElementById('quizScoreBadge');
+      const resetQuizBtn = document.getElementById('resetQuizBtn');
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      function buildQuiz() {
+        answeredCount = 0;
+        correctCount = 0;
+        quizScoreBadge.textContent = `0 / ${quizQuestions.length}`;
+        quizContainer.innerHTML = '';
+
+        quizQuestions.forEach((item, qIdx) => {
+          const card = document.createElement('div');
+          card.className = 'rounded-2xl bg-white/5 border border-white/10 p-4 sm:p-5 space-y-3';
+
+          const qTitle = document.createElement('div');
+          qTitle.className = 'font-bold text-sm sm:text-base text-white';
+          qTitle.textContent = item.q;
+          card.appendChild(qTitle);
+
+          const optsGrid = document.createElement('div');
+          optsGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2.5';
+
+          const feedback = document.createElement('div');
+          feedback.className = 'hidden text-xs sm:text-sm rounded-xl p-3 mt-2 leading-relaxed';
+
+          item.options.forEach((optText, oIdx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'text-right p-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm text-slate-100 transition cursor-pointer';
+            btn.textContent = optText;
+
+            btn.addEventListener('click', () => {
+              if (card.dataset.answered) return;
+              card.dataset.answered = 'true';
+              answeredCount++;
+
+              const allBtns = optsGrid.querySelectorAll('button');
+              allBtns.forEach((b, idx) => {
+                b.disabled = true;
+                b.classList.remove('hover:bg-white/20');
+                if (idx === item.correct) {
+                  b.classList.remove('bg-white/10', 'border-white/15');
+                  b.classList.add('bg-emerald-500/30', 'border-emerald-400', 'text-emerald-100', 'font-bold');
+                }
+              });
+
+              if (oIdx === item.correct) {
+                correctCount++;
+                feedback.className = 'block text-xs sm:text-sm rounded-xl p-3 mt-2 bg-emerald-500/20 border border-emerald-400/40 text-emerald-100';
+                feedback.innerHTML = '<strong>✓ إجابة صحيحة!</strong> ' + item.explain;
+              } else {
+                btn.classList.remove('bg-white/10', 'border-white/15');
+                btn.classList.add('bg-rose-500/30', 'border-rose-400', 'text-rose-100');
+                feedback.className = 'block text-xs sm:text-sm rounded-xl p-3 mt-2 bg-rose-500/20 border border-rose-400/40 text-rose-100';
+                feedback.innerHTML = '<strong>✗ إجابة غير دقيقة.</strong> ' + item.explain;
+              }
+
+              quizScoreBadge.textContent = `${correctCount} / ${quizQuestions.length}`;
+            });
+
+            optsGrid.appendChild(btn);
+          });
+
+          card.appendChild(optsGrid);
+          card.appendChild(feedback);
+          quizContainer.appendChild(card);
+        });
+      }
+
+      resetQuizBtn.addEventListener('click', buildQuiz);
+      buildQuiz();
+
+      // Render Mermaid after page loads completely
+      window.addEventListener('load', () => {
+        renderMermaidDiagrams();
+      });
+    })();
+  </script>
+</body>
+</html>

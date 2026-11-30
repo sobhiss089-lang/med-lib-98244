@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة إتقان تشريح عظام الطرف العلوي — د. سنان عباس (MEAN 105)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Arabic & Medical English Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --navy: #0F2942;
+      --teal: #0D6E6E;
+      --mint: #14B8A6;
+      --rose: #9D174D;
+    }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #F1F5F9;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+    .en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    /* 3D Flip Card Styling */
+    .perspective { perspective: 1200px; }
+    .card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 310px;
+      transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .card-inner.flipped { transform: rotateY(180deg); }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .card-back { transform: rotateY(180deg); }
+
+    /* Interactive Bone Hotspot Styling */
+    .bone-part {
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    .bone-part:hover {
+      filter: drop-shadow(0 0 6px rgba(13, 110, 110, 0.55));
+    }
+
+    /* Toast Notification */
+    #toast-msg {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #E2E8F0; }
+    ::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 99px; }
+
+    /* Clean Print Styles */
+    @media print {
+      header, nav, .no-print, footer { display: none !important; }
+      body { background: #FFFFFF !important; }
+      .print-keep { break-inside: avoid; page-break-inside: avoid; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOAST MESSAGE (No alert() used anywhere) -->
+  <div id="toast-msg" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 bg-[#0F2942] text-white px-5 py-3 rounded-2xl shadow-xl border border-teal-400/40 text-xs sm:text-sm font-bold flex items-center gap-2">
+    <i class="fa-solid fa-circle-check text-teal-400"></i>
+    <span id="toast-text">تم بنجاح</span>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- HEADER & MAIN NAVIGATION                                                -->
+  <!-- ======================================================================= -->
+  <header class="bg-[#0F2942] text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-teal-500/20 border border-teal-400/40 flex items-center justify-center text-teal-300 shrink-0">
+          <i class="fa-solid fa-bone text-xl"></i>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg md:text-xl font-extrabold leading-tight">منصة إتقان تشريح عظام الطرف العلوي</h1>
+          <p class="text-[11px] sm:text-xs text-teal-200/90">جامعة الشام الخاصة • تشريح ١ نظري (<span class="en">MEAN 105</span>) • د. سنان عباس</p>
+        </div>
+      </div>
+
+      <!-- Overall Readiness Meter -->
+      <div class="flex items-center gap-3 bg-white/10 px-3.5 py-1.5 rounded-xl border border-white/10">
+        <div class="text-right">
+          <div class="text-[11px] text-slate-300">جاهزيتك للامتحان</div>
+          <div id="global-readiness-text" class="text-xs sm:text-sm font-bold text-teal-300">0% مكتمل</div>
+        </div>
+        <div id="global-readiness-circle" class="w-10 h-10 rounded-full bg-[#0D6E6E] flex items-center justify-center font-extrabold text-xs border-2 border-teal-300">
+          0%
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 Integrated Tabs -->
+    <nav class="bg-[#0B2034] border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-3 flex overflow-x-auto gap-1.5 py-2">
+        <button onclick="switchTab('slides')" id="tab-slides" class="tab-btn whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-teal-600 text-white shadow">
+          <i class="fa-solid fa-book-open"></i> الشرائح الكاملة (33 صفحة)
+        </button>
+        <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 text-slate-300 hover:bg-white/10">
+          <i class="fa-solid fa-person-rays"></i> المختبر التفاعلي والسريريات
+        </button>
+        <button onclick="switchTab('viva')" id="tab-viva" class="tab-btn whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 text-slate-300 hover:bg-white/10">
+          <i class="fa-solid fa-user-doctor"></i> قاعة العملي والتسميع (OSPE)
+        </button>
+        <button onclick="switchTab('flashcards')" id="tab-flashcards" class="tab-btn whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 text-slate-300 hover:bg-white/10">
+          <i class="fa-solid fa-layer-group"></i> بطاقات Anki + تصدير CSV
+        </button>
+        <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 text-slate-300 hover:bg-white/10">
+          <i class="fa-solid fa-stethoscope"></i> محاكي الامتحان (20 سؤال)
+        </button>
+        <button onclick="switchTab('cheatsheet')" id="tab-cheatsheet" class="tab-btn whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 text-slate-300 hover:bg-white/10">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> ورقة ليلة الامتحان والفخاخ
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- MAIN WORKSPACE                                                          -->
+  <!-- ======================================================================= -->
+  <main class="max-w-6xl w-full mx-auto px-3 sm:px-4 py-6 flex-grow">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: ALL 33 SLIDES COMPLETE — ZERO OMISSIONS                        -->
+    <!-- ===================================================================== -->
+    <section id="section-slides" class="space-y-5">
+      <div class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-[#0F2942] flex items-center gap-2">
+              <i class="fa-solid fa-scroll text-teal-600"></i>
+              كامل محاضرة «مقدمة في التشريح وعظام الطرف العلوي» (33 شريحة بدون حذف أي معلومة)
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">تشمل كل نص وتصنيف وتوجيه ومعلم عظمي وتسميات الأشكال والسريريات المذكورة في ملف د. سنان عباس</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="bg-slate-100 p-1 rounded-xl flex items-center">
+              <button onclick="setSlideViewMode('deck')" id="mode-deck-btn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0F2942] text-white shadow transition">
+                <i class="fa-solid fa-tv ml-1"></i> شريحة بشريحة
+              </button>
+              <button onclick="setSlideViewMode('all')" id="mode-all-btn" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+                <i class="fa-solid fa-list ml-1"></i> عرض الكل
+              </button>
+            </div>
+            <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 text-xs font-bold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-print"></i> طباعة / PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Section Filters -->
+        <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center">
+          <div class="relative flex-1">
+            <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+            <input id="slide-search" type="text" oninput="handleSlideSearch()" placeholder="ابحث عن أي عظم أو معلم أو عصب أو رقم صفحة (مثال: كولس، الحديبة المخروطية، الزورقي، 24)..." class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20" />
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="filterSlidesBySection('all')" data-sec="all" class="sec-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0F2942] text-white">الكل (33)</button>
+            <button onclick="filterSlidesBySection('intro')" data-sec="intro" class="sec-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">المقدمة والحركات (1-8)</button>
+            <button onclick="filterSlidesBySection('structures')" data-sec="structures" class="sec-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">التراكيب والمعالم (9-17)</button>
+            <button onclick="filterSlidesBySection('girdle')" data-sec="girdle" class="sec-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">الترقوة والكتف والعضد (18-26)</button>
+            <button onclick="filterSlidesBySection('distal')" data-sec="distal" class="sec-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">الساعد والرسغ واليد (27-33)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deck Navigation Bar -->
+      <div id="deck-controls" class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <button onclick="prevSlide()" id="btn-prev-slide" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0F2942] font-bold text-xs sm:text-sm transition flex items-center gap-2">
+          <i class="fa-solid fa-chevron-right"></i> السابقة
+        </button>
+        <div class="flex items-center gap-3">
+          <span id="deck-counter" class="text-xs sm:text-sm font-extrabold text-[#0F2942]">صفحة 1</span>
+          <select id="slide-jump-select" onchange="jumpToSlide(this.value)" class="text-xs border border-slate-300 rounded-lg px-2.5 py-1.5 bg-slate-50 font-semibold text-slate-700 max-w-[200px] sm:max-w-[280px] focus:outline-none focus:border-teal-600"></select>
+        </div>
+        <button onclick="nextSlide()" id="btn-next-slide" class="px-4 py-2 rounded-xl bg-[#0F2942] hover:bg-[#173A5C] text-white font-bold text-xs sm:text-sm transition flex items-center gap-2 shadow">
+          التالية <i class="fa-solid fa-chevron-left"></i>
+        </button>
+      </div>
+
+      <!-- Rendered Slides -->
+      <div id="slides-container" class="space-y-5"></div>
+
+      <!-- Bottom Quick Controls -->
+      <div id="deck-controls-bottom" class="no-print flex items-center justify-between gap-3">
+        <button onclick="prevSlide()" class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-[#0F2942] font-bold text-sm transition flex items-center justify-center gap-2 shadow-sm">
+          <i class="fa-solid fa-chevron-right"></i> الشريحة السابقة
+        </button>
+        <button onclick="nextSlide()" class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow">
+          الشريحة التالية <i class="fa-solid fa-chevron-left"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: INTERACTIVE ANATOMY LAB + KINESTHETIC GUIDE + CLINICAL PEARLS  -->
+    <!-- ===================================================================== -->
+    <section id="section-lab" class="hidden space-y-6">
+
+      <!-- LAB 1: INTERACTIVE UPPER LIMB SKELETON & BODY-TOUCH VISUALIZATION -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-slate-50 border-b border-slate-200 px-5 py-4">
+          <h2 class="text-lg font-extrabold text-[#0F2942] flex items-center gap-2">
+            <i class="fa-solid fa-hand-pointer text-teal-600"></i>
+            ١. مستكشف عظام الطرف العلوي التفاعلي + التخيّل الحركي على جسمك
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">اضغط على أي عظم من الطرف العلوي لاستعراض معالمه ومرتكزاته وتطبيق تجربة عملية فورية تتحسسها بيدك على جسمك الآن!</p>
+        </div>
+
+        <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Interactive Upper Limb SVG -->
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 w-full max-w-[320px] flex justify-center">
+              <svg viewBox="0 0 260 440" class="w-64 h-[390px]">
+                <!-- Ribcage subtle background reference -->
+                <path d="M 16 40 Q 95 36 104 95 L 100 185 Q 60 198 16 188 Z" fill="#E2E8F0" opacity="0.45"/>
+                <text x="48" y="82" font-size="10" fill="#64748B" font-weight="bold">Rib 2</text>
+                <text x="48" y="114" font-size="10" fill="#64748B" font-weight="bold">Rib 4</text>
+                <text x="48" y="156" font-size="10" fill="#64748B" font-weight="bold">Rib 7</text>
+
+                <!-- 1. Clavicle -->
+                <g onclick="selectBone('clavicle')" class="bone-part" id="svg-bone-clavicle">
+                  <path d="M 38 42 Q 86 24 134 44 Q 158 52 178 46" fill="none" stroke="#CBD5E1" stroke-width="11" stroke-linecap="round"/>
+                  <path d="M 38 42 Q 86 24 134 44 Q 158 52 178 46" fill="none" stroke="#0F2942" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="108" cy="36" r="7" fill="#0D6E6E" stroke="#FFFFFF" stroke-width="2"/>
+                </g>
+
+                <!-- 2. Scapula -->
+                <g onclick="selectBone('scapula')" class="bone-part" id="svg-bone-scapula">
+                  <path d="M 92 74 L 166 72 L 122 158 Z" fill="#FDE68A" stroke="#92400E" stroke-width="2.5" stroke-linejoin="round"/>
+                  <line x1="94" y1="98" x2="174" y2="66" stroke="#B45309" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="128" cy="108" r="7" fill="#0D6E6E" stroke="#FFFFFF" stroke-width="2"/>
+                </g>
+
+                <!-- 3. Humerus -->
+                <g onclick="selectBone('humerus')" class="bone-part" id="svg-bone-humerus">
+                  <circle cx="174" cy="84" r="14" fill="#FEF3C7" stroke="#78350F" stroke-width="2.5"/>
+                  <rect x="166" y="96" width="16" height="122" rx="7" fill="#FEF3C7" stroke="#78350F" stroke-width="2.5"/>
+                  <ellipse cx="174" cy="222" rx="18" ry="9" fill="#FEF3C7" stroke="#78350F" stroke-width="2.5"/>
+                  <circle cx="174" cy="154" r="7" fill="#0D6E6E" stroke="#FFFFFF" stroke-width="2"/>
+                </g>
+
+                <!-- 4. Radius (Lateral - Right side in anatomical anterior view of left arm) -->
+                <g onclick="selectBone('radius')" class="bone-part" id="svg-bone-radius">
+                  <ellipse cx="192" cy="236" rx="8" ry="5" fill="#E0F2FE" stroke="#0369A1" stroke-width="2.2"/>
+                  <path d="M 188 242 L 196 242 L 204 338 L 184 338 Z" fill="#E0F2FE" stroke="#0369A1" stroke-width="2.2" stroke-linejoin="round"/>
+                  <circle cx="194" cy="292" r="7" fill="#0D6E6E" stroke="#FFFFFF" stroke-width="2"/>
+                </g>
+
+                <!-- 5. Ulna (Medial) -->
+                <g onclick="selectBone('ulna')" class="bone-part" id="svg-bone-ulna">
+                  <path d="M 152 228 L 172 228 L 166 334 L 156 334 Z" fill="#FCE7F3" stroke="#9D174D" stroke-width="2.2" stroke-linejoin="round"/>
+                  <circle cx="161" cy="282" r="7" fill="#0D6E6E" stroke="#FFFFFF" stroke-width="2"/>
+                </g>
+
+                <!-- 6. Carpal Bones -->
+                <g onclick="selectBone('carpals')" class="bone-part" id="svg-bone-carpals">
+                  <rect x="155" y="342" width="48" height="24" rx="8" fill="#CCFBF1" stroke="#0D6E6E" stroke-width="2.2"/>
+                  <circle cx="179" cy="354" r="7" fill="#0D6E6E" stroke="#FFFFFF" stroke-width="2"/>
+                </g>
+
+                <!-- 7. Metacarpals & Phalanges -->
+                <g onclick="selectBone('hand')" class="bone-part" id="svg-bone-hand">
+                  <path d="M 156 372 L 154 418 M 166 372 L 165 426 M 178 372 L 178 430 M 190 372 L 192 424 M 202 368 L 222 400" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+                  <circle cx="178" cy="402" r="7" fill="#0D6E6E" stroke="#FFFFFF" stroke-width="2"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Bone Selector Pills + Detailed Info & Kinesthetic Guide -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex flex-wrap gap-1.5" id="bone-pills"></div>
+            <div id="bone-detail-card" class="rounded-2xl bg-slate-50 border-2 border-slate-200 p-5 space-y-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 2: 4-BONE ORIENTATION SIMULATOR FOR PRACTICAL LAB -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-[#0F2942] text-white px-5 py-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
+              <i class="fa-solid fa-compass text-teal-300"></i>
+              ٢. محاكي «توجيه العظام الأربعة» للمخبر (Bone Orientation Lab)
+            </h2>
+            <p class="text-xs text-slate-300 mt-0.5">اختر أي عظم لتتعلّم توجيهه بـ 3 محاور، أو فعّل «وضع الاختبار» لإخفاء الإجابات واختبار نفسك!</p>
+          </div>
+          <button onclick="toggleOrientationTest()" id="btn-orient-test" class="px-3.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold transition">
+            <i class="fa-solid fa-eye-slash ml-1"></i> وضع اختبار التوجيه
+          </button>
+        </div>
+
+        <div class="p-5 space-y-4">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="orient-tabs"></div>
+          <div id="orient-display" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
+        </div>
+      </div>
+
+      <!-- LAB 3: INTERACTIVE CLINICAL PEARLS & NERVE INJURIES MAP -->
+      <div class="bg-white rounded-2xl shadow-sm border border-rose-200 overflow-hidden">
+        <div class="bg-[#9D174D] text-white px-5 py-4">
+          <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
+            <i class="fa-solid fa-kit-medical text-pink-200"></i>
+            ٣. خريطة الكسور والأذيات العصبية والسريريات (Clinical Pearls Map)
+          </h2>
+          <p class="text-xs text-pink-100 mt-0.5">اضغط على أي إصابة عظمية من المحاضرة لكشف العصب أو الاختلاط السريري المرتبط بها (مضمونة في الامتحان!)</p>
+        </div>
+        <div class="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5" id="clinical-map-grid"></div>
+      </div>
+
+      <!-- LAB 4: INTERACTIVE 8 CARPAL BONES VISUAL EXPLORER -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-slate-50 border-b border-slate-200 px-5 py-4">
+          <h2 class="text-base sm:text-lg font-extrabold text-[#0F2942] flex items-center gap-2">
+            <i class="fa-solid fa-hand text-teal-600"></i>
+            ٤. مستكشف عظام الرسغ الثمانية التفاعلي (من الوحشي إلى الإنسي — ص 31–32)
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">اضغط على أي عظم رسغي لمعرفة صفّه وترتيبه وميزته التشريحية والسريرية الدقيقة</p>
+        </div>
+        <div class="p-5 space-y-4">
+          <div class="text-center text-xs font-extrabold text-slate-500 flex justify-between px-2">
+            <span class="text-teal-700"><i class="fa-solid fa-arrow-right ml-1"></i> الوحشي (جهة الإبهام / الكعبرة)</span>
+            <span class="text-[#9D174D]">الإنسي (جهة الخنصر / الزند) <i class="fa-solid fa-arrow-left mr-1"></i></span>
+          </div>
+          <!-- Distal Row (4 bones) -->
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-extrabold text-[#0F2942]">الصف الثاني / البعيد (يتمفصل مع الأسناع):</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="carpal-distal-row"></div>
+          </div>
+          <!-- Proximal Row (4 bones) -->
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-extrabold text-teal-800">الصف الأول / القريب (يتمفصل مع عظام الساعد):</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="carpal-proximal-row"></div>
+          </div>
+          <div id="carpal-info-box" class="rounded-2xl bg-teal-50/70 border border-teal-200 p-4 text-sm"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: OSPE / VIVA PRACTICAL LAB EXAM SIMULATOR                       -->
+    <!-- ===================================================================== -->
+    <section id="section-viva" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 md:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-5">
+          <div>
+            <h2 class="text-lg font-extrabold text-[#0F2942] flex items-center gap-2">
+              <i class="fa-solid fa-user-doctor text-[#9D174D]"></i>
+              قاعة العملي والمذاكرة الشفهية (OSPE / Viva Mode — 16 محطة)
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">تخيّل أن د. سنان عباس يضع أمامك عظمة أو يطرح عليك سؤالاً شفهياً — اكتب إجابتك أو استرجعها ذهنياً ثم قارنها بالكلمات المفتاحية النموذجية!</p>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span id="viva-score-pill" class="bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1 rounded-lg text-xs font-extrabold">متقن: 0 / 16</span>
+            <button onclick="resetViva()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3 py-1.5 rounded-lg transition">إعادة المحطات</button>
+          </div>
+        </div>
+
+        <div class="max-w-3xl mx-auto space-y-5">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+            <span id="viva-counter">المحطة 1 من 16</span>
+            <span id="viva-category" class="bg-rose-50 text-[#9D174D] px-3 py-1 rounded-full">تصنيف</span>
+          </div>
+
+          <!-- Station Prompt -->
+          <div class="bg-gradient-to-br from-[#0F2942] to-[#173A5C] text-white rounded-2xl p-6 shadow-md space-y-3">
+            <div class="text-xs text-teal-300 font-bold flex items-center gap-2">
+              <i class="fa-solid fa-microscope"></i> سؤال الدكتور في المخبر:
+            </div>
+            <p id="viva-question" class="text-base sm:text-lg font-extrabold leading-relaxed"></p>
+            <p id="viva-hint" class="text-xs text-slate-300 italic"></p>
+          </div>
+
+          <!-- Optional Student Input -->
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">اكتب إجابتك السريعة هنا (اختياري لتدريب الذاكرة النشطة):</label>
+            <input id="viva-input" type="text" placeholder="اكتب المعلم العظمي أو العصب أو التوجيه..." class="w-full p-3.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-teal-600" />
+          </div>
+
+          <!-- Reveal Answer Button -->
+          <div id="viva-reveal-wrap" class="text-center">
+            <button onclick="revealVivaAnswer()" class="px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm shadow transition">
+              <i class="fa-solid fa-eye ml-1.5"></i> اكشف الإجابة النموذجية والكلمات المفتاحية
+            </button>
+          </div>
+
+          <!-- Model Answer Card -->
+          <div id="viva-answer-box" class="hidden rounded-2xl bg-emerald-50 border-2 border-emerald-400 p-5 space-y-3">
+            <div class="text-xs font-extrabold text-emerald-900">الإجابة النموذجية المطلوبة في الامتحان:</div>
+            <p id="viva-model-answer" class="text-sm sm:text-base font-extrabold text-[#0F2942] leading-relaxed"></p>
+            <div id="viva-keywords" class="flex flex-wrap gap-1.5 pt-1"></div>
+            <div class="pt-3 border-t border-emerald-200 flex flex-wrap gap-2.5 justify-center">
+              <button onclick="gradeViva(true)" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition">
+                <i class="fa-solid fa-check ml-1"></i> أجبت بدقة — التالي
+              </button>
+              <button onclick="gradeViva(false)" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-900 font-bold text-xs sm:text-sm transition">
+                <i class="fa-solid fa-rotate-left ml-1"></i> نسيتها — أعدها لاحقاً
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: SMART ANKI FLASHCARDS (25 CARDS) + EXPORT CSV                  -->
+    <!-- ===================================================================== -->
+    <section id="section-flashcards" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-[#0F2942]">بطاقات Anki الذكية (25 بطاقة تغطي كامل المحاضرة)</h2>
+            <p class="text-xs text-slate-500">اضغط على البطاقة لقلبها — ويمكنك أيضاً تصديرها كملف CSV جاهز للاستيراد في تطبيق Anki على هاتفك!</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="downloadAnkiCSV()" class="px-3.5 py-2 rounded-xl bg-[#0F2942] hover:bg-[#173B5E] text-white text-xs font-bold transition flex items-center gap-1.5 shadow">
+              <i class="fa-solid fa-file-export"></i> تنزيل ملف Anki (.csv)
+            </button>
+            <button onclick="copyAnkiCSV()" class="px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-900 text-xs font-bold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-copy"></i> نسخ نص Anki
+            </button>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="flex flex-wrap gap-1.5 mb-4">
+          <button onclick="filterFlashcards('all')" data-cat="all" class="fc-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0F2942] text-white">الكل (25)</button>
+          <button onclick="filterFlashcards('intro')" data-cat="intro" class="fc-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">المقدمة والتراكيب</button>
+          <button onclick="filterFlashcards('proximal')" data-cat="proximal" class="fc-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">الترقوة والكتف والعضد</button>
+          <button onclick="filterFlashcards('forearm')" data-cat="forearm" class="fc-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">الكعبرة والزند</button>
+          <button onclick="filterFlashcards('hand')" data-cat="hand" class="fc-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">الرسغ واليد والسريريات</button>
+        </div>
+
+        <!-- Progress -->
+        <div class="mb-5">
+          <div class="flex justify-between text-xs font-bold text-slate-600 mb-1.5">
+            <span id="fc-counter">البطاقة 1 من 25</span>
+            <span class="text-teal-700" id="fc-mastered-count">تم إتقان: 0 / 25</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div id="fc-progress-bar" class="h-full bg-gradient-to-l from-teal-500 to-[#0F2942] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- 3D Card -->
+        <div class="max-w-2xl mx-auto perspective cursor-pointer select-none" onclick="flipCard()">
+          <div id="fc-card-inner" class="card-inner">
+            <div class="card-face bg-gradient-to-br from-[#0F2942] to-[#163B5E] text-white rounded-2xl p-6 md:p-8 shadow-lg flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span id="fc-cat-badge" class="text-[11px] font-bold bg-teal-400/20 text-teal-200 px-3 py-1 rounded-full">تصنيف</span>
+                <span class="text-xs text-slate-300"><i class="fa-solid fa-rotate ml-1"></i> اضغط لقلب البطاقة</span>
+              </div>
+              <div class="my-5 text-center space-y-2.5">
+                <p id="fc-front-ar" class="text-lg md:text-xl font-extrabold text-white leading-relaxed"></p>
+                <p id="fc-front-en" class="text-xs sm:text-sm font-semibold text-teal-200 en"></p>
+              </div>
+              <div class="text-center text-xs text-slate-400">استرجع الإجابة في ذهنك أولاً ثم اضغط للتحقق</div>
+            </div>
+
+            <div class="card-face card-back bg-white border-2 border-teal-500 rounded-2xl p-6 md:p-8 shadow-lg flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold bg-teal-100 text-teal-800 px-3 py-1 rounded-full">الإجابة النموذجية</span>
+                <span class="text-[11px] font-bold bg-rose-100 text-rose-800 px-2.5 py-1 rounded-full">تشريح ١</span>
+              </div>
+              <div class="my-4 text-center space-y-2">
+                <p id="fc-back-ar" class="text-base md:text-lg font-extrabold text-[#0F2942] leading-relaxed"></p>
+                <p id="fc-back-en" class="text-xs sm:text-sm font-bold text-[#0D6E6E] en"></p>
+              </div>
+              <div id="fc-note" class="bg-amber-50 border border-amber-200 rounded-xl px-4 py-2 text-xs text-amber-900 text-center font-semibold"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="max-w-2xl mx-auto mt-5 flex flex-wrap items-center justify-center gap-3">
+          <button onclick="markCard(false)" class="flex-1 min-w-[140px] py-3 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 font-bold text-sm transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-clock-rotate-left"></i> صعبة — أعدها لاحقاً
+          </button>
+          <button onclick="flipCard()" class="py-3 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+            <i class="fa-solid fa-repeat"></i> اقلب
+          </button>
+          <button onclick="markCard(true)" class="flex-1 min-w-[140px] py-3 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-check-double"></i> أتقنتها تماماً
+          </button>
+        </div>
+        <div class="text-center mt-4">
+          <button onclick="resetFlashcards()" class="text-xs text-slate-500 hover:text-[#0F2942] underline font-semibold">إعادة تعيين جميع البطاقات</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 5: MEDICAL EXAM MCQ SIMULATOR (20 QUESTIONS)                      -->
+    <!-- ===================================================================== -->
+    <section id="section-quiz" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 md:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-5">
+          <div>
+            <h2 class="text-lg font-extrabold text-[#0F2942]">محاكي امتحان التشريح ١ النظري (20 سؤالاً)</h2>
+            <p class="text-xs text-slate-500">أسئلة امتحانية دقيقة (فخاخ، توجيه، مرتكزات، وحالات سريرية) مبنية حرفياً على محاضرة د. سنان عباس</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="quiz-score-pill" class="bg-teal-50 text-teal-800 border border-teal-200 px-3 py-1 rounded-lg text-xs font-extrabold">النتيجة: 0 / 20</span>
+            <button onclick="restartQuiz()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3 py-1.5 rounded-lg transition">
+              <i class="fa-solid fa-rotate-right"></i> إعادة الاختبار
+            </button>
+          </div>
+        </div>
+
+        <div id="quiz-active-area">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-500 mb-2">
+            <span id="quiz-q-num">السؤال 1 من 20</span>
+            <span id="quiz-q-topic" class="text-[#9D174D]"></span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-5">
+            <div id="quiz-progress" class="h-full bg-[#9D174D] transition-all duration-300" style="width: 5%"></div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 mb-5">
+            <p id="quiz-q-ar" class="text-base md:text-lg font-extrabold text-[#0F2942] leading-relaxed"></p>
+          </div>
+
+          <div id="quiz-options" class="grid grid-cols-1 gap-3 mb-5"></div>
+          <div id="quiz-explanation" class="hidden rounded-2xl p-4 mb-5 border text-sm"></div>
+
+          <div class="flex justify-end">
+            <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden px-6 py-2.5 rounded-xl bg-[#0F2942] hover:bg-[#173A5C] text-white font-bold text-sm shadow transition">
+              السؤال التالي <i class="fa-solid fa-arrow-left mr-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="quiz-result-area" class="hidden text-center py-6 space-y-5">
+          <div class="w-24 h-24 mx-auto rounded-full bg-teal-50 border-4 border-teal-500 flex flex-col items-center justify-center">
+            <span id="quiz-final-percent" class="text-2xl font-extrabold text-[#0F2942]">0%</span>
+            <span class="text-[11px] font-bold text-teal-700">تقييمك</span>
+          </div>
+          <div>
+            <h3 id="quiz-final-title" class="text-xl font-extrabold text-[#0F2942]"></h3>
+            <p id="quiz-final-msg" class="text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div id="quiz-mistakes-summary" class="text-right max-w-2xl mx-auto space-y-2.5"></div>
+          <button onclick="restartQuiz()" class="px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow">
+            <i class="fa-solid fa-rotate-right ml-1"></i> أعد المحاولة الآن
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 6: HIGH-YIELD CHEAT SHEET, COMPARISONS, MNEMONICS & TRAPS         -->
+    <!-- ===================================================================== -->
+    <section id="section-cheatsheet" class="hidden space-y-6">
+
+      <!-- Golden Mnemonics -->
+      <div class="bg-white rounded-2xl shadow-sm border border-amber-200 p-5 print-keep">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="text-lg font-extrabold text-[#0F2942] flex items-center gap-2">
+            <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i>
+            حيل الحفظ والروابط الذهنية السريعة (Anatomy Mnemonics)
+          </h2>
+          <button onclick="window.print()" class="no-print px-3.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition">
+            <i class="fa-solid fa-print ml-1"></i> طباعة ورقة ليلة الامتحان
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="rounded-xl bg-amber-50/80 border border-amber-200 p-4 space-y-1.5">
+            <div class="font-extrabold text-amber-900">١. حفظ عظام الرسغ الثمانية (من الوحشي إلى الإنسي):</div>
+            <p class="text-slate-700 leading-relaxed">
+              • <strong>بالعربية:</strong> <em>«<strong>ز</strong>ورق <strong>هـ</strong>لالي <strong>مـ</strong>ثلث <strong>حـ</strong>مصي — <strong>مـ</strong>ربع <strong>مـ</strong>نحرف <strong>كـ</strong>بير <strong>كـ</strong>لابي»</em><br>
+              • <strong>بالإنجليزية (المشهورة عالمياً):</strong> <span class="en font-bold text-[#0F2942]"><strong>S</strong>he <strong>L</strong>ooks <strong>T</strong>oo <strong>P</strong>retty, <strong>T</strong>ry <strong>T</strong>o <strong>C</strong>atch <strong>H</strong>er</span><br>
+              <span class="en text-xs text-teal-800 font-semibold">(Scaphoid, Lunate, Triquetrum, Pisiform | Trapezium, Trapezoid, Capitate, Hamate)</span>
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-teal-50/80 border border-teal-200 p-4 space-y-1.5">
+            <div class="font-extrabold text-teal-900">٢. قاعدة أضلاع الكتف (٢ – ٤ – ٧) ومرتكزات الجوف الحقاني:</div>
+            <p class="text-slate-700 leading-relaxed">
+              • <strong>الأضلاع:</strong> الحافة العلوية = <strong>الضلع ٢</strong> | شوكة الكتف = <strong>الضلع ٤</strong> | الزاوية السفلية = <strong>الضلع ٧</strong>.<br>
+              • <strong>الحديبة فوق الحقانية:</strong> منشأ الوتر الطويل لـ <strong>ذات الرأسين (Biceps = 2 فوق)</strong>.<br>
+              • <strong>الحديبة تحت الحقانية:</strong> منشأ الرأس الطويل لـ <strong>مثلثة الرؤوس (Triceps = 3 تحت)</strong>.
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-rose-50/80 border border-rose-200 p-4 space-y-1.5">
+            <div class="font-extrabold text-rose-900">٣. لقيمتا العضد (أيهما قابضات وأيهما باسطات؟):</div>
+            <p class="text-slate-700 leading-relaxed">
+              • ضع يدك على <strong>اللقيمة الإنسية</strong> (الأكثر تبارزاً) واقبض أصابعك ← ستشعر بانقباض <strong>العضلات القابضة للساعد</strong> تحتها (وخلفها يمر العصب الزندي — مكان «كهرباء المرفق»!).<br>
+              • أما <strong>اللقيمة الوحشية</strong> فهي منشأ <strong>العضلات الباسطة للساعد</strong>.
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-indigo-50/80 border border-indigo-200 p-4 space-y-1.5">
+            <div class="font-extrabold text-indigo-900">٤. سلم الأحجام العظمية + استثناءات الحركات:</div>
+            <p class="text-slate-700 leading-relaxed">
+              • <strong>السلم (ص 17):</strong> <strong>الأحدوبة (Tuberosity) &gt; الحديبة (Tubercle) &gt; الحدبة (Tuber)</strong>.<br>
+              • <strong>الثلمة (Notch)</strong> = حفيرة موضعية | <strong>الثلم (Sulcus/Groove)</strong> = ثلمة ممتدة بشكل خطي.<br>
+              • <strong>قبض الركبة:</strong> إلى <strong>الخلف</strong> (بعكس الطرف العلوي والورك: إلى الأمام).<br>
+              • <strong>الكب (Pronation):</strong> وضعية الكتابة (الإبهام للناصف) | <strong>الاستلقاء (Supination):</strong> وضعية حمل الصينية.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparison Table 1: Radius vs Ulna -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-keep">
+        <div class="bg-[#0F2942] text-white px-5 py-3.5 font-extrabold text-sm flex items-center justify-between">
+          <span>المقارنة الحاسمة: الكعبرة (Radius) مقابل الزند (Ulna) — أشهر فخ امتحاني!</span>
+          <span class="en text-xs text-teal-300">Radius vs. Ulna</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-right">
+            <thead class="bg-slate-100 text-slate-700">
+              <tr>
+                <th class="p-3 font-extrabold">وجه المقارنة</th>
+                <th class="p-3 font-extrabold text-[#0D6E6E]">الكعبرة (Radius)</th>
+                <th class="p-3 font-extrabold text-[#9D174D]">الزند (Ulna)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="p-3 font-bold bg-slate-50">الطول والموقع</td>
+                <td class="p-3"><strong>الأقصر</strong> ويقع في <strong>الوحشي</strong> (جهة الإبهام)</td>
+                <td class="p-3"><strong>الأطول</strong> ويقع في <strong>الإنسي</strong> (جهة الخنصر)</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold bg-slate-50">أين يكون العظم أعرض/أضخم؟</td>
+                <td class="p-3">أعرض في <strong>الأسفل</strong> (النهاية السفلية كبيرة)</td>
+                <td class="p-3">أضخم في <strong>الأعلى</strong> (النهاية العلوية كبيرة)</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold bg-slate-50">التمفصل العلوي مع العضد</td>
+                <td class="p-3">رأس الكعبرة المقعر مع <strong>رؤيس العضد (Capitulum)</strong></td>
+                <td class="p-3">الثلمة البكرية (بين الزجي والمنقاري) مع <strong>بكرة العضد (Trochlea)</strong></td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold bg-slate-50">فخ الثلمتين (انتبه!)</td>
+                <td class="p-3">تحتوي على <strong>الثلمة الزندية (Ulnar notch)</strong> في <em>نهايتها السفلية الإنسية</em></td>
+                <td class="p-3">يحتوي على <strong>الثلمة الكعبرية (Radial notch)</strong> في <em>نهايته العلوية الوحشية</em></td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold bg-slate-50">الأحدوبة والعضلة المرتكزة</td>
+                <td class="p-3"><strong>الأحدوبة الكعبرية</strong> ← مرتكز وتر <strong>ذات الرأسين العضدية</strong></td>
+                <td class="p-3"><strong>الأحدوبة الزندية</strong> (أمام المنقاري) ← مرتكز <strong>العضلة العضدية</strong></td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold bg-slate-50">الحافة الحادة بين العظمين</td>
+                <td class="p-3">متجهة نحو <strong>الإنسي</strong> (نحو الزند)</td>
+                <td class="p-3">متجهة نحو <strong>الوحشي</strong> (نحو الكعبرة)</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold bg-slate-50">الناتئ الإبري (Styloid)</td>
+                <td class="p-3">في <strong>الوحشي</strong> وأخفض بـ <strong>1 سم</strong> من الزند (كسوره: <strong>كسر كولس</strong>)</td>
+                <td class="p-3">في <strong>الإنسي</strong> وأعلى بـ 1 سم من الكعبرة</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold bg-slate-50">التمفصل السفلي مع الرسغ</td>
+                <td class="p-3">مباشر مع <strong>الزورقي (وحشياً)</strong> و<strong>الهلالي (إنسياً)</strong></td>
+                <td class="p-3">يتمفصل في الأسفل مع <strong>الرباط المثلثي</strong> (وليس مباشرة مع الرسغ)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Comparison Table 2: Distal Radius 5 Surfaces & Tendon Grooves -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-keep">
+        <div class="bg-[#0D6E6E] text-white px-5 py-3.5 font-extrabold text-sm">
+          جدول وجوه النهاية السفلية للكعبرة الخمسة وأثلام الأوتار (ص 28 — موضع سؤال دقيق!)
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-right">
+            <thead class="bg-slate-100 text-slate-700">
+              <tr>
+                <th class="p-3 font-extrabold w-1/4">الوجه</th>
+                <th class="p-3 font-extrabold">المعالم والأوتار المارة فيه</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="p-3 font-bold bg-slate-50">١. الوجه الأمامي</td>
+                <td class="p-3"><strong>أملس</strong> (ومقعر قليلاً).</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold bg-slate-50">٢. الوجه الوحشي</td>
+                <td class="p-3"><strong>الناتئ الإبري</strong> (أخفض 1 سم من الزند — كسر كولس) + <strong>ثلمان:</strong><br>• <strong>أمامي:</strong> وترا <em>مبعدة الإبهام الطويلة</em> و<em>باسطة الإبهام القصيرة</em>.<br>• <strong>خلفي:</strong> وترا <em>باسطتي الرسغ الكعبريتين الطويلة والقصيرة</em>.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold bg-slate-50">٣. الوجه الإنسي</td>
+                <td class="p-3">سطح مفصلي مقعر هو <strong>الثلمة الزندية (Ulnar notch)</strong> للتمفصل مع رأس الزند.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold bg-slate-50">٤. الوجه الخلفي</td>
+                <td class="p-3"><strong>الحديبة الظهرية (Dorsal tubercle)</strong> + <strong>ثلمان:</strong><br>• <strong>وحشي:</strong> وتر <em>باسطة الإبهام الطويلة</em>.<br>• <strong>إنسي:</strong> وترا <em>باسطة الأصابع</em> و<em>باسطة السبابة</em>.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold bg-slate-50">٥. الوجه السفلي</td>
+                <td class="p-3">سطح مفصلي يتمفصل مع <strong>العظم الزورقي (وحشياً)</strong> ومع <strong>العظم الهلالي (إنسياً)</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Clavicle Inferior Surface & Joints Summary -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 print-keep">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2.5">
+          <h3 class="font-extrabold text-sm text-[#0F2942] border-b border-slate-200 pb-2">معالم الوجه السفلي للترقوة (بالترتيب من الإنسي إلى الوحشي — ص 20):</h3>
+          <ol class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-slate-700 font-semibold">
+            <li><strong>انطباع الرباط الضلعي الترقوي</strong> (<span class="en">Impression for costoclavicular ligament</span>)</li>
+            <li><strong>ثلم العضلة تحت الترقوة</strong> (<span class="en">Subclavian groove</span>) على شكل ميزابة</li>
+            <li><strong>الحديبة المخروطية</strong> (<span class="en">Conoid tubercle</span>) — يستند عليها الرباط المخروطي</li>
+            <li><strong>خط شبه المنحرف</strong> (<span class="en">Trapezoid line</span>) — يرتكز عليه الرباط شبه المنحرف</li>
+          </ol>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-2.5">
+          <h3 class="font-extrabold text-sm text-[#9D174D] border-b border-slate-200 pb-2">ملخص المفاصل والغضاريف والأغشية (ص 11–16):</h3>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 font-semibold">
+            <li>• <strong>الغضاريف:</strong> زجاجية (<span class="en">Hyaline</span>: الغضاريف الضلعية) | ليفية (<span class="en">Fibrocartilage</span>: الأقراص بين الفقرات).</li>
+            <li>• <strong>الأغشية المصلية (3):</strong> الصفاق/البريتوان، الجنبة، التامور.</li>
+            <li>• <strong>المفاصل الليفية الثابتة (<span class="en">Synarthrosis</span>):</strong> الدروز بالقحف.</li>
+            <li>• <strong>المفاصل الغضروفية قليلة الحركة:</strong> الارتفاق العاني والقصية الضلعية.</li>
+            <li>• <strong>المفاصل الزلالية المتحركة (<span class="en">Synovial</span>):</strong> الورك والركبة.</li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="no-print text-center py-4 text-xs text-slate-500 border-t border-slate-200 bg-white mt-8">
+    منصة إتقان <strong>تشريح عظام الطرف العلوي (د. سنان عباس — MEAN 105)</strong> — جامعة الشام الخاصة | جميع الشرائح الـ 33 مدمجة مع المختبر والعملي وAnki.
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- COMPLETE APPLICATION LOGIC & ZERO-OMISSION 33-PAGE DATASET              -->
+  <!-- ======================================================================= -->
+  <script>
+    // =========================================================================
+    // TOAST HELPER
+    // =========================================================================
+    function showToast(message) {
+      const toast = document.getElementById('toast-msg');
+      document.getElementById('toast-text').textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    // =========================================================================
+    // 1. ALL 33 SLIDES DATASET (COMPLETE, ZERO OMISSIONS)
+    // =========================================================================
+    const allSlidesData = [
+      {
+        num: '1–2', sec: 'intro', dark: true,
+        title: 'مقدمة في علم التشريح — عظام الطرف العلوي',
+        enTitle: 'Introduction to Anatomy & Bones of the Upper Limb',
+        badge: 'الغلاف (ص 1–2)',
+        points: [
+          'جامعة الشام الخاصة (Al-Sham Private University — ASPU 2011) | كلية الطب البشري.',
+          'مقرر: تشريح ١ نظري | الرمز: MEAN 105 | مدرس المقرر: د. سنان عباس.',
+          'محاضرات تشريح الأطراف — السنة الأولى 2024–2025: مقدمة في علم التشريح — عظام الطرف العلوي.'
+        ]
+      },
+      {
+        num: '3', sec: 'intro',
+        title: 'علم التشريح وفروعه الثمانية',
+        enTitle: 'Anatomy & Its 8 Branches',
+        badge: 'صفحة 3',
+        points: [
+          'التشريح (Anatomy): علم يدرس بنية (Structure) الجسم.',
+          'التشريح العام (General anatomy): يتحدث عن النسيج، الأعضاء والأجهزة.',
+          'التشريح المقارن (Comparing anatomy): مقارنة الأجناس مع بعضها، الإنسان والحيوان.',
+          'التشريح التطوري (Developing Anatomy): التطور ما قبل الولادة (في الجنين) وما بعدها (عند الطفل وعند الكبير).',
+          'التشريح الجراحي (Surgical anatomy): دراسة النواحي التشريحية حسب المداخل الجراحية.',
+          'التشريح السطحي (Surface Anatomy): دراسة المعالم المرئية والمجسوسة من جسم الإنسان وعلاقاتها ببعضها وبالبنيات الداخلية.',
+          'التشريح الجهازي (Systemic Anatomy): يدرس شكل الأعضاء والأجهزة المختلفة التي تكوّن جسم الإنسان.',
+          'التشريح الناحي (Regional Anatomy): يدرس ناحية ما من الجسم من السطح للعمق بكل ما تحويه من عناصر.',
+          'التشريح الشعاعي (Radiologic anatomy): الجسم كما يظهر في الصور الشعاعية العادية، والتصوير باستخدام المواد المظلّلة، وبالأمواج فوق الصوتية، والطبقي المحوري، والمرنان.'
+        ]
+      },
+      {
+        num: '4', sec: 'intro',
+        title: 'الوضعية التشريحية',
+        enTitle: 'Anatomic Position',
+        badge: 'صفحة 4',
+        points: [
+          'هي الوضعية المعتمدة لوصف جسم الإنسان وفيها:',
+          '١- الجسم قائم.',
+          '٢- الذراعان جانباً والراحتان إلى الأمام.',
+          '٣- الوجه والعينان نحو الأمام.',
+          '٤- القدمان ملتصقتان ببعضهما وأصابع القدمين إلى الأمام.',
+          'تسميات الشكل: المستوى السهمي الناصف (median sagittal plane) • المستوى جانب الناصف (paramedian plane) • النهاية القريبة والبعيدة للطرف العلوي (proximal / distal end of upper limb) • الحافة الوحشية والإنسية (lateral / medial border) • السطح الظهري والأخمصي للقدم (dorsal / plantar surface of foot).'
+        ]
+      },
+      {
+        num: '5', sec: 'intro',
+        title: 'المستويات التشريحية',
+        enTitle: 'Anatomical Planes',
+        badge: 'صفحة 5',
+        points: [
+          'المستوى السهمي (Sagittal plane): يقسم الجسم إلى قسمين أيمن وأيسر غير متناظرين.',
+          'المستوى الناصف (Median plane): يقسم الجسم إلى نصفين أيمن وأيسر متناظرين تماماً.',
+          'المستوى الجبهي أو الإكليلي (Frontal / Coronal plane): عمودي يقسم الجسم إلى قسمين أمامي وخلفي.',
+          'المستوى الأفقي أو المعترض (Transverse / Horizontal plane): يقسم الجسم إلى قسمين علوي وسفلي.'
+        ]
+      },
+      {
+        num: '6', sec: 'intro',
+        title: 'مصطلحات المقارنة',
+        enTitle: 'Terms of Comparison',
+        badge: 'صفحة 6',
+        table: {
+          headers: ['المصطلح العربي', 'المصطلح الإنجليزي', 'التعريف التشريحي'],
+          rows: [
+            ['علوي', 'Superior', 'أقرب إلى الرأس'],
+            ['سفلي', 'Inferior', 'أقرب إلى القدمين'],
+            ['أمامي أو بطني', 'Anterior / Ventral', 'نحو الأمام'],
+            ['خلفي أو ظهري', 'Posterior / Dorsal', 'نحو الخلف'],
+            ['داخلي (باطن)', 'Internal', 'باتجاه الداخل'],
+            ['خارجي (ظاهر)', 'External', 'باتجاه الخارج'],
+            ['إنسي', 'Medial', 'الأقرب للخط الناصف'],
+            ['وحشي', 'Lateral', 'الأبعد عن الخط الناصف'],
+            ['قريب (داني)', 'Proximal', 'الأقرب لجذر الطرف'],
+            ['بعيد (قاصي)', 'Distal', 'الأبعد عن جذر الطرف']
+          ]
+        },
+        points: [
+          'تسميات الشكل الإضافية: السطح الظهري لليد (dorsal surface of hand) • السطح الراحي لليد (palmar surface of hand) • السطح الظهري والأخمصي للقدم (dorsal / plantar surface of foot).'
+        ]
+      },
+      {
+        num: '7', sec: 'intro',
+        title: 'حركة العناصر نسبة للسطوح (١)',
+        enTitle: 'Movements: Flexion, Extension, Adduction, Abduction, Rotation',
+        badge: 'صفحة 7',
+        points: [
+          'القبض / العطف (Flexion): حركة ضمن السطح السهمي — إلى الأمام (طرف علوي وورك) — إلى الخلف (ركبة طرف سفلي).',
+          'البسط (Extension): حركة ضمن السطح السهمي — إلى الخلف (طرف علوي وورك) — إلى الأمام (ركبة طرف سفلي).',
+          'التقريب (Adduction): حركة ضمن السطح الجبهي باتجاه الخط الناصف.',
+          'التبعيد (Abduction): حركة ضمن السطح الجبهي بالابتعاد عن الخط الناصف.',
+          'الدوران (Rotation): حركة عضو حول محوره الطولاني ضمن السطوح الثلاثة.',
+          'الأشكال المرفقة: قبض وبسط مفصل الكتف (shoulder)، المرفق (elbow)، الركبة (knee)، وتبعيد وتقريب الكتف والورك (hip).'
+        ]
+      },
+      {
+        num: '8', sec: 'intro',
+        title: 'حركة العناصر نسبة للسطوح (٢) — حركات خاصة',
+        enTitle: 'Special Movements of Forearm, Hand & Foot',
+        badge: 'صفحة 8',
+        points: [
+          'حركات خاصة بالساعد: الكب (Pronation): يتجه إبهام اليد أثناء الكب نحو الخط الناصف (وضعية الكتابة). الاستلقاء (Supination): الحركة المعاكسة (وضعية حمل الصينية).',
+          'حركات خاصة باليد: المقابلة (Opposition): مقابلة الإبهام والإصبع الصغرى. (تسميات الأشكال: تبعيد وتقريب وبسط وقبض الإبهام: abduction, adduction, extension, flexion of thumb).',
+          'حركات خاصة بالقدم: الانقلاب الداخلي (Inversion): باطن القدم نحو الإنسي.',
+          'الانقلاب الخارجي (Eversion): باطن القدم نحو الوحشي.',
+          'العطف الظهري (Dorsal flexion): ظهر القدم نحو الأعلى.',
+          'العطف الأخمصي (Plantar flexion): باطن القدم نحو الأسفل.'
+        ]
+      },
+      {
+        num: '9', sec: 'structures',
+        title: 'التراكيب الرئيسية للجسم',
+        enTitle: 'Basic Structures of the Body',
+        badge: 'صفحة 9',
+        points: [
+          '١- الجلد (Skin) | ٢- اللفافة (Fasciae) | ٣- الأربطة (Ligaments) | ٤- الغضروف (Cartilage).',
+          '٥- الأغشية المخاطية (Mucous Membranes) | ٦- الأغشية المصلية (Serous Membranes).',
+          '٧- الأوعية الدموية (Blood Vessels) | ٨- الجملة العصبية (Nervous System).',
+          '٩- العضلة (Muscle) | ١٠- العظم (Bone) | ١١- المفصل (Joint).'
+        ]
+      },
+      {
+        num: '10', sec: 'structures',
+        title: 'الجلد واللفافات',
+        enTitle: 'The Skin & The Fasciae',
+        badge: 'صفحة 10',
+        points: [
+          'الجلد (The Skin): غشاء غير نفوذ يغطي سطح الجسم، يتألف من طبقة سطحية: البشرة (Epidermis)، وطبقة عميقة: الأدمة (Dermis).',
+          'الأعضاء الملحقة بالجلد (Accessory structures): الشعر، الأظافر، الجريبات الشعرية، الغدد الدهنية، الغدد العرقية. (تسميات شكل الجلد: hair shaft, pore, sebaceous gland, hair root, eccrine sweat gland, apocrine sweat gland).',
+          'اللفافات (The Fascias): أغشية ليفية مقاومة وهي: لفافة سطحية (superficial fascia) متوضعة تحت النسيج تحت الجلد مباشرة، ولفافة عميقة (deep fascia) مغطية للعضلات أو فاصلة فيما بينها.',
+          'يُسمى مكان تلاقي اللفافات «الرفاية»، مثال: الرفاية البلعومية.',
+          'تسميات مقطع الذراع المعترض: skin, superficial fascia, deep fascia, humerus, biceps, brachialis, coracobrachialis, triceps, medial & lateral intermuscular septa, brachial artery, cephalic vein, median/ulnar/radial/musculocutaneous nerves.'
+        ]
+      },
+      {
+        num: '11', sec: 'structures',
+        title: 'الأربطة والغضاريف',
+        enTitle: 'Ligaments & Cartilages',
+        badge: 'صفحة 11',
+        points: [
+          'الأربطة (Ligaments): نسيج ضام يربط عضوين، وتشمل: أربطة مفصلية تدعم المحافظ المفصلية، وأربطة مصلية تربط بين العناصر الحشوية كأحشاء البطن وجداره (أربطة بريتوانية — مثل أربطة الكبد في الشكل: coronary, triangular, falciform, round ligament).',
+          'الغضاريف (Cartilages): نسيج ضام مقاوم ومرن، يشكل هيكل الجنين، ومجرى السمع في الأذن، وغضاريف الأنف، والسطوح المفصلية.',
+          'أنواع الغضاريف: غضاريف زجاجية (Hyaline cartilage — مثل الغضاريف الضلعية)، وغضاريف ليفية (Fibrocartilage — مثل الأقراص بين الفقرات).',
+          'تسميات الأشكال: أربطة الكتف (coracohumeral, transverse humeral, superior/middle/inferior glenohumeral)، القفص الصدري (True ribs I–VII, False ribs VIII–XII, Floating ribs, Costal cartilage, Costotransverse joint).'
+        ]
+      },
+      {
+        num: '12', sec: 'structures',
+        title: 'الأغشية المخاطية والأغشية المصلية',
+        enTitle: 'Mucous Membranes & Serous Membranes',
+        badge: 'صفحة 12',
+        points: [
+          'الأغشية المخاطية (Mucous Membranes): غشاء بشروي يغطي مختلف المجاري الطبيعية المنفتحة إلى الخارج.',
+          'تكون سميكة في: جوف الفم، المري، الشرج، المهبل، وعنق الرحم.',
+          'تكون هشة في: جهاز التنفس، المعدة، والأمعاء، حيث يكون لها دور إفرازي.',
+          'الأغشية المصلية (Serous Membranes): هي أغشية ناعمة تنتشر بين الأحشاء، مثالها: الصفاق/البريتوان (Peritoneum)، الجنبة/غشاء الجنب (Pleura)، والتامور (Pericardium).'
+        ]
+      },
+      {
+        num: '13', sec: 'structures',
+        title: 'الأوعية الدموية والأوعية اللمفاوية',
+        enTitle: 'Arteries, Veins & Lymphatic Vessels',
+        badge: 'صفحة 13',
+        points: [
+          'الشرايين (The Arteries): تنقل الدم من القلب إلى الأنسجة، تتفرع إلى شُرينات ثم إلى شعيرات؛ جدارها سميك مرن يحافظ على لمعة مفتوحة.',
+          'الأوردة (The Veins): تعيد الدم إلى القلب من الأنسجة، تبدأ من مستوى الشعيرات الانتهائية للشرايين (شعيرات وريدية تتجمع بأوردة)؛ جدارها رقيق لا يحافظ على لمعة مفتوحة، ولبعضها دسامات تمنع ارتداد الدم.',
+          'الأوعية اللمفاوية (Lymphatic Vessels): تنقل اللمف وتصب ضمن الأوردة.',
+          'اللمف (Lymph): سائل يشغل المسافات بين الخلوية وله وظيفة مناعية.',
+          'العقد اللمفاوية / البلغمية (Lymphatic nodes): محطات على مسار الأوعية اللمفاوية.'
+        ]
+      },
+      {
+        num: '14', sec: 'structures',
+        title: 'العضلات وأقسامها',
+        enTitle: 'Muscles — Types & Components',
+        badge: 'صفحة 14',
+        points: [
+          'العضلات المخططة الهيكلية (Skeletal Muscle): إرادية، لها منشأ ومرتكز، ترتكز بأوتار على العظام.',
+          'العضلات الملساء (Smooth Muscle): لا إرادية، لها وظيفة الحياة الإعاشية (النباتية)، متوضعة في الأحشاء.',
+          'العضلة القلبية (Cardiac Muscle): مخططة لا إرادية.',
+          'أقسام العضلات: المنشأ (Origin): الأكثر ثباتاً | المرتكز / المغرز (Insertion): الأكثر تحركاً | العمل (Action): عادةً هو حركة المرتكز باتجاه المنشأ، إلا عندما يكون المرتكز مثبّتاً.'
+        ]
+      },
+      {
+        num: '15', sec: 'structures',
+        title: 'العظام وتصنيفها حسب الشكل',
+        enTitle: 'The Bones — Classification by Shape',
+        badge: 'صفحة 15',
+        points: [
+          'العظام الطويلة (Long bones): تتميز بوجود جزء أوسط هو جسم العظم، ونهايتين هما المشاشات العظمية (مثال في الشكل: عظم الفخذ Femur).',
+          'العظام القصيرة (Short bones): شكل مكعب أو مربع (عظام الرسغ في اليد والرصغ في القدم — مثال في الشكل: Cuboidal bone).',
+          'العظام المسطحة (Flat bones): ذات امتداد واسع (جدران جوف القحف، الكتف، القص — مثال في الشكل: Parietal bone).',
+          'العظام غير المنتظمة (Irregular bone — في الشكل): مثل الفقرة الصدرية (Thoracic vertebra).'
+        ]
+      },
+      {
+        num: '16', sec: 'structures',
+        title: 'تصنيف المفاصل البنيوي',
+        enTitle: 'Structural Classification of Joints',
+        badge: 'صفحة 16',
+        points: [
+          '١- المفاصل الليفية / الثابتة (Synarthrosis): تتصل سطوح العظام بعضها ببعض بنسيج ضام، مثل الدروز بالقحف (Suture). (تسميات شكل القحف: Outer/Inner compact bone, Spongy bone, Suture).',
+          '٢- المفاصل الغضروفية / قليلة الحركة (Cartilaginous): مثل الارتفاق العاني والمفاصل القصية الضلعية.',
+          '٣- المفاصل الزلالية / المتحركة (Synovial): مثل مفصل الورك والركبة.',
+          'تسميات شكل مفصل الورك (Hip Joint): Synovial Fluid (السائل الزلالي)، Synovial Membrane (الغشاء الزلالي)، Articular Cartilage (الغضروف المفصلي)، Ligament and Joint Capsule (الرباط ومحفظة المفصل)، Femoral Head & Femur.'
+        ]
+      },
+      {
+        num: '17', sec: 'structures',
+        title: 'المعالم العظمية',
+        enTitle: 'The Bone Features',
+        badge: 'صفحة 17',
+        table: {
+          headers: ['المعلم العربي', 'الإنجليزي', 'الوصف والمثال من المحاضرة'],
+          rows: [
+            ['الناتئ', 'Process', 'كبير وواضح (الناتئ الغرابي للكتف)'],
+            ['الحدبة / الحديبة / الأحدوبة', 'Tuber / Tubercle / Tuberosity', 'أقل حجماً وانفصالاً من النواتئ؛ التدرّج: الأحدوبة > الحديبة > الحدبة (حديبة صغيرة للعضد، أحدوبة دالية)'],
+            ['اللقمة واللقيمة', 'Condyle & Epicondyle', 'بروز كروي تقريباً؛ اللقيمة أصغر وأعلى اللقمة'],
+            ['الشوكة', 'Spine', 'ناتئ رفيع ودقيق (شوكة الكتف)'],
+            ['الثلمة', 'Notch', 'حفيرة قد تسمح بمرور العناصر (الثلمة الكتفية)'],
+            ['الثلم', 'Sulcus / Groove', 'ثلمة ممتدة بشكل خطي تمر منه العناصر (ثلم العصب الكعبري للعضد)'],
+            ['الحفرة', 'Fossa', 'منخفض كبير نسبياً (الحفرة المنقارية للعضد)'],
+            ['العرف', 'Crest', 'حافة كبيرة وخشنة وواضحة على مساحة واسعة (عرف الحديبة الكبرى)'],
+            ['معالم أخرى', 'Foramina / Border / Angle / Line', 'الفتحة أو الثقبة، الحافة، الزاوية، الخط']
+          ]
+        }
+      },
+      {
+        num: '18–19', sec: 'girdle',
+        title: 'الطرف العلوي — عظم الترقوة (١)',
+        enTitle: 'Upper Limb — Clavicle (Part 1)',
+        badge: 'صفحتان 18–19',
+        points: [
+          'الترقوة (Clavicle): له نهايتان وجسم:',
+          'النهاية القصية (Sternal extremity): مدوّرة، إنسية من جهة القص، تتمفصل مع قبضة القص.',
+          'النهاية الأخرمية (Acromial extremity): مسطحة، وحشية، وتتمفصل مع الناتئ الأخرمي.',
+          'جسم الترقوة: ثلثان إنسيان محدبان إلى الأمام، وثلث وحشي مقعر إلى الأمام.',
+          'تسميات الشكل (السطح العلوي): نهاية قصية • الجسم • نهاية أخرمية • أمام / خلف.'
+        ]
+      },
+      {
+        num: '20', sec: 'girdle',
+        title: 'عظم الترقوة (٢) — الوجه السفلي',
+        enTitle: 'Clavicle — Inferior Surface',
+        badge: 'صفحة 20',
+        points: [
+          'الوجه السفلي للترقوة عليه بدءاً من الطرف الإنسي نحو الوحشي:',
+          '١- انطباع الرباط الضلعي الترقوي (Impression for costoclavicular ligament) — [وفي الشكل التوضيحي: وجيه قصي وانطباع الرباط].',
+          '٢- ثلم العضلة تحت الترقوة (Subclavian groove): على شكل ميزابة.',
+          '٣- الحديبة المخروطية (Conoid tubercle): يستند عليها الرباط المخروطي.',
+          '٤- خط شبه المنحرف (Trapezoid line): يرتكز عليه الرباط شبه المنحرف.',
+          'تسمية الطرف الوحشي بالشكل: وجيه أخرمي.'
+        ]
+      },
+      {
+        num: '21', sec: 'girdle',
+        title: 'العظم الكتفي (١) — الوصف العام والأقسام',
+        enTitle: 'Scapula — General Features & Parts',
+        badge: 'صفحة 21',
+        points: [
+          'عظم مسطح رقيق شكله مثلثي، له 3 زوايا و3 حواف، قاعدته في الأعلى وذروته في الأسفل.',
+          'منطبق على الوجه الخلفي للصدر (الأضلاع).',
+          'الحافة العلوية تتناسب مع الضلع رقم (2)، والزاوية السفلية تتناسب مع الضلع (7).',
+          'يتألف من 3 أقسام: (١) الجسم | (٢) الشوكة التي تنتهي في الوحشي بالأخرم | (٣) الناتئ الغرابي.',
+          'الجسم: مثلثي الشكل، له وجهان (ضلعي وظهري)، وثلاث حواف (علوية وإنسية ووحشية)، وثلاث زوايا (علوية ووحشية وسفلية).'
+        ]
+      },
+      {
+        num: '22', sec: 'girdle',
+        title: 'العظم الكتفي (٢) — الحافة العلوية والشوكة',
+        enTitle: 'Scapula — Superior Border, Coracoid & Spine',
+        badge: 'صفحة 22',
+        points: [
+          'الحافة العلوية (Superior border): عليها انخفاض هو الثلمة الكتفية (Scapular notch) لمرور العصب فوق الكتفي، وتنتهي بالجهة الوحشية بالناتئ الغرابي.',
+          'الناتئ الغرابي (Coracoid process): بشكل المنقار نحو الأمام.',
+          'الشوكة الكتفية (Spine of scapula): قسم متبارز على الوجه الخلفي تنتهي بالأخرم (Acromion / Acromial process) الذي يتمفصل مع النهاية الأخرمية للترقوة؛ وتقع الشوكة بمستوى الضلع الرابعة (4).',
+          'تسميات الشكلين (الأمامي والخلفي): Body, Neck, Glenoid cavity, Medial/Lateral/Superior border, Supraspinous & Infraspinous fossa.'
+        ]
+      },
+      {
+        num: '23', sec: 'girdle',
+        title: 'العظم الكتفي (٣) — الوجوه والمنظر الجانبي والتوجيه',
+        enTitle: 'Scapula — Surfaces, Glenoid Cavity & Orientation',
+        badge: 'صفحة 23',
+        points: [
+          'الوجه الظهري: تقسمه شوكة الكتف إلى: الحفرة فوق الشوكية (Supraspinous fossa للعضلة فوق الشوكية) والحفرة تحت الشوكية (Infraspinous fossa للعضلة تحت الشوكية)، وتتصل الحفرتان في الوحشي بالثلمة الشوكية الحقانية.',
+          'الوجه الضلعي: مقعر ينطبق على الصدر، وتقعّره يشكّل الحفرة تحت الكتفية (Subscapular fossa).',
+          'المنظر الجانبي — الجوف الحقاني (Glenoid cavity): بشكل بيضوي ضحل وأضيق في الأعلى.',
+          'الحديبة فوق الحقانية (Supraglenoid tubercle): فوق القسم العلوي من الجوف الحقاني — منشأ الوتر الطويل للعضلة ذات الرأسين.',
+          'الحديبة تحت الحقانية (Infraglenoid tubercle): تحت القسم السفلي للجوف الحقاني — منشأ وتر الرأس الطويل لمثلثة الرؤوس.',
+          'توجيه عظم الكتف: (١) الزاوية للأسفل | (٢) الشوكة للخلف | (٣) الجوف المفصلي للوحشي.'
+        ]
+      },
+      {
+        num: '24', sec: 'girdle',
+        title: 'عظم العضد (١) — النهاية العلوية',
+        enTitle: 'Humerus — Proximal (Upper) End',
+        badge: 'صفحة 24',
+        points: [
+          'عظم طويل (جسم ونهايتان) يشكّل هيكل الذراع، يتمفصل مع العظم الكتفي في الأعلى ومع الكعبرة والزند في الأسفل.',
+          'رأس العضد (Head / Caput of humerus): على شكل نصف كرة يتمفصل مع الجوف الحقاني (مفصل الكتف)، يتجه نحو الإنسي والأعلى.',
+          'العنق التشريحي (Anatomical neck): تحت الرأس مباشرة.',
+          'العنق الجراحي (Surgical neck): ضيّق عند اتصال النهاية العلوية بالجسم، مكان شائع للكسور ولأذية العصب الإبطي.',
+          'الحديبة الكبيرة (Greater tubercle): في الوحشي وتتمادى نحو الأسفل بعرف (Crest).',
+          'الحديبة الصغيرة (Lesser tubercle): أقرب للأمام والإنسي وتتمادى نحو الأسفل بعرف.',
+          'الثلم بين الحديبتين (Intertubercular sulcus): بين الحديبتين، يمر عبره الوتر الطويل للعضلة ذات الرأسين العضدية.',
+          'تسميات المنظر الأمامي للعضد والكتف: زاوية الأخرم، الحرف فوق اللقمة الوحشية والأنسية، الأحدوبة الدالية، الحفرة الكعبرية، الحفرة المنقارية، الرؤيس، البكرة، اللقيمتان.'
+        ]
+      },
+      {
+        num: '25', sec: 'girdle',
+        title: 'عظم العضد (٢) — جسم العظم والمنظر الخلفي',
+        enTitle: 'Humerus — Corpus (Shaft / Body)',
+        badge: 'صفحة 25',
+        points: [
+          'جسم العضد (Corpus / Shaft / Body): له ثلاثة وجوه (وحشي، إنسي، وخلفي):',
+          'الوجه الوحشي: قرب منتصفه ارتفاع خشن يُدعى الأحدوبة الدالية (Deltoid tuberosity) — مرتكز العضلة الدالية.',
+          'الوجه الإنسي: قسمه العلوي هو القاع الخشن للثلم بين الحديبتين، وبقية الوجه أملس.',
+          'الوجه الخلفي: عليه ثلم العصب الكعبري (Radial groove) يتجه نحو الأسفل والوحشي.',
+          'تسميات الشكل الخلفي (معالم): الثلم الواصل بين الحفرتين فوق وتحت الشوكية • ثلم للأوعية الكتفية المنعطفة • عنق عظم الكتف • الحفرة الزجية • ثلم للعصب الزندي • الحرف فوق اللقمة الأنسية والوحشية.'
+        ]
+      },
+      {
+        num: '26', sec: 'girdle',
+        title: 'عظم العضد (٣) — النهاية السفلية والتوجيه',
+        enTitle: 'Humerus — Distal (Lower) End & Orientation',
+        badge: 'صفحة 26',
+        points: [
+          'اللقمة الوحشية (Lateral condyle): تشمل الرؤيس واللقيمة الوحشية. | اللقمة الإنسية (Medial condyle): تشمل البكرة واللقيمة الإنسية.',
+          'اللقيمة الإنسية (Medial epicondyle): أكثر تبارزاً، منشأ للعضلات القابضة للساعد، وخلفها ثلم لمرور العصب الزندي (Ulnar nerve groove).',
+          'اللقيمة الوحشية (Lateral epicondyle): منشأ للعضلات الباسطة للساعد.',
+          'الرؤيس (Capitulum): أمام وأسفل النهاية السفلية، يتمفصل مع رأس الكعبرة. وفوقه الحفرة الكعبرية (Radial fossa) وهي حفرة صغيرة.',
+          'البكرة (Trochlea): تتمفصل مع الثلمة البكرية للزند.',
+          'الحفرة المنقارية (Coronoid fossa): فوق البكرة من الأمام، يتمفصل معها الناتئ المنقاري للزند.',
+          'الحفرة الزجية (Olecranon fossa): فوق البكرة في الخلف، تتلقى الناتئ الزجي للزند عند بسط المرفق.',
+          'توجيه عظم العضد: (١) النهاية المدوّرة في الأعلى | (٢) الرأس نحو الوجه الإنسي | (٣) الحديبتان المفصولتان بثلم في الأمام (أو الحفرة الزجية الكبيرة السفلية في الخلف).'
+        ]
+      },
+      {
+        num: '27', sec: 'distal',
+        title: 'عظم الكعبرة (١) — النهاية العلوية والجسم',
+        enTitle: 'Radius — Upper End & Shaft',
+        badge: 'صفحة 27',
+        points: [
+          'أقصر عظمي الساعد، يقع في الوحشي، له جسم ونهايتان علوية وسفلية.',
+          'تتمفصل نهايتها العلوية (القريبة) مع العضد ومع الزند، وتتمفصل نهايتها السفلية (البعيدة) مع عظمي الرسغ الزورقي والهلالي ومع الزند.',
+          'النهاية العلوية — الرأس (Head): دائري صغير؛ سطحه العلوي مقعر ويتمفصل مع رؤيس العضد المحدب، ومحيطه الدائري يتمفصل مع الثلمة الكعبرية لعظم الزند.',
+          'العنق (Neck): تضيّق العظم أسفل الرأس. | الأحدوبة الكعبرية (Radial tuberosity): يرتكز عليها وتر ذات الرأسين.',
+          'الجسم (Corpus): له 3 وجوه (أمامي وخلفي ووحشي) و3 حواف (أمامية وخلفية وبين عظمية)، وهو أعرض في الأسفل (بعكس جسم الزند).',
+          'العرف الكاب (Pronator crest): قنزعة خشنة مائلة في القسم السفلي للوجه الأمامي.',
+          'الحافة بين العظمين: حافة حادة في الإنسي يرتكز عليها الغشاء بين العظمين (Interosseous membrane). (تسمية إضافية في الشكل: الحبل المائل).'
+        ]
+      },
+      {
+        num: '28', sec: 'distal',
+        title: 'عظم الكعبرة (٢) — النهاية السفلية (5 وجوه) والتوجيه',
+        enTitle: 'Radius — Lower End (5 Surfaces) & Orientation',
+        badge: 'صفحة 28',
+        points: [
+          '١- وجه أمامي: أملس.',
+          '٢- وجه وحشي: الناتئ الإبري (Styloid Process) نحو الأسفل، أخفض حوالي 1 سم من الناتئ الإبري للزند، كسوره شائعة (كسر كولس). وعليه ثلمان: أمامي لمرور وتري مبعدة الإبهام الطويلة وباسطة الإبهام القصيرة، وخلفي لوتري باسطتي الرسغ الكعبريتين الطويلة والقصيرة.',
+          '٣- وجه إنسي: يحتوي على سطح مفصلي مقعر هو الثلمة الزندية (Ulnar notch).',
+          '٤- وجه خلفي: عليه الحديبة الظهرية/الخلفية (Dorsal tubercle) وثلمان: وحشي لمرور وتر باسطة الإبهام الطويلة، وإنسي لوتري باسطة الأصابع وباسطة السبابة.',
+          '٥- وجه سفلي: سطح مفصلي مع العظم الزورقي في قسمه الوحشي ومع العظم الهلالي في قسمه الإنسي.',
+          'توجيه الكعبرة: (١) نهايتها الأعرض في الأسفل | (٢) الوجه المقعر والأملس في الأمام | (٣) الناتئ الإبري بارزاً إلى الوحشي والأسفل | (٤) الحافة الحادة التي تنتهي في الأعلى بأحدوبة متجهة نحو الإنسي (نحو الزند).'
+        ]
+      },
+      {
+        num: '29', sec: 'distal',
+        title: 'عظم الزند (١) — الوصف العام والنهاية العلوية',
+        enTitle: 'Ulna — General Features & Upper End',
+        badge: 'صفحة 29',
+        points: [
+          'هو العظم الأطول بين عظمي الساعد، يقع في الإنسي، له جسم ونهايتان.',
+          'يتمفصل في الأعلى مع العضد ومع رأس الكعبرة عند المفصل الكعبري الزندي العلوي (القريب).',
+          'تتمفصل نهايته البعيدة مع الكعبرة عند المفصل الكعبري الزندي السفلي (البعيد)، وفي الأسفل مع الرباط المثلثي.',
+          'النهاية العلوية (كبيرة): الناتئ الزجي (Olecranon process) والناتئ المنقاري (Coronoid process).',
+          'الثلمة البكرية (Trochlear notch): سطح مفصلي بين الناتئين للتمفصل مع بكرة العضد.',
+          'الثلمة الكعبرية (Radial notch): على السطح الوحشي للناتئ المنقاري تتمفصل مع رأس الكعبرة.',
+          'الأحدوبة الزندية (Ulnar tuberosity): على الوجه الأمامي للناتئ المنقاري (مرتكز العضلة العضدية).',
+          'تسميات إضافية بالأشكال: خشونة ارتكاز مثلثة الرؤوس (triceps) والمرفقية (anconeus)، السطح تحت الجلدي (subcutaneous surface).'
+        ]
+      },
+      {
+        num: '30', sec: 'distal',
+        title: 'عظم الزند (٢) — الجسم، النهاية السفلية، والتوجيه',
+        enTitle: 'Ulna — Shaft, Lower End & Orientation',
+        badge: 'صفحة 30',
+        points: [
+          'جسم الزند: عليه الحفرة الاستلقائية (Supinator fossa) وهي انخفاض أسفل الثلمة الكعبرية ولها حافة خلفية حادة هي العرف الاستلقائي (Supinator crest) الذي يشكّل منشأ العضلة الاستلقائية. (تسمية بالشكل: خشونة ارتكاز الكابة المربعة pronator quadratus).',
+          'النهاية السفلية: رأس صغير مدوّر يتبارز منه الناتئ الإبري (Styloid process)، وفي الوحشي سطح مفصلي للتمفصل مع الثلمة الزندية من عظم الكعبرة (المفصل الكعبري الزندي السفلي)، ويتمفصل في الأسفل مع الرباط المثلثي.',
+          'توجيه الزند: (١) نهايته الأضخم في الأعلى | (٢) الثلم الكبير لهذه النهاية نحو الأمام | (٣) الحافة الحادة لجسم العظم نحو الوحشي | (٤) الناتئ الإبري للرأس نحو الإنسي.'
+        ]
+      },
+      {
+        num: '31', sec: 'distal',
+        title: 'عظام الرسغ (١) — الترتيب والصفّان ونفق الرسغ',
+        enTitle: 'Carpal Bones — Rows & Carpal Tunnel',
+        badge: 'صفحة 31',
+        points: [
+          'الرسغ شديد التحدب نحو الخلف والتقعر نحو الأمام، ويحدّد التقعر «نفق الرسغ» (مع قيد القابضات).',
+          'يتكون من صفّين من العظام: العلوي/القريب (الأول) يتمفصل مع عظام الساعد، والسفلي/البعيد (الثاني) يتمفصل مع الأسناع.',
+          'عظام الصف الأول (القريب) من الوحشي إلى الإنسي: الزورقي/القاربي (Scaphoid) ← الهلالي (Lunate) ← المثلثي (Triquetral) ← الحمصي (Pisiform).',
+          'عظام الصف الثاني (البعيد) من الوحشي إلى الإنسي: المربعي (Trapezium) ← المنحرفي (Trapezoid) ← الكبير (Capitate) ← الكلابي (Hamate).',
+          'تسميات المقطع المعترض: النفق الرسغي • قيد قابضات اليد • ممر العصب والأوعية الزندية • ممر قابضة الرسغ الكعبرية • حديبتا القاربي والمربعي.'
+        ]
+      },
+      {
+        num: '32', sec: 'distal',
+        title: 'عظام الرسغ (٢) — التفاصيل والسريريات',
+        enTitle: 'Carpal Bones — Individual Features & Clinical Notes',
+        badge: 'صفحة 32',
+        points: [
+          'العظم الزورقي / القاربي (Scaphoid): أكبر عظام الصف الأول، كسوره شائعة (الكسر عبر القسم المنخصر يحرم القطعة القريبة من التروية ← نخرة عظمية)، له في الأمام حديبة قابلة للجس.',
+          'العظم الهلالي (Lunate): وجهه السفلي مقعر ووجهه العلوي محدب، خلوعه شائعة (أذية العصب الناصف)، يتمفصل في الأعلى مع الكعبرة.',
+          'العظم المثلثي (Triquetrum / ثلاثي الأركان) | العظم الحمصي (Pisiform) | العظم المربعي (Trapezium) | العظم المنحرفي (Trapezoid).',
+          'العظم الكبير (Capitate): أكبر عظام الرسغ على الإطلاق.',
+          'العظم الكلابي (Hamate): له بارزة بشكل كلّابة تُسمى شص (Hamulus / hook) العظم الكلابي تشكّل مرتكزاً لقيد القابضات وللرباط الحمصي، وكسورها قد تؤدي لأذية العصب الزندي.',
+          'تسميات إضافية بالشكل: القرص المفصلي لمفصل الرسغ (الهلالة meniscus) • المفصل الكعبري الزندي البعيد • مفصل منتصف الرسغ • الأربطة بين العظام الرسغية • المفصل الرسغي السنعي • المفاصل بين الأسناع.'
+        ]
+      },
+      {
+        num: '33', sec: 'distal',
+        title: 'الأسناع والسلاميات والعظام السمسمانية',
+        enTitle: 'Metacarpals, Phalanges & Sesamoid Bones',
+        badge: 'صفحة 33',
+        points: [
+          'الأسناع (Metacarpal bones): تُرقّم من 1 إلى 5 من الإبهام إلى الإصبع الصغرى (لكل سنعي: قاعدة، جسم، ورأس).',
+          'السلاميات (Phalanges): لكل إصبع ثلاث سلاميات، عدا الإبهام له سلاميتان:',
+          '— السلامية القريبة (Proximal phalanx): تتمفصل مع السنعي الموافق.',
+          '— السلامية الوسطى (Middle phalanx): بين السلاميتين القريبة والبعيدة.',
+          '— السلامية البعيدة (Distal phalanx): حرة في نهايتها البعيدة (وتنتهي بأحدوبة السلامية القاصية).',
+          'العظام السمسمانية (Sesamoid bones): عظام صغيرة مدوّرة على الوجوه الأمامية لبعض المفاصل السنعية السلامية أو المفاصل بين السلاميات.'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // GLOBAL READINESS STATE
+    // =========================================================================
+    let viewedSlides = new Set([0]);
+    let labExplored = new Set(['bone-clavicle']);
+    let vivaMastered = new Set();
+    let masteredFlashcardIds = new Set();
+    let bestQuizScore = 0;
+
+    function updateGlobalReadiness() {
+      const sPct = Math.min(viewedSlides.size / 12, 1) * 15;
+      const lPct = Math.min(labExplored.size / 12, 1) * 20;
+      const vPct = (vivaMastered.size / vivaStations.length) * 20;
+      const fPct = (masteredFlashcardIds.size / flashcardsData.length) * 20;
+      const qPct = (bestQuizScore / quizData.length) * 25;
+      const total = Math.round(sPct + lPct + vPct + fPct + qPct);
+      document.getElementById('global-readiness-text').textContent = `${total}% مكتمل`;
+      document.getElementById('global-readiness-circle').textContent = `${total}%`;
+    }
+
+    // =========================================================================
+    // TAB SWITCHING
+    // =========================================================================
+    function switchTab(tabName) {
+      ['slides', 'lab', 'viva', 'flashcards', 'quiz', 'cheatsheet'].forEach(t => {
+        document.getElementById(`section-${t}`).classList.toggle('hidden', t !== tabName);
+        const btn = document.getElementById(`tab-${t}`);
+        btn.className = t === tabName
+          ? 'tab-btn whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-teal-600 text-white shadow'
+          : 'tab-btn whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 text-slate-300 hover:bg-white/10';
+      });
+    }
+
+    // =========================================================================
+    // TAB 1: SLIDES RENDERING ENGINE
+    // =========================================================================
+    let filteredSlides = [...allSlidesData];
+    let currentSlideIdx = 0;
+    let slideViewMode = 'deck';
+    let activeSectionFilter = 'all';
+
+    function setSlideViewMode(mode) {
+      slideViewMode = mode;
+      document.getElementById('mode-deck-btn').className = mode === 'deck'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0F2942] text-white shadow transition'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+      document.getElementById('mode-all-btn').className = mode === 'all'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0F2942] text-white shadow transition'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+      document.getElementById('deck-controls').classList.toggle('hidden', mode !== 'deck');
+      document.getElementById('deck-controls-bottom').classList.toggle('hidden', mode !== 'deck');
+      renderSlides();
+    }
+
+    function filterSlidesBySection(sec) {
+      activeSectionFilter = sec;
+      document.querySelectorAll('.sec-filter-btn').forEach(b => {
+        b.className = b.dataset.sec === sec
+          ? 'sec-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0F2942] text-white'
+          : 'sec-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+      handleSlideSearch();
+    }
+
+    function handleSlideSearch() {
+      const q = document.getElementById('slide-search').value.trim().toLowerCase();
+      filteredSlides = allSlidesData.filter(s => {
+        if (activeSectionFilter !== 'all' && s.sec !== activeSectionFilter) return false;
+        if (!q) return true;
+        return JSON.stringify(s).toLowerCase().includes(q);
+      });
+      currentSlideIdx = 0;
+      populateJumpSelect();
+      renderSlides();
+    }
+
+    function populateJumpSelect() {
+      const sel = document.getElementById('slide-jump-select');
+      sel.innerHTML = filteredSlides.map((s, i) => `<option value="${i}">ص ${s.num}: ${s.title}</option>`).join('');
+      if (filteredSlides.length) sel.value = currentSlideIdx;
+    }
+
+    function jumpToSlide(idx) {
+      currentSlideIdx = parseInt(idx, 10) || 0;
+      viewedSlides.add(currentSlideIdx);
+      renderSlides();
+      updateGlobalReadiness();
+    }
+
+    function prevSlide() {
+      if (currentSlideIdx > 0) { currentSlideIdx--; viewedSlides.add(currentSlideIdx); renderSlides(); updateGlobalReadiness(); }
+    }
+    function nextSlide() {
+      if (currentSlideIdx < filteredSlides.length - 1) { currentSlideIdx++; viewedSlides.add(currentSlideIdx); renderSlides(); updateGlobalReadiness(); }
+    }
+
+    function renderSlideCard(s) {
+      const isDark = !!s.dark;
+      let bodyHTML = '';
+      if (s.table) {
+        bodyHTML += `
+          <div class="overflow-x-auto rounded-xl border border-slate-200 mb-4">
+            <table class="w-full text-xs sm:text-sm text-right">
+              <thead class="bg-[#0F2942] text-white">
+                <tr>${s.table.headers.map(h => `<th class="p-3 font-extrabold">${h}</th>`).join('')}</tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white text-slate-800">
+                ${s.table.rows.map((r, ri) => `
+                  <tr class="${ri % 2 ? 'bg-slate-50' : ''}">
+                    ${r.map((c, ci) => `<td class="p-3 ${ci === 0 ? 'font-extrabold text-[#9D174D]' : 'font-semibold'}">${c}</td>`).join('')}
+                  </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>`;
+      }
+      if (s.points && s.points.length) {
+        bodyHTML += `<div class="space-y-2.5">` + s.points.map(p => `
+          <div class="${isDark ? 'bg-white/10 border-white/15 text-white' : 'bg-slate-50 border-slate-200/80 text-slate-800'} rounded-xl p-3.5 border text-sm sm:text-base font-semibold leading-relaxed">
+            <i class="fa-solid fa-caret-left ${isDark ? 'text-teal-300' : 'text-teal-600'} ml-1.5"></i>${p}
+          </div>`).join('') + `</div>`;
+      }
+
+      return `
+        <article class="print-keep rounded-2xl border shadow-sm overflow-hidden ${isDark ? 'bg-gradient-to-br from-[#0F2942] to-[#173B5E] text-white border-[#1E4970]' : 'bg-white border-slate-200'}">
+          <div class="px-5 sm:px-6 py-4 border-b ${isDark ? 'border-white/15 bg-black/15' : 'border-slate-200 bg-slate-50/70'} flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base sm:text-xl font-extrabold ${isDark ? 'text-white' : 'text-[#0F2942]'}">${s.title}</h3>
+              <p class="en text-xs sm:text-sm font-bold ${isDark ? 'text-teal-300' : 'text-[#0D6E6E]'} mt-0.5">${s.enTitle}</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold ${isDark ? 'bg-teal-400/20 text-teal-200' : 'bg-[#0F2942] text-white'}">${s.badge}</span>
+          </div>
+          <div class="p-5 sm:p-6">${bodyHTML}</div>
+        </article>`;
+    }
+
+    function renderSlides() {
+      const container = document.getElementById('slides-container');
+      if (!filteredSlides.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-10 text-center text-slate-500 font-bold border border-slate-200">لا توجد نتائج مطابقة لبحثك!</div>`;
+        return;
+      }
+      if (slideViewMode === 'deck') {
+        const s = filteredSlides[currentSlideIdx];
+        container.innerHTML = renderSlideCard(s);
+        document.getElementById('deck-counter').textContent = `بطاقة ${currentSlideIdx + 1} من ${filteredSlides.length} (ص ${s.num})`;
+        document.getElementById('slide-jump-select').value = currentSlideIdx;
+        document.getElementById('btn-prev-slide').disabled = currentSlideIdx === 0;
+        document.getElementById('btn-next-slide').disabled = currentSlideIdx === filteredSlides.length - 1;
+      } else {
+        container.innerHTML = filteredSlides.map(renderSlideCard).join('');
+      }
+    }
+
+    // =========================================================================
+    // TAB 2 — LAB 1: INTERACTIVE BONE EXPLORER + KINESTHETIC BODY GUIDE
+    // =========================================================================
+    const bonesData = [
+      {
+        id: 'clavicle', nameAr: 'الترقوة', nameEn: 'Clavicle',
+        summary: 'نهاية قصية مدوّرة إنسية (مع قبضة القص)، ونهاية أخرمية مسطحة وحشية (مع الأخرم). الجسم: ثلثان إنسيان محدبان للأمام وثلث وحشي مقعر للأمام.',
+        landmarks: 'الوجه السفلي من الإنسي للوحشي: انطباع الرباط الضلعي الترقوي ← ثلم العضلة تحت الترقوة ← الحديبة المخروطية ← خط شبه المنحرف.',
+        touchTip: '🖐️ جرّبها على جسمك الآن: مرّر أصابعك على عظم الترقوة تحت رقبتك بدءاً من منتصف الصدر (القص) نحو الكتف! ستشعر فوراً بأن الثلثين القريبين من الوسط بارزان (محدبان) للأمام، ثم ينحني العظم للداخل (مقعر) قرب الكتف، وتكون النهاية الأخرمية مسطحة عند قمة الكتف!'
+      },
+      {
+        id: 'scapula', nameAr: 'العظم الكتفي', nameEn: 'Scapula',
+        summary: 'عظم مسطح مثلثي (3 زوايا و3 حواف) منطبق على الوجه الخلفي للصدر: الحافة العلوية بمستوى الضلع ٢، الشوكة بمستوى الضلع ٤، الزاوية السفلية بمستوى الضلع ٧.',
+        landmarks: 'الثلمة الكتفية (العصب فوق الكتفي) • الناتئ الغرابي كالمنقار للأمام • الشوكة تنتهي بالأخرم • الحفرة فوق وتحت الشوكية وتحت الكتفية • الجوف الحقاني + الحديبة فوق الحقانية (ذات الرأسين) وتحت الحقانية (مثلثة الرؤوس).',
+        touchTip: '🖐️ جرّبها على جسمك الآن: مدّ يدك اليمنى فوق كتفك الأيسر لتتحسس الحافة العظمية البارزة الممتدة للخلف (هذه شوكة الكتف — مستوى الضلع 4) واتبعها للخارج حتى قمة الكتف (الأخرم)، ثم اضغط بلطف أسفل الترقوة وحشياً فستشعر بنتوء عميق للأمام (الناتئ الغرابي)!'
+      },
+      {
+        id: 'humerus', nameAr: 'عظم العضد', nameEn: 'Humerus',
+        summary: 'عظم الذراع الطويل: رأس نصف كروي للإنسي والأعلى، عنق تشريحي، عنق جراحي (أذية العصب الإبطي)، حديبتان بينهما ثلم الوتر الطويل لذات الرأسين.',
+        landmarks: 'الجسم: الأحدوبة الدالية (وحشي) + ثلم العصب الكعبري (خلفي). النهاية السفلية: لقيمة إنسية أكثر تبارزاً (القابضات + خلفها العصب الزندي)، لقيمة وحشية (الباسطات)، الرؤيس والحفرة الكعبرية، البكرة والحفرة المنقارية (أمام) والزجية (خلف).',
+        touchTip: '🖐️ جرّبها على جسمك الآن: تحسّس البروز العظمي الحاد في الجهة الداخلية (الإنسية) لمرفقك — هذه اللقيمة الإنسية! مرّر إصبعك خلفها مباشرةً وستشعر بوخز «عصب الكهرباء» (ثلم العصب الزندي)! ثم ابسط ذراعك تماماً لتشعر بدخول الزج داخل الحفرة الزجية في الخلف.'
+      },
+      {
+        id: 'radius', nameAr: 'عظم الكعبرة', nameEn: 'Radius',
+        summary: 'أقصر عظمي الساعد ويقع في الوحشي (جهة الإبهام)، وأعرض في الأسفل بعكس الزند.',
+        landmarks: 'علوياً: رأس مقعر (مع الرؤيس والثلمة الكعبرية للزند)، عنق، أحدوبة كعبرية (وتر ذات الرأسين). الجسم: العرف الكاب + الحافة الحادة الإنسية. سفلياً: 5 وجوه، الناتئ الإبري (أخفض 1 سم من الزند — كسر كولس)، الثلمة الزندية إنسياً، الحديبة الظهرية خلفياً، ويتمفصل مع الزورقي والهلالي.',
+        touchTip: '🖐️ جرّبها على جسمك الآن: ضع إصبعك على طرف معصمك من جهة الإبهام (الناتئ الإبري للكعبرة) وإصبعاً آخر على الجهة المقابلة جهة الخنصر (الناتئ الإبري للزند) — ستلاحظ بعينك فوراً أن إبري الكعبرة ينزل للأسفل حوالي ١ سم أكثر من إبري الزند!'
+      },
+      {
+        id: 'ulna', nameAr: 'عظم الزند', nameEn: 'Ulna',
+        summary: 'أطول عظمي الساعد ويقع في الإنسي (جهة الخنصر)، وأضخم في الأعلى بعكس الكعبرة.',
+        landmarks: 'علوياً: الناتئ الزجي والمنقاري وبينهما الثلمة البكرية (مع بكرة العضد)، الثلمة الكعبرية وحشياً، الأحدوبة الزندية أمام المنقاري (العضلة العضدية). الجسم: الحفرة والعرف الاستلقائي. سفلياً: رأس صغير وناتئ إبري إنسي ويتمفصل أسفلاً مع الرباط المثلثي.',
+        touchTip: '🖐️ جرّبها على جسمك الآن: اثنِ مرفقك وتحسس رأس المرفق الحاد في الخلف (الناتئ الزجي للزند)، ثم تتبّع الحافة العظمية الصلبة الممتدة تحت الجلد مباشرة على طول ساعدك من الخلف حتى معصمك جهة الخنصر — هذا هو عظم الزند بكامله!'
+      },
+      {
+        id: 'carpals', nameAr: 'عظام الرسغ (٨)', nameEn: 'Carpal Bones',
+        summary: 'صفان (قريب وبعيد) محدّبان للخلف ومقعّران للأمام لتشكيل نفق الرسغ مع قيد القابضات.',
+        landmarks: 'القريب (وحشي←إنسي): الزورقي، الهلالي، المثلثي، الحمصي. البعيد: المربعي، المنحرفي، الكبير (أكبر عظام الرسغ)، الكلابي (شص الكلابي).',
+        touchTip: '🖐️ جرّبها على جسمك الآن: افتح راحة يدك واضغط بلطف على قاعدة اليد من جهة الخنصر فستجس عظمة صغيرة دائرية متحركة قليلاً (العظم الحمصي Pisiform)، وإلى الوحشي والأمام من قاعدة الإبهام ستجس حديبة العظم الزورقي!'
+      },
+      {
+        id: 'hand', nameAr: 'الأسناع والسلاميات والسمسمانية', nameEn: 'Metacarpals, Phalanges & Sesamoids',
+        summary: '٥ أسناع تُرقّم من ١ (الإبهام) إلى ٥ (الخنصر). السلاميات: ٣ لكل إصبع عدا الإبهام (سلاميتان فقط).',
+        landmarks: 'كل سلامية لها قريبة (تتمفصل مع السنعي)، وسطى، وبعيدة حرة. العظام السمسمانية صغيرة مدورة على الوجوه الأمامية لبعض المفاصل السنعية السلامية أو بين السلاميات.',
+        touchTip: '🖐️ جرّبها على جسمك الآن: اثنِ أصابعك الأربع وشاهد المفاصل الثلاثة (٣ سلاميات)، ثم انظر لإبهامك (سلاميتان فقط)، وتحسّس قاعدة مفصل الإبهام من جهة الراحة حيث توجد العظيمات السمسمانية الصغيرة!'
+      }
+    ];
+
+    function selectBone(id) {
+      labExplored.add(`bone-${id}`);
+      const b = bonesData.find(x => x.id === id) || bonesData[0];
+
+      document.getElementById('bone-pills').innerHTML = bonesData.map(x => `
+        <button onclick="selectBone('${x.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${x.id === b.id ? 'bg-[#0F2942] text-white shadow' : 'bg-slate-100 text-slate-700 hover:bg-teal-100'}">
+          ${x.nameAr}
+        </button>`).join('');
+
+      document.getElementById('bone-detail-card').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-xl font-extrabold text-[#0F2942]">${b.nameAr}</h3>
+          <span class="en text-xs font-extrabold bg-[#9D174D] text-white px-3 py-1 rounded-full">${b.nameEn}</span>
+        </div>
+        <p class="text-xs sm:text-sm font-bold text-slate-700 leading-relaxed bg-white p-3.5 rounded-xl border border-slate-200">${b.summary}</p>
+        <div class="text-xs sm:text-sm font-semibold text-[#0D6E6E] leading-relaxed bg-teal-50/70 p-3.5 rounded-xl border border-teal-200">
+          <strong class="text-[#0F2942]">أهم المعالم والمرتكزات:</strong> ${b.landmarks}
+        </div>
+        <div class="text-xs sm:text-sm font-bold text-amber-950 leading-relaxed bg-amber-50 p-3.5 rounded-xl border-2 border-amber-300">
+          ${b.touchTip}
+        </div>
+      `;
+      updateGlobalReadiness();
+    }
+
+    // =========================================================================
+    // TAB 2 — LAB 2: 4-BONE ORIENTATION SIMULATOR
+    // =========================================================================
+    const orientData = [
+      {
+        id: 'scapula', name: 'عظم الكتف (Scapula)',
+        axes: [
+          { dir: 'للأسفل / للأعلى', val: 'الزاوية السفلية (الذروة) للأسفل — والقاعدة (الحافة العلوية) للأعلى' },
+          { dir: 'للأمام / للخلف', val: 'الشوكة الكتفية للخلف (والوجه الضلعي المقعر للأمام)' },
+          { dir: 'للوحشي / للإنسي', val: 'الجوف المفصلي (الجوف الحقاني) للوحشي' }
+        ]
+      },
+      {
+        id: 'humerus', name: 'عظم العضد (Humerus)',
+        axes: [
+          { dir: 'للأعلى / للأسفل', val: 'النهاية المدوّرة (الرأس) في الأعلى' },
+          { dir: 'للأمام / للخلف', val: 'الحديبتان المفصولتان بثلم في الأمام — أو الحفرة الزجية الكبيرة السفلية في الخلف' },
+          { dir: 'للإنسي / للوحشي', val: 'الرأس نحو الوجه الإنسي' }
+        ]
+      },
+      {
+        id: 'radius', name: 'عظم الكعبرة (Radius)',
+        axes: [
+          { dir: 'للأعلى / للأسفل', val: 'نهايته الأعرض في الأسفل (والرأس الدائري الصغير للأعلى)' },
+          { dir: 'للأمام / للخلف', val: 'الوجه المقعر والأملس في الأمام' },
+          { dir: 'للإنسي / للوحشي', val: 'الناتئ الإبري بارزاً للوحشي والأسفل — والحافة الحادة المنتهية بأحدوبة نحو الإنسي (نحو الزند)' }
+        ]
+      },
+      {
+        id: 'ulna', name: 'عظم الزند (Ulna)',
+        axes: [
+          { dir: 'للأعلى / للأسفل', val: 'نهايته الأضخم في الأعلى (الناتئ الزجي والمنقاري)' },
+          { dir: 'للأمام / للخلف', val: 'الثلم الكبير لهذه النهاية (الثلمة البكرية) نحو الأمام' },
+          { dir: 'للوحشي / للإنسي', val: 'الحافة الحادة لجسم العظم نحو الوحشي — والناتئ الإبري للرأس (في الأسفل) نحو الإنسي' }
+        ]
+      }
+    ];
+    let currentOrientIdx = 0;
+    let orientTestMode = false;
+    let orientRevealed = new Set();
+
+    function selectOrientBone(idx) {
+      currentOrientIdx = idx;
+      orientRevealed.clear();
+      labExplored.add(`orient-${idx}`);
+      renderOrientation();
+      updateGlobalReadiness();
+    }
+
+    function toggleOrientationTest() {
+      orientTestMode = !orientTestMode;
+      orientRevealed.clear();
+      const btn = document.getElementById('btn-orient-test');
+      btn.innerHTML = orientTestMode
+        ? '<i class="fa-solid fa-eye ml-1"></i> إظهار جميع التوجيهات'
+        : '<i class="fa-solid fa-eye-slash ml-1"></i> وضع اختبار التوجيه';
+      renderOrientation();
+    }
+
+    function revealOrientCard(i) {
+      orientRevealed.add(i);
+      renderOrientation();
+    }
+
+    function renderOrientation() {
+      document.getElementById('orient-tabs').innerHTML = orientData.map((o, i) => `
+        <button onclick="selectOrientBone(${i})" class="p-3 rounded-xl border-2 text-xs sm:text-sm font-extrabold transition ${i === currentOrientIdx ? 'border-[#0F2942] bg-[#0F2942] text-white shadow' : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-teal-500'}">
+          ${o.name}
+        </button>`).join('');
+
+      const cur = orientData[currentOrientIdx];
+      document.getElementById('orient-display').innerHTML = cur.axes.map((a, i) => {
+        const hidden = orientTestMode && !orientRevealed.has(i);
+        return `
+          <div onclick="revealOrientCard(${i})" class="rounded-2xl p-4 border-2 transition ${hidden ? 'cursor-pointer bg-slate-100 border-dashed border-teal-400 hover:bg-teal-50' : 'bg-teal-50/60 border-teal-200'}">
+            <div class="text-xs font-extrabold text-[#9D174D] mb-1.5"><i class="fa-solid fa-arrows-up-down-left-right ml-1"></i> ${a.dir}</div>
+            ${hidden
+              ? '<div class="text-xs font-bold text-slate-500 py-3 text-center">فكّر بالإجابة ثم اضغط للكشف 👆</div>'
+              : `<div class="text-sm font-extrabold text-[#0F2942] leading-relaxed">${a.val}</div>`}
+          </div>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // TAB 2 — LAB 3: CLINICAL PEARLS & NERVE INJURIES MAP
+    // =========================================================================
+    const clinicalPearls = [
+      { site: 'كسر العنق الجراحي للعضد', page: 'ص 24', nerve: 'أذية العصب الإبطي (Axillary nerve)', detail: 'العنق الجراحي منطقة ضيّقة عند اتصال النهاية العلوية بالجسم، وتُعد مكاناً شائعاً للكسور وأذية العصب الإبطي.' },
+      { site: 'الوجه الخلفي لجسم العضد', page: 'ص 25', nerve: 'العصب الكعبري (Radial nerve)', detail: 'يمر العصب الكعبري ضمن «ثلم العصب الكعبري» المتجه نحو الأسفل والوحشي على الوجه الخلفي لجسم العضد.' },
+      { site: 'خلف اللقيمة الإنسية للعضد', page: 'ص 26', nerve: 'العصب الزندي (Ulnar nerve)', detail: 'اللقيمة الإنسية أكثر تبارزاً وخلفها يوجد ثلم خاص لمرور العصب الزندي (Ulnar nerve groove).' },
+      { site: 'كسر الناتئ الإبري للكعبرة', page: 'ص 28', nerve: 'كسر كولس (Colles\' fracture)', detail: 'الناتئ الإبري للكعبرة أخفض بـ 1 سم من الزند وكسوره شائعة جداً وتُعرف بكسر كولس.' },
+      { site: 'كسر العظم الزورقي (القسم المنخصر)', page: 'ص 32', nerve: 'نخرة عظمية للقطعة القريبة', detail: 'الكسر عبر القسم المنخصر للزورقي يحرم القطعة القريبة من التروية الدموية مما يؤدي إلى نخرة عظمية (Avascular necrosis).' },
+      { site: 'خلع العظم الهلالي (Lunate)', page: 'ص 32', nerve: 'أذية العصب الناصف (Median nerve)', detail: 'خلوع العظم الهلالي شائعة وقد تنضغط للأمام باتجاه نفق الرسغ مسببةً أذية العصب الناصف.' },
+      { site: 'كسر شص العظم الكلابي (Hamulus)', page: 'ص 32', nerve: 'أذية العصب الزندي (Ulnar nerve)', detail: 'شص العظم الكلابي يرتكز عليه قيد القابضات والرباط الحمصي، وكسوره قد تؤدي لأذية العصب الزندي المجاور.' },
+      { site: 'الثلمة الكتفية (Scapular notch)', page: 'ص 22', nerve: 'مرور العصب فوق الكتفي', detail: 'تقع الثلمة الكتفية على الحافة العلوية لعظم الكتف وتسمح بمرور العصب فوق الكتفي.' },
+      { site: 'الثلم بين الحديبتين في العضد', page: 'ص 24', nerve: 'الوتر الطويل لذات الرأسين العضدية', detail: 'يمر الوتر الطويل للعضلة ذات الرأسين (القادم من الحديبة فوق الحقانية) عبر الثلم بين الحديبتين الكبيرة والصغيرة.' }
+    ];
+    let openClinicalSet = new Set([0, 4]);
+
+    function toggleClinical(idx) {
+      labExplored.add(`clin-${idx}`);
+      if (openClinicalSet.has(idx)) openClinicalSet.delete(idx);
+      else openClinicalSet.add(idx);
+      renderClinicalMap();
+      updateGlobalReadiness();
+    }
+
+    function renderClinicalMap() {
+      document.getElementById('clinical-map-grid').innerHTML = clinicalPearls.map((c, i) => {
+        const open = openClinicalSet.has(i);
+        return `
+          <div onclick="toggleClinical(${i})" class="cursor-pointer rounded-2xl p-4 border-2 transition ${open ? 'bg-rose-50/70 border-rose-300 shadow-sm' : 'bg-slate-50 border-slate-200 hover:border-rose-300'}">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs sm:text-sm font-extrabold text-[#0F2942]">${c.site}</span>
+              <span class="text-[10px] font-bold bg-white border border-slate-200 px-2 py-0.5 rounded-full text-slate-600">${c.page}</span>
+            </div>
+            ${open
+              ? `<div class="mt-2 pt-2 border-t border-rose-200 space-y-1">
+                   <div class="text-xs sm:text-sm font-extrabold text-[#9D174D]"><i class="fa-solid fa-bolt ml-1"></i> ${c.nerve}</div>
+                   <p class="text-xs text-slate-700 leading-relaxed">${c.detail}</p>
+                 </div>`
+              : `<div class="text-xs font-bold text-rose-700/80 mt-2">اضغط لكشف الأذية / العنصر المرتبط 👆</div>`}
+          </div>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // TAB 2 — LAB 4: INTERACTIVE 8 CARPAL BONES
+    // =========================================================================
+    const carpalBones = [
+      // Proximal row (L -> M)
+      { id: 'scaphoid', row: 'proximal', order: 1, ar: 'الزورقي (القاربي)', en: 'Scaphoid', note: 'أكبر عظام الصف الأول! له في الأمام حديبة قابلة للجس، ويتمفصل أعلى مع الوجه السفلي الوحشي للكعبرة. كسره عبر القسم المنخصر يحرم القطعة القريبة من التروية ← نخرة عظمية.' },
+      { id: 'lunate', row: 'proximal', order: 2, ar: 'الهلالي', en: 'Lunate', note: 'وجهه السفلي مقعر ووجهه العلوي محدب، يتمفصل في الأعلى مع الوجه السفلي الإنسي للكعبرة. خلوعه شائعة وتؤدي لأذية العصب الناصف!' },
+      { id: 'triquetrum', row: 'proximal', order: 3, ar: 'المثلثي (ثلاثي الأركان)', en: 'Triquetrum', note: 'العظم الثالث في الصف القريب من الوحشي إلى الإنسي، يقع بين الهلالي والحمصي.' },
+      { id: 'pisiform', row: 'proximal', order: 4, ar: 'الحمصي', en: 'Pisiform', note: 'أكثر عظام الصف القريب إنسيةً (جهة الخنصر)، يرتبط بالكلابي عبر الرباط الحمصي الكلابي ويشكل جانباً لممر العصب والأوعية الزندية.' },
+      // Distal row (L -> M)
+      { id: 'trapezium', row: 'distal', order: 1, ar: 'المربعي', en: 'Trapezium', note: 'أول عظم في الصف البعيد من الجهة الوحشية (جهة الإبهام)، له حديبة أمامية وممر لقابضة الرسغ الكعبرية.' },
+      { id: 'trapezoid', row: 'distal', order: 2, ar: 'المنحرفي (شبه المنحرف)', en: 'Trapezoid', note: 'العظم الثاني في الصف البعيد بين المربعي والكبير.' },
+      { id: 'capitate', row: 'distal', order: 3, ar: 'الكبير', en: 'Capitate', note: 'أكبر عظام الرسغ على الإطلاق! يقع في مركز الصف البعيد (انتبه للفرق: الزورقي أكبر عظام الصف الأول، أما الكبير فأكبر عظام الرسغ كلها!).' },
+      { id: 'hamate', row: 'distal', order: 4, ar: 'الكلابي', en: 'Hamate', note: 'أكثر عظام الصف البعيد إنسيةً، له بارزة بشكل كلّابة تسمى شص (Hamulus) تشكّل مرتكزاً لقيد القابضات والرباط الحمصي، وكسورها قد تؤدي لأذية العصب الزندي.' }
+    ];
+
+    function selectCarpal(id) {
+      labExplored.add(`carpal-${id}`);
+      const c = carpalBones.find(x => x.id === id) || carpalBones[0];
+      const renderBtn = x => `
+        <button onclick="selectCarpal('${x.id}')" class="p-3 rounded-xl border-2 text-center transition ${x.id === c.id ? 'border-[#9D174D] bg-[#9D174D] text-white shadow' : 'border-slate-200 bg-white hover:border-teal-500 text-slate-800'}">
+          <div class="text-xs sm:text-sm font-extrabold">${x.ar}</div>
+          <div class="en text-[11px] font-semibold ${x.id === c.id ? 'text-pink-100' : 'text-teal-700'}">${x.en}</div>
+        </button>`;
+      document.getElementById('carpal-proximal-row').innerHTML = carpalBones.filter(x => x.row === 'proximal').map(renderBtn).join('');
+      document.getElementById('carpal-distal-row').innerHTML = carpalBones.filter(x => x.row === 'distal').map(renderBtn).join('');
+
+      document.getElementById('carpal-info-box').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-base font-extrabold text-[#0F2942]">${c.ar} (<span class="en">${c.en}</span>)</span>
+          <span class="text-xs font-extrabold px-3 py-1 rounded-full ${c.row === 'proximal' ? 'bg-teal-700 text-white' : 'bg-[#0F2942] text-white'}">
+            ${c.row === 'proximal' ? 'الصف الأول (القريب)' : 'الصف الثاني (البعيد)'} — رقم ${c.order} من الوحشي
+          </span>
+        </div>
+        <p class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed">${c.note}</p>
+      `;
+      updateGlobalReadiness();
+    }
+
+    // =========================================================================
+    // TAB 3: OSPE / VIVA PRACTICAL LAB EXAM SIMULATOR (16 STATIONS)
+    // =========================================================================
+    const vivaStations = [
+      { id: 1, cat: 'توجيه عظم في المخبر', q: 'أمسك بيدك عظم الكتف (Scapula): ما هي القواعد الثلاث الدقيقة لتوجيهه في الوضعية التشريحية؟', hint: 'فكّر في: الأسفل، الخلف، الوحشي.', ans: '١- الزاوية السفلية (الذروة) للأسفل. ٢- الشوكة الكتفية للخلف. ٣- الجوف المفصلي (الجوف الحقاني) للوحشي.', keys: ['الزاوية للأسفل', 'الشوكة للخلف', 'الجوف الحقاني للوحشي'] },
+      { id: 2, cat: 'مستويات تشريحية', q: 'ينطبق عظم الكتف على الوجه الخلفي للصدر: مع أي أضلاع تتناسب كل من (الحافة العلوية، الشوكة، والزاوية السفلية)؟', hint: 'ثلاثة أرقام متصاعدة شهيرة جداً.', ans: 'الحافة العلوية تتناسب مع الضلع (٢)، الشوكة الكتفية بمستوى الضلع (٤)، والزاوية السفلية تتناسب مع الضلع (٧).', keys: ['العلوية: الضلع ٢', 'الشوكة: الضلع ٤', 'الزاوية السفلية: الضلع ٧'] },
+      { id: 3, cat: 'مرتكزات ومنشأ', q: 'فرّق بدقة بين ما ينشأ من الحديبة فوق الحقانية (Supraglenoid) وما ينشأ من الحديبة تحت الحقانية (Infraglenoid)؟', hint: 'عضلتان شهيرتان في الذراع.', ans: 'الحديبة فوق الحقانية: منشأ الوتر الطويل للعضلة ذات الرأسين العضدية. الحديبة تحت الحقانية: منشأ وتر الرأس الطويل للعضلة مثلثة الرؤوس.', keys: ['فوق الحقانية: ذات الرأسين', 'تحت الحقانية: مثلثة الرؤوس'] },
+      { id: 4, cat: 'الترقوة', q: 'اذكر معالم الوجه السفلي للترقوة بالترتيب من الطرف الإنسي إلى الطرف الوحشي.', hint: 'أربعة معالم تبدأ بانطباع وتنتهي بخط.', ans: '١- انطباع الرباط الضلعي الترقوي. ٢- ثلم العضلة تحت الترقوة (Subclavian groove). ٣- الحديبة المخروطية (Conoid tubercle). ٤- خط شبه المنحرف (Trapezoid line).', keys: ['الرباط الضلعي الترقوي', 'ثلم تحت الترقوة', 'الحديبة المخروطية', 'خط شبه المنحرف'] },
+      { id: 5, cat: 'سريريات العضد', q: 'راجعك مريض لديه كسر في «العنق الجراحي للعضد»: أي عصب يخشى الطبيب أذيته؟ وما العصب المار خلف اللقيمة الإنسية؟', hint: 'عصبان مختلفان في العضد.', ans: 'العنق الجراحي للعضد ← أذية العصب الإبطي (Axillary nerve). خلف اللقيمة الإنسية للعضد ← العصب الزندي (Ulnar nerve).', keys: ['العنق الجراحي: الإبطي', 'خلف اللقيمة الإنسية: الزندي'] },
+      { id: 6, cat: 'توجيه عظم في المخبر', q: 'كيف توجّه عظم العضد (Humerus) في المخبر بـ ٣ نقاط؟', hint: 'النهاية العلوية، اتجاه الرأس، والأمام/الخلف.', ans: '١- النهاية المدوّرة في الأعلى. ٢- الرأس نحو الوجه الإنسي. ٣- الحديبتان المفصولتان بثلم في الأمام (أو الحفرة الزجية الكبيرة السفلية في الخلف).', keys: ['المدورة للأعلى', 'الرأس للإنسي', 'الحديبتان للأمام / الزجية للخلف'] },
+      { id: 7, cat: 'مفصل المرفق', q: 'مع أي جزء من العضد يتمفصل «رأس الكعبرة»؟ ومع أي جزء تتمفصل «الثلمة البكرية للزند»؟ وماذا يتلقى الناتئ الزجي عند بسط المرفق؟', hint: 'الرؤيس مقابل البكرة.', ans: 'رأس الكعبرة يتمفصل مع رؤيس العضد (Capitulum). الثلمة البكرية للزند تتمفصل مع بكرة العضد (Trochlea). وعند بسط المرفق تتلقى الحفرة الزجية (خلف البكرة) الناتئ الزجي للزند.', keys: ['الرأس مع الرؤيس', 'الثلمة البكرية مع البكرة', 'الحفرة الزجية'] },
+      { id: 8, cat: 'مقارنة الساعد', q: 'أين تقع «الأحدوبة الكعبرية» وماذا يرتكز عليها؟ وأين تقع «الأحدوبة الزندية» وماذا يرتكز عليها؟', hint: 'فخ امتحاني متكرر!', ans: 'الأحدوبة الكعبرية (بالنهاية العلوية للكعبرة): مرتكز وتر العضلة ذات الرأسين العضدية. الأحدوبة الزندية (على الوجه الأمامي للناتئ المنقاري للزند): مرتكز العضلة العضدية (Brachialis).', keys: ['الكعبرية: ذات الرأسين', 'الزندية: العضلة العضدية'] },
+      { id: 9, cat: 'النهاية السفلية للكعبرة', q: 'على الوجه الخلفي للنهاية السفلية للكعبرة توجد «الحديبة الظهرية» وحولها ثلمان (وحشي وإنسي): ما الأوتار المارة في كل ثلم؟', hint: 'ثلاث عضلات باسطة.', ans: 'الثلم الوحشي: وتر باسطة الإبهام الطويلة. الثلم الإنسي: وترا باسطة الأصابع وباسطة السبابة.', keys: ['وحشي: باسطة الإبهام الطويلة', 'إنسي: باسطة الأصابع والسبابة'] },
+      { id: 10, cat: 'النهاية السفلية للكعبرة', q: 'ما اسم الكسر الشائع في الناتئ الإبري للكعبرة؟ وأيهما أخفض بـ ١ سم: الناتئ الإبري للكعبرة أم للزند؟', hint: 'اسم طبيب مشهور.', ans: 'كسر كولس (Colles\' fracture). والناتئ الإبري للكعبرة أخفض بحوالي ١ سم من الناتئ الإبري للزند.', keys: ['كسر كولس', 'الكعبرة أخفض بـ 1 سم'] },
+      { id: 11, cat: 'توجيه عظم في المخبر', q: 'كيف تميّز وتوجّه عظم الزند (Ulna) في المخبر بـ ٤ نقاط؟', hint: 'النهاية الأضخم، الثلم الكبير، الحافة الحادة، الناتئ الإبري.', ans: '١- نهايته الأضخم في الأعلى. ٢- الثلم الكبير (الثلمة البكرية) نحو الأمام. ٣- الحافة الحادة لجسم العظم نحو الوحشي. ٤- الناتئ الإبري للرأس (السفلي) نحو الإنسي.', keys: ['الأضخم للأعلى', 'الثلم للأمام', 'الحافة الحادة للوحشي', 'الإبري للإنسي'] },
+      { id: 12, cat: 'عظام الرسغ', q: 'رتّب عظام الرسغ الثمانية في الصف القريب ثم الصف البعيد من الوحشي إلى الإنسي!', hint: '٤ قريب + ٤ بعيد.', ans: 'الصف القريب: الزورقي (Scaphoid) ← الهلالي (Lunate) ← المثلثي (Triquetrum) ← الحمصي (Pisiform). الصف البعيد: المربعي (Trapezium) ← المنحرفي (Trapezoid) ← الكبير (Capitate) ← الكلابي (Hamate).', keys: ['زورقي-هلالي-مثلثي-حمصي', 'مربعي-منحرفي-كبير-كلابي'] },
+      { id: 13, cat: 'سريريات الرسغ', q: 'ما هو أكبر عظام الصف الأول؟ وما هو أكبر عظام الرسغ على الإطلاق؟ وما اختلاط كسر القسم المنخصر للأول؟', hint: 'فرّق بين أكبر الصف الأول وأكبر الرسغ كله.', ans: 'أكبر عظام الصف الأول: العظم الزورقي (Scaphoid) وكسر قسمه المنخصر يحرم القطعة القريبة من التروية ← نخرة عظمية. أكبر عظام الرسغ على الإطلاق: العظم الكبير (Capitate).', keys: ['أكبر الأول: الزورقي', 'نخرة عظمية', 'أكبر الكل: الكبير'] },
+      { id: 14, cat: 'سريريات الرسغ', q: 'ما العصب الذي يتأذى عند «خلع العظم الهلالي»؟ وما العصب الذي يتأذى عند «كسر شص العظم الكلابي»؟', hint: 'الناصف مقابل الزندي.', ans: 'خلع العظم الهلالي (Lunate) ← أذية العصب الناصف. كسر شص العظم الكلابي (Hamulus) ← أذية العصب الزندي.', keys: ['الهلالي: العصب الناصف', 'شص الكلابي: العصب الزندي'] },
+      { id: 15, cat: 'حركات تشريحية', q: 'قارن بين اتجاه «القبض Flexion» في الركبة مقابل الطرف العلوي والورك، وفرّق بين «الكب» و«الاستلقاء» بمثال يومي.', hint: 'الكتابة مقابل حمل الصينية.', ans: 'القبض في الطرف العلوي والورك نحو الأمام، أما في الركبة فنحو الخلف. الكب (Pronation): يتجه الإبهام للخط الناصف (وضعية الكتابة). الاستلقاء (Supination): الحركة المعاكسة (وضعية حمل الصينية).', keys: ['قبض الركبة للخلف', 'الكب: وضعية الكتابة', 'الاستلقاء: حمل الصينية'] },
+      { id: 16, cat: 'التراكيب الأساسية', q: 'ما الفرق بين «الغشاء المخاطي» و«الغشاء المصلي»؟ واذكر الأمثلة الثلاثة للأغشية المصلية.', hint: 'المنفتحة للخارج مقابل الأحشاء المغلقة.', ans: 'المخاطية تغطي المجاري المنفتحة للخارج (سميكة بالفم والمري والشرج والمهبل وعنق الرحم، وهشة إفرازية بالتنفس والمعدة والأمعاء). المصلية ناعمة بين الأحشاء وأمثلتها الثلاثة: الصفاق (البريتوان)، الجنبة (غشاء الجنب)، والتامور.', keys: ['مخاطية: منفتحة للخارج', 'الصفاق', 'الجنبة', 'التامور'] }
+    ];
+
+    let vivaQueue = [...vivaStations];
+    let vivaIdx = 0;
+
+    function renderViva() {
+      const st = vivaQueue[vivaIdx];
+      document.getElementById('viva-counter').textContent = `المحطة ${vivaIdx + 1} من ${vivaQueue.length}`;
+      document.getElementById('viva-category').textContent = st.cat;
+      document.getElementById('viva-question').textContent = st.q;
+      document.getElementById('viva-hint').textContent = `💡 تلميح: ${st.hint}`;
+      document.getElementById('viva-input').value = '';
+      document.getElementById('viva-reveal-wrap').classList.remove('hidden');
+      document.getElementById('viva-answer-box').classList.add('hidden');
+      document.getElementById('viva-score-pill').textContent = `متقن: ${vivaMastered.size} / ${vivaStations.length}`;
+    }
+
+    function revealVivaAnswer() {
+      const st = vivaQueue[vivaIdx];
+      document.getElementById('viva-reveal-wrap').classList.add('hidden');
+      document.getElementById('viva-answer-box').classList.remove('hidden');
+      document.getElementById('viva-model-answer').textContent = st.ans;
+      document.getElementById('viva-keywords').innerHTML = st.keys.map(k => `<span class="px-2.5 py-1 rounded-lg bg-white border border-emerald-300 text-emerald-900 text-xs font-extrabold">🔑 ${k}</span>`).join('');
+    }
+
+    function gradeViva(passed) {
+      const cur = vivaQueue[vivaIdx];
+      if (passed) {
+        vivaMastered.add(cur.id);
+        vivaIdx = (vivaIdx + 1) % vivaQueue.length;
+      } else {
+        vivaMastered.delete(cur.id);
+        if (vivaQueue.length > 2) {
+          const [rem] = vivaQueue.splice(vivaIdx, 1);
+          vivaQueue.splice(Math.min(vivaIdx + 2, vivaQueue.length), 0, rem);
+          if (vivaIdx >= vivaQueue.length) vivaIdx = 0;
+        } else {
+          vivaIdx = (vivaIdx + 1) % vivaQueue.length;
+        }
+      }
+      renderViva();
+      updateGlobalReadiness();
+    }
+
+    function resetViva() {
+      vivaMastered.clear();
+      vivaQueue = [...vivaStations];
+      vivaIdx = 0;
+      renderViva();
+      updateGlobalReadiness();
+    }
+
+    // =========================================================================
+    // TAB 4: SMART ANKI FLASHCARDS (25 CARDS) + ANKI CSV EXPORT
+    // =========================================================================
+    const flashcardsData = [
+      { id: 1, cat: 'intro', catAr: 'فروع التشريح', fAr: 'ما الفرق بين التشريح الجهازي (Systemic) والناحي (Regional) والسطحي (Surface)؟', fEn: 'Systemic vs. Regional vs. Surface Anatomy', bAr: 'الجهازي يدرس الأعضاء والأجهزة؛ الناحي يدرس ناحية من السطح للعمق بكل عناصرها؛ السطحي يدرس المعالم المرئية والمجسوسة وعلاقاتها بالبنيات الداخلية.', bEn: 'Slide 3', note: 'التشريح الجراحي يدرس النواحي حسب المداخل الجراحية.' },
+      { id: 2, cat: 'intro', catAr: 'المستويات', fAr: 'ما الفرق بين المستوى السهمي (Sagittal) والمستوى الناصف (Median)؟', fEn: 'Sagittal vs. Median Plane', bAr: 'السهمي يقسم الجسم إلى قسمين أيمن وأيسر غير متناظرين، أما الناصف فيقسمه إلى نصفين أيمن وأيسر متناظرين تماماً.', bEn: 'Slide 5', note: 'الجبهي/الإكليلي يقسم لأمامي وخلفي، والأفقي/المعترض لعلوي وسفلي.' },
+      { id: 3, cat: 'intro', catAr: 'الحركات', fAr: 'عرّف الانقلاب الداخلي (Inversion) والخارجي (Eversion) والعطف الظهري والأخمصي للقدم.', fEn: 'Foot Movements', bAr: 'الداخلي: باطن القدم للإنسي | الخارجي: باطن القدم للوحشي | الظهري: ظهر القدم للأعلى | الأخمصي: باطن القدم للأسفل.', bEn: 'Slide 8', note: 'موضع سؤال اختيار من متعدد متكرر.' },
+      { id: 4, cat: 'intro', catAr: 'الجلد واللفافات', fAr: 'ما هي «الرفاية»؟ واذكر مثالها في المحاضرة.', fEn: 'What is a Raphe?', bAr: 'هي مكان تلاقي اللفافات، ومثالها: الرفاية البلعومية.', bEn: 'Slide 10', note: 'اللفافات نوعان: سطحية (تحت النسيج تحت الجلد) وعميقة (تغطي وتفصل العضلات).' },
+      { id: 5, cat: 'intro', catAr: 'الأوعية والعضلات', fAr: 'لماذا تحافظ الشرايين على لمعة مفتوحة بينما لا تحافظ الأوردة عليها؟', fEn: 'Arteries vs. Veins Wall', bAr: 'لأن جدار الشرايين سميك ومرن، بينما جدار الأوردة رقيق (ولبعض الأوردة دسامات تمنع ارتداد الدم).', bEn: 'Slide 13', note: 'العضلة القلبية مخططة لا إرادية، والملساء لا إرادية نباتية.' },
+      { id: 6, cat: 'intro', catAr: 'المفاصل', fAr: 'اذكر الأنواع الثلاثة للمفاصل بنيوياً مع مثال لكل نوع من المحاضرة.', fEn: 'Structural Classification of Joints', bAr: '١- ليفية ثابتة (Synarthrosis): الدروز بالقحف. ٢- غضروفية قليلة الحركة: الارتفاق العاني والقصية الضلعية. ٣- زلالية متحركة (Synovial): الورك والركبة.', bEn: 'Slide 16', note: 'القرص بين الفقرات مثال على الغضروف الليفي (Fibrocartilage).' },
+      { id: 7, cat: 'intro', catAr: 'المعالم العظمية', fAr: 'ما التدرج الصحيح للحجم والتبارز بين: الحدبة، الحديبة، والأحدوبة؟', fEn: 'Tuber vs. Tubercle vs. Tuberosity', bAr: 'الأحدوبة (Tuberosity) > الحديبة (Tubercle) > الحدبة (Tuber)؛ فالأحدوبة أكثر تبارزاً (مثل الأحدوبة الدالية).', bEn: 'Slide 17', note: 'الثلمة (Notch) حفيرة، والثلم (Sulcus/Groove) ممتد خطياً.' },
+      { id: 8, cat: 'proximal', catAr: 'الترقوة', fAr: 'صف نهايتي الترقوة وتقوّس جسمها.', fEn: 'Clavicle Ends & Shaft Curvature', bAr: 'النهاية القصية مدوّرة إنسية (مع قبضة القص)، والأخرمية مسطحة وحشية (مع الأخرم). الجسم: ثلثان إنسيان محدبان للأمام وثلث وحشي مقعر للأمام.', bEn: 'Slide 19', note: 'تذكر: الإنسي مدوّر ومحدّب، والوحشي مسطح ومقعّر.' },
+      { id: 9, cat: 'proximal', catAr: 'الترقوة', fAr: 'ما المعلمان الوحشيان على الوجه السفلي للترقوة وما الرباطان المرتبطان بهما؟', fEn: 'Lateral Inferior Clavicle Landmarks', bAr: 'الحديبة المخروطية (يستند عليها الرباط المخروطي) وخط شبه المنحرف (يرتكز عليه الرباط شبه المنحرف).', bEn: 'Conoid tubercle & Trapezoid line', note: 'ويسبقهما إنسياً انطباع الرباط الضلعي الترقوي ثم ثلم تحت الترقوة.' },
+      { id: 10, cat: 'proximal', catAr: 'عظم الكتف', fAr: 'ما العنصر العصبي المار عبر الثلمة الكتفية (Scapular notch)؟ وبماذا تتصل الحفرتان فوق وتحت الشوكية وحشياً؟', fEn: 'Scapular Notch & Spinoglenoid Notch', bAr: 'يمر عبر الثلمة الكتفية العصب فوق الكتفي. وتتصل الحفرتان فوق وتحت الشوكية وحشياً بالثلمة الشوكية الحقانية.', bEn: 'Slides 22–23', note: 'الناتئ الغرابي يتجه للأمام كالمنقار.' },
+      { id: 11, cat: 'proximal', catAr: 'عظم الكتف', fAr: 'ماذا يشكّل تقعّر الوجه الضلعي لعظم الكتف؟ وما شكل الجوف الحقاني؟', fEn: 'Costal Surface & Glenoid Cavity', bAr: 'يشكّل تقعر الوجه الضلعي «الحفرة تحت الكتفية» (Subscapular fossa). والجوف الحقاني بيضوي ضحل وأضيق في الأعلى.', bEn: 'Slide 23', note: 'الوجه الضلعي ينطبق على الصدر للأمام.' },
+      { id: 12, cat: 'proximal', catAr: 'العضد', fAr: 'ما الفرق بين العنق التشريحي والعنق الجراحي للعضد؟', fEn: 'Anatomical vs. Surgical Neck of Humerus', bAr: 'العنق التشريحي تحت الرأس مباشرة؛ أما العنق الجراحي فضيق عند اتصال النهاية العلوية بالجسم وهو مكان شائع للكسور وأذية العصب الإبطي.', bEn: 'Slide 24', note: 'الحديبة الكبيرة وحشياً، والصغيرة أقرب للأمام والإنسي.' },
+      { id: 13, cat: 'proximal', catAr: 'العضد', fAr: 'ما الذي يمر عبر الثلم بين الحديبتين في العضد؟ وما الذي يرتكز على الأحدوبة الدالية؟', fEn: 'Intertubercular Sulcus & Deltoid Tuberosity', bAr: 'يمر عبر الثلم بين الحديبتين الوتر الطويل للعضلة ذات الرأسين العضدية. ويرتكز على الأحدوبة الدالية (الوجه الوحشي) العضلة الدالية.', bEn: 'Slides 24–25', note: 'وعلى الوجه الخلفي للعضد يمر ثلم العصب الكعبري للأسفل والوحشي.' },
+      { id: 14, cat: 'proximal', catAr: 'العضد', fAr: 'قارن بين اللقمة الوحشية واللقمة الإنسية للعضد، وبين اللقيمتين الإنسية والوحشية.', fEn: 'Condyles & Epicondyles of Humerus', bAr: 'اللقمة الوحشية = الرؤيس + اللقيمة الوحشية (منشأ الباسطات). اللقمة الإنسية = البكرة + اللقيمة الإنسية (الأكثر تبارزاً، منشأ القابضات وخلفها ثلم العصب الزندي).', bEn: 'Slide 26', note: 'فوق البكرة من الأمام الحفرة المنقارية ومن الخلف الحفرة الزجية.' },
+      { id: 15, cat: 'forearm', catAr: 'الكعبرة', fAr: 'أين يقع العرف الكاب (Pronator crest)؟ وأين تقع الحافة بين العظمين في الكعبرة؟', fEn: 'Pronator Crest & Interosseous Border of Radius', bAr: 'العرف الكاب قنزعة خشنة مائلة في القسم السفلي للوجه الأمامي للكعبرة. والحافة بين العظمين حادة في الجهة الإنسية.', bEn: 'Slide 27', note: 'جسم الكعبرة أعرض في الأسفل بعكس الزند.' },
+      { id: 16, cat: 'forearm', catAr: 'الكعبرة', fAr: 'ما الأوتار التي تمر في الثلمين الأمامي والخلفي على «الوجه الوحشي» للنهاية السفلية للكعبرة؟', fEn: 'Lateral Surface Grooves of Distal Radius', bAr: 'الثلم الأمامي: مبعدة الإبهام الطويلة وباسطة الإبهام القصيرة. الثلم الخلفي: باسطتا الرسغ الكعبريتان الطويلة والقصيرة.', bEn: 'Slide 28', note: 'والناتئ الإبري للكعبرة أخفض بـ 1 سم من الزند وكسوره كسر كولس.' },
+      { id: 17, cat: 'forearm', catAr: 'الكعبرة', fAr: 'مع أي عظمي رسغ يتمفصل الوجه السفلي للكعبرة (حدّد الوحشي والإنسي)؟', fEn: 'Distal Radius Articular Surface', bAr: 'يتمفصل مع العظم الزورقي في قسمه الوحشي، ومع العظم الهلالي في قسمه الإنسي.', bEn: 'Slide 28', note: 'وعلى وجهها الإنسي توجد الثلمة الزندية المقعرة.' },
+      { id: 18, cat: 'forearm', catAr: 'الزند', fAr: 'أين تقع الثلمة الكعبرية للزند؟ ومع ماذا تتمفصل؟', fEn: 'Radial Notch of Ulna', bAr: 'تقع على السطح الوحشي للناتئ المنقاري في النهاية العلوية للزند، وتتمفصل مع المحيط الدائري لرأس الكعبرة.', bEn: 'Slide 29', note: 'المفصل الكعبري الزندي العلوي (القريب).' },
+      { id: 19, cat: 'forearm', catAr: 'الزند', fAr: 'أين تقع الحفرة الاستلقائية والعرف الاستلقائي؟ وما العضلة التي تنشأ من العرف؟', fEn: 'Supinator Fossa & Crest', bAr: 'الحفرة الاستلقائية انخفاض أسفل الثلمة الكعبرية على جسم الزند، وحافتها الخلفية الحادة هي العرف الاستلقائي (منشأ العضلة الاستلقائية).', bEn: 'Slide 30', note: 'والزند يتمفصل في الأسفل مع الرباط المثلثي.' },
+      { id: 20, cat: 'hand', catAr: 'الرسغ', fAr: 'ما الذي يحدّد «نفق الرسغ»؟ وكيف يكون تحدب وتقعر الرسغ؟', fEn: 'Carpal Tunnel Formation', bAr: 'الرسغ شديد التحدب نحو الخلف والتقعر نحو الأمام، ويحدّد هذا التقعر الأمامي نفق الرسغ بالاشتراك مع قيد القابضات.', bEn: 'Slide 31', note: 'الصف القريب مع الساعد والصف البعيد مع الأسناع.' },
+      { id: 21, cat: 'hand', catAr: 'الرسغ', fAr: 'ما سبب حدوث النخرة العظمية في كسر العظم الزورقي؟ وأي قطعة تتأثر؟', fEn: 'Scaphoid Fracture Complication', bAr: 'الكسر عبر القسم المنخصر للزورقي يحرم «القطعة القريبة» من التروية الدموية مما يؤدي إلى نخرة عظمية.', bEn: 'Slide 32', note: 'الزورقي أكبر عظام الصف الأول وله حديبة أمامية قابلة للجس.' },
+      { id: 22, cat: 'hand', catAr: 'الرسغ', fAr: 'صف وجوه العظم الهلالي (Lunate) وما اختلاط خلوعه الشائعة؟', fEn: 'Lunate Morphology & Dislocation', bAr: 'وجهه السفلي مقعر ووجهه العلوي محدب (يتمفصل مع الكعبرة)، وخلوعه الشائعة تؤدي إلى أذية العصب الناصف.', bEn: 'Slide 32', note: 'قارن: الهلالي ← العصب الناصف | شص الكلابي ← العصب الزندي.' },
+      { id: 23, cat: 'hand', catAr: 'الرسغ', fAr: 'ما هي بارزة العظم الكلابي؟ وماذا يرتكز عليها؟ وما العصب المعرّض للأذية عند كسرها؟', fEn: 'Hook of Hamate (Hamulus)', bAr: 'تُسمى «شص العظم الكلابي» (Hamulus)، ترتكز عليها قيد القابضات والرباط الحمصي، وكسورها قد تؤدي لأذية العصب الزندي.', bEn: 'Slide 32', note: 'الكبير (Capitate) هو أكبر عظام الرسغ كلها.' },
+      { id: 24, cat: 'hand', catAr: 'الأسناع والسلاميات', fAr: 'كيف تُرقّم الأسناع؟ وكم عدد سلاميات الإبهام مقارنةً ببقية الأصابع؟', fEn: 'Metacarpals & Phalanges', bAr: 'تُرقّم الأسناع من ١ إلى ٥ من الإبهام إلى الإصبع الصغرى. ولكل إصبع ٣ سلاميات (قريبة، وسطى، بعيدة) عدا الإبهام له سلاميتان فقط.', bEn: 'Slide 33', note: 'السلامية القريبة تتمفصل مع السنعي والبعيدة حرة في نهايتها.' },
+      { id: 25, cat: 'hand', catAr: 'السمسمانية', fAr: 'ما هي العظام السمسمانية (Sesamoid bones) وأين تتوضع في اليد؟', fEn: 'Sesamoid Bones', bAr: 'عظام صغيرة مدوّرة تتوضع على الوجوه الأمامية لبعض المفاصل السنعية السلامية أو المفاصل بين السلاميات.', bEn: 'Slide 33', note: 'تُشاهد بوضوح عند قاعدة الإبهام.' }
+    ];
+
+    let fcQueue = [...flashcardsData];
+    let fcIndex = 0;
+    let fcFlipped = false;
+
+    function filterFlashcards(cat) {
+      document.querySelectorAll('.fc-filter-btn').forEach(b => {
+        b.className = b.dataset.cat === cat
+          ? 'fc-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0F2942] text-white'
+          : 'fc-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+      fcQueue = cat === 'all' ? [...flashcardsData] : flashcardsData.filter(c => c.cat === cat);
+      fcIndex = 0; fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const c = fcQueue[fcIndex];
+      document.getElementById('fc-card-inner').classList.remove('flipped');
+      fcFlipped = false;
+      document.getElementById('fc-cat-badge').textContent = c.catAr;
+      document.getElementById('fc-front-ar').textContent = c.fAr;
+      document.getElementById('fc-front-en').textContent = c.fEn;
+      document.getElementById('fc-back-ar').textContent = c.bAr;
+      document.getElementById('fc-back-en').textContent = c.bEn;
+      document.getElementById('fc-note').textContent = `💡 تلميح: ${c.note}`;
+      document.getElementById('fc-counter').textContent = `البطاقة ${fcIndex + 1} من ${fcQueue.length}`;
+      document.getElementById('fc-mastered-count').textContent = `تم إتقان: ${masteredFlashcardIds.size} / ${flashcardsData.length}`;
+      document.getElementById('fc-progress-bar').style.width = `${(masteredFlashcardIds.size / flashcardsData.length) * 100}%`;
+    }
+
+    function flipCard() {
+      fcFlipped = !fcFlipped;
+      document.getElementById('fc-card-inner').classList.toggle('flipped', fcFlipped);
+    }
+
+    function markCard(mastered) {
+      const cur = fcQueue[fcIndex];
+      if (mastered) {
+        masteredFlashcardIds.add(cur.id);
+        fcIndex = (fcIndex + 1) % fcQueue.length;
+      } else {
+        masteredFlashcardIds.delete(cur.id);
+        if (fcQueue.length > 2) {
+          const [rem] = fcQueue.splice(fcIndex, 1);
+          fcQueue.splice(Math.min(fcIndex + 2, fcQueue.length), 0, rem);
+          if (fcIndex >= fcQueue.length) fcIndex = 0;
+        } else {
+          fcIndex = (fcIndex + 1) % fcQueue.length;
+        }
+      }
+      renderFlashcard();
+      updateGlobalReadiness();
+    }
+
+    function resetFlashcards() {
+      masteredFlashcardIds.clear();
+      filterFlashcards('all');
+      updateGlobalReadiness();
+    }
+
+    function buildAnkiCSVContent() {
+      const escapeCSV = str => `"${String(str).replace(/"/g, '""')}"`;
+      return flashcardsData.map(c => `${escapeCSV(c.fAr + ' (' + c.fEn + ')')},${escapeCSV(c.bAr + ' — ' + c.note)}`).join('\n');
+    }
+
+    function downloadAnkiCSV() {
+      try {
+        const csv = '\uFEFF' + buildAnkiCSVContent();
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'ASPU_Upper_Limb_Osteology_Anki.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('تم تنزيل ملف بطاقات Anki (.csv) بنجاح!');
+      } catch (e) {
+        copyAnkiCSV();
+      }
+    }
+
+    function copyAnkiCSV() {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = buildAnkiCSVContent();
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('تم نسخ جميع بطاقات Anki بصيغة CSV للحافظة!');
+      } catch (e) {
+        showToast('تعذّر النسخ التلقائي — جرّب زر التنزيل.');
+      }
+    }
+
+    // =========================================================================
+    // TAB 5: MEDICAL EXAM MCQ SIMULATOR (20 QUESTIONS)
+    // =========================================================================
+    const quizData = [
+      { topic: 'فروع التشريح', q: 'فرع التشريح الذي يدرس ناحية ما من الجسم من السطح إلى العمق بكل ما تحويه من عناصر يُسمى:', options: ['التشريح الجهازي (Systemic)', 'التشريح الناحي (Regional)', 'التشريح السطحي (Surface)', 'التشريح الجراحي (Surgical)'], ans: 1, exp: 'التشريح الناحي (Regional Anatomy) يدرس ناحية من السطح للعمق بكل عناصرها (ص 3).' },
+      { topic: 'المستويات', q: 'المستوى الذي يقسم الجسم إلى نصفين أيمن وأيسر متناظرين تماماً هو:', options: ['المستوى السهمي (Sagittal)', 'المستوى الناصف (Median)', 'المستوى الجبهي الإكليلي (Coronal)', 'المستوى الأفقي المعترض (Transverse)'], ans: 1, exp: 'السهمي يقسم إلى أيمن وأيسر غير متناظرين، أما الناصف (Median) فيقسم إلى نصفين متناظرين تماماً (ص 5).' },
+      { topic: 'الحركات', q: 'في أي مفصل تكون حركة «القبض (Flexion)» متجهةً نحو الخلف بدلاً من الأمام؟', options: ['مفصل الكتف', 'مفصل المرفق', 'مفصل الورك', 'مفصل الركبة'], ans: 3, exp: 'القبض نحو الأمام في الطرف العلوي والورك، أما في الركبة فيكون نحو الخلف (ص 7).' },
+      { topic: 'الحركات الخاصة', q: 'حركة اتجاه باطن القدم نحو الإنسي تُسمى:', options: ['الانقلاب الخارجي (Eversion)', 'الانقلاب الداخلي (Inversion)', 'العطف الظهري (Dorsal flexion)', 'الكب (Pronation)'], ans: 1, exp: 'الانقلاب الداخلي (Inversion) = باطن القدم نحو الإنسي، والخارجي (Eversion) نحو الوحشي (ص 8).' },
+      { topic: 'الغضاريف والمفاصل', q: 'تُعد «الأقراص بين الفقرات» مثالاً على الغضاريف الليفية، بينما يُعد «الارتفاق العاني» مثالاً على:', options: ['المفاصل الليفية الثابتة (Synarthrosis)', 'المفاصل الغضروفية قليلة الحركة', 'المفاصل الزلالية المتحركة', 'الأغشية المصلية'], ans: 1, exp: 'الارتفاق العاني والمفاصل القصية الضلعية أمثلة على المفاصل الغضروفية قليلة الحركة (ص 16).' },
+      { topic: 'المعالم العظمية', q: 'أي من العبارات التالية صحيحة حول التدرّج الحجمي للمعالم العظمية (ص 17)؟', options: ['الحدبة > الحديبة > الأحدوبة', 'الأحدوبة > الحديبة > الحدبة', 'الحديبة > الأحدوبة > الحدبة', 'اللقيمة أكبر من اللقمة'], ans: 1, exp: 'الأحدوبة (Tuberosity) أكثر تبارزاً وأكبر من الحديبة (Tubercle) والأخيرة أكبر من الحدبة (Tuber)، واللقيمة أصغر من اللقمة.' },
+      { topic: 'الترقوة', q: 'كيف يكون تقوّس جسم عظم الترقوة؟', options: ['ثلثان إنسيان مقعران للأمام وثلث وحشي محدب للأمام', 'ثلثان إنسيان محدبان للأمام وثلث وحشي مقعر للأمام', 'مستقيم تماماً دون تقوّس', 'نصف إنسي مقعر ونصف وحشي محدب'], ans: 1, exp: 'ثلثان إنسيان محدبان إلى الأمام وثلث وحشي مقعر إلى الأمام (ص 19).' },
+      { topic: 'الترقوة', q: 'المعلم الموجود على الوجه السفلي للترقوة والذي يستند عليه «الرباط المخروطي» هو:', options: ['انطباع الرباط الضلعي الترقوي', 'ثلم العضلة تحت الترقوة', 'الحديبة المخروطية (Conoid tubercle)', 'خط شبه المنحرف (Trapezoid line)'], ans: 2, exp: 'الحديبة المخروطية يستند عليها الرباط المخروطي، وخط شبه المنحرف يرتكز عليه الرباط شبه المنحرف (ص 20).' },
+      { topic: 'عظم الكتف', q: 'تتناسب الحافة العلوية لعظم الكتف والشوكة الكتفية والزاوية السفلية على الترتيب مع الأضلاع:', options: ['١ – ٣ – ٦', '٢ – ٤ – ٧', '٢ – ٥ – ٨', '٣ – ٥ – ٧'], ans: 1, exp: 'قاعدة (٢ – ٤ – ٧): الحافة العلوية = الضلع ٢، الشوكة = الضلع ٤، الزاوية السفلية = الضلع ٧ (ص 21–22).' },
+      { topic: 'عظم الكتف', q: 'تنشأ «الوتر الطويل للعضلة ذات الرأسين العضدية» من:', options: ['الحديبة تحت الحقانية', 'الحديبة فوق الحقانية', 'الناتئ الغرابي', 'الأحدوبة الكعبرية'], ans: 1, exp: 'الحديبة فوق الحقانية منشأ الوتر الطويل لذات الرأسين (بينما تحت الحقانية لمثلثة الرؤوس، والأحدوبة الكعبرية هي المرتكز وليس المنشأ!).' },
+      { topic: 'سريريات العضد', q: 'كسر «العنق الجراحي للعضد» يُعرّض بشكل شائع لأذية أي عصب؟', options: ['العصب الكعبري', 'العصب الزندي', 'العصب الإبطي', 'العصب الناصف'], ans: 2, exp: 'العنق الجراحي للعضد مكان شائع للكسور ولأذية العصب الإبطي (ص 24).' },
+      { topic: 'العضد', q: 'تُشكّل «اللقيمة الإنسية للعضد» منشأً لـ:', options: ['العضلات الباسطة للساعد', 'العضلات القابضة للساعد (وخلفها ثلم العصب الزندي)', 'العضلة الدالية', 'العضلة الاستلقائية'], ans: 1, exp: 'اللقيمة الإنسية أكثر تبارزاً وهي منشأ قابضات الساعد وخلفها ثلم العصب الزندي؛ أما الوحشية فمنشأ الباسطات (ص 26).' },
+      { topic: 'العضد والمرفق', q: 'الحفرة الواقعة فوق بكرة العضد «من الأمام» والتي تستقبل الناتئ المنقاري للزند تُسمى:', options: ['الحفرة الزجية (Olecranon fossa)', 'الحفرة الكعبرية (Radial fossa)', 'الحفرة المنقارية (Coronoid fossa)', 'الحفرة تحت الكتفية'], ans: 2, exp: 'الحفرة المنقارية فوق البكرة من الأمام للناتئ المنقاري، أما الزجية ففوق البكرة من الخلف للناتئ الزجي (ص 26).' },
+      { topic: 'الكعبرة', q: 'ما العضلة التي يرتكز وترها على «الأحدوبة الكعبرية (Radial tuberosity)»؟', options: ['العضلة العضدية (Brachialis)', 'العضلة ذات الرأسين العضدية (Biceps)', 'العضلة مثلثة الرؤوس (Triceps)', 'العضلة الدالية (Deltoid)'], ans: 1, exp: 'ذات الرأسين ترتكز على الأحدوبة الكعبرية (ص 27)، أما العضلة العضدية فترتكز على الأحدوبة الزندية (ص 29).' },
+      { topic: 'الكعبرة', q: 'على «الوجه الخلفي» للنهاية السفلية للكعبرة، يمر وتر «باسطة الإبهام الطويلة» في الثلم:', options: ['الأمامي على الوجه الوحشي', 'الخلفي على الوجه الوحشي', 'الوحشي للحديبة الظهرية على الوجه الخلفي', 'الإنسي للحديبة الظهرية على الوجه الخلفي'], ans: 2, exp: 'على الوجه الخلفي حول الحديبة الظهرية: الثلم الوحشي لوتر باسطة الإبهام الطويلة، والإنسي لبـاسطة الأصابع وباسطة السبابة (ص 28).' },
+      { topic: 'الكعبرة والزند', q: 'أين تقع «الثلمة الزندية (Ulnar notch)»؟', options: ['على النهاية العلوية للزند', 'على الوجه الإنسي للنهاية السفلية للكعبرة', 'على السطح الوحشي للناتئ المنقاري', 'على النهاية السفلية للعضد'], ans: 1, exp: 'فخ شهير! الثلمة الزندية موجودة على عظم الكعبرة (الوجه الإنسي لنهايتها السفلية)، بينما الثلمة الكعبرية موجودة على الزند (ص 28–29).' },
+      { topic: 'الزند', q: 'في النهاية السفلية لعظم الزند، يتمفصل العظم نحو الأسفل مع:', options: ['العظم الزورقي مباشرة', 'العظم الهلالي مباشرة', 'الرباط المثلثي', 'العظم الكبير'], ans: 2, exp: 'الزند يتمفصل في الأسفل مع الرباط المثلثي، بينما الكعبرة تتمفصل مباشرة مع الزورقي والهلالي (ص 28–30).' },
+      { topic: 'عظام الرسغ', q: 'أكبر عظام الرسغ على الإطلاق هو ____، بينما أكبر عظام الصف الأول هو ____:', options: ['الكبير (Capitate) — الزورقي (Scaphoid)', 'الزورقي (Scaphoid) — الكبير (Capitate)', 'الهلالي (Lunate) — الكلابي (Hamate)', 'الكلابي (Hamate) — الحمصي (Pisiform)'], ans: 0, exp: 'العظم الكبير أكبر عظام الرسغ كلها، والعظم الزورقي أكبر عظام الصف الأول (ص 32).' },
+      { topic: 'سريريات الرسغ', q: 'مريض سقط على يده وأُصيب بخلع في «العظم الهلالي (Lunate)» — ما العصب الأكثر عرضةً للأذية؟', options: ['العصب الزندي', 'العصب الإبطي', 'العصب الناصف (Median nerve)', 'العصب فوق الكتفي'], ans: 2, exp: 'خلع العظم الهلالي يسبب أذية العصب الناصف، بينما كسر شص العظم الكلابي يسبب أذية العصب الزندي (ص 32).' },
+      { topic: 'الأسناع والسلاميات', q: 'جميع العبارات التالية صحيحة حول عظام اليد ما عدا:', options: ['تُرقّم الأسناع من ١ إلى ٥ من الإبهام إلى الخنصر', 'لكل إصبع ثلاث سلاميات عدا الإبهام له سلاميتان', 'السلامية القريبة حرة في نهايتها البعيدة', 'العظام السمسمانية صغيرة مدورة على الوجوه الأمامية لبعض مفاصل اليد'], ans: 2, exp: 'السلامية «البعيدة» هي الحرة في نهايتها البعيدة، أما القريبة فتتمفصل مع السنعي الموافق (ص 33).' }
+    ];
+
+    let qIdx = 0, qScore = 0, qAnswered = false, qMistakes = [];
+
+    function renderQuestion() {
+      const q = quizData[qIdx];
+      qAnswered = false;
+      document.getElementById('quiz-q-num').textContent = `السؤال ${qIdx + 1} من ${quizData.length}`;
+      document.getElementById('quiz-q-topic').textContent = q.topic;
+      document.getElementById('quiz-progress').style.width = `${((qIdx + 1) / quizData.length) * 100}%`;
+      document.getElementById('quiz-q-ar').textContent = q.q;
+      document.getElementById('quiz-explanation').classList.add('hidden');
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+
+      const letters = ['أ', 'ب', 'ج', 'د'];
+      document.getElementById('quiz-options').innerHTML = q.options.map((opt, idx) => `
+        <button onclick="selectAnswer(${idx})" id="q-opt-${idx}" class="w-full text-right p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-teal-500 hover:bg-teal-50/30 transition flex items-center gap-3 font-bold text-sm text-slate-800">
+          <span class="w-7 h-7 rounded-lg bg-slate-100 text-[#0F2942] font-extrabold text-xs flex items-center justify-center shrink-0">${letters[idx]}</span>
+          <span>${opt}</span>
+        </button>`).join('');
+    }
+
+    function selectAnswer(choice) {
+      if (qAnswered) return;
+      qAnswered = true;
+      const q = quizData[qIdx];
+      const ok = choice === q.ans;
+      if (ok) qScore++;
+      else qMistakes.push({ q: q.q, correct: q.options[q.ans], exp: q.exp });
+
+      if (qScore > bestQuizScore) { bestQuizScore = qScore; updateGlobalReadiness(); }
+      document.getElementById('quiz-score-pill').textContent = `النتيجة: ${qScore} / ${quizData.length}`;
+
+      q.options.forEach((_, idx) => {
+        const b = document.getElementById(`q-opt-${idx}`);
+        b.disabled = true;
+        if (idx === q.ans) b.className = 'w-full text-right p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-extrabold text-sm flex items-center gap-3';
+        else if (idx === choice && !ok) b.className = 'w-full text-right p-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-900 font-bold text-sm flex items-center gap-3';
+        else b.className = 'w-full text-right p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-400 text-sm flex items-center gap-3';
+      });
+
+      const expBox = document.getElementById('quiz-explanation');
+      expBox.classList.remove('hidden');
+      expBox.className = ok
+        ? 'rounded-2xl p-4 mb-5 border bg-emerald-50 border-emerald-200 text-emerald-950 text-sm'
+        : 'rounded-2xl p-4 mb-5 border bg-rose-50 border-rose-200 text-rose-950 text-sm';
+      expBox.innerHTML = `<div class="font-extrabold mb-1">${ok ? '✅ إجابة صحيحة ممتازة!' : '❌ انتبه للفخ — راجع القاعدة:'}</div><p class="leading-relaxed">${q.exp}</p>`;
+
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextBtn.classList.remove('hidden');
+      nextBtn.innerHTML = qIdx === quizData.length - 1 ? 'عرض النتيجة النهائية <i class="fa-solid fa-trophy mr-1"></i>' : 'السؤال التالي <i class="fa-solid fa-arrow-left mr-1"></i>';
+    }
+
+    function nextQuestion() {
+      if (qIdx < quizData.length - 1) { qIdx++; renderQuestion(); }
+      else showQuizResults();
+    }
+
+    function showQuizResults() {
+      document.getElementById('quiz-active-area').classList.add('hidden');
+      document.getElementById('quiz-result-area').classList.remove('hidden');
+      const pct = Math.round((qScore / quizData.length) * 100);
+      document.getElementById('quiz-final-percent').textContent = `${pct}%`;
+
+      if (pct >= 90) {
+        document.getElementById('quiz-final-title').textContent = 'علامة امتياز — بمستوى جرّاح عظمية!';
+        document.getElementById('quiz-final-msg').textContent = `أجبت على ${qScore} من ${quizData.length} بدقة تامة. أنت جاهز تماماً للامتحان النظري والعملي.`;
+      } else if (pct >= 70) {
+        document.getElementById('quiz-final-title').textContent = 'أداء قوي جداً!';
+        document.getElementById('quiz-final-msg').textContent = `أجبت على ${qScore} من ${quizData.length}. راجع الأخطاء القليلة أدناه لتصل إلى 100%.`;
+      } else {
+        document.getElementById('quiz-final-title').textContent = 'تحتاج جولة مراجعة في المختبر وورقة ليلة الامتحان';
+        document.getElementById('quiz-final-msg').textContent = `أجبت على ${qScore} من ${quizData.length}. راجع الفخاخ أدناه وجرّب قاعة العملي ثم أعد الاختبار.`;
+      }
+
+      const mBox = document.getElementById('quiz-mistakes-summary');
+      mBox.innerHTML = qMistakes.length === 0
+        ? '<div class="bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-xl p-4 text-center font-bold text-sm">🎉 لم ترتكب أي خطأ في كامل محاضرة عظام الطرف العلوي!</div>'
+        : `<div class="font-extrabold text-sm text-[#9D174D] mb-2">ملخص الأخطاء للمراجعة السريعة (${qMistakes.length}):</div>` +
+          qMistakes.map(m => `
+            <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-3.5 text-xs space-y-1">
+              <div class="font-bold text-slate-900">${m.q}</div>
+              <div class="font-extrabold text-emerald-800">الإجابة الصحيحة: ${m.correct}</div>
+              <div class="text-slate-600">${m.exp}</div>
+            </div>`).join('');
+    }
+
+    function restartQuiz() {
+      qIdx = 0; qScore = 0; qMistakes = [];
+      document.getElementById('quiz-score-pill').textContent = `النتيجة: 0 / ${quizData.length}`;
+      document.getElementById('quiz-active-area').classList.remove('hidden');
+      document.getElementById('quiz-result-area').classList.add('hidden');
+      renderQuestion();
+    }
+
+    // =========================================================================
+    // INITIALIZE ON WINDOW LOAD
+    // =========================================================================
+    window.onload = function () {
+      populateJumpSelect();
+      renderSlides();
+      selectBone('clavicle');
+      renderOrientation();
+      renderClinicalMap();
+      selectCarpal('scaphoid');
+      renderViva();
+      renderFlashcard();
+      renderQuestion();
+      updateGlobalReadiness();
+    };
+  </script>
+</body>
+</html>

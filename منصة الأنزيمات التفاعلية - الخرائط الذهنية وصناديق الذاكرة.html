@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة الأنزيمات التفاعلية | الخرائط الذهنية وصناديق الذاكرة</title>
+
+  <!-- الخطوط العربية الاحترافية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Tajawal', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#4f46e5',
+              600: '#4338ca',
+              700: '#3730a3',
+              900: '#1e1b4b',
+            },
+            bio: {
+              50: '#ecfdf5',
+              500: '#10b981',
+              600: '#059669',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* أنماط مخصصة دقيقة لتحسين التجربة البصرية والخرائط الذهنية */
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* شريط التمرير الأنيق */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(99, 102, 241, 0.6);
+    }
+
+    /* تأثير إخفاء الكلمات المفتاحية في وضع الاسترجاع النشط (صندوق الذاكرة) */
+    .cloze {
+      display: inline-block;
+      padding: 0 6px;
+      margin: 0 2px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border-bottom: 2px dashed #6366f1;
+    }
+    .recall-active .cloze:not(.revealed) {
+      color: transparent !important;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(16, 185, 129, 0.22));
+      text-shadow: 0 0 10px rgba(99, 102, 241, 0.7);
+      user-select: none;
+    }
+    .cloze.revealed,
+    body:not(.recall-active) .cloze {
+      background: rgba(99, 102, 241, 0.12);
+      color: #4338ca;
+    }
+    .dark .cloze.revealed,
+    .dark body:not(.recall-active) .cloze {
+      background: rgba(129, 140, 248, 0.18);
+      color: #a5b4fc;
+    }
+
+    /* خطوط الربط في الخريطة الذهنية الشجرية التفاعلية */
+    .mindmap-tree ul {
+      position: relative;
+      padding-right: 1.75rem;
+      margin-top: 0.75rem;
+      border-right: 2px dashed rgba(99, 102, 241, 0.35);
+    }
+    .mindmap-tree li {
+      position: relative;
+      margin-bottom: 0.65rem;
+    }
+    .mindmap-tree li::before {
+      content: '';
+      position: absolute;
+      top: 1.25rem;
+      right: -1.75rem;
+      width: 1.5rem;
+      height: 2px;
+      background: rgba(99, 102, 241, 0.45);
+    }
+
+    /* حركة ناعمة للظهور */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.3s ease forwards;
+    }
+
+    /* تمييز البحث */
+    mark.search-hl {
+      background-color: #fde047;
+      color: #1e293b;
+      padding: 0 3px;
+      border-radius: 4px;
+    }
+
+    /* تحكم ديناميكي بحجم الخط */
+    .font-scale-sm { font-size: 14px; }
+    .font-scale-md { font-size: 16px; }
+    .font-scale-lg { font-size: 18px; }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen font-scale-md selection:bg-indigo-200 dark:selection:bg-indigo-800">
+
+  <!-- ==================== الشريط العلوي الاحترافي (Sticky Top Bar) ==================== -->
+  <header class="sticky top-0 z-50 backdrop-blur-xl bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6">
+      <div class="flex items-center justify-between h-16 gap-2">
+
+        <!-- الشعار والعنوان -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
+            <!-- أيقونة جزيء إنزيمي SVG -->
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+            </svg>
+          </div>
+          <div class="truncate">
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white truncate">
+              منصة الأنزيمات التفاعلية
+            </h1>
+            <p class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
+              مطابق 100% لملف أنزيم2.1.pdf (9 صفحات)
+            </p>
+          </div>
+        </div>
+
+        <!-- أزرار التنقل الرئيسية (للحاسوب واللوحي) -->
+        <nav class="hidden lg:flex items-center bg-slate-100 dark:bg-slate-800/90 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700/70" aria-label="التنقل الرئيسي">
+          <button onclick="switchMainView('mindmap')" data-view="mindmap" class="nav-pill px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5">
+            <span>🧠</span> الخرائط الذهنية
+          </button>
+          <button onclick="switchMainView('tabs')" data-view="tabs" class="nav-pill px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5">
+            <span>📚</span> التبويبات وصناديق الذاكرة
+          </button>
+          <button onclick="switchMainView('links')" data-view="links" class="nav-pill px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5">
+            <span>🔗</span> ربط الأفكار
+          </button>
+          <button onclick="switchMainView('lab')" data-view="lab" class="nav-pill px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5">
+            <span>🧪</span> محاكي الرحلان والتشخيص
+          </button>
+          <button onclick="switchMainView('quiz')" data-view="quiz" class="nav-pill px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5">
+            <span>🎯</span> اختبر حفظك
+          </button>
+        </nav>
+
+        <!-- أزرار الأدوات الاحترافية -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <!-- مؤشر التقدم -->
+          <button onclick="switchMainView('tabs')" title="نسبة إتمام الحفظ" class="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-300 text-xs font-bold hover:bg-emerald-100 transition">
+            <span>الإنجاز</span>
+            <span id="progressBadge" class="px-1.5 py-0.5 rounded-md bg-emerald-600 text-white text-[11px]">0%</span>
+          </button>
+
+          <!-- زر وضع الاسترجاع النشط (إخفاء المصطلحات) -->
+          <button id="recallToggleBtn" onclick="toggleRecallMode()" title="تفعيل وضع إخفاء المصطلحات للحفظ النشط" class="p-2 sm:px-3 sm:py-1.5 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+            <span class="hidden md:inline" id="recallToggleLabel">وضع الحفظ</span>
+          </button>
+
+          <!-- زر البحث الفوري -->
+          <button onclick="openSearchModal()" title="بحث فوري في الملف" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </button>
+
+          <!-- زر حجم الخط -->
+          <button onclick="cycleFontSize()" title="تغيير حجم الخط" class="hidden sm:flex p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-extrabold transition">
+            ع±
+          </button>
+
+          <!-- زر الوضع الليلي/النهاري -->
+          <button onclick="toggleDarkMode()" title="تبديل الوضع الليلي والنهاري" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-amber-400 transition">
+            <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- شريط تنقل الجوال السريع -->
+      <div class="flex lg:hidden items-center gap-1.5 overflow-x-auto pb-2.5 pt-0.5 no-scrollbar">
+        <button onclick="switchMainView('mindmap')" data-view="mindmap" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold transition-all">🧠 الخرائط الذهنية</button>
+        <button onclick="switchMainView('tabs')" data-view="tabs" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold transition-all">📚 التبويبات والذاكرة</button>
+        <button onclick="switchMainView('links')" data-view="links" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold transition-all">🔗 ربط الأفكار</button>
+        <button onclick="switchMainView('lab')" data-view="lab" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold transition-all">🧪 الرحلان والتشخيص</button>
+        <button onclick="switchMainView('quiz')" data-view="quiz" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold transition-all">🎯 اختبر حفظك</button>
+      </div>
+    </div>
+    <!-- شريط التقدم الرفيع أسفل الهيدر -->
+    <div class="h-1 w-full bg-slate-200 dark:bg-slate-800">
+      <div id="topProgressBar" class="h-full bg-gradient-to-l from-emerald-500 to-indigo-600 transition-all duration-500" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <!-- ==================== المحتوى الرئيسي ==================== -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-6">
+
+    <!-- بانر تنبيه وضع الحفظ النشط -->
+    <div id="recallBanner" class="hidden mb-5 rounded-2xl bg-indigo-600 text-white p-3.5 sm:px-5 flex flex-wrap items-center justify-between gap-3 shadow-lg shadow-indigo-500/20 animate-fade-up">
+      <div class="flex items-center gap-2.5 text-sm font-bold">
+        <span class="text-xl">🧠</span>
+        <span>وضع الحفظ النشط مفعّل: المصطلحات والنسب مخفية الآن، انقر على أي فراغ مظلل لكشفه واختبار ذاكرتك!</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="revealAllClozes()" class="px-3 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-xs font-bold transition">إظهار الكل مؤقتاً</button>
+        <button onclick="hideAllClozes()" class="px-3 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-xs font-bold transition">إخفاء الكل</button>
+        <button onclick="toggleRecallMode()" class="px-3 py-1 rounded-lg bg-white text-indigo-700 text-xs font-extrabold transition">إنهاء الوضع</button>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- القسم 1: الخرائط الذهنية التفاعلية (Mind Map View) -->
+    <!-- ===================================================================== -->
+    <section id="view-mindmap" class="main-view animate-fade-up">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+            <span>🧠</span> الخريطة الذهنية التفاعلية الشاملة للأنزيمات
+          </h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            انقر على أي عقدة لاستعراض شرحها الدقيق من الملف وروابطها مع بقية المحاور، أو قم بطي وفتح الفروع للتركيز.
+          </p>
+        </div>
+
+        <!-- أدوات التحكم بالخريطة الذهنية -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="expandAllMindmap()" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold hover:border-indigo-400 transition shadow-sm">
+            ➕ فتح كل الفروع
+          </button>
+          <button onclick="collapseAllMindmap()" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold hover:border-indigo-400 transition shadow-sm">
+            ➖ طي الفروع
+          </button>
+          <select id="mindmapBranchFilter" onchange="renderMindmap()" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm">
+            <option value="all">عرض الخريطة الكاملة (كل المحاور)</option>
+            <option value="b1">1. الاستتباب وبناء الخلية والخلل</option>
+            <option value="b2">2. إنزيمات البلازما (وظيفية / غير وظيفية)</option>
+            <option value="b3">3. دورها في التشخيص والجدول السريري</option>
+            <option value="b4">4. المعايرة والوحدة الدولية والتصنيف</option>
+            <option value="b5">5. نظائر الأنزيمات (CPK &amp; LDH والرحلان)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- تخطيط الخريطة الذهنية + بطاقة التفاصيل الجانبية -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- مساحة الخريطة الذهنية -->
+        <div class="lg:col-span-7 xl:col-span-8 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm">
+          <!-- العقدة الجذرية -->
+          <div class="inline-flex items-center gap-3 px-5 py-3 rounded-2xl bg-gradient-to-l from-indigo-600 to-violet-600 text-white font-extrabold shadow-md shadow-indigo-500/20 mb-4">
+            <span class="text-xl">🧬</span>
+            <div>
+              <div class="text-base">دور الأنزيمات وأهميتها في الجسم</div>
+              <div class="text-[11px] font-normal text-indigo-100">أنزيم2.1.pdf — 5 محاور رئيسية مترابطة</div>
+            </div>
+          </div>
+
+          <!-- حاوية الشجرة التفاعلية -->
+          <div id="mindmapContainer" class="mindmap-tree"></div>
+        </div>
+
+        <!-- بطاقة الشرح وربط الأفكار للعقدة المختارة -->
+        <aside class="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-24 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div id="mindmapInspector">
+            <!-- يتم التعبئة عبر JS -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- القسم 2: التبويبات وصناديق الذاكرة (Tabs & Memory Boxes View) -->
+    <!-- ===================================================================== -->
+    <section id="view-tabs" class="main-view hidden animate-fade-up">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+            <span>📚</span> التبويبات الشارحة وصناديق الذاكرة
+          </h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            كامل محتوى الملف مقسم إلى 6 وحدات دقيقة، مع صندوق ذاكرة تفاعلي وبطاقة ربط أفكار في كل وحدة.
+          </p>
+        </div>
+        <button onclick="toggleRecallMode()" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
+          👁️ تبديل وضع إخفاء المصطلحات للحفظ
+        </button>
+      </div>
+
+      <!-- شريط التبويبات الستة -->
+      <div id="studyTabsBar" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-6">
+        <!-- يتم توليدها برمجياً -->
+      </div>
+
+      <!-- محتوى التبويب المختار -->
+      <div id="studyTabContent" class="space-y-6">
+        <!-- يتم توليده برمجياً -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- القسم 3: شبكة ربط الأفكار الاحترافية (Concept Linking View) -->
+    <!-- ===================================================================== -->
+    <section id="view-links" class="main-view hidden animate-fade-up">
+      <div class="mb-6">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+          <span>🔗</span> خريطة ربط الأفكار والمسارات المنطقية في الملف
+        </h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+          كيف تترابط الصفحات الـ 9 معاً في قصة علمية واحدة دون تجزئة؟ هذه المسارات تجمع كل فكرة بما يرتبط بها في باقي الملف.
+        </p>
+      </div>
+
+      <div id="conceptLinksGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- يتم التوليد برمجياً -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- القسم 4: محاكي الرحلان الكهربائي والتشخيص التفريقي (Interactive Lab) -->
+    <!-- ===================================================================== -->
+    <section id="view-lab" class="main-view hidden animate-fade-up">
+      <div class="mb-6">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+          <span>🧪</span> محاكي الرحلان الكهربائي (LDH) ومساعد التفريق السريري
+        </h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+          تطبيق تفاعلي مباشر لمخطط الصفحة 9 (الرحلان الكهربائي لـ LDH) وقاعدة التفريق في الصفحة 4 (الكبد أم العظم؟) وتنظيم سكر الدم (الصفحة 1).
+        </p>
+      </div>
+
+      <!-- 1. محاكي الرحلان الكهربائي لـ LDH (صفحة 9) -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm mb-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 text-xs font-extrabold">صفحة 9 من الملف</span>
+            <h3 class="text-lg sm:text-xl font-extrabold mt-2">جهاز الرحلان الكهربائي لنظائر LDH الخمسة</h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">اختر أحد الأشخاص الثلاثة لمقارنة الذرى البيانية وشريط الرحلان الكهربائي والتشخيص.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setElectrophoresisProfile('heart')" id="btn-ep-heart" class="ep-btn px-4 py-2 rounded-xl text-xs font-extrabold border transition">
+              ❤️ الشخص A (احتشاء عضلة القلب)
+            </button>
+            <button onclick="setElectrophoresisProfile('normal')" id="btn-ep-normal" class="ep-btn px-4 py-2 rounded-xl text-xs font-extrabold border transition">
+              ✅ الشخص B (الطبيعي)
+            </button>
+            <button onclick="setElectrophoresisProfile('liver')" id="btn-ep-liver" class="ep-btn px-4 py-2 rounded-xl text-xs font-extrabold border transition">
+              🫁 الشخص C (أمراض الكبد والعضلات)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- الرسم البياني التفاعلي SVG -->
+          <div class="lg:col-span-7 bg-slate-50 dark:bg-slate-950 rounded-2xl p-4 border border-slate-200 dark:border-slate-800">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-500 mb-2 px-2">
+              <span class="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300">(+) القطب الموجب</span>
+              <span>مخطط الذرى وشريط الرحلان (5 ← 1)</span>
+              <span class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300">(-) القطب السالب</span>
+            </div>
+
+            <!-- منحنى الذرى SVG -->
+            <svg id="epCurveSvg" viewBox="0 0 500 180" class="w-full h-44 overflow-visible">
+              <!-- خطوط شبكية خفيفة -->
+              <line x1="20" y1="155" x2="480" y2="155" stroke="currentColor" class="text-slate-300 dark:text-slate-700" stroke-width="2" />
+              <!-- المسار المتغير للذرى -->
+              <path id="epPath" d="" fill="url(#epGrad)" stroke="#4f46e5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="transition: all 0.5s ease;" />
+              <defs>
+                <linearGradient id="epGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#6366f1" stop-opacity="0.38" />
+                  <stop offset="100%" stop-color="#6366f1" stop-opacity="0.02" />
+                </linearGradient>
+              </defs>
+              <!-- تسميات النظائر 5 4 3 2 1 -->
+              <g class="text-xs font-extrabold fill-slate-600 dark:fill-slate-300" text-anchor="middle">
+                <text x="70" y="175">LDH 5 (M4)</text>
+                <text x="160" y="175">LDH 4 (M3H1)</text>
+                <text x="250" y="175">LDH 3 (M2H2)</text>
+                <text x="340" y="175">LDH 2 (M1H3)</text>
+                <text x="430" y="175">LDH 1 (H4)</text>
+              </g>
+            </svg>
+
+            <!-- شريط الرحلان الهلامي (Gel Bands) -->
+            <div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+              <div class="text-[11px] font-bold text-slate-400 mb-2 text-center">محاكاة كثافة حزم الرحلان الكهربائي (Gel Electrophoresis)</div>
+              <div class="grid grid-cols-5 gap-3 bg-slate-200/80 dark:bg-slate-800 rounded-xl p-3 items-center justify-items-center">
+                <div class="flex flex-col items-center gap-1">
+                  <div id="band-5" class="w-8 sm:w-10 h-14 rounded-lg bg-slate-900 dark:bg-indigo-400 transition-all duration-500"></div>
+                  <span class="text-[11px] font-bold">5</span>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  <div id="band-4" class="w-8 sm:w-10 h-14 rounded-lg bg-slate-900 dark:bg-indigo-400 transition-all duration-500"></div>
+                  <span class="text-[11px] font-bold">4</span>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  <div id="band-3" class="w-8 sm:w-10 h-14 rounded-lg bg-slate-900 dark:bg-indigo-400 transition-all duration-500"></div>
+                  <span class="text-[11px] font-bold">3</span>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  <div id="band-2" class="w-8 sm:w-10 h-14 rounded-lg bg-slate-900 dark:bg-indigo-400 transition-all duration-500"></div>
+                  <span class="text-[11px] font-bold">2</span>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  <div id="band-1" class="w-8 sm:w-10 h-14 rounded-lg bg-slate-900 dark:bg-indigo-400 transition-all duration-500"></div>
+                  <span class="text-[11px] font-bold">1</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- بطاقة التفسير التشخيصي -->
+          <div id="epInterpretation" class="lg:col-span-5 rounded-2xl p-5 bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/70">
+            <!-- يتم التحديث عبر JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. مختبران تفاعليان إضافيان من الملف (تفريق الكبد/العظم + استتباب السكر) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- مساعد التفريق: الفوسفاتاز القلوية + ناقلات الأمين (صفحة 4) -->
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+          <span class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-xs font-extrabold">صفحة 4 و 6 من الملف</span>
+          <h3 class="text-lg font-extrabold mt-2">مساعد التفريق: هل العلة في العظام أم الكبد؟</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">
+            الفوسفاتاز القلوية غير نوعية (توجد في الكلية والعظام والكبد والمشيمة والأمعاء)، لذا نعاير معها ناقلات الأمين. جرّب تغيير النتائج:
+          </p>
+
+          <div class="space-y-3 mb-4">
+            <label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 cursor-pointer">
+              <span class="text-sm font-bold">مستوى الفوسفاتاز القلوية (Alkaline Phosphatase) مرتفع</span>
+              <input id="simAlp" type="checkbox" checked onchange="updateLiverBoneSim()" class="w-5 h-5 accent-indigo-600 rounded" />
+            </label>
+            <label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 cursor-pointer">
+              <span class="text-sm font-bold">مستوى ناقلات الأمين (Aminotransferases) مرتفع</span>
+              <input id="simTrans" type="checkbox" onchange="updateLiverBoneSim()" class="w-5 h-5 accent-indigo-600 rounded" />
+            </label>
+          </div>
+
+          <div id="liverBoneResult" class="p-4 rounded-2xl border text-sm font-bold"></div>
+        </div>
+
+        <!-- محاكي استتباب سكر الدم والأنزيمات المنظمة (صفحة 1) -->
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">صفحة 1 من الملف</span>
+          <h3 class="text-lg font-extrabold mt-2">محاكي استتباب سكر الدم والأنزيمات المنظمة</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">
+            المجال المرجعي للسكر في الدم: <strong>70 - 110 ملغ/دل</strong>. حرّك المؤشر لترى استجابة الأنزيمات المنظمة:
+          </p>
+
+          <div class="mb-4">
+            <div class="flex items-center justify-between text-sm font-extrabold mb-2">
+              <span>مستوى سكر الدم:</span>
+              <span id="glucoseValBadge" class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200">90 ملغ/دل</span>
+            </div>
+            <input id="glucoseSlider" type="range" min="40" max="180" value="90" oninput="updateGlucoseSim()" class="w-full accent-indigo-600 cursor-pointer" />
+            <div class="flex justify-between text-[11px] text-slate-400 font-bold mt-1">
+              <span>40 (نقص سكر)</span>
+              <span class="text-emerald-600">70 - 110 (طبيعي)</span>
+              <span>180 (زيادة سكر)</span>
+            </div>
+          </div>
+
+          <div id="glucoseSimResult" class="p-4 rounded-2xl border text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- القسم 5: الاختبار التفاعلي السريع (Quiz strictly from PDF) -->
+    <!-- ===================================================================== -->
+    <section id="view-quiz" class="main-view hidden animate-fade-up">
+      <div class="max-w-3xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>🎯</span> اختبر حفظك (أسئلة حرفية من ملف أنزيم2.1.pdf)
+            </h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+              12 سؤالاً تغطي أدق التفاصيل والنسب والجدول التشخيصي ونظائر الأنزيمات دون أي معلومة خارج الملف.
+            </p>
+          </div>
+          <button onclick="resetQuiz()" class="self-start px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-bold transition">
+            🔄 إعادة الاختبار
+          </button>
+        </div>
+
+        <div id="quizContainer" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm">
+          <!-- يتم التوليد برمجياً -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== نافذة البحث الفوري (Search Modal) ==================== -->
+  <div id="searchModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-start justify-center pt-16 px-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden animate-fade-up">
+      <div class="flex items-center gap-3 p-4 border-b border-slate-200 dark:border-slate-800">
+        <svg class="w-5 h-5 text-indigo-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <input id="globalSearchInput" type="text" oninput="performGlobalSearch(this.value)" placeholder="ابحث عن أي إنزيم، مرض، نسبة، أو مصطلح في الملف (مثل: LDH، ويلسون، البولة، الفوسفاتاز)..." class="w-full bg-transparent text-sm sm:text-base font-semibold focus:outline-none text-slate-900 dark:text-white" />
+        <button onclick="closeSearchModal()" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-500 hover:text-slate-800 dark:hover:text-white">إغلاق</button>
+      </div>
+      <div id="searchResults" class="max-h-96 overflow-y-auto p-4 space-y-2.5">
+        <p class="text-center text-xs text-slate-400 py-8">ابدأ بالكتابة للبحث الفوري في جميع صفحات الملف الـ 9...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- إشعار عائم (Toast) بدلاً من alert() -->
+  <div id="toastBox" class="fixed bottom-5 left-5 z-50 hidden px-4 py-3 rounded-2xl bg-slate-900 dark:bg-indigo-600 text-white text-xs sm:text-sm font-bold shadow-xl flex items-center gap-2 animate-fade-up">
+    <span id="toastIcon">✅</span>
+    <span id="toastText"></span>
+  </div>
+
+  <!-- ==================== البرمجة الكاملة والبيانات العلمية الدقيقة ==================== -->
+  <script>
+    // =========================================================================
+    // 1. قاعدة البيانات العلمية (مطابقة 100% لملف أنزيم2.1.pdf - صفحات 1 إلى 9)
+    // =========================================================================
+
+    const MINDMAP_DATA = [
+      {
+        id: 'b1',
+        title: '1. الاستتباب، البناء الخلوي، وخلل الإنزيمات',
+        badge: 'ص 1 - 2',
+        color: 'emerald',
+        summary: 'الأساس الفيزيولوجي لدور الإنزيمات في حفظ التوازن الاستقلابي، وبناء البروتينات والأغشية والـ DNA، وما ينتج عن خللها.',
+        linksTo: ['يرتبط بـ إنزيمات البلازما غير الوظيفية (كيف ترتفع في المصل عند التخرب)', 'يرتبط بـ التشخيص والإنذار (ارتفاع الإنزيم يتناسب طرداً مع شدة المرض)'],
+        children: [
+          {
+            id: 'b1-1',
+            title: 'أولاً: الأنزيمات والاستتباب (Homeostasis)',
+            badge: 'ص 1',
+            summary: 'الاستتباب هو التوازن بين الآليات الاستقلابية المختلفة للحفاظ على المادة الحية ثابتة رغم التغيرات التي تطرأ عليها (التجدد المستمر دون التبدل العام للمحصلة العامة). تحدث العمليات الفيزيولوجية بترتيب وتنظيم خلال الصحة، ويضطرب الاستتباب في حالات المرض.',
+            linksTo: ['الأنزيمات المنظمة تزيد وتنقص من مقدار الاستقلاب لتحافظ على الاستتباب'],
+            children: [
+              {
+                id: 'b1-1a',
+                title: 'الأنزيمات المنظمة (Regulatory enzymes)',
+                badge: 'ملاحظة',
+                summary: 'أنزيمات قادرة على تبديل سرعتها التحفيزية زيادةً أو نقصاناً، حسب إشارات تأتيها من الخارج لثبات كمية الأنزيمات في الجسم.',
+                linksTo: ['تتحكم بآلية تنظيم السكر في الدم (70 - 110 ملغ/دل)']
+              },
+              {
+                id: 'b1-1b',
+                title: 'آلية تنظيم سكر الدم (70 - 110 ملغ/دل)',
+                badge: 'مثال',
+                summary: 'بعد وجبة غنية بالسكريات يُخزَّن الفائض على شكل غليكوجين بعمليات استقلابية تحتاج لإنزيمات. عند نقص السكر تُرسل إشارة خلطية تستقبلها الأنزيمات المنظمة فتزيد سرعتها التحفيزية لينشط تدرك (تفكيك) الغليكوجين إلى غلوكوز فتزداد كمية السكر، أما زيادة السكر فترسل إشارة لتثبيط التدرك فتُعدَّل كمية السكر.',
+                linksTo: ['جرّب محاكي سكر الدم في تبويب المحاكي']
+              }
+            ]
+          },
+          {
+            id: 'b1-2',
+            title: 'ثانياً: بناء البروتينات والأغشية والدنا (DNA)',
+            badge: 'ص 1',
+            summary: 'للأنزيم دور في بناء البروتينات والأغشية والدنا (DNA)، حيث يساعد في تحطيم الأغذية لإمداد الجسم بالطاقة والمواد الأساسية البنائية الكيميائية.',
+            linksTo: ['يكمل دور الإنزيمات في الاستتباب الاستقلابي']
+          },
+          {
+            id: 'b1-3',
+            title: 'ثالثاً: خلل في الإنزيمات وأسباب ارتفاعها بالمصل',
+            badge: 'ص 1 - 2',
+            summary: 'أي خلل بالإنزيم ونسبته يؤدي إلى اضطراب الاستتباب وبالتالي حدوث مرض. في الحالات المرضية ترتفع كمية (فعالية) الإنزيمات في المصل طرداً مع شدة المرض.',
+            linksTo: ['يفسر سبب ارتفاع إنزيمات البلازما غير الوظيفية في التشخيص'],
+            children: [
+              {
+                id: 'b1-3a',
+                title: 'مثال التشمع الكبدي (Liver Cirrhosis)',
+                badge: 'مرض',
+                summary: 'تؤثر الأذية النسيجية الشديدة في قدرة الخلايا على تشكيل الإنزيمات المحفزة لتخليق البولة (اليوريا Urea)؛ فيؤدي عوز الإنزيم إلى عدم تحويل الأمونيا السامة إلى بولة غير سامة، فيحدث الانسمام بالأمونيا الذي ينجم عنه السبات الدماغي كبدي المنشأ (Hepatic Coma).',
+                linksTo: ['يرتبط بـ LDH4 و LDH5 و ALT و GGT في أمراض الكبد']
+              },
+              {
+                id: 'b1-3b',
+                title: 'الأسباب الثلاثة لارتفاع الإنزيمات في المصل',
+                badge: '3 أسباب',
+                summary: '1) تخرب خلايا عضوية مما يؤدي لتحرر الإنزيمات داخل الخلوية. 2) اضطراب في نفوذية الغشاء الخلوي. 3) انسداد الأقنية المفرزة وانتقال المفرزات إلى الدم كما في اليرقان الانسدادي حيث تنتقل مفرزات الصفراء إلى الدم.',
+                linksTo: ['يرتبط بـ الفوسفاتاز القلوية في أمراض الكبد الانسدادية']
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'b2',
+        title: '2. إنزيمات البلازما (Plasma Enzymes)',
+        badge: 'ص 2 - 3',
+        color: 'indigo',
+        summary: 'التمييز الجوهري بين الإنزيمات التي تعمل داخل الدم (الوظيفية) وتلك التي لا وظيفة لها في الدم وترتفع عند أذية الأنسجة (غير الوظيفية).',
+        linksTo: ['يرتبط بتصنيف الأنزيمات حسب الفعالية (ص 5)', 'الأساس الذي يقوم عليه التشخيص الإنزيمي (ص 3)'],
+        children: [
+          {
+            id: 'b2-1',
+            title: 'إنزيمات البلازما الوظيفية (Functional)',
+            badge: 'لا ترتفع بالمرض',
+            summary: 'موجودة مع طلائعها وركائزها في الدوران الدموي للأصحاء وتقوم بوظائف فيزيولوجية. تُخلق عموماً في الكبد، وتوجد في الدم بتراكيز مكافئة لتراكيزها في الأنسجة أو أكبر. قيمتها لا ترتفع عند المرض.',
+            linksTo: ['أمثلتها: ليباز البروتين الشحمي، الكولين إستراز الكاذبة، طلائع إنزيمات تخثر الدم وحل الخثرة']
+          },
+          {
+            id: 'b2-2',
+            title: 'إنزيمات البلازما غير الوظيفية (Nonfunctional)',
+            badge: 'قيمة تشخيصية وإنذارية',
+            summary: 'توجد في البلازما دون وظيفة فيزيولوجية ولا تحتوي البلازما على ركائزها غالباً. تركيزها لدى الأصحاء أقل بأكثر من مليون مرة منه في الأنسجة (يعود مستواها المنخفض للتخرب الروتيني للكريات الحمراء والبيضاء وغيرها). ارتفاعها يدل على زيادة معدل تخرب الأنسجة ويعطي معلومات تشخيصية وإنذارية قيمة.',
+            linksTo: ['تشمل مفرغات الغدد خارجية الإفراز (الأميلاز، الليباز، الفسفاتاز القلوية الصفراوية، الفسفاتاز الحامضية البروستاتية) والإنزيمات داخل الخلوية الحقيقية'],
+            children: [
+              {
+                id: 'b2-2a',
+                title: 'تنبيه هام: التمارين العنيفة',
+                badge: 'ص 3',
+                summary: 'مع أن ارتفاع مستوى الإنزيمات الذوابة يُفسر غالباً على أساس النخر الخلوي وموت الخلايا، إلا أن التمارين العنيفة تؤدي إلى تحرر كميات ملحوظة من إنزيمات العضلات مثلاً.',
+                linksTo: ['يرتبط بـ CPK (MM) و LDH4/LDH5 العضلية']
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'b3',
+        title: '3. دور الأنزيمات في التشخيص والجدول السريري',
+        badge: 'ص 3 - 4',
+        color: 'amber',
+        summary: 'استخدام الإنزيمات في تحديد موضع الآفة، التشخيص التفريقي، تقييم فعالية المعالجة، والإنذار المبكر (كفترة كمون اليرقان).',
+        linksTo: ['يرتبط بـ الإنزيمات النوعية وغير النوعية (ص 5-6)', 'يرتبط بـ قاعدة دمج الفوسفاتاز القلوية مع ناقلات الأمين'],
+        children: [
+          {
+            id: 'b3-1',
+            title: 'الطرق الست للاستعمال التشخيصي',
+            badge: 'ص 3',
+            summary: '1) تحديد موضع الآفة (كبد، كلى، عظام، قلب) كالفوسفاتاز الحامضية في البروستات. 2) تشخيص الأمراض الناتجة عن تخرب الخلايا وانسدادها. 3) تشخيص الأمراض المناعية والوراثية. 4) الحكم على فعالية المعالجة. 5) التشخيص التفريقي (كاليرقان وضخامة الكبد والطحال). 6) الإنذار (لليرقان فترة كمون لا تظهر فيها الأعراض فوراً لكن الإنزيم يرتفع وينذرنا).',
+            linksTo: ['تذكر فترة كمون اليرقان كأبرز مثال للإنذار المبكر']
+          },
+          {
+            id: 'b3-2',
+            title: 'جدول الأنزيمات التشخيصية (9 مجموعات)',
+            badge: 'ص 3 - 4',
+            summary: 'AST/SGOT (احتشاء قلب)، ALT (التهاب كبد فيروسي)، الأميلاز والليباز (التهاب بنكرياس حاد)، السيرولوبلازمين (داء ويلسون)، CK (أدواء عضلية واحتشاء قلب)، GGT (أمراض كبدية)، نظائر LDH (احتشاء قلب)، الفسفاتاز الحمضية (سرطانة البروستاتة النقيلية)، نظائر الفسفاتاز القلوية (اضطرابات عظمية وأمراض الكبد الانسدادية).',
+            linksTo: ['السيرولوبلازمين ليس إنزيماً لكن له فعالية إنزيمية، وداء ويلسون وراثي ينتج عنه نقص النحاس (وفق النص)']
+          },
+          {
+            id: 'b3-3',
+            title: 'قاعدة معايرة إنزيمين معاً (الكبد أم العظم؟)',
+            badge: 'تفريق سريري',
+            summary: 'لأن الإنزيم غير نوعي للمرض، نعاير الفوسفاتاز القلوية مع ناقلات الأمين: ارتفاع الفوسفاتاز القلوية وحدها = علة في العظام؛ ارتفاع كليهما معاً = علة في الكبد.',
+            linksTo: ['أو نلجأ إلى نظائر الفوسفاتاز القلوية (ص 6)']
+          }
+        ]
+      },
+      {
+        id: 'b4',
+        title: '4. المعايرة، الوحدة الدولية، وتصنيف الأنزيمات',
+        badge: 'ص 4 - 6',
+        color: 'sky',
+        summary: 'كيف نقيس كميات الإنزيمات الضئيلة عبر تضخيم نشاطها التحفيزي، تعريف الوحدة الدولية، وتصنيفها حسب الفعالية والمنشأ.',
+        linksTo: ['التصنيف حسب المنشأ (غير النوعية) يقودنا مباشرة إلى ضرورة نظائر الأنزيمات'],
+        children: [
+          {
+            id: 'b4-1',
+            title: 'معايرة الإنزيمات والوحدة الدولية (EU)',
+            badge: 'ص 4 - 5',
+            summary: 'صغر كمية الإنزيم يعقد معايرته بالكتلة أو عدد الجزيئات، لكن نشاطه التحفيزي (تحويل آلاف أو عشرات الآلاف من جزيئات الركيزة بسرعة) يضخم وجوده كيميائياً فنقيس معدل التفاعل. الوحدة الدولية: كمية الإنزيم التي تحرر 1 ميكرومول (10⁻⁶ مول) من الركيزة في دقيقة واحدة ضمن شروط معينة من حرارة الجسم و pH معينة لكل أنزيم.',
+            linksTo: ['مُعرفة من قبل الاتحاد الدولي للكيمياء الحيوية']
+          },
+          {
+            id: 'b4-2',
+            title: 'التصنيف حسب الفعالية',
+            badge: '3 أصناف',
+            summary: '1) إنزيمات المصورة المناعية: تصنع في الكبد (عوامل التخثر وحل الخثرة/البلازمينوجين). 2) إنزيمات مفرزة: الليباز، الأميلاز، التريبسينوجين، الكولين إستراز، الفوسفاتاز الحامضية. 3) إنزيمات خلوية: LDH، SGOT، SGPT، الفوسفاتاز القلوية، CK.',
+            linksTo: ['قارنها مع إنزيمات البلازما الوظيفية وغير الوظيفية (ص 2)']
+          },
+          {
+            id: 'b4-3',
+            title: 'التصنيف حسب المنشأ (نوعية vs غير نوعية)',
+            badge: 'ص 5 - 6',
+            summary: 'النوعية: عضو واحد، عددها قليل، تحدد موضع الآفة (الفوسفاتاز الحامضية في البروستات). غير النوعية: أكثر من عضو، عددها كثير، لا تحدد الموضع وحدها فنلجأ للنظائر (الفوسفاتاز القلوية: كلية، عظام، كبد، مشيمة، أمعاء).',
+            linksTo: ['مباشرة إلى نظائر الأنزيمات لحل مشكلة عدم النوعية']
+          }
+        ]
+      },
+      {
+        id: 'b5',
+        title: '5. نظائر الأنزيمات (Isoenzymes) و CPK و LDH',
+        badge: 'ص 6 - 9',
+        color: 'rose',
+        summary: 'أشكال إنزيمية تختلف بالبنية الرابعية/الفراغية والخواص الفيزيائية (ناتجة عن اختلاف مورثي) ولها نفس العمل الكيميائي، وتُفصل بالرحلان الكهربائي.',
+        linksTo: ['تحل معضلة الإنزيمات غير النوعية وتحدد بدقة العضو المصاب (قلب، رئة، كبد، عضلات)'],
+        children: [
+          {
+            id: 'b5-1',
+            title: 'الأساس المورثي والبنيوي (Oligomer)',
+            badge: 'ص 6 - 7',
+            summary: 'شرط وجود النظائر أن يكون الإنزيم قليل القسيمات (Oligomer) وليس وحيد القسيمة (Monomer)، خاضعاً لمورثات متجاورة وشديدة الارتباط. الفعالية التحفيزية تأتي من ارتباط القسيمات، ونوع القسيمة المسيطرة يحدد الفعالية.',
+            linksTo: ['توجد في الفقاريات والحشرات والنباتات ووحيدات الخلية (نازعات الهيدروجين، ناقلات الأمين، الأوكسيداز، الفوسفاتاز، البروتياز)']
+          },
+          {
+            id: 'b5-2',
+            title: 'نظائر CPK (كيناز الكرياتين)',
+            badge: '3 نظائر',
+            summary: 'مؤلف من وحيدتين (M من العضل، B من الدماغ) فيعطي 3 نظائر: MM و BB و MB. معظم محتوى المصل من MB يأتي في الحالة السوية من العضل القلبي (وجزء من العضل الهيكلي)، لذا يُستخدم ارتفاعه لتشخيص أذيات العضلة القلبية بنوعية وحساسية معقولتين.',
+            linksTo: ['يرتبط بـ CK في جدول التشخيص (ص 4)']
+          },
+          {
+            id: 'b5-3',
+            title: 'نظائر LDH الخمسة وتفاعلها ونسبها',
+            badge: 'ص 7 - 8',
+            summary: 'رباعي القسيمات (4 سلاسل ببتيدية من H قلبي و M عضلي)، لا يكون فعالاً إلا كجزيء رباعي. يحفز التحول العكوس بين اللاكتات والبيروفات عبر NAD⁺/NADH. النسب: LDH1 (25-30% قلب/حمر)، LDH2 (32-36% قلب/حمر/كلية)، LDH3 (20-25% رئة/بنكرياس/عضلات هيكلية/حمر)، LDH4 و LDH5 (7-10% كبد/عضلات).',
+            linksTo: ['انتقل لمحاكي الرحلان الكهربائي لمشاهدة مخطط ص 9']
+          },
+          {
+            id: 'b5-4',
+            title: 'تفسير مخطط الرحلان الكهربائي (A, B, C)',
+            badge: 'ص 9',
+            summary: 'الشخص الأول (A/الأعلى): ازدياد LDH1 و LDH2 ← احتشاء عضلة القلب. الشخص الثاني (B/المنتصف): طبيعي. الشخص الثالث (C/الأسفل): ارتفاع LDH4 و LDH5 ← أمراض في الكبد والعضلات.',
+            linksTo: ['تطبيق عملي مباشر لفصل النظائر بالرحلان الكهربائي']
+          }
+        ]
+      }
+    ];
+
+    // بيانات التبويبات الستة (كل محتوى الملف + صناديق الذاكرة + ربط الأفكار)
+    const STUDY_TABS = [
+      {
+        id: 't1',
+        shortTitle: '1. الاستتباب والخلل',
+        pages: 'ص 1 - 2',
+        icon: '⚖️',
+        color: 'emerald',
+        html: `
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- أولاً: الاستتباب -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+              <h3 class="text-lg font-extrabold text-emerald-700 dark:text-emerald-400 mb-3 flex items-center gap-2">
+                <span>⚖️</span> أولاً: الأنزيمات والاستتباب (Enzymes and Homeostasis)
+              </h3>
+              <ul class="space-y-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                <li><strong>• تعريف الاستتباب:</strong> هو <span class="cloze" onclick="toggleCloze(this)">التوازن بين الآليات الاستقلابية المختلفة</span> للحفاظ على المادة الحية ثابتة رغم التغيرات التي تطرأ عليها؛ فهو <span class="cloze" onclick="toggleCloze(this)">التجدد المستمر دون التبدل العام للمحصلة العامة</span> في الجسم.</li>
+                <li>• تحدث كافة العمليات الفيزيولوجية خلال الصحة بترتيب وتنظيم يحافظ على الاستتباب، و<strong>يضطرب هذا الاستتباب في حالات المرض</strong>.</li>
+                <li>• <strong>الأنزيمات المنظمة (Regulatory enzymes):</strong> أنزيمات قادرة على <span class="cloze" onclick="toggleCloze(this)">تبديل سرعتها التحفيزية زيادةً أو نقصاناً</span>، حسب إشارات تأتيها من الخارج لثبات كمية الأنزيمات في الجسم.</li>
+                <li class="p-3 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/50">
+                  <strong>مثال تنظيم سكر الدم:</strong> المجال المرجعي للسكر بين <span class="cloze" onclick="toggleCloze(this)">70 - 110 ملغ/دل</span>.<br>
+                  - بعد وجبة غنية بالسكريات: يُخزَّن الفائض على شكل <span class="cloze" onclick="toggleCloze(this)">غليكوجين</span> بعمليات تحتاج لإنزيمات.<br>
+                  - عند <strong>نقص السكر</strong>: تُرسل <span class="cloze" onclick="toggleCloze(this)">إشارة خلطية</span> تستقبلها الأنزيمات المنظمة فتزيد سرعتها التحفيزية لينشط <span class="cloze" onclick="toggleCloze(this)">تدرك (تفكيك) الغليكوجين</span> إلى غلوكوز وتزداد كمية السكر.<br>
+                  - عند <strong>زيادة السكر</strong>: تُرسل إشارة لـ <span class="cloze" onclick="toggleCloze(this)">تثبيط التدرك</span> فتُعدَّل كمية السكر في الدم.
+                </li>
+                <li class="font-bold text-slate-900 dark:text-white">✅ النتيجة: الأنزيمات تزيد وتنقص من مقدار الاستقلاب لتحافظ على الاستتباب (كمية ثابتة للمواد) وتحقق التوازن بين الآليات المختلفة.</li>
+              </ul>
+            </div>
+
+            <!-- ثانياً وثالثاً: البناء والخلل -->
+            <div class="space-y-5">
+              <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+                <h3 class="text-lg font-extrabold text-indigo-700 dark:text-indigo-400 mb-2 flex items-center gap-2">
+                  <span>🧬</span> ثانياً: بناء البروتينات والأغشية والدنا (DNA)
+                </h3>
+                <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                  للأنزيم دور في بناء <span class="cloze" onclick="toggleCloze(this)">البروتينات والأغشية والدنا DNA</span> حيث يساعد في <span class="cloze" onclick="toggleCloze(this)">تحطيم الأغذية</span> لإمداد الجسم بالطاقة والمواد الأساسية البنائية الكيميائية.
+                </p>
+              </div>
+
+              <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+                <h3 class="text-lg font-extrabold text-rose-700 dark:text-rose-400 mb-3 flex items-center gap-2">
+                  <span>⚠️</span> ثالثاً: خلل في الإنزيمات وارتفاعها في المصل
+                </h3>
+                <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-3">
+                  أي خلل بالإنزيم ونسبته يؤدي إلى اضطراب الاستتباب وبالتالي حدوث مرض.
+                </p>
+                <div class="p-3 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/50 text-sm mb-3">
+                  <strong>مثال التشمع الكبدي (Liver Cirrhosis):</strong> أذية نسيجية شديدة تؤثر في تشكيل الإنزيمات المحفزة لتخليق <span class="cloze" onclick="toggleCloze(this)">البولة (اليوريا Urea)</span> ← عدم تحويل <span class="cloze" onclick="toggleCloze(this)">الأمونيا السامة</span> إلى بولة غير سامة ← <span class="cloze" onclick="toggleCloze(this)">الانسمام بالأمونيا</span> ← <span class="cloze" onclick="toggleCloze(this)">السبات الدماغي كبدي المنشأ (Hepatic Coma)</span>.
+                </div>
+                <div class="text-sm">
+                  <div class="font-bold mb-1.5">أسباب زيادة فعالية الإنزيمات في المصل (تتناسب طرداً مع شدة المرض):</div>
+                  <ol class="list-decimal list-inside space-y-1 text-slate-700 dark:text-slate-300">
+                    <li><span class="cloze" onclick="toggleCloze(this)">تخرب خلايا عضوية</span> مما يؤدي لتحرر الإنزيمات داخل الخلوية.</li>
+                    <li><span class="cloze" onclick="toggleCloze(this)">اضطراب في نفوذية الغشاء الخلوي</span>.</li>
+                    <li><span class="cloze" onclick="toggleCloze(this)">انسداد الأقنية المفرزة</span> وانتقال المفرزات إلى الدم (كما في <span class="cloze" onclick="toggleCloze(this)">اليرقان الانسدادي</span> حيث تنتقل مفرزات الصفراء إلى الدم).</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div>
+        `,
+        memoryBox: {
+          title: 'صندوق الذاكرة السريع — الوحدة 1',
+          items: [
+            '🔢 الرقم الذهبي: سكر الدم المرجعي = <strong>70 إلى 110 ملغ/دل</strong>.',
+            '⛓️ سلسلة التشمع الكبدي (4 خطوات): <strong>أذية كبدية ← عوز إنزيم اليوريا ← تراكم الأمونيا السامة ← سبات دماغي كبدي (Hepatic Coma)</strong>.',
+            '🎯 قاعدة الـ 3 أسباب لارتفاع الإنزيم بالمصل (<strong>تـ - نـ - إ</strong>): <strong>تـ</strong>خرب خلايا، <strong>نـ</strong>فوذية غشاء مضطربة، <strong>إ</strong>نسداد أقنية مفرزة (يرقان انسدادي).'
+          ]
+        },
+        conceptLink: 'الأسباب الثلاثة لارتفاع الإنزيمات في المصل هنا هي الجسر المباشر الذي يفسر لماذا ترتفع «إنزيمات البلازما غير الوظيفية» في الوحدة الثانية، وتُستخدم كأداة تشخيصية وإنذارية في الوحدة الثالثة!'
+      },
+      {
+        id: 't2',
+        shortTitle: '2. إنزيمات البلازما',
+        pages: 'ص 2 - 3',
+        icon: '🩸',
+        color: 'indigo',
+        html: `
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- الوظيفية -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-indigo-200 dark:border-indigo-900/60 p-5 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-lg font-extrabold text-indigo-700 dark:text-indigo-400">إنزيمات البلازما الوظيفية</h3>
+                <span class="px-2.5 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold">Functional Plasma Enzymes</span>
+              </div>
+              <ul class="space-y-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                <li>• موجودة مع <span class="cloze" onclick="toggleCloze(this)">طلائعها وركائزها</span> في الدوران الدموي للأصحاء وتقوم بوظائف فيزيولوجية.</li>
+                <li>• مكان التخليق: تُخلق عموماً في <span class="cloze" onclick="toggleCloze(this)">الكبد</span>.</li>
+                <li>• التركيز: توجد في الدم بتراكيز <span class="cloze" onclick="toggleCloze(this)">مكافئة لتراكيزها في الأنسجة أو أكبر</span>.</li>
+                <li>• <strong>أمثلتها:</strong>
+                  <div class="mt-1.5 flex flex-wrap gap-1.5">
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold"><span class="cloze" onclick="toggleCloze(this)">ليباز البروتين الشحمي</span> (Lipoprotein lipase)</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold"><span class="cloze" onclick="toggleCloze(this)">الكولين إستراز الكاذبة</span> (Pseudocholinesterase)</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold"><span class="cloze" onclick="toggleCloze(this)">طلائع إنزيمات تخثر الدم</span></span>
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold"><span class="cloze" onclick="toggleCloze(this)">حلّ الخثرة</span> (Blood clot dissolution)</span>
+                  </div>
+                </li>
+                <li class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 font-bold text-indigo-800 dark:text-indigo-300">
+                  📌 النتيجة: توجد دائماً في المصل، وقيمتها <span class="cloze" onclick="toggleCloze(this)">لا ترتفع عند المرض</span>.
+                </li>
+              </ul>
+            </div>
+
+            <!-- غير الوظيفية -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-rose-200 dark:border-rose-900/60 p-5 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-lg font-extrabold text-rose-700 dark:text-rose-400">إنزيمات البلازما غير الوظيفية</h3>
+                <span class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 text-[11px] font-bold">Nonfunctional</span>
+              </div>
+              <ul class="space-y-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                <li>• توجد في البلازما <strong>دون أي وظيفة فيزيولوجية في الدم</strong>، ولا تحتوي البلازما على أي من ركائزها غالباً.</li>
+                <li>• تركيزها في دم الأصحاء أقل بأكثر من <span class="cloze" onclick="toggleCloze(this)">مليون مرة</span> منه في الأنسجة.</li>
+                <li>• <strong>سبب وجود مستويات منخفضة منها طبيعياً:</strong> <span class="cloze" onclick="toggleCloze(this)">التخرب الروتيني للكريات الحمراء والبيضاء وغيرها من الخلايا</span>.</li>
+                <li>• <strong>تشمل مجموعتين:</strong>
+                  <div class="mt-1 space-y-1 pr-2 border-r-2 border-rose-300">
+                    <div>1. <strong>مفرغات الغدد خارجية الإفراز</strong> (تنتشر إلى البلازما): <span class="cloze" onclick="toggleCloze(this)">الأميلاز، الليباز، الفسفاتاز القلوية الصفراوية، الفسفاتاز الحامضية البروستاتية</span>.</div>
+                    <div>2. <strong>الإنزيمات داخل الخلوية الحقيقية</strong>: تكاد تغيب من الدوران في الأحوال السوية.</div>
+                  </div>
+                </li>
+                <li>• ارتفاع تركيزها عن السوي يدل على زيادة معدل تخرب الأنسجة ويعطي الطبيب <strong>معلومات تشخيصية وإنذارية قيمة</strong>.</li>
+                <li class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-amber-900 dark:text-amber-200 font-semibold">
+                  ⚡ تنبيه مهم (ص 3): مع أن ارتفاع الإنزيمات الذوابة يُفسَّر غالباً بالنخر الخلوي، لا ننسى أن <span class="cloze" onclick="toggleCloze(this)">التمارين العنيفة</span> تؤدي إلى تحرر كميات ملحوظة من <span class="cloze" onclick="toggleCloze(this)">إنزيمات العضلات</span> مثلاً.
+                </li>
+              </ul>
+            </div>
+          </div>
+        `,
+        memoryBox: {
+          title: 'صندوق الذاكرة السريع — الوحدة 2',
+          items: [
+            '⚖️ مقارنة فورية: <strong>الوظيفية</strong> = ركائزها بالدم + تُصنع بالكبد + تركيزها ≥ الأنسجة + <strong>لا ترتفع بالمرض</strong>.',
+            '📉 <strong>غير الوظيفية</strong> = لا ركائز لها بالدم + أقل من الأنسجة بـ <strong>مليون مرة</strong> + <strong>ترتفع بالمرض (تشخيص وإنذار)</strong>.',
+            '🏃 فخ امتحاني: ليس كل ارتفاع يعني نخراً خلوياً! تذكر <strong>التمارين العنيفة</strong> ← تحرر إنزيمات العضلات.'
+          ]
+        },
+        conceptLink: 'لاحظ أن «إنزيمات البلازما غير الوظيفية» تنقسم هنا إلى (مفرغات غدد خارجية + داخل خلوية حقيقية)، وهو نفس التقسيم الذي ستراه في الوحدة الرابعة عند تصنيف الإنزيمات حسب الفعالية (مفرزة + خلوية)!'
+      },
+      {
+        id: 't3',
+        shortTitle: '3. التشخيص والجدول',
+        pages: 'ص 3 - 4',
+        icon: '🩺',
+        color: 'amber',
+        html: `
+          <div class="space-y-5">
+            <!-- الطرق الست للتشخيص -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+              <h3 class="text-lg font-extrabold text-amber-700 dark:text-amber-400 mb-3">رابعاً: طرق استعمال الأنزيمات كعامل مساعد في التشخيص</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+                <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
+                  <strong>1. تحديد موضع الآفة:</strong> (كبد، كلى، عظام، قلب) لأنها نوعية؛ مثال: ارتفاع <span class="cloze" onclick="toggleCloze(this)">الفوسفاتاز الحامضية</span> يدل على آفة في <span class="cloze" onclick="toggleCloze(this)">البروستات</span>.
+                </div>
+                <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
+                  <strong>2. تخرب وانسداد الخلايا:</strong> تشخيص الأمراض الناتجة عن تخرب الخلايا وانسدادها.
+                </div>
+                <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
+                  <strong>3. أمراض مناعية ووراثية:</strong> تشخيص الأمراض المناعية والأمراض الوراثية.
+                </div>
+                <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
+                  <strong>4. فعالية المعالجة:</strong> تفيد في الحكم على فعالية المعالجة أو عدم فعاليتها.
+                </div>
+                <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
+                  <strong>5. التشخيص التفريقي:</strong> لبعض الحالات كـ <span class="cloze" onclick="toggleCloze(this)">اليرقان وضخامة الكبد والطحال</span>.
+                </div>
+                <div class="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60">
+                  <strong>6. الإنذار (ملاحظة اليرقان):</strong> لليرقان <span class="cloze" onclick="toggleCloze(this)">فترة كمون</span> فلا تظهر الأعراض فوراً، لكن الإنزيم يرتفع بالرغم من ذلك وينذرنا بحدوث المرض.
+                </div>
+              </div>
+            </div>
+
+            <!-- جدول أهم الأنزيمات التشخيصية (كاملاً مع فلتر سريع) -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">جدول بأهم الأنزيمات المستعملة للتشخيص (ص 3 - 4)</h3>
+                <input type="text" oninput="filterDiagTable(this.value)" placeholder="تصفية الجدول (مثلاً: قلب، كبد، بنكرياس)..." class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+
+              <div class="overflow-x-auto">
+                <table id="diagTable" class="w-full text-sm text-right border-collapse">
+                  <thead>
+                    <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                      <th class="p-3 rounded-tr-xl font-extrabold">الأنزيم (Enzyme)</th>
+                      <th class="p-3 rounded-tl-xl font-extrabold">الاستعمال التشخيصي الرئيسي (Major Diagnostic Use)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                      <td class="p-3 font-bold">1. ناقلة أمين الأسبارتات (AST / SGOT) <span class="text-xs text-slate-400 block">من ناقلات الأمين Aminotransferases</span></td>
+                      <td class="p-3"><span class="cloze" onclick="toggleCloze(this)">احتشاء العضلة القلبية</span> (Myocardial infarction)</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                      <td class="p-3 font-bold">2. ناقلة أمين الألانين (ALT) <span class="text-xs text-slate-400 block">من ناقلات الأمين Aminotransferases</span></td>
+                      <td class="p-3"><span class="cloze" onclick="toggleCloze(this)">التهاب الكبد الفيروسي</span> (Viral hepatitis)</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                      <td class="p-3 font-bold">الأميلاز (Amylase)</td>
+                      <td class="p-3"><span class="cloze" onclick="toggleCloze(this)">التهاب البنكرياس الحاد</span> (Acute pancreatitis)</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                      <td class="p-3 font-bold">السيرولوبلازمين (Ceruloplasmin)</td>
+                      <td class="p-3"><span class="cloze" onclick="toggleCloze(this)">التنكس الكبدي العدسي (داء ويلسون)</span> (Hepatolenticular degeneration / Wilson's disease)</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                      <td class="p-3 font-bold">كيناز الكرياتين (Creatine kinase)</td>
+                      <td class="p-3"><span class="cloze" onclick="toggleCloze(this)">الأدواء العضلية واحتشاء العضلة القلبية</span> (Muscle disorders &amp; myocardial infarction)</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                      <td class="p-3 font-bold">ناقل ببتيد الجاما جلوتاميل (γ-Glutamyl transpeptidase)</td>
+                      <td class="p-3"><span class="cloze" onclick="toggleCloze(this)">أمراض كبدية مختلفة</span> (Various liver diseases)</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                      <td class="p-3 font-bold">نازعة هيدروجين اللاكتات (نظائره الإنزيمية) (LDH isozymes)</td>
+                      <td class="p-3"><span class="cloze" onclick="toggleCloze(this)">احتشاء العضلة القلبية</span> (Myocardial infarction)</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                      <td class="p-3 font-bold">الليباز (Lipase)</td>
+                      <td class="p-3"><span class="cloze" onclick="toggleCloze(this)">التهاب البنكرياس الحاد</span> (Acute pancreatitis)</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                      <td class="p-3 font-bold">الفسفاتاز الحمضية (Phosphatase, acid)</td>
+                      <td class="p-3"><span class="cloze" onclick="toggleCloze(this)">سرطانة البروستاتة النقيلية</span> (Metastatic carcinoma of the prostate)</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                      <td class="p-3 font-bold">الفسفاتاز القلوية (نظائرها الأنزيمية) (Phosphatase, alkaline)</td>
+                      <td class="p-3"><span class="cloze" onclick="toggleCloze(this)">اضطرابات عظمية مختلفة وأمراض الكبد الانسدادية</span> (Various bone disorders, obstructive liver diseases)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- ملاحظات الجدول الهامة (ص 4) -->
+              <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+                <div class="p-3.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/60">
+                  <strong>• السيرولوبلازمين:</strong> <span class="cloze" onclick="toggleCloze(this)">لا يعتبر من الأنزيمات</span> ولكن له <span class="cloze" onclick="toggleCloze(this)">فعالية أنزيمية</span>.
+                </div>
+                <div class="p-3.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/60">
+                  <strong>• داء ويلسون (كما في الملف):</strong> مرض ناتج عن <span class="cloze" onclick="toggleCloze(this)">أخطاء وراثية ينتج عنه نقص النحاس</span>.
+                </div>
+                <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60">
+                  <strong>• قاعدة معايرة إنزيمين معاً:</strong> الفوسفاتاز القلوية مرتفعة <strong>دون</strong> ناقلات الأمين = <span class="cloze" onclick="toggleCloze(this)">العلة في العظام</span>؛ ارتفاع <strong>كليهما</strong> = <span class="cloze" onclick="toggleCloze(this)">العلة في الكبد</span>.
+                </div>
+              </div>
+            </div>
+          </div>
+        `,
+        memoryBox: {
+          title: 'صندوق الذاكرة السريع — لحفظ الجدول التشخيصي بسهولة',
+          items: [
+            '❤️ <strong>ثلاثي احتشاء القلب:</strong> AST (SGOT) + كيناز الكرياتين (CK) + نظائر LDH.',
+            '🔥 <strong>ثنائي البنكرياس الحاد:</strong> الأميلاز + الليباز.',
+            '🫁 <strong>مجموعة الكبد:</strong> ALT (فيروسي) + GGT (أمراض كبدية مختلفة) + الفسفاتاز القلوية (كبد انسدادي وعظام).',
+            '🎯 <strong>المميزات الفريدة:</strong> فسفاتاز <strong>حامضية</strong> = بروستاتة نقيلية | <strong>سيرولوبلازمين</strong> = داء ويلسون (له فعالية أنزيمية وليس أنزيماً).'
+          ]
+        },
+        conceptLink: 'لاحظ أن الجدول ذكر أن «الإنزيم غير نوعي للمرض المذكور مقابله»، ولهذا قدم لنا حلّين متكاملين: 1) معايرة إنزيمين معاً (فوسفاتاز قلوية + ناقلات أمين)، 2) الاعتماد على نظائر الأنزيمات (الوحدة 5 و 6).'
+      },
+      {
+        id: 't4',
+        shortTitle: '4. المعايرة والتصنيف',
+        pages: 'ص 4 - 6',
+        icon: '📏',
+        color: 'sky',
+        html: `
+          <div class="space-y-5">
+            <!-- المعايرة والوحدة الدولية -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+              <h3 class="text-lg font-extrabold text-sky-700 dark:text-sky-400 mb-3">📏 معايرة الإنزيمات وواحدة قياس الإنزيمات (ص 4 - 5)</h3>
+              <ul class="space-y-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                <li>• يساهم <strong>صغر كمية الإنزيمات</strong> الموجودة في الخلايا في تعقيد معايرتها في الخلاصات والسوائل النسيجية (يصعب تعيين عدد جزيئات الإنزيم أو كتلته).</li>
+                <li>• <strong>الحل (التضخيم الكيميائي):</strong> يؤمن النشاط التحفيزي مسباراً حساساً ونوعياً لقياسه، حيث يحفز تحول <span class="cloze" onclick="toggleCloze(this)">آلاف أو عشرات الآلاف</span> من جزيئات الركيزة إلى نواتج في زمن قصير، مما يزود كل جزيء بقدرة على تضخيم وجوده كيميائياً.</li>
+                <li>• لذا يُقاس <span class="cloze" onclick="toggleCloze(this)">معدل التفاعل المحفز بالإنزيم</span> ليكون في ظروف معينة متناسباً مع كمية الإنزيم الموجود، ويُعبَّر عن النتائج بـ <strong>الوحدات الإنزيمية (Enzyme Units)</strong>.</li>
+                <li class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/60 font-bold text-sky-900 dark:text-sky-200">
+                  🏆 تعريف الاتحاد الدولي للكيمياء الحيوية للوحدة الدولية (وحدة النشاط الإنزيمي):<br>
+                  هي كمية الإنزيم التي تحرر <span class="cloze" onclick="toggleCloze(this)">1 ميكرومول (10⁻⁶ مول)</span> من الركيزة في <span class="cloze" onclick="toggleCloze(this)">دقيقة واحدة</span> ضمن شروط معينة من <span class="cloze" onclick="toggleCloze(this)">حرارة الجسم و pH معينة</span> لكل أنزيم.
+                </li>
+              </ul>
+            </div>
+
+            <!-- تصنيف الأنزيمات -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <!-- أولاً: حسب الفعالية -->
+              <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+                <h3 class="text-lg font-extrabold text-indigo-700 dark:text-indigo-400 mb-3">أولاً: تصنيف الأنزيمات حسب فعاليتها (ص 5)</h3>
+                <div class="space-y-3 text-sm">
+                  <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+                    <strong class="text-indigo-600 dark:text-indigo-400">1. إنزيمات المصورة المناعية:</strong> تصنع في <span class="cloze" onclick="toggleCloze(this)">الكبد</span> وتشمل <span class="cloze" onclick="toggleCloze(this)">عوامل التخثر والعوامل الحالة للخثرة (البلازمينوجين)</span>.
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+                    <strong class="text-emerald-600 dark:text-emerald-400">2. إنزيمات مفرزة:</strong> <span class="cloze" onclick="toggleCloze(this)">الليباز، الأميلاز، التريبسينوجين، الكولين إستراز، الفوسفاتاز الحامضية</span>.
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+                    <strong class="text-rose-600 dark:text-rose-400">3. إنزيمات خلوية:</strong> <span class="cloze" onclick="toggleCloze(this)">LDH، SGOT، SGPT، الفوسفاتاز القلوية، CK</span>.
+                  </div>
+                </div>
+              </div>
+
+              <!-- ثانياً: حسب المنشأ -->
+              <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+                <h3 class="text-lg font-extrabold text-amber-700 dark:text-amber-400 mb-3">ثانياً: تصنيف الأنزيمات حسب المنشأ (ص 5 - 6)</h3>
+                <div class="space-y-3 text-sm">
+                  <div class="p-3.5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50">
+                    <strong>1. إنزيمات نوعية:</strong> موجودة في نسيج أو عضو واحد، ارتفاعها يحدد موضع الآفة، عددها <span class="cloze" onclick="toggleCloze(this)">قليل</span>.<br>
+                    <strong>مثال:</strong> <span class="cloze" onclick="toggleCloze(this)">الفوسفاتاز الحامضية في البروستات</span> ← ارتفاعها يدل على أمراض البروستات.
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50">
+                    <strong>2. إنزيمات غير نوعية:</strong> موجودة في أكثر من عضو، ارتفاعها لا يدل على موضع الآفة بالتحديد (لذلك نستخدم <span class="cloze" onclick="toggleCloze(this)">نظائر الأنزيمات</span>)، عددها <span class="cloze" onclick="toggleCloze(this)">كثير</span>.<br>
+                    <strong>مثال:</strong> <span class="cloze" onclick="toggleCloze(this)">الفوسفاتاز القلوية</span> (توجد في <span class="cloze" onclick="toggleCloze(this)">الكلية والعظام والكبد والمشيمة والأمعاء</span>) ← عند ارتفاعها نشك بأمراض عظمية أو كبدية ولا يمكن التحديد وحدها.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `,
+        memoryBox: {
+          title: 'صندوق الذاكرة السريع — الوحدة 4',
+          items: [
+            '⏱️ معادلة الوحدة الدولية (EU): <strong>1 ميكرومول (10⁻⁶ مول) ÷ 1 دقيقة</strong> (بشروط حرارة الجسم + pH خاصة).',
+            '🏥 أماكن الفوسفاتاز القلوية الخمسة (<strong>كـ كـ عـ مـ أ</strong>): <strong>كـ</strong>بد، <strong>كـ</strong>لية، <strong>عـ</strong>ظام، <strong>مـ</strong>شيمة، <strong>أ</strong>معاء.',
+            '⚡ تذكر الفرق: <strong>الحامضية</strong> = مفرزة + نوعية (بروستات) | <strong>القلوية</strong> = خلوية + غير نوعية (5 أعضاء).'
+          ]
+        },
+        conceptLink: 'لأن «الإنزيمات غير النوعية» عددها كثير ولا تحدد موضع الآفة بمفردها، ننتقل مباشرة إلى الوحدة الخامسة (نظائر الأنزيمات) كحل علمي عبقري لتحديد العضو المصاب بدقة.'
+      },
+      {
+        id: 't5',
+        shortTitle: '5. نظائر الأنزيمات و CPK',
+        pages: 'ص 6 - 7',
+        icon: '🧬',
+        color: 'violet',
+        html: `
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- تعريف وخصائص النظائر -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+              <h3 class="text-lg font-extrabold text-violet-700 dark:text-violet-400 mb-3">🧬 نظائر الأنزيمات (Isoenzymes / Isozymes)</h3>
+              <ul class="space-y-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                <li>• <strong>التعريف:</strong> أشكال أنزيمية تختلف بشكل البناء الجزيئي أي <span class="cloze" onclick="toggleCloze(this)">الشكل الفراغي أو البنية الرابعية</span>، وذلك ناتج عن <span class="cloze" onclick="toggleCloze(this)">الاختلاف المورثي</span>.</li>
+                <li>• تختلف بـ <span class="cloze" onclick="toggleCloze(this)">الخواص الفيزيائية</span> ولها <span class="cloze" onclick="toggleCloze(this)">نفس العمل الكيميائي</span> والخصائص التحفيزية (تحفز التفاعل ذاته، وربما تختلف في مدى ألفتها تجاه الركائز).</li>
+                <li>• تتوضع في أماكن مختلفة من الجسم وبنسب مختلفة في أنسجة مختلفة أو أنماط خلايا أو أحياز داخل خلوية مختلفة، ويمكن فصلها وتمييزها بـ <span class="cloze" onclick="toggleCloze(this)">الرحلان الكهربائي</span>.</li>
+                <li>• <strong>في الطب السريري:</strong> يقتصر المصطلح عملياً على الأشكال المختلفة فيزيائياً والقابلة للفصل لإنزيم معين موجود في أنماط مختلفة من الخلايا أو أحياز تحت خلوية في الإنسان.</li>
+                <li>• <strong>انتشارها:</strong> شائعة في الفقاريات والحشرات والنباتات والعضويات وحيدة الخلية؛ ومن أمثلتها: <span class="cloze" onclick="toggleCloze(this)">نازعات الهيدروجين، ناقلات الأمين، الأوكسيداز، الفوسفاتاز، البروتياز</span>.</li>
+                <li>• <strong>أهميتها السريرية:</strong> عند ارتفاع الفوسفاتاز القلوية (كبد أو عظام)، نعتمد إما على ناقلات الأمين أو على <span class="cloze" onclick="toggleCloze(this)">نظائر الفوسفاتاز القلوية</span> لأن نظير الكبد يختلف عن نظير العظام.</li>
+              </ul>
+            </div>
+
+            <!-- الأساس المورثي + CPK -->
+            <div class="space-y-5">
+              <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+                <h3 class="text-lg font-extrabold text-indigo-700 dark:text-indigo-400 mb-2">🔬 التفسير البنيوي على الصعيد المورثي</h3>
+                <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
+                  <li>• الإنزيم بروتين تصنعه الخلية تحت تأثير مورثة أو أكثر (وحدة واحدة أو عدة وحدات متماثلة أو مختلفة).</li>
+                  <li>• <strong>شرط وجود النظائر:</strong> أن يكون الأنزيم <span class="cloze" onclick="toggleCloze(this)">قليل القسيمات (Oligomer)</span> وليس <span class="cloze" onclick="toggleCloze(this)">وحيد القسيمة (Monomer)</span>، أي خاضعاً لإشراف مورثات متجاورة وشديدة الارتباط (نتاج لجينات مرتبطة بقوة).</li>
+                  <li>• الفعالية التحفيزية لكل نظير آتية من ارتباط القسيمات مع بعضها، و<strong>نوع القسيمة المسيطرة</strong> هو الذي يحدد هذه الفعالية.</li>
+                </ul>
+              </div>
+
+              <div class="bg-white dark:bg-slate-900 rounded-3xl border border-rose-200 dark:border-rose-900/60 p-5 shadow-sm">
+                <h3 class="text-lg font-extrabold text-rose-700 dark:text-rose-400 mb-2">❤️ المثال الأول: CPK (كيناز الكرياتين / كرياتين فوسفوكيناز)</h3>
+                <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-3">
+                  مؤلف من <strong>وحيدتين اثنتين</strong>: (<span class="cloze" onclick="toggleCloze(this)">M</span> من العضل، و <span class="cloze" onclick="toggleCloze(this)">B</span> من الدماغ)، فيوجد منه <strong>3 نظائر</strong>:
+                </p>
+                <div class="grid grid-cols-3 gap-2 text-center mb-3">
+                  <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-extrabold text-sm">MM</div>
+                  <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-extrabold text-sm">BB</div>
+                  <div class="p-2.5 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 font-extrabold text-sm border border-rose-300 dark:border-rose-700">MB ⭐</div>
+                </div>
+                <p class="text-sm text-slate-700 dark:text-slate-300">
+                  معظم محتوى المصل من النظير <span class="cloze" onclick="toggleCloze(this)">MB</span> يأتي في الحالة السوية من <span class="cloze" onclick="toggleCloze(this)">العضل القلبي</span> (ويأتي جزء أيضاً من العضل الهيكلي)، ولذلك فإن زيادة نشاطه في المصل تُستخدم لتشخيص <span class="cloze" onclick="toggleCloze(this)">أذيات العضلة القلبية</span> بنوعية وحساسية معقولتين.
+                </p>
+              </div>
+            </div>
+          </div>
+        `,
+        memoryBox: {
+          title: 'صندوق الذاكرة السريع — الوحدة 5',
+          items: [
+            '🔑 قاعدة النظائر الذهبية: <strong>نفس العمل الكيميائي ≠ خواص فيزيائية وبنية رابعية مختلفة</strong> (بسبب اختلاف مورثي).',
+            '🧱 شرط أساسي لا يُنسى: النظائر تتطلب إنزيماً <strong>Oligomer (قليل القسيمات)</strong> وليس Monomer.',
+            '❤️ CPK ثنائي (M عضل + B دماغ) ← 3 نظائر (MM, BB, MB) ← <strong>MB</strong> هو بطل تشخيص <strong>العضلة القلبية</strong>.'
+          ]
+        },
+        conceptLink: 'من CPK (ثنائي الوحدات: 3 نظائر) ننتقل في الوحدة السادسة إلى LDH (رباعي الوحدات: 5 نظائر) وكيف يفصلها الرحلان الكهربائي لتشخيص القلب والرئة والكبد والعضلات.'
+      },
+      {
+        id: 't6',
+        shortTitle: '6. نظائر LDH والرحلان',
+        pages: 'ص 7 - 9',
+        icon: '📈',
+        color: 'rose',
+        html: `
+          <div class="space-y-5">
+            <!-- البنية ومعادلة التفاعل -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+                <h3 class="text-lg font-extrabold text-rose-700 dark:text-rose-400 mb-3">المثال الثاني: LDH (لاكتات ديهيدروجيناز)</h3>
+                <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
+                  <li>• يتألف من <span class="cloze" onclick="toggleCloze(this)">4 سلاسل عديدة الببتيد</span> (قسيمات) من نوعين: <strong>M</strong> عضلي (Muscle) و <strong>H</strong> قلبي (Heart).</li>
+                  <li>• <strong>شرط الفعالية:</strong> لا يكون فعالاً إلا إذا احتوى <span class="cloze" onclick="toggleCloze(this)">4 قسيمات</span> لأن الفعالية لا تتواجد إلا في <span class="cloze" onclick="toggleCloze(this)">الجزيء الرباعي</span>.</li>
+                  <li>• يوجد في كل الأنسجة وخاصة: العضلات الهيكلية، الرئة، القلب، الكريات الحمراء، والبنكرياس.</li>
+                  <li>• له <strong>5 نظائر</strong> تُفصل عن طريق <strong>الرحلان الكهربائي</strong>.</li>
+                </ul>
+              </div>
+
+              <!-- معادلة التفاعل (ص 7) -->
+              <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-center">
+                <h3 class="text-sm font-extrabold text-slate-500 dark:text-slate-400 mb-3">التفاعل الكيميائي المحفز بـ LDH (صفحة 7):</h3>
+                <div dir="ltr" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-center space-y-2">
+                  <div class="flex flex-wrap items-center justify-center gap-3 text-sm sm:text-base font-extrabold">
+                    <span class="px-3 py-1.5 rounded-xl bg-indigo-100 dark:bg-indigo-900/60 text-indigo-800 dark:text-indigo-200">Lactate (CH₃-CH(OH)-COO⁻)</span>
+                    <div class="flex flex-col items-center text-xs text-rose-600 dark:text-rose-400">
+                      <span>NAD⁺ ⟶ NADH + H⁺</span>
+                      <span class="text-lg">⇌</span>
+                      <span class="text-[11px] text-slate-500">LDH (2H⁺ + 2e⁻)</span>
+                    </div>
+                    <span class="px-3 py-1.5 rounded-xl bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200">Pyruvate (CH₃-CO-COO⁻)</span>
+                  </div>
+                </div>
+                <button onclick="switchMainView('lab')" class="mt-4 w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold transition shadow-sm">
+                  🧪 افتح محاكي الرحلان الكهربائي التفاعلي (صفحة 9) ←
+                </button>
+              </div>
+            </div>
+
+            <!-- الجدول الشامل لنظائر LDH الخمسة (ص 7 - 8) -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm overflow-x-auto">
+              <h3 class="text-lg font-extrabold mb-3">التراكيب الخمسة ونسب التوزع وحالات الازدياد لـ LDH (ص 7 - 8)</h3>
+              <table class="w-full text-sm text-right border-collapse">
+                <thead>
+                  <tr class="bg-slate-100 dark:bg-slate-800">
+                    <th class="p-3 rounded-tr-xl">النظير</th>
+                    <th class="p-3">تركيب القسيمات</th>
+                    <th class="p-3">النسبة والتوزع (ص 8)</th>
+                    <th class="p-3">مكان وجوده (الجدول)</th>
+                    <th class="p-3 rounded-tl-xl">حالات ازدياده</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                  <tr>
+                    <td class="p-3 font-extrabold text-rose-600">LDH 1</td>
+                    <td class="p-3 font-mono font-bold"><span class="cloze" onclick="toggleCloze(this)">HHHH (H₄)</span></td>
+                    <td class="p-3">القلب، الحمر (<span class="cloze" onclick="toggleCloze(this)">25 - 30%</span>)</td>
+                    <td class="p-3">نسيج العضلة القلبية</td>
+                    <td class="p-3"><span class="cloze" onclick="toggleCloze(this)">آفات النسيج العضلي القلبي (احتشاء العضلة القلبية، احتقان القلب)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-extrabold text-rose-500">LDH 2</td>
+                    <td class="p-3 font-mono font-bold"><span class="cloze" onclick="toggleCloze(this)">HHHM (M₁H₃)</span></td>
+                    <td class="p-3">القلب، الحمر، الكلية (<span class="cloze" onclick="toggleCloze(this)">32 - 36%</span>)</td>
+                    <td class="p-3">نسيج العضلة القلبية</td>
+                    <td class="p-3">آفات النسيج العضلي القلبي (احتشاء العضلة القلبية، احتقان القلب)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-extrabold text-sky-600">LDH 3</td>
+                    <td class="p-3 font-mono font-bold"><span class="cloze" onclick="toggleCloze(this)">HHMM (M₂H₂)</span></td>
+                    <td class="p-3">الرئة، البنكرياس، العضلات الهيكلية، الحمر (<span class="cloze" onclick="toggleCloze(this)">20 - 25%</span>)</td>
+                    <td class="p-3">النسيج الرئوي</td>
+                    <td class="p-3"><span class="cloze" onclick="toggleCloze(this)">أمراض الرئة: احتشاء، احتقان</span></td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-extrabold text-amber-600">LDH 4</td>
+                    <td class="p-3 font-mono font-bold"><span class="cloze" onclick="toggleCloze(this)">HMMM (M₃H₁)</span></td>
+                    <td class="p-3">كبد، عضلات (<span class="cloze" onclick="toggleCloze(this)">7 - 10%</span> مع LDH5)</td>
+                    <td class="p-3">كبد، عضلات</td>
+                    <td class="p-3"><span class="cloze" onclick="toggleCloze(this)">أمراض كبدية: تشمع، التهاب، احتقان</span></td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-extrabold text-amber-700">LDH 5</td>
+                    <td class="p-3 font-mono font-bold"><span class="cloze" onclick="toggleCloze(this)">MMMM (M₄)</span></td>
+                    <td class="p-3">كبد، عضلات (7 - 10% مع LDH4)</td>
+                    <td class="p-3">كبد، عضلات</td>
+                    <td class="p-3"><span class="cloze" onclick="toggleCloze(this)">أمراض كبدية، الأمراض التي تصيب العضلات</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- تفسير الرحلان الكهربائي (ص 9) -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+              <h3 class="text-lg font-extrabold mb-3">📊 قراءة مخطط الرحلان الكهربائي (صفحة 9)</h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+                <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60">
+                  <strong>الشخص الأول (A - الأعلى):</strong> ازدياد في <span class="cloze" onclick="toggleCloze(this)">النظيرين الأول والثاني (LDH1, LDH2)</span> ← يدل على <span class="cloze" onclick="toggleCloze(this)">احتشاء عضلة القلب</span>.
+                </div>
+                <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60">
+                  <strong>الشخص الثاني (B - المنتصف):</strong> هو <span class="cloze" onclick="toggleCloze(this)">الطبيعي (Normal)</span>.
+                </div>
+                <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60">
+                  <strong>الشخص الثالث (C - الأسفل):</strong> ارتفاع في <span class="cloze" onclick="toggleCloze(this)">النظيرين الرابع والخامس (LDH4, LDH5)</span> ← يدل على <span class="cloze" onclick="toggleCloze(this)">أمراض في الكبد والعضلات</span>.
+                </div>
+              </div>
+            </div>
+          </div>
+        `,
+        memoryBox: {
+          title: 'صندوق الذاكرة السريع — لحفظ LDH بثوانٍ',
+          items: [
+            '🪜 <strong>سلم القسيمات:</strong> ابدأ من الأعلى (القلب H₄ = LDH1)، وكلما نزلت رقماً استبدل H بـ M حتى تصل للأرض (العضلات والكبد M₄ = LDH5)!',
+            '🫀 <strong>خريطة الأعضاء من الأعلى للأسفل:</strong> 1 و 2 = <strong>قلب</strong> | 3 = <strong>رئة</strong> | 4 و 5 = <strong>كبد وعضلات</strong>.',
+            '📊 <strong>أعلى نسبة طبيعية:</strong> تذكر أن <strong>LDH2 (32-36%)</strong> أعلى من LDH1 (25-30%) في الشخص الطبيعي، بينما يقفز LDH1 و LDH2 في احتشاء القلب (A).'
+          ]
+        },
+        conceptLink: 'هنا تكتمل دائرة الملف كله: بدأنا بالاستتباب وخلل الإنزيمات (ص 1) ← ثم ارتفاع الإنزيمات غير الوظيفية بالمصل (ص 2-3) ← ثم عدم نوعية بعض الإنزيمات (ص 5-6) ← ووصلنا للحل النهائي بفصل نظائر LDH بالرحلان الكهربائي وتحديد الآفة بدقة (ص 9)!'
+      }
+    ];
+
+    // بيانات شبكة ربط الأفكار (Concept Links)
+    const CONCEPT_LINKS = [
+      {
+        title: 'المسار 1: من الاستتباب الفيزيولوجي إلى التشخيص السريري',
+        color: 'emerald',
+        steps: [
+          'الأنزيمات تحفظ الاستتباب (ص 1)',
+          'حدوث أذية نسيجية / اضطراب نفوذية / انسداد أقنية (ص 2)',
+          'تحرر إنزيمات البلازما غير الوظيفية إلى الدم (ص 2-3)',
+          'قياسها يعطي معلومات تشخيصية وإنذارية تتناسب طرداً مع شدة المرض (ص 2-3)'
+        ],
+        note: 'الرابط الذهبي: إنزيمات البلازما الوظيفية لا ترتفع بالمرض، بينما غير الوظيفية هي مؤشر الأذية النسيجية.'
+      },
+      {
+        title: 'المسار 2: معضلة «الفوسفاتاز القلوية» وحلّاها في الملف',
+        color: 'amber',
+        steps: [
+          'الفوسفاتاز القلوية إنزيم غير نوعي يوجد في 5 أعضاء: كلية، عظام، كبد، مشيمة، أمعاء (ص 6)',
+          'ارتفاعها وحده لا يفرق بين اضطرابات العظام وأمراض الكبد الانسدادية (ص 4 و 6)',
+          'الحل الأول (ص 4): معايرة ناقلات الأمين معها (إن ارتفعت معها = كبد، إن لم ترتفع = عظام)',
+          'الحل الثاني (ص 6): الاعتماد على نظائر الفوسفاتاز القلوية لأن نظير الكبد يختلف عن نظير العظام'
+        ],
+        note: 'على النقيض منها تماماً: الفوسفاتاز الحامضية إنزيم نوعي ومفرز يدل مباشرة على البروستات (ص 3 و 5).'
+      },
+      {
+        title: 'المسار 3: خريطة «احتشاء العضلة القلبية» عبر كامل الملف',
+        color: 'rose',
+        steps: [
+          'في جدول التشخيص (ص 3-4): يرتفع AST (SGOT) + كيناز الكرياتين (CK) + نظائر LDH',
+          'في نظائر CPK (ص 7): النظير MB هو النوعي للعضل القلبي بنوعية وحساسية معقولتين',
+          'في نظائر LDH (ص 7-8): يرتفع LDH1 (H₄) و LDH2 (M₁H₃)',
+          'في الرحلان الكهربائي (ص 9): يظهر في الشخص الأول (A) ذروتان عاليتان عند 1 و 2'
+        ],
+        note: 'انتبه للتفريق عن العضلات الهيكلية: التمارين العنيفة تحرر إنزيمات عضلية (ص 3)، وأمراض العضلات ترفع LDH4 و LDH5 (ص 8-9).'
+      },
+      {
+        title: 'المسار 4: خريطة «أمراض الكبد» عبر كامل الملف',
+        color: 'indigo',
+        steps: [
+          'التشمع الكبدي (ص 2): عوز إنزيم اليوريا ← انسمام بالأمونيا ← سبات كبدي',
+          'اليرقان (ص 2-3): انسداد أقنية مفرزة، وله فترة كمون يرتفع فيها الإنزيم للإنذار المبكر',
+          'جدول التشخيص (ص 3-4): ALT (التهاب كبد فيروسي) + GGT (أمراض كبدية) + فوسفاتاز قلوية (كبد انسدادي)',
+          'في نظائر LDH والرحلان (ص 8-9): ارتفاع LDH4 و LDH5 يظهر بوضوح في الشخص الثالث (C)'
+        ],
+        note: 'الكبد أيضاً هو المصنع الرئيسي لإنزيمات البلازما الوظيفية (عوامل التخثر وحل الخثرة، ص 2 و 5).'
+      }
+    ];
+
+    // بيانات الاختبار التفاعلي (12 سؤالاً حرفياً من ملف أنزيم2.1.pdf)
+    const QUIZ_DATA = [
+      {
+        q: 'ما هو المجال المرجعي الطبيعي لسكر الدم المذكور في الملف؟',
+        options: ['50 - 90 ملغ/دل', '70 - 110 ملغ/دل', '90 - 140 ملغ/دل', '60 - 100 ملغ/دل'],
+        correct: 1,
+        exp: 'ورد في الصفحة 1 أن المجال المرجعي للسكر في الدم بين 70 - 110 ملغ/دل.'
+      },
+      {
+        q: 'في التشمع الكبدي (Liver Cirrhosis)، ينجم السبات الدماغي كبدي المنشأ عن عوز الإنزيم المسؤول عن اصطناع:',
+        options: ['الغليكوجين', 'البولة (اليوريا Urea)', 'البلازمينوجين', 'الكرياتين'],
+        correct: 1,
+        exp: 'صفحة 2: عوز الإنزيم المسؤول عن اصطناع اليوريا يمنع تحويل الأمونيا السامة إلى بولة غير سامة فيحدث الانسمام بالأمونيا والسبات الدماغي كبدي المنشأ.'
+      },
+      {
+        q: 'كم يقل تركيز إنزيمات البلازما غير الوظيفية في دم الأصحاء عنه في الأنسجة؟',
+        options: ['بـ 100 مرة', 'بأكثر من ألف مرة', 'بأكثر من مليون مرة', 'يكون مكافئاً لتراكيزها في الأنسجة'],
+        correct: 2,
+        exp: 'صفحة 2: يكون تركيز إنزيمات البلازما غير الوظيفية في دم الأصحاء أقل بأكثر من مليون مرة منه في الأنسجة.'
+      },
+      {
+        q: 'أي من الإنزيمات التالية يُعد من «إنزيمات البلازما الوظيفية» التي لا ترتفع قيمتها عند المرض؟',
+        options: ['الأميلاز', 'ليباز البروتين الشحمي والكولين إستراز الكاذبة', 'الفوسفاتاز الحامضية البروستاتية', 'ناقلة أمين الألانين ALT'],
+        correct: 1,
+        exp: 'صفحة 2-3: ليباز البروتين الشحمي والكولين إستراز الكاذبة وطلائع تخثر الدم وحل الخثرة هي إنزيمات بلازما وظيفية لا ترتفع عند المرض.'
+      },
+      {
+        q: 'في حال ارتفاع مستوى «الفوسفاتاز القلوية» دون ارتفاع «ناقلات الأمين»، فإن العلة تكون في:',
+        options: ['الكبد', 'البنكرياس', 'العظام', 'البروستات'],
+        correct: 2,
+        exp: 'صفحة 4: إذا كان مستوى الفوسفاتاز القلوية مرتفعاً دون ناقلات الأمين كانت العلة في العظام، وإذا ارتفع كلاهما كانت العلة في الكبد.'
+      },
+      {
+        q: 'أي مما يلي صحيح بخصوص «السيرولوبلازمين» حسب ملاحظات الملف؟',
+        options: ['إنزيم نوعي للبنكرياس', 'لا يعتبر من الأنزيمات ولكن له فعالية أنزيمية ويُستخدم في داء ويلسون', 'أحد نظائر LDH', 'إنزيم خلوي يرتفع في احتشاء القلب'],
+        correct: 1,
+        exp: 'صفحة 4: السيرولوبلازمين لا يعتبر من الأنزيمات ولكن له فعالية أنزيمية، ويُستعمل في تشخيص التنكس الكبدي العدسي (داء ويلسون).'
+      },
+      {
+        q: 'تُعرَّف الوحدة الدولية للنشاط الإنزيمي بأنها كمية الإنزيم التي تحرر:',
+        options: ['1 مول من الركيزة في ثانية واحدة', '1 ميلي مول من الركيزة في دقيقة واحدة', '1 ميكرومول (10⁻⁶ مول) من الركيزة في دقيقة واحدة', '1 ميكرومول في ساعة واحدة'],
+        correct: 2,
+        exp: 'صفحة 5: كمية الإنزيم التي تحرر 1 ميكرومول (10⁻⁶ مول) من الركيزة في دقيقة واحدة ضمن شروط معينة من حرارة الجسم و pH.'
+      },
+      {
+        q: 'ما هو الشرط البنيوي الأساسي لوجود نظائر الأنزيمات (Isoenzymes)؟',
+        options: ['أن يكون الأنزيم وحيد القسيمة (Monomer)', 'أن يكون الأنزيم قليل القسيمات (Oligomer)', 'أن يختلف العمل الكيميائي لكل نظير', 'أن يُصنع في الكبد فقط'],
+        correct: 1,
+        exp: 'صفحة 6: شرط وجود النظائر هو أن يكون الأنزيم قليل القسيمات (Oligomer) وليس وحيد القسيمة (Monomer).'
+      },
+      {
+        q: 'أي نظير من نظائر كيناز الكرياتين (CPK) يُستخدم ارتفاعه في المصل لتشخيص أذيات العضلة القلبية؟',
+        options: ['MM', 'BB', 'MB', 'H4'],
+        correct: 2,
+        exp: 'صفحة 7: معظم محتوى المصل من النظير MB يأتي من العضل القلبي وتُستخدم زيادة نشاطه لتشخيص أذيات العضلة القلبية بنوعية وحساسية معقولتين.'
+      },
+      {
+        q: 'ما هو تركيب قسيمات النظير LDH 2؟',
+        options: ['HHHH (H4)', 'HHHM (M1H3)', 'HHMM (M2H2)', 'HMMM (M3H1)'],
+        correct: 1,
+        exp: 'صفحة 7: LDH1=H4، LDH2=HHHM (M1H3)، LDH3=M2H2، LDH4=M3H1، LDH5=M4.'
+      },
+      {
+        q: 'أي من نظائر LDH التالية يرتفع بشكل مميز في أمراض الرئة (احتشاء، احتقان)؟',
+        options: ['LDH 1', 'LDH 2', 'LDH 3', 'LDH 5'],
+        correct: 2,
+        exp: 'صفحة 8: يتوضع LDH3 في النسيج الرئوي (والبنكرياس والعضلات الهيكلية والحمر بنسبة 20-25%) ويزداد في أمراض الرئة (احتشاء، احتقان).'
+      },
+      {
+        q: 'في مخطط الرحلان الكهربائي (صفحة 9)، يدل ارتفاع النظيرين الرابع والخامس (الشخص الثالث C) على:',
+        options: ['الحالة الطبيعية', 'احتشاء عضلة القلب', 'أمراض في الكبد والعضلات', 'التهاب البنكرياس الحاد'],
+        correct: 2,
+        exp: 'صفحة 9: الشخص الثالث (C) لديه ارتفاع في النظيرين الرابع والخامس مما يدل على وجود أمراض في الكبد والعضلات.'
+      }
+    ];
+
+    // =========================================================================
+    // 2. إدارة الحالة (State Management)
+    // =========================================================================
+    const state = {
+      currentView: 'mindmap',
+      activeTab: 't1',
+      selectedMindmapNodeId: 'b1',
+      expandedNodes: new Set(['b1', 'b2', 'b3', 'b4', 'b5']),
+      completedTabs: new Set(),
+      recallMode: false,
+      fontScaleIndex: 1, // 0: sm, 1: md, 2: lg
+      quizIndex: 0,
+      quizScore: 0,
+      quizAnswered: false
+    };
+
+    // استرجاع التقدم المحفوظ بأمان
+    function loadSavedState() {
+      try {
+        const savedTabs = JSON.parse(localStorage.getItem('enzymes_completed_tabs') || '[]');
+        state.completedTabs = new Set(savedTabs);
+        const savedTheme = localStorage.getItem('enzymes_theme');
+        if (savedTheme === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {
+        console.warn('LocalStorage unavailable:', e);
+      }
+    }
+
+    function saveCompletedTabs() {
+      try {
+        localStorage.setItem('enzymes_completed_tabs', JSON.stringify([...state.completedTabs]));
+      } catch (e) {
+        console.warn('Could not save progress:', e);
+      }
+    }
+
+    // =========================================================================
+    // 3. التنقل الرئيسي وأدوات الشريط العلوي
+    // =========================================================================
+    function switchMainView(viewName) {
+      state.currentView = viewName;
+      document.querySelectorAll('.main-view').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove('hidden');
+
+      // تحديث تنسيق الأزرار في الشريط العلوي والجوال
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        const isActive = btn.dataset.view === viewName;
+        if (isActive) {
+          btn.className = 'nav-pill shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition-all flex items-center gap-1.5 bg-indigo-600 text-white shadow-sm';
+        } else {
+          btn.className = 'nav-pill shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700/70';
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem('enzymes_theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+      showToast(isDark ? 'تم تفعيل الوضع الليلي 🌙' : 'تم تفعيل الوضع النهاري ☀️');
+    }
+
+    function cycleFontSize() {
+      const classes = ['font-scale-sm', 'font-scale-md', 'font-scale-lg'];
+      const labels = ['صغير', 'متوسط', 'كبير'];
+      document.body.classList.remove(classes[state.fontScaleIndex]);
+      state.fontScaleIndex = (state.fontScaleIndex + 1) % classes.length;
+      document.body.classList.add(classes[state.fontScaleIndex]);
+      showToast(`حجم الخط: ${labels[state.fontScaleIndex]}`);
+    }
+
+    function toggleRecallMode() {
+      state.recallMode = !state.recallMode;
+      document.body.classList.toggle('recall-active', state.recallMode);
+      const banner = document.getElementById('recallBanner');
+      const label = document.getElementById('recallToggleLabel');
+      if (state.recallMode) {
+        banner.classList.remove('hidden');
+        if (label) label.textContent = 'إيقاف الحفظ';
+        hideAllClozes();
+        if (state.currentView !== 'tabs') switchMainView('tabs');
+        showToast('وضع الحفظ النشط مفعّل — انقر على الفراغات لكشف الإجابة');
+      } else {
+        banner.classList.add('hidden');
+        if (label) label.textContent = 'وضع الحفظ';
+        revealAllClozes();
+      }
+    }
+
+    function toggleCloze(el) {
+      if (!state.recallMode) return;
+      el.classList.toggle('revealed');
+    }
+
+    function revealAllClozes() {
+      document.querySelectorAll('.cloze').forEach(el => el.classList.add('revealed'));
+    }
+
+    function hideAllClozes() {
+      document.querySelectorAll('.cloze').forEach(el => el.classList.remove('revealed'));
+    }
+
+    function updateProgressUI() {
+      const pct = Math.round((state.completedTabs.size / STUDY_TABS.length) * 100);
+      const badge = document.getElementById('progressBadge');
+      const bar = document.getElementById('topProgressBar');
+      if (badge) badge.textContent = `${pct}%`;
+      if (bar) bar.style.width = `${pct}%`;
+    }
+
+    let toastTimer;
+    function showToast(msg, icon = '✨') {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastText').textContent = msg;
+      document.getElementById('toastIcon').textContent = icon;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 2800);
+    }
+
+    // =========================================================================
+    // 4. محرك الخريطة الذهنية التفاعلية (Mind Map Renderer)
+    // =========================================================================
+    const COLOR_MAP = {
+      emerald: 'border-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-200',
+      indigo: 'border-indigo-400 bg-indigo-50/70 dark:bg-indigo-950/30 text-indigo-900 dark:text-indigo-200',
+      amber: 'border-amber-400 bg-amber-50/70 dark:bg-amber-950/30 text-amber-900 dark:text-amber-200',
+      sky: 'border-sky-400 bg-sky-50/70 dark:bg-sky-950/30 text-sky-900 dark:text-sky-200',
+      rose: 'border-rose-400 bg-rose-50/70 dark:bg-rose-950/30 text-rose-900 dark:text-rose-200'
+    };
+
+    function findNodeById(nodes, id) {
+      for (const n of nodes) {
+        if (n.id === id) return n;
+        if (n.children) {
+          const found = findNodeById(n.children, id);
+          if (found) return found;
+        }
+      }
+      return null;
+    }
+
+    function buildMindmapList(nodes, branchColor) {
+      let html = '<ul>';
+      for (const node of nodes) {
+        const hasChildren = node.children && node.children.length > 0;
+        const isExpanded = state.expandedNodes.has(node.id);
+        const isSelected = state.selectedMindmapNodeId === node.id;
+        const color = node.color || branchColor || 'indigo';
+        const styleClass = isSelected
+          ? 'border-indigo-600 bg-indigo-600 text-white shadow-md shadow-indigo-500/25 ring-2 ring-indigo-300 dark:ring-indigo-800'
+          : (node.color ? COLOR_MAP[color] : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 hover:border-indigo-400');
+
+        html += `<li>
+          <div class="flex items-center gap-2">
+            ${hasChildren ? `
+              <button onclick="toggleMindmapNode('${node.id}')" class="w-6 h-6 rounded-lg bg-slate-200/80 dark:bg-slate-700 hover:bg-indigo-500 hover:text-white text-xs font-black flex items-center justify-center shrink-0 transition">
+                ${isExpanded ? '−' : '+'}
+              </button>
+            ` : `<span class="w-6 h-6 flex items-center justify-center text-indigo-400 text-xs shrink-0">●</span>`}
+            <button onclick="selectMindmapNode('${node.id}')" class="text-right px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${styleClass}">
+              <span>${node.title}</span>
+              ${node.badge ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] ${isSelected ? 'bg-white/20 text-white' : 'bg-black/5 dark:bg-white/10'}">${node.badge}</span>` : ''}
+            </button>
+          </div>
+          ${hasChildren && isExpanded ? buildMindmapList(node.children, color) : ''}
+        </li>`;
+      }
+      html += '</ul>';
+      return html;
+    }
+
+    function renderMindmap() {
+      const filter = document.getElementById('mindmapBranchFilter').value;
+      const filtered = filter === 'all' ? MINDMAP_DATA : MINDMAP_DATA.filter(b => b.id === filter);
+      document.getElementById('mindmapContainer').innerHTML = buildMindmapList(filtered);
+      renderMindmapInspector();
+    }
+
+    function toggleMindmapNode(id) {
+      if (state.expandedNodes.has(id)) state.expandedNodes.delete(id);
+      else state.expandedNodes.add(id);
+      renderMindmap();
+    }
+
+    function selectMindmapNode(id) {
+      state.selectedMindmapNodeId = id;
+      renderMindmap();
+    }
+
+    function expandAllMindmap() {
+      function addAll(nodes) {
+        nodes.forEach(n => {
+          state.expandedNodes.add(n.id);
+          if (n.children) addAll(n.children);
+        });
+      }
+      addAll(MINDMAP_DATA);
+      renderMindmap();
+      showToast('تم فتح جميع فروع الخريطة الذهنية');
+    }
+
+    function collapseAllMindmap() {
+      state.expandedNodes.clear();
+      renderMindmap();
+      showToast('تم طي جميع الفروع للعرض المختصر');
+    }
+
+    function renderMindmapInspector() {
+      const node = findNodeById(MINDMAP_DATA, state.selectedMindmapNodeId) || MINDMAP_DATA[0];
+      const linksHtml = (node.linksTo || []).map(l => `
+        <li class="flex items-start gap-2 text-xs sm:text-sm text-indigo-800 dark:text-indigo-200 bg-indigo-50/80 dark:bg-indigo-950/40 p-2.5 rounded-xl border border-indigo-200/70 dark:border-indigo-800/60">
+          <span>🔗</span><span>${l}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('mindmapInspector').innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="px-2.5 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold">تفاصيل العقدة المختارة</span>
+          ${node.badge ? `<span class="text-xs font-bold text-slate-400">${node.badge}</span>` : ''}
+        </div>
+        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-3">${node.title}</h3>
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-sm leading-relaxed text-slate-700 dark:text-slate-200 mb-4">
+          ${node.summary}
+        </div>
+        ${linksHtml ? `
+          <div class="mb-4">
+            <h4 class="text-xs font-extrabold text-slate-500 dark:text-slate-400 mb-2">ربط الأفكار مع باقي الملف:</h4>
+            <ul class="space-y-2">${linksHtml}</ul>
+          </div>
+        ` : ''}
+        <button onclick="switchMainView('tabs')" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition shadow-sm">
+          📚 الانتقال إلى التبويبات وصندوق الذاكرة ←
+        </button>
+      `;
+    }
+
+    // =========================================================================
+    // 5. التبويبات الشارحة وصناديق الذاكرة (Tabs & Memory Boxes)
+    // =========================================================================
+    function renderStudyTabs() {
+      const bar = document.getElementById('studyTabsBar');
+      bar.innerHTML = STUDY_TABS.map(tab => {
+        const isActive = state.activeTab === tab.id;
+        const isDone = state.completedTabs.has(tab.id);
+        return `
+          <button onclick="selectStudyTab('${tab.id}')" class="p-3 rounded-2xl border text-right transition-all flex flex-col justify-between gap-1 ${
+            isActive
+              ? 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-500/20'
+              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-indigo-400 text-slate-700 dark:text-slate-200'
+          }">
+            <div class="flex items-center justify-between w-full">
+              <span class="text-lg">${tab.icon}</span>
+              ${isDone ? `<span class="text-[10px] px-1.5 py-0.5 rounded-md ${isActive ? 'bg-white/20 text-white' : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300'} font-extrabold">تم الحفظ ✓</span>` : `<span class="text-[10px] opacity-70">${tab.pages}</span>`}
+            </div>
+            <div class="text-xs font-extrabold truncate w-full mt-1">${tab.shortTitle}</div>
+          </button>
+        `;
+      }).join('');
+
+      const active = STUDY_TABS.find(t => t.id === state.activeTab) || STUDY_TABS[0];
+      const isDone = state.completedTabs.has(active.id);
+
+      document.getElementById('studyTabContent').innerHTML = `
+        <div class="animate-fade-up space-y-5">
+          <!-- المحتوى العلمي الدقيق -->
+          ${active.html}
+
+          <!-- صندوق الذاكرة التفاعلي (Memory Box) -->
+          <div class="rounded-3xl bg-gradient-to-br from-indigo-600 to-violet-700 text-white p-5 sm:p-6 shadow-lg shadow-indigo-500/20">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h4 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
+                <span>🧠</span> ${active.memoryBox.title}
+              </h4>
+              <span class="px-2.5 py-1 rounded-lg bg-white/15 text-[11px] font-bold">مختصر التثبيت والحفظ</span>
+            </div>
+            <ul class="space-y-2.5 text-sm leading-relaxed">
+              ${active.memoryBox.items.map(item => `
+                <li class="p-3 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15">${item}</li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <!-- بطاقة ربط الأفكار + زر إتمام الحفظ -->
+          <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 p-5 rounded-3xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60">
+            <div class="flex items-start gap-3">
+              <span class="text-2xl">🔗</span>
+              <div>
+                <div class="text-xs font-extrabold text-emerald-700 dark:text-emerald-400 mb-0.5">ربط الأفكار مع باقي المحاور:</div>
+                <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">${active.conceptLink}</p>
+              </div>
+            </div>
+            <button onclick="toggleTabComplete('${active.id}')" class="shrink-0 px-5 py-3 rounded-2xl text-xs font-extrabold transition shadow-sm ${
+              isDone
+                ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                : 'bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700 hover:bg-emerald-600 hover:text-white'
+            }">
+              ${isDone ? '✅ تم حفظ هذه الوحدة (إلغاء)' : '☑️ تحديد الوحدة كمحفوظة'}
+            </button>
+          </div>
+        </div>
+      `;
+
+      if (state.recallMode) hideAllClozes();
+    }
+
+    function selectStudyTab(tabId) {
+      state.activeTab = tabId;
+      renderStudyTabs();
+    }
+
+    function toggleTabComplete(tabId) {
+      if (state.completedTabs.has(tabId)) {
+        state.completedTabs.delete(tabId);
+        showToast('تم إلغاء تحديد الوحدة');
+      } else {
+        state.completedTabs.add(tabId);
+        showToast('أحسنت! تم تسجيل حفظ الوحدة 🎉', '🏆');
+      }
+      saveCompletedTabs();
+      updateProgressUI();
+      renderStudyTabs();
+    }
+
+    function filterDiagTable(query) {
+      const q = query.trim().toLowerCase();
+      document.querySelectorAll('#diagTable tbody tr').forEach(row => {
+        const match = row.textContent.toLowerCase().includes(q);
+        row.style.display = match ? '' : 'none';
+      });
+    }
+
+    // =========================================================================
+    // 6. شبكة ربط الأفكار (Concept Links)
+    // =========================================================================
+    function renderConceptLinks() {
+      const container = document.getElementById('conceptLinksGrid');
+      const borderColors = {
+        emerald: 'border-emerald-300 dark:border-emerald-800',
+        amber: 'border-amber-300 dark:border-amber-800',
+        rose: 'border-rose-300 dark:border-rose-800',
+        indigo: 'border-indigo-300 dark:border-indigo-800'
+      };
+      container.innerHTML = CONCEPT_LINKS.map(link => `
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border ${borderColors[link.color]} p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold mb-4 text-slate-900 dark:text-white">${link.title}</h3>
+            <div class="space-y-2.5 mb-4">
+              ${link.steps.map((step, idx) => `
+                <div class="flex items-start gap-3">
+                  <div class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</div>
+                  <div class="text-sm font-semibold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/70 p-2.5 rounded-xl flex-1 border border-slate-200/70 dark:border-slate-700/70">${step}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="p-3 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 text-xs font-bold text-indigo-800 dark:text-indigo-200 border border-indigo-200/60 dark:border-indigo-800/60">
+            💡 ${link.note}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 7. محاكي الرحلان الكهربائي والتشخيص (Lab Simulators)
+    // =========================================================================
+    const EP_PROFILES = {
+      heart: {
+        title: 'الشخص الأول (A - الأعلى): احتشاء عضلة القلب ❤️',
+        desc: 'نلاحظ في مخطط الرحلان الكهربائي ازدياداً واضحاً وحاداً في النظيرين الأول (LDH1 - H₄) والثاني (LDH2 - M₁H₃) مع سيطرة الذروة عند 1 و 2، مما يدل على وجود احتشاء في عضلة القلب.',
+        // ارتفاع الذرى [5, 4, 3, 2, 1] من 0 إلى 130
+        peaks: [6, 8, 22, 95, 132],
+        opacities: [0.08, 0.1, 0.25, 0.88, 1.0],
+        badgeClass: 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-200 border-rose-300 dark:border-rose-700'
+      },
+      normal: {
+        title: 'الشخص الثاني (B - المنتصف): الطبيعي (Normal) ✅',
+        desc: 'هذا هو التوزع السوي لنظائر LDH في المصل: تكون ذروة LDH2 (32-36%) هي الأعلى، يليها LDH1 (25-30%)، ثم LDH3 (20-25%)، وتكون LDH4 و LDH5 منخفضتين (7-10%).',
+        peaks: [12, 18, 42, 72, 55],
+        opacities: [0.15, 0.22, 0.45, 0.82, 0.65],
+        badgeClass: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200 border-emerald-300 dark:border-emerald-700'
+      },
+      liver: {
+        title: 'الشخص الثالث (C - الأسفل): أمراض في الكبد والعضلات 🫁',
+        desc: 'نلاحظ ارتفاعاً بارزاً في النظيرين الرابع (LDH4 - M₃H₁) والخامس (LDH5 - M₄) عند الجهة اليسرى (5 و 4)، مما يدل على وجود أمراض في الكبد (تشمع، التهاب، احتقان) والعضلات.',
+        peaks: [110, 35, 32, 65, 50],
+        opacities: [0.98, 0.48, 0.35, 0.62, 0.50],
+        badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-200 border-amber-300 dark:border-amber-700'
+      }
+    };
+
+    function setElectrophoresisProfile(key) {
+      const p = EP_PROFILES[key];
+      // تحديث أزرار الاختيار
+      document.querySelectorAll('.ep-btn').forEach(btn => {
+        btn.className = 'ep-btn px-4 py-2 rounded-xl text-xs font-extrabold border transition bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-400';
+      });
+      const activeBtn = document.getElementById(`btn-ep-${key}`);
+      if (activeBtn) {
+        activeBtn.className = 'ep-btn px-4 py-2 rounded-xl text-xs font-extrabold border transition bg-indigo-600 text-white border-indigo-600 shadow-md';
+      }
+
+      // رسم منحنى الذرى الخمسة (5, 4, 3, 2, 1) على محور X: 70, 160, 250, 340, 430
+      const base = 155;
+      const xs = [70, 160, 250, 340, 430];
+      let d = `M 25 ${base}`;
+      xs.forEach((x, i) => {
+        const h = p.peaks[i];
+        d += ` C ${x - 28} ${base}, ${x - 16} ${base - h}, ${x} ${base - h} C ${x + 16} ${base - h}, ${x + 28} ${base}, ${x + 42} ${base}`;
+      });
+      d += ` L 480 ${base}`;
+      document.getElementById('epPath').setAttribute('d', d);
+
+      // تحديث كثافة حزم الجل (5 إلى 1)
+      [5, 4, 3, 2, 1].forEach((num, idx) => {
+        const band = document.getElementById(`band-${num}`);
+        band.style.opacity = p.opacities[idx];
+        band.style.transform = `scaleY(${0.65 + p.opacities[idx] * 0.45})`;
+      });
+
+      // تحديث بطاقة التفسير
+      document.getElementById('epInterpretation').innerHTML = `
+        <h4 class="text-base font-extrabold mb-2 text-slate-900 dark:text-white">${p.title}</h4>
+        <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-200 mb-3">${p.desc}</p>
+        <div class="text-xs font-bold p-3 rounded-xl border ${p.badgeClass}">
+          📌 تذكر من الملف (ص 9): A = احتشاء عضلة القلب (1 و 2) | B = الطبيعي | C = أمراض الكبد والعضلات (4 و 5).
+        </div>
+      `;
+    }
+
+    function updateLiverBoneSim() {
+      const alp = document.getElementById('simAlp').checked;
+      const trans = document.getElementById('simTrans').checked;
+      const box = document.getElementById('liverBoneResult');
+
+      if (alp && !trans) {
+        box.className = 'p-4 rounded-2xl border text-sm font-bold bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-700 text-amber-900 dark:text-amber-200';
+        box.innerHTML = '🦴 النتيجة التشخيصية (ص 4): ارتفاع الفوسفاتاز القلوية دون ناقلات الأمين ⟵ <strong>العلة في العظام</strong>.';
+      } else if (alp && trans) {
+        box.className = 'p-4 rounded-2xl border text-sm font-bold bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-700 text-rose-900 dark:text-rose-200';
+        box.innerHTML = '🫁 النتيجة التشخيصية (ص 4): ارتفاع الفوسفاتاز القلوية مع ارتفاع ناقلات الأمين ⟵ <strong>العلة في الكبد</strong>.';
+      } else if (!alp && trans) {
+        box.className = 'p-4 rounded-2xl border text-sm font-bold bg-indigo-50 dark:bg-indigo-950/40 border-indigo-300 dark:border-indigo-700 text-indigo-900 dark:text-indigo-200';
+        box.innerHTML = '🩺 ارتفاع ناقلات الأمين وحدها يشير حسب الجدول (ص 3) إلى أذية قلبية (AST) أو التهاب كبد فيروسي (ALT).';
+      } else {
+        box.className = 'p-4 rounded-2xl border text-sm font-bold bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-700 text-emerald-900 dark:text-emerald-200';
+        box.innerHTML = '✅ كلا الإنزيمين ضمن المستوى الطبيعي.';
+      }
+    }
+
+    function updateGlucoseSim() {
+      const val = parseInt(document.getElementById('glucoseSlider').value, 10);
+      const badge = document.getElementById('glucoseValBadge');
+      const box = document.getElementById('glucoseSimResult');
+      badge.textContent = `${val} ملغ/دل`;
+
+      if (val < 70) {
+        badge.className = 'px-3 py-1 rounded-lg bg-rose-100 text-rose-800 dark:bg-rose-900 dark:text-rose-200';
+        box.className = 'p-4 rounded-2xl border text-sm bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-700 text-rose-900 dark:text-rose-200';
+        box.innerHTML = '📉 <strong>نقص سكر الدم (&lt; 70):</strong> تُرسل <strong>إشارة خلطية</strong> تستقبلها الأنزيمات المنظمة فتزيد سرعتها التحفيزية لينشط <strong>تدرك (تفكيك) الغليكوجين</strong> إلى غلوكوز وتزداد كمية السكر (ص 1).';
+      } else if (val > 110) {
+        badge.className = 'px-3 py-1 rounded-lg bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200';
+        box.className = 'p-4 rounded-2xl border text-sm bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-700 text-amber-900 dark:text-amber-200';
+        box.innerHTML = '📈 <strong>زيادة سكر الدم (&gt; 110):</strong> تُرسل إشارة لـ <strong>تثبيط التدرك</strong>، ويُخزَّن الفائض من السكر على شكل <strong>غليكوجين</strong> بعمليات استقلابية إنزيمية فتُعدَّل كمية السكر (ص 1).';
+      } else {
+        badge.className = 'px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200';
+        box.className = 'p-4 rounded-2xl border text-sm bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-700 text-emerald-900 dark:text-emerald-200';
+        box.innerHTML = '⚖️ <strong>حالة الاستتباب الطبيعي (70 - 110 ملغ/دل):</strong> الأنزيمات المنظمة تحافظ على التوازن بين الآليات الاستقلابية المختلفة لثبات المادة الحية.';
+      }
+    }
+
+    // =========================================================================
+    // 8. محرك الاختبار التفاعلي (Quiz Engine)
+    // =========================================================================
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      if (state.quizIndex >= QUIZ_DATA.length) {
+        const pct = Math.round((state.quizScore / QUIZ_DATA.length) * 100);
+        container.innerHTML = `
+          <div class="text-center py-6 space-y-4">
+            <div class="text-5xl">${pct >= 80 ? '🏆' : pct >= 50 ? '👏' : '📚'}</div>
+            <h3 class="text-2xl font-extrabold">نتيجتك النهائية: ${state.quizScore} من ${QUIZ_DATA.length} (${pct}%)</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">
+              ${pct >= 80 ? 'إتقان رائع لكامل تفاصيل ملف أنزيم2.1.pdf!' : 'مراجعة سريعة لصناديق الذاكرة سترفع نتيجتك إلى 100%.'}
+            </p>
+            <div class="flex justify-center gap-3 pt-2">
+              <button onclick="resetQuiz()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition">إعادة الاختبار</button>
+              <button onclick="switchMainView('tabs')" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-sm font-bold transition">مراجعة صناديق الذاكرة</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const item = QUIZ_DATA[state.quizIndex];
+      container.innerHTML = `
+        <div class="flex items-center justify-between text-xs font-bold text-slate-400 mb-3">
+          <span>السؤال ${state.quizIndex + 1} من ${QUIZ_DATA.length}</span>
+          <span>النقاط: ${state.quizScore}</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full mb-5 overflow-hidden">
+          <div class="h-full bg-indigo-600 transition-all" style="width: ${((state.quizIndex) / QUIZ_DATA.length) * 100}%"></div>
+        </div>
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mb-5">${item.q}</h3>
+        <div class="space-y-2.5" id="quizOptions">
+          ${item.options.map((opt, idx) => `
+            <button onclick="answerQuiz(${idx})" class="quiz-opt w-full text-right p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-indigo-500 font-bold text-sm transition">
+              ${opt}
+            </button>
+          `).join('')}
+        </div>
+        <div id="quizFeedback" class="hidden mt-4 p-4 rounded-2xl text-sm font-semibold"></div>
+        <div id="quizNextWrap" class="hidden mt-4 flex justify-end">
+          <button onclick="nextQuizQuestion()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition">
+            ${state.quizIndex === QUIZ_DATA.length - 1 ? 'عرض النتيجة النهائية ←' : 'السؤال التالي ←'}
+          </button>
+        </div>
+      `;
+    }
+
+    function answerQuiz(idx) {
+      if (state.quizAnswered) return;
+      state.quizAnswered = true;
+      const item = QUIZ_DATA[state.quizIndex];
+      const buttons = document.querySelectorAll('.quiz-opt');
+
+      buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === item.correct) {
+          btn.className = 'quiz-opt w-full text-right p-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 font-extrabold text-sm';
+        } else if (i === idx && idx !== item.correct) {
+          btn.className = 'quiz-opt w-full text-right p-3.5 rounded-2xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-200 font-bold text-sm';
+        }
+      });
+
+      const fb = document.getElementById('quizFeedback');
+      fb.classList.remove('hidden');
+      if (idx === item.correct) {
+        state.quizScore++;
+        fb.className = 'mt-4 p-4 rounded-2xl text-sm font-bold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800';
+        fb.innerHTML = `✅ إجابة صحيحة! ${item.exp}`;
+      } else {
+        fb.className = 'mt-4 p-4 rounded-2xl text-sm font-bold bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 border border-rose-200 dark:border-rose-800';
+        fb.innerHTML = `❌ إجابة غير دقيقة. ${item.exp}`;
+      }
+      document.getElementById('quizNextWrap').classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      state.quizIndex++;
+      state.quizAnswered = false;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      state.quizIndex = 0;
+      state.quizScore = 0;
+      state.quizAnswered = false;
+      renderQuiz();
+    }
+
+    // =========================================================================
+    // 9. البحث الفوري الشامل (Global Search)
+    // =========================================================================
+    function openSearchModal() {
+      document.getElementById('searchModal').classList.remove('hidden');
+      const input = document.getElementById('globalSearchInput');
+      input.value = '';
+      input.focus();
+      performGlobalSearch('');
+    }
+
+    function closeSearchModal() {
+      document.getElementById('searchModal').classList.add('hidden');
+    }
+
+    function performGlobalSearch(query) {
+      const q = query.trim();
+      const box = document.getElementById('searchResults');
+      if (!q) {
+        box.innerHTML = '<p class="text-center text-xs text-slate-400 py-8">ابحث عن أي مصطلح مثل: استتباب، بولة، ويلسون، فوسفاتاز، LDH، CPK، رحلان، يرقان...</p>';
+        return;
+      }
+
+      const results = [];
+      function scan(nodes) {
+        nodes.forEach(n => {
+          const hay = `${n.title} ${n.summary} ${(n.linksTo || []).join(' ')}`;
+          if (hay.toLowerCase().includes(q.toLowerCase())) {
+            results.push(n);
+          }
+          if (n.children) scan(n.children);
+        });
+      }
+      scan(MINDMAP_DATA);
+
+      if (results.length === 0) {
+        box.innerHTML = '<p class="text-center text-sm font-bold text-slate-400 py-8">لا توجد نتائج مطابقة في الملف.</p>';
+        return;
+      }
+
+      const safeRegex = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+      box.innerHTML = results.map(r => `
+        <button onclick="jumpToMindmapNode('${r.id}')" class="w-full text-right p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 border border-slate-200 dark:border-slate-700 transition block">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-sm font-extrabold text-indigo-700 dark:text-indigo-400">${r.title.replace(safeRegex, '<mark class="search-hl">$1</mark>')}</span>
+            <span class="text-[11px] font-bold text-slate-400">${r.badge || ''}</span>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2">${r.summary.replace(safeRegex, '<mark class="search-hl">$1</mark>')}</p>
+        </button>
+      `).join('');
+    }
+
+    function jumpToMindmapNode(id) {
+      closeSearchModal();
+      expandAllMindmap();
+      state.selectedMindmapNodeId = id;
+      switchMainView('mindmap');
+      renderMindmap();
+    }
+
+    // إغلاق البحث بزر Escape
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeSearchModal();
+    });
+
+    // =========================================================================
+    // 10. التهيئة عند تحميل الصفحة
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSavedState();
+      updateProgressUI();
+      switchMainView('mindmap');
+      renderMindmap();
+      renderStudyTabs();
+      renderConceptLinks();
+      setElectrophoresisProfile('heart');
+      updateLiverBoneSim();
+      updateGlucoseSim();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>

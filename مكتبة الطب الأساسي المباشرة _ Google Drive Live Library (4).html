@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتبة الطب الأساسي المباشرة | Google Drive Live Library</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+    tailwind.config = {
+        darkMode: 'class',
+        theme: {
+            extend: {
+                fontFamily: { sans: ['Cairo', 'Inter', 'sans-serif'], en: ['Inter', 'sans-serif'] },
+                colors: {
+                    hematoxylin: { 50: '#eef2ff', 100: '#e0e7ff', 400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 900: '#312e81' },
+                    eosin: { 50: '#fff1f2', 100: '#ffe4e6', 400: '#fb7185', 500: '#f43f5e', 600: '#e11d48', 700: '#be123c' },
+                    medteal: { 50: '#f0fdfa', 300: '#5eead4', 500: '#14b8a6', 600: '#0d9488', 700: '#0f766e' }
+                }
+            }
+        }
+    }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-300 font-sans antialiased">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-50 backdrop-blur-xl bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-hematoxylin-600 to-medteal-500 text-white flex items-center justify-center shadow">
+                        <i class="fa-brands fa-google-drive text-base"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <h1 class="text-sm sm:text-base font-black truncate">مكتبة الطب الأساسي — ربط Drive المباشر</h1>
+                        <p id="syncStatusText" class="text-[11px] text-slate-500 truncate">جاهز للربط المباشر بمجلدات Google Drive</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button id="refreshBtn" title="تحديث الملفات من Drive" class="px-3 h-9 rounded-xl bg-medteal-50 dark:bg-medteal-900/30 text-medteal-700 dark:text-medteal-300 hover:bg-medteal-600 hover:text-white text-xs font-bold flex items-center gap-1.5 transition">
+                        <i id="refreshIcon" class="fa-solid fa-rotate"></i>
+                        <span class="hidden sm:inline">تحديث</span>
+                    </button>
+                    <button id="configBtn" class="px-3 h-9 rounded-xl bg-hematoxylin-600 hover:bg-hematoxylin-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+                        <i class="fa-solid fa-plug"></i>
+                        <span>ربط Drive</span>
+                    </button>
+                    <button id="themeToggle" title="تبديل الوضع الليلي" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-amber-400 flex items-center justify-center transition">
+                        <i id="themeIcon" class="fa-solid fa-moon text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Subject Tabs -->
+            <nav id="subjectTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 text-xs font-bold"></nav>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+
+        <!-- Hero + Search + Kind Filter -->
+        <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-hematoxylin-900 to-slate-900 text-white p-5 sm:p-7 shadow-xl space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 id="activeSubjectTitle" class="text-xl sm:text-2xl font-black">جميع المواد الطبية</h2>
+                    <p id="activeSubjectSub" class="text-xs sm:text-sm text-slate-300">استعرض، عاين، وافتح ملفاتك من Google Drive فوراً</p>
+                </div>
+                <a id="openFolderBtn" href="https://drive.google.com/drive/folders/1zOHPjAEydYAi_kBOwoGhBo9ZksWqEngx" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold transition shrink-0">
+                    <i class="fa-solid fa-folder-open text-medteal-300"></i> فتح المجلد في Drive
+                </a>
+            </div>
+
+            <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                <input id="searchInput" type="search" placeholder="ابحث باسم المحاضرة، نوع الملف (PDF / HTML / MD)، أو المادة..." class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-medteal-400">
+            </div>
+
+            <div id="kindFilters" class="flex flex-wrap gap-1.5 text-xs font-bold"></div>
+        </section>
+
+        <!-- Setup Banner (shown only before Apps Script URL is saved) -->
+        <section id="setupBanner" class="hidden rounded-2xl border-2 border-dashed border-hematoxylin-400/60 bg-hematoxylin-50/70 dark:bg-hematoxylin-950/30 p-5 space-y-3">
+            <div class="flex items-start justify-between gap-3">
+                <div class="space-y-1">
+                    <h3 class="font-black text-sm sm:text-base text-hematoxylin-900 dark:text-hematoxylin-200 flex items-center gap-2">
+                        <i class="fa-solid fa-bolt text-medteal-600"></i> فعّل الجلب الفوري من Google Drive في خطوة واحدة
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        انسخ كود <span class="font-en font-bold">Drive_Library_AppsScript.txt</span> إلى <a href="https://script.google.com" target="_blank" rel="noopener" class="underline font-bold text-hematoxylin-600 dark:text-hematoxylin-400">script.google.com</a> واضغط <strong>Deploy → Web app</strong>، ثم الصق الرابط هنا لتظهر جميع ملفاتك تلقائياً وتتحدث فور رفع أي ملف جديد.
+                    </p>
+                </div>
+                <button id="bannerConnectBtn" class="shrink-0 px-4 py-2 rounded-xl bg-hematoxylin-600 hover:bg-hematoxylin-700 text-white text-xs font-bold shadow transition">
+                    إدخال الرابط الآن
+                </button>
+            </div>
+        </section>
+
+        <!-- Files Grid -->
+        <section id="filesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></section>
+
+    </main>
+
+    <!-- Config Modal -->
+    <div id="configModal" class="hidden fixed inset-0 z-[70] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 max-w-lg w-full p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="font-black text-base flex items-center gap-2">
+                    <i class="fa-solid fa-plug text-hematoxylin-600"></i> ربط رابط Google Apps Script
+                </h3>
+                <button id="closeConfigBtn" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                الصق رابط تطبيق الويب (Web app URL) الذي ينتهي بـ <code class="font-en bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">/exec</code>. يُحفظ الرابط محلياً على جهازك فقط.
+            </p>
+            <input id="apiUrlInput" type="url" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-en focus:outline-none focus:ring-2 focus:ring-hematoxylin-500">
+            <div class="flex items-center justify-end gap-2">
+                <button id="clearApiBtn" class="px-3.5 py-2 rounded-xl bg-eosin-50 dark:bg-eosin-900/30 text-eosin-600 dark:text-eosin-300 text-xs font-bold">مسح الرابط</button>
+                <button id="saveApiBtn" class="px-5 py-2 rounded-xl bg-hematoxylin-600 hover:bg-hematoxylin-700 text-white text-xs font-bold shadow">حفظ وجلب الملفات</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Preview Modal -->
+    <div id="previewModal" class="hidden fixed inset-0 z-[75] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 w-full max-w-5xl h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+                <h3 id="previewTitle" class="font-bold text-sm truncate">معاينة الملف</h3>
+                <div class="flex items-center gap-2 shrink-0">
+                    <a id="previewOpenNew" href="#" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:bg-hematoxylin-600 hover:text-white transition">فتح في نافذة جديدة</a>
+                    <button id="closePreviewBtn" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="previewBody" class="flex-1 overflow-auto bg-slate-50 dark:bg-slate-950"></div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toastContainer" class="fixed bottom-5 left-5 z-[90] space-y-2 pointer-events-none"></div>
+
+    <script>
+    (function() {
+        const STORAGE_URL_KEY = 'medlib_drive_apps_script_url';
+        const STORAGE_CACHE_KEY = 'medlib_drive_cache_v1';
+
+        const DEFAULT_SUBJECTS = [
+            { id: 'terminology', name: 'علم المصطلحات الطبية', en: 'Medical Terminology', icon: 'fa-book-medical', folderUrl: 'https://drive.google.com/drive/folders/1xIp1TvkdsnzyXvEHrhD47TBI3sEd1OGC', files: [] },
+            { id: 'histology', name: 'علم الأنسجة العام', en: 'General Histology', icon: 'fa-microscope', folderUrl: 'https://drive.google.com/drive/folders/1hQ4HGUDpnouf5ESoHIKPwZYagquX-tlz', files: [] },
+            { id: 'anatomy', name: 'التشريح البشري', en: 'Human Anatomy', icon: 'fa-lungs', folderUrl: 'https://drive.google.com/drive/folders/1qAsl1BSMFZBxhxIbmChfcC8xhhBAWxLf', files: [] },
+            { id: 'biochemistry', name: 'الكيمياء الحيوية الطبية', en: 'Medical Biochemistry', icon: 'fa-flask', folderUrl: 'https://drive.google.com/drive/folders/1errq2we7-Z0QEWSVk1AU7pqIEC66rSmf', files: [] },
+            { id: 'psychology', name: 'علم النفس الطبي', en: 'Medical Psychology', icon: 'fa-brain', folderUrl: 'https://drive.google.com/drive/folders/1T8icWm4V7_TcQgHmjuGBa8SXLj83k41D', files: [] },
+            { id: 'sites', name: 'مواقع Google Sites', en: 'Google Sites Platforms', icon: 'fa-window-maximize', folderUrl: 'https://drive.google.com/drive/my-drive', files: [
+                { id: '1nQTQzvgvLsNT1lS4E0lV6Pl7kKQeZb0C', name: 'منصة إتقان المصطلحات الطبية (المحاضرة 1) — Medical Terminology Mastery Hub', kind: 'site', size: 0, viewUrl: 'https://sites.google.com/d/1nQTQzvgvLsNT1lS4E0lV6Pl7kKQeZb0C/edit?ouid=107116102234440603433', previewUrl: 'https://sites.google.com/d/1nQTQzvgvLsNT1lS4E0lV6Pl7kKQeZb0C/edit?ouid=107116102234440603433', downloadUrl: 'https://sites.google.com/d/1nQTQzvgvLsNT1lS4E0lV6Pl7kKQeZb0C/edit?ouid=107116102234440603433' },
+                { id: '1BzoEpGEyP6ZTLgnu3rAouUXLF43PNaiq', name: 'منصة التشريح التفاعلية Pro Edition - أوردة الرأس والعنق', kind: 'site', size: 0, viewUrl: 'https://sites.google.com/d/1BzoEpGEyP6ZTLgnu3rAouUXLF43PNaiq/edit?ouid=107116102234440603433', previewUrl: 'https://sites.google.com/d/1BzoEpGEyP6ZTLgnu3rAouUXLF43PNaiq/edit?ouid=107116102234440603433', downloadUrl: 'https://sites.google.com/d/1BzoEpGEyP6ZTLgnu3rAouUXLF43PNaiq/edit?ouid=107116102234440603433' },
+                { id: '11bVT3Kshq04yzztlJPMwetZf6ryuZgzf', name: 'منصة التشريح التفاعلية Pro Edition - مثلثات العنق + إضافات USMLE', kind: 'site', size: 0, viewUrl: 'https://sites.google.com/d/11bVT3Kshq04yzztlJPMwetZf6ryuZgzf/edit?ouid=107116102234440603433', previewUrl: 'https://sites.google.com/d/11bVT3Kshq04yzztlJPMwetZf6ryuZgzf/edit?ouid=107116102234440603433', downloadUrl: 'https://sites.google.com/d/11bVT3Kshq04yzztlJPMwetZf6ryuZgzf/edit?ouid=107116102234440603433' },
+                { id: '1td76NpM5R0zv7Fwd_nob8KnSZX-eALXo', name: 'منصة إتقان تشريح عظام الطرف العلوي — النسخة الاحترافية (Pro Edition)', kind: 'site', size: 0, viewUrl: 'https://sites.google.com/d/1td76NpM5R0zv7Fwd_nob8KnSZX-eALXo/edit?ouid=107116102234440603433', previewUrl: 'https://sites.google.com/d/1td76NpM5R0zv7Fwd_nob8KnSZX-eALXo/edit?ouid=107116102234440603433', downloadUrl: 'https://sites.google.com/d/1td76NpM5R0zv7Fwd_nob8KnSZX-eALXo/edit?ouid=107116102234440603433' },
+                { id: '1mBkIcw5tAr02BUob_rmLXdeqS2sZOWXs', name: 'منصة التشريح التفاعلية Pro Edition - المحاضرة الكاملة (27 صفحة)', kind: 'site', size: 0, viewUrl: 'https://sites.google.com/d/1mBkIcw5tAr02BUob_rmLXdeqS2sZOWXs/edit?ouid=107116102234440603433', previewUrl: 'https://sites.google.com/d/1mBkIcw5tAr02BUob_rmLXdeqS2sZOWXs/edit?ouid=107116102234440603433', downloadUrl: 'https://sites.google.com/d/1mBkIcw5tAr02BUob_rmLXdeqS2sZOWXs/edit?ouid=107116102234440603433' }
+            ] }
+        ];
+
+        const KIND_META = {
+            all: { label: 'الكل', icon: 'fa-layer-group', color: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300' },
+            pdf: { label: 'PDF', icon: 'fa-file-pdf', color: 'bg-eosin-100 text-eosin-700 dark:bg-eosin-900/40 dark:text-eosin-300' },
+            html: { label: 'HTML تفاعلي', icon: 'fa-globe', color: 'bg-medteal-50 text-medteal-700 dark:bg-medteal-900/40 dark:text-medteal-300' },
+            md: { label: 'Markdown', icon: 'fa-file-lines', color: 'bg-hematoxylin-100 text-hematoxylin-700 dark:bg-hematoxylin-900/40 dark:text-hematoxylin-300' },
+            doc: { label: 'Google Docs', icon: 'fa-file-word', color: 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300' },
+            site: { label: 'Google Sites', icon: 'fa-window-maximize', color: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' },
+            json: { label: 'JSON', icon: 'fa-code', color: 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300' },
+            zip: { label: 'ZIP', icon: 'fa-file-zipper', color: 'bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300' },
+            other: { label: 'أخرى', icon: 'fa-file', color: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' }
+        };
+
+        let subjects = JSON.parse(localStorage.getItem(STORAGE_CACHE_KEY) || 'null') || DEFAULT_SUBJECTS;
+        let activeSubject = 'all';
+        let activeKind = 'all';
+        let searchQuery = '';
+
+        function showToast(msg, type = 'info') {
+            const c = document.getElementById('toastContainer');
+            const bg = type === 'success' ? 'bg-medteal-600 text-white' : type === 'warning' ? 'bg-eosin-600 text-white' : 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900';
+            const el = document.createElement('div');
+            el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold ${bg}`;
+            el.textContent = msg;
+            c.appendChild(el);
+            setTimeout(() => el.remove(), 3000);
+        }
+
+        function esc(s) {
+            return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function formatBytes(b) {
+            if (!b) return '';
+            if (b < 1024) return b + ' B';
+            if (b < 1048576) return Math.round(b / 1024) + ' KB';
+            return (b / 1048576).toFixed(1) + ' MB';
+        }
+
+        function getApiUrl() {
+            return (localStorage.getItem(STORAGE_URL_KEY) || '').trim();
+        }
+
+        // Theme
+        function applyTheme(dark) {
+            document.documentElement.classList.toggle('dark', dark);
+            document.getElementById('themeIcon').className = dark ? 'fa-solid fa-sun text-xs' : 'fa-solid fa-moon text-xs';
+            localStorage.setItem('histo_theme', dark ? 'dark' : 'light');
+        }
+        applyTheme(localStorage.getItem('histo_theme') === 'dark');
+        document.getElementById('themeToggle').addEventListener('click', () => applyTheme(!document.documentElement.classList.contains('dark')));
+
+        function renderAll() {
+            const apiUrl = getApiUrl();
+            document.getElementById('setupBanner').classList.toggle('hidden', !!apiUrl);
+
+            // 1. Subject Tabs
+            const totalFiles = subjects.reduce((acc, s) => acc + (s.files ? s.files.length : 0), 0);
+            const tabsEl = document.getElementById('subjectTabs');
+            const tabItems = [{ id: 'all', name: 'الكل', icon: 'fa-grid-2', count: totalFiles }]
+                .concat(subjects.map(s => ({ id: s.id, name: s.name, icon: s.icon || 'fa-folder', count: (s.files || []).length })));
+
+            tabsEl.innerHTML = tabItems.map(t => {
+                const active = t.id === activeSubject;
+                return `<button data-sub="${t.id}" class="sub-tab shrink-0 px-3.5 py-1.5 rounded-xl flex items-center gap-1.5 transition ${active ? 'bg-hematoxylin-600 text-white shadow' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-hematoxylin-100 dark:hover:bg-slate-700'}">
+                    <i class="fa-solid ${t.icon}"></i>
+                    <span>${esc(t.name)}</span>
+                    <span class="px-1.5 py-0.5 rounded-md text-[10px] ${active ? 'bg-white/20' : 'bg-slate-200 dark:bg-slate-700'}">${t.count}</span>
+                </button>`;
+            }).join('');
+
+            tabsEl.querySelectorAll('.sub-tab').forEach(b => {
+                b.addEventListener('click', () => { activeSubject = b.dataset.sub; renderAll(); });
+            });
+
+            // 2. Hero metadata
+            const currentSub = subjects.find(s => s.id === activeSubject);
+            document.getElementById('activeSubjectTitle').textContent = currentSub ? currentSub.name : 'جميع المواد الطبية';
+            document.getElementById('activeSubjectSub').textContent = currentSub ? (currentSub.en || '') : 'استعرض، عاين، وافتح ملفاتك من Google Drive فوراً';
+            document.getElementById('openFolderBtn').href = currentSub ? currentSub.folderUrl : 'https://drive.google.com/drive/folders/1zOHPjAEydYAi_kBOwoGhBo9ZksWqEngx';
+
+            // 3. Kind Filters
+            const kindEl = document.getElementById('kindFilters');
+            kindEl.innerHTML = ['all', 'site', 'pdf', 'html', 'md', 'doc', 'json', 'zip'].map(k => {
+                const active = k === activeKind;
+                return `<button data-kind="${k}" class="kind-btn px-3 py-1 rounded-lg transition ${active ? 'bg-medteal-500 text-white' : 'bg-white/10 text-slate-200 hover:bg-white/20'}">${KIND_META[k].label}</button>`;
+            }).join('');
+            kindEl.querySelectorAll('.kind-btn').forEach(b => {
+                b.addEventListener('click', () => { activeKind = b.dataset.kind; renderAll(); });
+            });
+
+            // 4. Files Grid
+            let list = [];
+            subjects.forEach(s => {
+                if (activeSubject !== 'all' && s.id !== activeSubject) return;
+                (s.files || []).forEach(f => list.push({ ...f, subjectName: s.name }));
+            });
+
+            if (activeKind !== 'all') list = list.filter(f => f.kind === activeKind);
+            if (searchQuery) {
+                const q = searchQuery.toLowerCase();
+                list = list.filter(f => (f.name + ' ' + f.subjectName + ' ' + f.kind).toLowerCase().includes(q));
+            }
+
+            const grid = document.getElementById('filesGrid');
+            if (!list.length) {
+                grid.innerHTML = `<div class="sm:col-span-2 lg:col-span-3 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 text-center space-y-3">
+                    <i class="fa-solid fa-folder-open text-3xl text-slate-400"></i>
+                    <p class="text-sm font-bold text-slate-600 dark:text-slate-300">${apiUrl ? 'لا توجد ملفات مطابقة في هذا التبويب حالياً.' : 'اربط رابط Google Apps Script لعرض جميع ملفات Google Drive هنا تلقائياً، أو افتح المجلدات مباشرةً من الأعلى.'}</p>
+                </div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map((f, idx) => {
+                const meta = KIND_META[f.kind] || KIND_META.other;
+                const canInlineRead = apiUrl && (f.kind === 'html' || f.kind === 'md' || f.kind === 'json');
+                return `
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 hover:shadow-md hover:border-hematoxylin-400 transition flex flex-col justify-between gap-3">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold flex items-center gap-1 ${meta.color}">
+                                <i class="fa-solid ${meta.icon}"></i> ${meta.label}
+                            </span>
+                            <span class="text-[11px] text-slate-400 font-en">${formatBytes(f.size)}</span>
+                        </div>
+                        <h3 class="font-bold text-sm leading-snug break-words">${esc(f.name)}</h3>
+                        <p class="text-[11px] text-slate-500">${esc(f.subjectName)}</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+                        ${f.kind === 'site'
+                            ? `<a href="${esc(f.viewUrl)}" target="_blank" rel="noopener" class="flex-1 text-center px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition"><i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>فتح الموقع</a>`
+                            : `<button data-preview-idx="${idx}" class="preview-btn flex-1 px-3 py-1.5 rounded-xl bg-hematoxylin-600 hover:bg-hematoxylin-700 text-white text-xs font-bold transition"><i class="fa-solid fa-eye ml-1"></i>${canInlineRead ? 'فتح مباشر' : 'معاينة'}</button>`
+                        }
+                        <a href="${esc(f.viewUrl)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">Drive</a>
+                        <a href="${esc(f.downloadUrl)}" target="_blank" rel="noopener" title="تنزيل" class="w-8 h-8 rounded-xl bg-medteal-50 dark:bg-medteal-900/30 text-medteal-700 dark:text-medteal-300 hover:bg-medteal-600 hover:text-white flex items-center justify-center transition">
+                            <i class="fa-solid fa-download text-xs"></i>
+                        </a>
+                    </div>
+                </div>`;
+            }).join('');
+
+            grid.querySelectorAll('.preview-btn').forEach(btn => {
+                btn.addEventListener('click', () => openPreview(list[Number(btn.dataset.previewIdx)]));
+            });
+        }
+
+        async function openPreview(file) {
+            const modal = document.getElementById('previewModal');
+            const body = document.getElementById('previewBody');
+            document.getElementById('previewTitle').textContent = file.name;
+            document.getElementById('previewOpenNew').href = file.viewUrl;
+            modal.classList.remove('hidden');
+
+            const apiUrl = getApiUrl();
+            if (apiUrl && (file.kind === 'html' || file.kind === 'md' || file.kind === 'json')) {
+                body.innerHTML = '<div class="p-8 text-center text-sm font-bold text-slate-500">جارٍ جلب المحتوى من Google Drive...</div>';
+                try {
+                    const res = await fetch(`${apiUrl}?action=read&fileId=${encodeURIComponent(file.id)}`);
+                    const data = await res.json();
+                    if (!data.ok) throw new Error(data.error || 'Failed');
+                    if (file.kind === 'html') {
+                        const iframe = document.createElement('iframe');
+                        iframe.className = 'w-full h-full border-0 bg-white';
+                        iframe.srcdoc = data.content;
+                        body.innerHTML = '';
+                        body.appendChild(iframe);
+                    } else {
+                        body.innerHTML = `<pre class="p-5 text-xs sm:text-sm whitespace-pre-wrap leading-relaxed font-sans">${esc(data.content)}</pre>`;
+                    }
+                    return;
+                } catch (e) {
+                    // Fallback to Google Drive preview iframe
+                }
+            }
+            body.innerHTML = `<iframe src="${esc(file.previewUrl)}" class="w-full h-full border-0" allow="autoplay"></iframe>`;
+        }
+
+        async function syncFromDrive() {
+            const apiUrl = getApiUrl();
+            if (!apiUrl) {
+                showToast('أدخل رابط Google Apps Script أولاً من زر "ربط Drive"', 'warning');
+                return;
+            }
+            const icon = document.getElementById('refreshIcon');
+            icon.classList.add('fa-spin');
+            document.getElementById('syncStatusText').textContent = 'جارٍ سحب الملفات من Google Drive...';
+            try {
+                const res = await fetch(`${apiUrl}?action=list&t=${Date.now()}`);
+                const data = await res.json();
+                if (!data.ok || !Array.isArray(data.subjects)) throw new Error(data.error || 'Invalid response');
+                subjects = data.subjects;
+                localStorage.setItem(STORAGE_CACHE_KEY, JSON.stringify(subjects));
+                const total = subjects.reduce((a, s) => a + s.files.length, 0);
+                document.getElementById('syncStatusText').textContent = `متصل بـ Google Drive — ${total} ملف محدّث الآن`;
+                showToast(`تم جلب ${total} ملف من Google Drive بنجاح!`, 'success');
+                renderAll();
+            } catch (err) {
+                document.getElementById('syncStatusText').textContent = 'تعذر الاتصال بالرابط — تحقق من صلاحية النشر (Anyone)';
+                showToast('تعذر الجلب من الرابط، تأكد من نشر Web app بصلاحية Anyone', 'warning');
+            } finally {
+                icon.classList.remove('fa-spin');
+            }
+        }
+
+        // Events
+        document.getElementById('searchInput').addEventListener('input', e => { searchQuery = e.target.value.trim(); renderAll(); });
+        document.getElementById('refreshBtn').addEventListener('click', syncFromDrive);
+        const openConfig = () => {
+            document.getElementById('apiUrlInput').value = getApiUrl();
+            document.getElementById('configModal').classList.remove('hidden');
+        };
+        document.getElementById('configBtn').addEventListener('click', openConfig);
+        document.getElementById('bannerConnectBtn').addEventListener('click', openConfig);
+        document.getElementById('closeConfigBtn').addEventListener('click', () => document.getElementById('configModal').classList.add('hidden'));
+        document.getElementById('saveApiBtn').addEventListener('click', () => {
+            const val = document.getElementById('apiUrlInput').value.trim();
+            if (!val.startsWith('https://script.google.com/')) {
+                showToast('يرجى لصق رابط صحيح يبدأ بـ https://script.google.com/', 'warning');
+                return;
+            }
+            localStorage.setItem(STORAGE_URL_KEY, val);
+            document.getElementById('configModal').classList.add('hidden');
+            syncFromDrive();
+        });
+        document.getElementById('clearApiBtn').addEventListener('click', () => {
+            localStorage.removeItem(STORAGE_URL_KEY);
+            localStorage.removeItem(STORAGE_CACHE_KEY);
+            subjects = DEFAULT_SUBJECTS;
+            document.getElementById('configModal').classList.add('hidden');
+            document.getElementById('syncStatusText').textContent = 'تم مسح الرابط';
+            renderAll();
+        });
+        document.getElementById('closePreviewBtn').addEventListener('click', () => {
+            document.getElementById('previewModal').classList.add('hidden');
+            document.getElementById('previewBody').innerHTML = '';
+        });
+
+        renderAll();
+        if (getApiUrl()) syncFromDrive();
+    })();
+    </script>
+</body>
+</html>

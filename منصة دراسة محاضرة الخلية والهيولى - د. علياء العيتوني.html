@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الخلية والهيولى | The Cell & The Cytoplasm - منصة الدراسة التفاعلية</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo for crisp Arabic & Inter for English medical terminology -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            latin: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            medical: {
+              50: '#eef7ff',
+              100: '#d9ecff',
+              200: '#bcdeff',
+              300: '#8ec9ff',
+              400: '#59aaff',
+              500: '#3386ff',
+              600: '#1c65f5',
+              700: '#154fe1',
+              800: '#1741b6',
+              900: '#193b8f',
+            },
+            stain: {
+              hema: '#4f359b', // Hematoxylin basophilic purple-blue
+              eosin: '#e879a9', // Eosin acidophilic pink
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', 'Inter', sans-serif;
+    }
+    .en-text {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      text-align: left;
+    }
+    /* 3D Flashcard Flip */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.6);
+    }
+    /* Interactive SVG pulse */
+    .organelle-node {
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .organelle-node:hover {
+      filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.7));
+      transform-origin: center;
+    }
+    .organelle-active {
+      filter: drop-shadow(0 0 12px rgba(16, 185, 129, 0.95));
+      stroke-width: 3.5px !important;
+    }
+    /* Display language modes */
+    body.mode-en .ar-content { display: none !important; }
+    body.mode-ar .en-content { display: none !important; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.3s ease forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container (Replaces alert) -->
+  <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand / Title -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-medical-600 to-teal-500 flex items-center justify-center text-white shadow-md shrink-0">
+            <!-- Cell Icon SVG -->
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="3.5" fill="currentColor" fill-opacity="0.3" />
+              <circle cx="16.5" cy="8.5" r="1" fill="currentColor" />
+              <circle cx="7.5" cy="15.5" r="1" fill="currentColor" />
+            </svg>
+          </div>
+          <div class="truncate">
+            <h1 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate">الخلية والهيولى (The Cell &amp; Cytoplasm)</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400 truncate">د. علياء العيتوني | Dr. Aliaa Alaitouni</p>
+          </div>
+        </div>
+
+        <!-- Controls: Progress Badge + Theme Toggle -->
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 text-xs font-bold text-emerald-700 dark:text-emerald-300">
+            <span>إنجاز المحاضرة:</span>
+            <span id="header-progress-text">0%</span>
+          </div>
+          <button id="theme-toggle" type="button" title="تبديل الوضع الليلي/النهاري" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+            <svg id="sun-icon" class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg id="moon-icon" class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Navigation Tabs -->
+      <nav class="flex items-center gap-1.5 overflow-x-auto pb-2.5 pt-1 no-scrollbar" aria-label="الأقسام الرئيسية">
+        <button data-tab="lecture" class="nav-tab active flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-medical-600 text-white shadow-sm">
+          <span>📖</span>
+          <span>المحاضرة الكاملة</span>
+        </button>
+        <button data-tab="anki" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+          <span>🗂️</span>
+          <span>بطاقات أنكي (Anki)</span>
+          <span class="px-1.5 py-0.5 text-[10px] rounded-md bg-amber-500/20 text-amber-700 dark:text-amber-300" id="anki-count-badge">36</span>
+        </button>
+        <button data-tab="explorer" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+          <span>🔬</span>
+          <span>ميزة 1: مستكشف الخلية والمسارات</span>
+        </button>
+        <button data-tab="lab" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+          <span>🧪</span>
+          <span>ميزة 2: مختبر الأورام و H&amp;E</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: FULL LECTURE (ZERO OMISSION, STRUCTURED FOR DEEP UNDERSTANDING) -->
+    <!-- =================================================================== -->
+    <section id="tab-lecture" class="tab-panel animate-fade-in">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-l from-medical-700 via-medical-600 to-teal-600 text-white p-6 sm:p-8 mb-6 shadow-lg">
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-bold mb-3">
+              <span>🎓</span> علم النسج العام | General Histology
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mb-1">الخلية والهيولى (السيتوبلازم)</h2>
+            <p class="en-text text-lg sm:text-xl font-semibold text-blue-100 mb-2">The Cell and The Cytoplasm</p>
+            <p class="text-sm text-blue-50/90">إعداد وإلقاء: <strong>د. علياء العيتوني (Dr. Aliaa Alaitouni)</strong> — نسخة دراسية كاملة 100% مع شروحات الربط المعمّق.</p>
+          </div>
+
+          <!-- Language Mode & Search Controls -->
+          <div class="flex flex-col gap-3 w-full lg:w-80 bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/20">
+            <div class="text-xs font-bold text-blue-100">وضع العرض الدراسي:</div>
+            <div class="grid grid-cols-3 gap-1.5 bg-slate-900/25 p-1 rounded-xl">
+              <button onclick="setLangMode('both')" id="btn-lang-both" class="lang-btn px-2 py-1.5 rounded-lg text-xs font-bold bg-white text-medical-700 shadow-sm transition">ثنائي اللغة</button>
+              <button onclick="setLangMode('en')" id="btn-lang-en" class="lang-btn px-2 py-1.5 rounded-lg text-xs font-bold text-white/90 hover:bg-white/10 transition">English</button>
+              <button onclick="setLangMode('ar')" id="btn-lang-ar" class="lang-btn px-2 py-1.5 rounded-lg text-xs font-bold text-white/90 hover:bg-white/10 transition">عربي فقط</button>
+            </div>
+            <div class="relative">
+              <input id="lecture-search" type="text" placeholder="ابحث عن مصطلح (مثال: Keratin, H&amp;E, LDL)..." class="w-full px-3.5 py-2 pr-9 rounded-xl bg-white text-slate-800 text-xs sm:text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-300" />
+              <span class="absolute right-3 top-2.5 text-slate-400 text-xs">🔍</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layout: Sticky Sidebar TOC + Lecture Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Sidebar Table of Contents -->
+        <aside class="lg:col-span-3 lg:sticky lg:top-32 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">فهرس المحاضرة</h3>
+            <span id="studied-counter" class="text-xs font-bold px-2 py-0.5 rounded-lg bg-medical-50 dark:bg-medical-900/50 text-medical-700 dark:text-medical-300">0/8</span>
+          </div>
+          <!-- Progress Bar -->
+          <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-4">
+            <div id="lecture-progress-bar" class="h-full bg-gradient-to-l from-teal-500 to-medical-600 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm">
+            <li><a href="#sec-intro" class="block px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold transition">1. مقدمة الخلية والنسيج</a></li>
+            <li><a href="#sec-membrane" class="block px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold transition">2. الغشاء البلازمي ووظائفه</a></li>
+            <li><a href="#sec-organelles" class="block px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold transition">3. العضيات الخلوية</a></li>
+            <li><a href="#sec-cytoskeleton" class="block px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold transition">4. الهيكل الخلوي والواسمات</a></li>
+            <li><a href="#sec-nucleus" class="block px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold transition">5. النواة والغلاف النووي</a></li>
+            <li><a href="#sec-diff" class="block px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold transition">6. تمايز الخلايا</a></li>
+            <li><a href="#sec-prep" class="block px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold transition">7. تحضير الأنسجة وتلوين H&amp;E</a></li>
+            <li><a href="#sec-slides" class="block px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold transition">8. تحضير الشرائح النسيجية</a></li>
+          </ul>
+        </aside>
+
+        <!-- Lecture Body Sections -->
+        <div class="lg:col-span-9 space-y-6" id="lecture-sections-container">
+
+          <!-- SECTION 1: INTRO -->
+          <article id="sec-intro" class="lecture-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100 dark:border-slate-800">
+              <div>
+                <span class="text-xs font-bold text-medical-600 dark:text-medical-400">القسم 1</span>
+                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">مقدمة: الخلية، النسيج، وعلم النسج</h3>
+                <p class="en-text text-sm font-semibold text-slate-500 dark:text-slate-400">Introduction: Cell, Tissue &amp; Histology</p>
+              </div>
+              <label class="inline-flex items-center gap-2 cursor-pointer px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition text-xs font-bold">
+                <input type="checkbox" class="section-check w-4 h-4 accent-emerald-600 rounded" data-section="sec-intro" />
+                <span>أتممت دراسته</span>
+              </label>
+            </div>
+
+            <div class="space-y-4">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60">
+                <p class="en-content en-text text-sm sm:text-base font-medium text-slate-800 dark:text-slate-100 mb-1.5">• The <strong>cell</strong> is the basic structural and functional unit of the body.</p>
+                <p class="ar-content text-sm sm:text-base text-slate-700 dark:text-slate-300"><strong>الترجمة:</strong> <strong>الخلية</strong> هي الوحدة البنيوية والوظيفية الأساسية في الجسم.</p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60">
+                <p class="en-content en-text text-sm sm:text-base font-medium text-slate-800 dark:text-slate-100 mb-1.5">• Groups of cells that are similar in structure and perform a common or related functions are called <strong>TISSUE</strong>.</p>
+                <p class="ar-content text-sm sm:text-base text-slate-700 dark:text-slate-300"><strong>الترجمة:</strong> تُسمّى مجموعات الخلايا المتشابهة في البنية والتي تؤدي وظائف مشتركة أو مترابطة <strong>النسيج (TISSUE)</strong>.</p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60">
+                <p class="en-content en-text text-sm sm:text-base font-medium text-slate-800 dark:text-slate-100 mb-1.5">• The study of tissue, or <em><strong>histology</strong></em>, complements the study of gross anatomy. Together they provide the structural basis for understanding organ physiology.</p>
+                <p class="ar-content text-sm sm:text-base text-slate-700 dark:text-slate-300"><strong>الترجمة:</strong> دراسة الأنسجة، أو <em><strong>علم النسج (Histology)</strong></em>، تُكمّل دراسة التشريح العياني (Gross Anatomy). ومعاً يوفران الأساس البنيوي لفهم فيزيولوجيا الأعضاء.</p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60">
+                <div class="flex items-center gap-2 text-xs font-extrabold text-amber-700 dark:text-amber-300 mb-1.5">
+                  <span>⚠️</span> <span>استثناء امتحاني هام (High-Yield Exception)</span>
+                </div>
+                <p class="en-content en-text text-sm sm:text-base font-medium text-slate-900 dark:text-slate-100 mb-1.5">• Except for the <strong>mature red blood cells</strong>, all mammalian cells composed of <strong>plasma membrane, cytoplasm and a nucleus</strong>.</p>
+                <p class="ar-content text-sm sm:text-base text-slate-800 dark:text-slate-200"><strong>الترجمة:</strong> باستثناء <strong>خلايا الدم الحمراء الناضجة</strong>، تتكوّن جميع خلايا الثدييات من غشاء بلازمي، وهيولى (سيتوبلازم)، ونواة.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- SECTION 2: PLASMA MEMBRANE -->
+          <article id="sec-membrane" class="lecture-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100 dark:border-slate-800">
+              <div>
+                <span class="text-xs font-bold text-medical-600 dark:text-medical-400">القسم 2</span>
+                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">الغشاء البلازمي ووظائفه وآليات النقل الحويصلي</h3>
+                <p class="en-text text-sm font-semibold text-slate-500 dark:text-slate-400">The Plasma Membrane, Functions &amp; Vesicular Transport</p>
+              </div>
+              <label class="inline-flex items-center gap-2 cursor-pointer px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition text-xs font-bold">
+                <input type="checkbox" class="section-check w-4 h-4 accent-emerald-600 rounded" data-section="sec-membrane" />
+                <span>أتممت دراسته</span>
+              </label>
+            </div>
+
+            <!-- Structure -->
+            <h4 class="font-extrabold text-base text-medical-700 dark:text-medical-300 mb-3">بنية الغشاء البلازمي (Structure):</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mb-6">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60">
+                <p class="en-content en-text text-sm font-medium mb-1.5">• Composed of lipid (bilayer) arranged as a <strong>phospholipid bilayer + proteins + carbohydrates</strong> (glycolipids or glycoproteins).</p>
+                <p class="ar-content text-sm text-slate-700 dark:text-slate-300"><strong>الترجمة:</strong> يتكوّن من شحم (طبقة مزدوجة) مرتّب على شكل طبقة فوسفوليبيدية مزدوجة + بروتينات + كربوهيدرات (شحوم سكرية أو بروتينات سكرية).</p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60">
+                <p class="en-content en-text text-sm font-medium mb-1.5">• The phospholipid molecule has a <strong>hydrophilic head</strong> oriented toward extracellular or intracellular compartments, and a <strong>hydrophobic</strong> head oriented toward the inside of the membrane.</p>
+                <p class="ar-content text-sm text-slate-700 dark:text-slate-300"><strong>الترجمة:</strong> يمتلك جزيء الفوسفوليبيد <strong>رأساً محباً للماء (hydrophilic head)</strong> يتجه نحو الحيز خارج الخلوي أو داخل الخلوي، وطرفاً (ورد في الشريحة كرأس) <strong>كارهاً للماء (hydrophobic)</strong> يتجه نحو داخل الغشاء.</p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60">
+                <p class="en-content en-text text-sm font-medium mb-1.5">• <strong>Membrane Proteins:</strong> Integral (transmembrane channels, pumps) and Peripheral proteins.</p>
+                <p class="ar-content text-sm text-slate-700 dark:text-slate-300"><strong>الترجمة:</strong> بروتينات الغشاء: بروتينات مندمجة/متكاملة (قنوات ومضخات عابرة للغشاء) وبروتينات محيطية.</p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800/60">
+                <p class="en-content en-text text-sm font-medium mb-1.5">• <strong>Glycocalyx:</strong> Outer carbohydrate coat essential for cell recognition and cell-to-cell adhesion.</p>
+                <p class="ar-content text-sm text-slate-700 dark:text-slate-300"><strong>الترجمة:</strong> الغلاف السكري (الكأس السكرية - Glycocalyx): غطاء كربوهيدراتي خارجي ضروري للتعرّف الخلوي والالتصاق بين الخلايا.</p>
+              </div>
+            </div>
+
+            <!-- 4 Core Functions Box -->
+            <div class="p-5 rounded-2xl bg-medical-50/70 dark:bg-medical-950/40 border-r-4 border-medical-600 mb-6">
+              <h4 class="font-extrabold text-base text-medical-800 dark:text-medical-200 mb-3">ملخص وظائف الغشاء البلازمي (4 وظائف رئيسية - Functions of Plasma Membrane)</h4>
+              <ol class="space-y-3 text-sm">
+                <li>
+                  <p class="en-content en-text font-semibold text-slate-900 dark:text-white">1. Physical barrier: <span class="font-normal">Establishes a flexible boundary, protects cellular contents, and supports cell structure. Phospholipid bilayer separates substances inside and outside the cell.</span></p>
+                  <p class="ar-content text-slate-700 dark:text-slate-300 mt-0.5"><strong>1. حاجز فيزيائي:</strong> يشكّل حداً مرناً، يحمي محتويات الخلية، ويدعم بنيتها. وتفصل الطبقة الفوسفوليبيدية المزدوجة المواد داخل الخلية عن خارجها.</p>
+                </li>
+                <li>
+                  <p class="en-content en-text font-semibold text-slate-900 dark:text-white">2. Selective permeability: <span class="font-normal">Regulates entry and exit of ions, nutrients, and waste molecules through the membrane.</span></p>
+                  <p class="ar-content text-slate-700 dark:text-slate-300 mt-0.5"><strong>2. النفوذية الاصطفائية (الانتقائية):</strong> ينظّم دخول وخروج الشوارد (الأيونات)، والمغذيات، وجزيئات الفضلات عبر الغشاء.</p>
+                </li>
+                <li>
+                  <p class="en-content en-text font-semibold text-slate-900 dark:text-white">3. Electrochemical gradients: <span class="font-normal">Establishes and maintains an electrical charge difference across the plasma membrane.</span></p>
+                  <p class="ar-content text-slate-700 dark:text-slate-300 mt-0.5"><strong>3. التدرّجات الكهروكيميائية:</strong> يُنشئ ويحافظ على فرق في الشحنة الكهربائية عبر الغشاء البلازمي.</p>
+                </li>
+                <li>
+                  <p class="en-content en-text font-semibold text-slate-900 dark:text-white">4. Communication: <span class="font-normal">Contains receptors that recognize and respond to molecular signals.</span></p>
+                  <p class="ar-content text-slate-700 dark:text-slate-300 mt-0.5"><strong>4. التواصل:</strong> يحتوي على مستقبلات تتعرّف إلى الإشارات الجزيئية وتستجيب لها.</p>
+                </li>
+              </ol>
+            </div>
+
+            <!-- 8 Detailed Functions -->
+            <h4 class="font-extrabold text-base text-medical-700 dark:text-medical-300 mb-3">الوظائف التفصيلية للغشاء البلازمي (8 وظائف - Functions of plasma membrane):</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/60 text-sm">
+                <p class="en-content en-text font-medium mb-1">1. Protect the structural integrity of the cell.</p>
+                <p class="ar-content text-slate-600 dark:text-slate-300"><strong>1.</strong> حماية السلامة البنيوية للخلية.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/60 text-sm">
+                <p class="en-content en-text font-medium mb-1">2. Controlling movements of substances in and out of the cell (selective permeability).</p>
+                <p class="ar-content text-slate-600 dark:text-slate-300"><strong>2.</strong> التحكّم في حركة المواد إلى داخل الخلية وخارجها (النفوذية الاصطفائية).</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/60 text-sm">
+                <p class="en-content en-text font-medium mb-1">3. Regulating cell-cell interactions.</p>
+                <p class="ar-content text-slate-600 dark:text-slate-300"><strong>3.</strong> تنظيم التفاعلات بين خلية وأخرى.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/60 text-sm">
+                <p class="en-content en-text font-medium mb-1">4. Recognition of antigens, foreign cells via receptors.</p>
+                <p class="ar-content text-slate-600 dark:text-slate-300"><strong>4.</strong> التعرّف إلى المستضدات والخلايا الغريبة عبر المستقبلات.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/60 text-sm">
+                <p class="en-content en-text font-medium mb-1">5. Establishing transport systems for specific molecules.</p>
+                <p class="ar-content text-slate-600 dark:text-slate-300"><strong>5.</strong> إنشاء أنظمة نقل لجزيئات محددة.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/60 text-sm">
+                <p class="en-content en-text font-medium mb-1">6. Signal transduction.</p>
+                <p class="ar-content text-slate-600 dark:text-slate-300"><strong>6.</strong> نقل/توصيل الإشارات الخلوية.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/60 text-sm">
+                <p class="en-content en-text font-medium mb-1">7. Membrane modifications help to form cellular junctions, microvilli, and cilia.</p>
+                <p class="ar-content text-slate-600 dark:text-slate-300"><strong>7.</strong> تساعد تحوّرات الغشاء في تشكيل المواصل الخلوية، والزغيبات الدقيقة (microvilli)، والأهداب (cilia).</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/60 text-sm">
+                <p class="en-content en-text font-medium mb-1">8. Endocytosis, Phagocytosis, pinocytosis, and exocytosis.</p>
+                <p class="ar-content text-slate-600 dark:text-slate-300"><strong>8.</strong> الالتقام الخلوي (Endocytosis)، والبلعمة (Phagocytosis)، والاحتساء الخلوي (Pinocytosis)، والإخراج/الإيماس الخلوي (Exocytosis).</p>
+              </div>
+            </div>
+
+            <!-- Endocytosis / Exocytosis Definitions -->
+            <h4 class="font-extrabold text-base text-medical-700 dark:text-medical-300 mb-3">آليات الإدخال والإخراج الخلوي (Bulk Transport):</h4>
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-800/60 text-sm">
+                <p class="en-content en-text font-medium mb-1">• <strong>Exocytosis</strong> is release of material from the cell.</p>
+                <p class="ar-content text-slate-700 dark:text-slate-300"><strong>الإخراج الخلوي (Exocytosis):</strong> هو تحرير/طرح المواد إلى خارج الخلية.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-800/60 text-sm">
+                <p class="en-content en-text font-medium mb-1">• <strong>Endocytosis</strong> is ingestion of extracellular material into the cell.</p>
+                <p class="ar-content text-slate-700 dark:text-slate-300"><strong>الالتقام الخلوي (Endocytosis):</strong> هو إدخال/ابتلاع المواد خارج الخلوية إلى داخل الخلية.</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700 text-sm">
+                  <p class="en-content en-text font-medium mb-1">• <strong>Pinocytosis</strong> is ingestion of extracellular fluid.</p>
+                  <p class="ar-content text-slate-700 dark:text-slate-300"><strong>الاحتساء الخلوي (Pinocytosis):</strong> هو إدخال السائل خارج الخلوي إلى داخل الخلية.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700 text-sm">
+                  <p class="en-content en-text font-medium mb-1">• <strong>Phagocytosis</strong> is uptake of large, solid particles.</p>
+                  <p class="ar-content text-slate-700 dark:text-slate-300"><strong>البلعمة (Phagocytosis):</strong> هي أخذ/ابتلاع الجسيمات الصلبة الكبيرة.</p>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 text-sm">
+                <p class="en-content en-text font-medium mb-1.5">• <strong>Receptor-mediated endocytosis</strong> involves pinocytosis or phagocytosis via receptors on cell membrane and formation of <strong>clathrin-coated pits</strong>.</p>
+                <p class="ar-content text-slate-700 dark:text-slate-300 mb-2"><strong>الالتقام الخلوي المتواسَط بالمستقبلات (Receptor-mediated endocytosis):</strong> يشمل الاحتساء الخلوي أو البلعمة عبر مستقبلات على الغشاء الخلوي وتشكّل وهاد/نُقَر مغطاة بالكلاثرين (clathrin-coated pits).</p>
+                <div class="pt-2 border-t border-emerald-200/70 dark:border-emerald-800/50">
+                  <p class="en-content en-text font-semibold text-emerald-900 dark:text-emerald-200 mb-1">Example: Uptake of low-density lipoproteins (LDL) and insulin as example of receptor-mediated endocytosis.</p>
+                  <p class="ar-content text-emerald-800 dark:text-emerald-300"><strong>مثال:</strong> يُعدّ أخذ البروتينات الشحمية منخفضة الكثافة (LDL) والأنسولين مثالاً على الالتقام الخلوي المتواسَط بالمستقبلات.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- SECTION 3: CELLULAR ORGANELLES -->
+          <article id="sec-organelles" class="lecture-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100 dark:border-slate-800">
+              <div>
+                <span class="text-xs font-bold text-medical-600 dark:text-medical-400">القسم 3</span>
+                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">العضيات الخلوية</h3>
+                <p class="en-text text-sm font-semibold text-slate-500 dark:text-slate-400">Cellular Organelles</p>
+              </div>
+              <label class="inline-flex items-center gap-2 cursor-pointer px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition text-xs font-bold">
+                <input type="checkbox" class="section-check w-4 h-4 accent-emerald-600 rounded" data-section="sec-organelles" />
+                <span>أتممت دراسته</span>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-orange-50/60 dark:bg-orange-950/20 border border-orange-200/70 dark:border-orange-800/50">
+                <div class="font-extrabold text-orange-700 dark:text-orange-300 mb-1.5">⚡ المتقدرات (Mitochondria)</div>
+                <p class="en-content en-text text-sm font-medium mb-1">Generate ATP and contribute to synthesis of some molecules.</p>
+                <p class="ar-content text-sm text-slate-700 dark:text-slate-300">تولّد جزيئات الطاقة (ATP) وتساهم في اصطناع بعض الجزيئات.</p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-sky-50/60 dark:bg-sky-950/20 border border-sky-200/70 dark:border-sky-800/50">
+                <div class="font-extrabold text-sky-700 dark:text-sky-300 mb-1.5">🧬 الريبوزوم (Ribosome)</div>
+                <p class="en-content en-text text-sm font-medium mb-1">Translates mRNA to polypeptides.</p>
+                <p class="ar-content text-sm text-slate-700 dark:text-slate-300">يترجم الحمض النووي الريبي المرسال (mRNA) إلى عديدات الببتيد.</p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/20 border border-indigo-200/70 dark:border-indigo-800/50">
+                <div class="font-extrabold text-indigo-700 dark:text-indigo-300 mb-1.5">🏭 الشبكة الهيولية الباطنة الخشنة (RER)</div>
+                <p class="en-content en-text text-sm font-medium mb-1"><strong>Rough endoplasmic reticulum (RER):</strong> Studded with ribosomes; synthesizes secretory and membrane proteins.</p>
+                <p class="ar-content text-sm text-slate-700 dark:text-slate-300">مرصّعة بالريبوزومات؛ تصطنع البروتينات الإفرازية وبروتينات الغشاء.</p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-teal-50/60 dark:bg-teal-950/20 border border-teal-200/70 dark:border-teal-800/50">
+                <div class="font-extrabold text-teal-700 dark:text-teal-300 mb-1.5">🧪 الشبكة الهيولية الباطنة الملساء (SER)</div>
+                <p class="en-content en-text text-sm font-medium mb-1"><strong>Smooth endoplasmic reticulum (SER):</strong> Lacks ribosomes; functions in lipid synthesis, glycogen metabolism, drug detoxification <strong>and calcium regulation.</strong></p>
+                <p class="ar-content text-sm text-slate-700 dark:text-slate-300">تخلو من الريبوزومات؛ تعمل في اصطناع الشحوم، واستقلاب الغليكوجين، وإزالة سمّية الأدوية <strong>وتنظيم الكالسيوم.</strong></p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-purple-50/60 dark:bg-purple-950/20 border border-purple-200/70 dark:border-purple-800/50">
+                <div class="font-extrabold text-purple-700 dark:text-purple-300 mb-1.5">📦 جهاز / معقّد غولجي (Golgi complex)</div>
+                <p class="en-content en-text text-sm font-medium mb-1">Modifies, packages, and traffics proteins.</p>
+                <p class="ar-content text-sm text-slate-700 dark:text-slate-300">يعدّل البروتينات ويغلّفها ويوجّه نقلها وتوزيعها.</p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200/70 dark:border-rose-800/50">
+                <div class="font-extrabold text-rose-700 dark:text-rose-300 mb-1.5">♻️ الجسيم الحال / الليزوزوم (Lysosome)</div>
+                <p class="en-content en-text text-sm font-medium mb-1">Degrades extraneous material.</p>
+                <p class="ar-content text-sm text-slate-700 dark:text-slate-300">يفكّك ويحلّل المواد الدخيلة/الغريبة.</p>
+              </div>
+
+              <div class="md:col-span-2 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <div class="font-extrabold text-slate-800 dark:text-slate-200 mb-1.5">🫧 الحويصلات (Vesicles)</div>
+                <p class="en-content en-text text-sm font-medium mb-1">Segregate molecules from cytosol.</p>
+                <p class="ar-content text-sm text-slate-700 dark:text-slate-300">تعزل الجزيئات عن العصارة الخلوية (السيتوسول).</p>
+              </div>
+            </div>
+
+            <!-- Deep Study Insight -->
+            <div class="mt-4 p-4 rounded-2xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-800/60 text-xs sm:text-sm">
+              <strong class="text-blue-800 dark:text-blue-300">💡 رابط ذهني للفهم العميق:</strong>
+              تخيّل الخلية كـ «مصنع بروتينات»: النواة تعطي الأوامر (mRNA) ← الريبوزوم يترجمها ← الـ RER تصطنع البروتينات الإفرازية والغشائية ← الحويصلات تنقلها ← جهاز غولجي يعدّلها ويغلّفها ويوزّعها ← الإخراج الخلوي (Exocytosis) يطرحها!
+            </div>
+          </article>
+
+          <!-- SECTION 4: CYTOSKELETON -->
+          <article id="sec-cytoskeleton" class="lecture-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100 dark:border-slate-800">
+              <div>
+                <span class="text-xs font-bold text-medical-600 dark:text-medical-400">القسم 4</span>
+                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">الهيكل الخلوي والواسمات التشخيصية</h3>
+                <p class="en-text text-sm font-semibold text-slate-500 dark:text-slate-400">Cytoskeleton &amp; Cell-Specific Markers</p>
+              </div>
+              <label class="inline-flex items-center gap-2 cursor-pointer px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition text-xs font-bold">
+                <input type="checkbox" class="section-check w-4 h-4 accent-emerald-600 rounded" data-section="sec-cytoskeleton" />
+                <span>أتممت دراسته</span>
+              </label>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700 mb-5 text-sm">
+              <p class="en-content en-text font-medium mb-1">• Organized network including <strong>microfilaments, intermediate filaments, and microtubules</strong>.</p>
+              <p class="ar-content text-slate-700 dark:text-slate-300"><strong>الترجمة:</strong> شبكة منظّمة تتضمّن <strong>الخيوط الدقيقة (microfilaments)، والخيوط المتوسطة (intermediate filaments)، والأنيبيبات الدقيقة (microtubules)</strong>.</p>
+            </div>
+
+            <!-- Table 1: Microfilaments -->
+            <h4 class="font-extrabold text-base text-medical-700 dark:text-medical-300 mb-2.5">1. الخيوط الدقيقة (Microfilaments):</h4>
+            <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700 mb-6">
+              <table class="w-full text-xs sm:text-sm text-right">
+                <thead class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
+                  <tr>
+                    <th class="p-3 font-bold">عنصر الهيكل الخلوي<br><span class="en-text text-xs font-normal opacity-75">Cytoskeletal Element</span></th>
+                    <th class="p-3 font-bold">الحجم<br><span class="en-text text-xs font-normal opacity-75">Size</span></th>
+                    <th class="p-3 font-bold">الوحدات البروتينية<br><span class="en-text text-xs font-normal opacity-75">Protein Subunits</span></th>
+                    <th class="p-3 font-bold">المواقع الرئيسية والأنماط الفرعية<br><span class="en-text text-xs font-normal opacity-75">Major Locations &amp; Subtypes</span></th>
+                    <th class="p-3 font-bold">الوظائف الأساسية<br><span class="en-text text-xs font-normal opacity-75">Core Functions</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                  <tr class="bg-white dark:bg-slate-900">
+                    <td class="p-3 font-bold text-medical-700 dark:text-medical-300">الخيوط الدقيقة<br><span class="en-text">Microfilaments</span></td>
+                    <td class="p-3 font-bold">الأرفع<br><span class="en-text">Thinnest</span></td>
+                    <td class="p-3 font-bold">الأكتين<br><span class="en-text">Actin</span></td>
+                    <td class="p-3 space-y-1.5">
+                      <div><span class="en-content en-text block">• Cell membrane peripheral regions</span><span class="ar-content text-slate-600 dark:text-slate-400">(المناطق المحيطية للغشاء الخلوي)</span></div>
+                      <div><span class="en-content en-text block">• Core of <strong>microvilli</strong> &amp; terminal web</span><span class="ar-content text-slate-600 dark:text-slate-400">(لبّ <strong>الزغيبات الدقيقة</strong> والشبكة الانتهائية)</span></div>
+                      <div><span class="en-content en-text block">• Muscle tissues (associated with <strong>myosin</strong>)</span><span class="ar-content text-slate-600 dark:text-slate-400">(الأنسجة العضلية بالترافق مع <strong>الميوزين</strong>)</span></div>
+                    </td>
+                    <td class="p-3 space-y-1.5">
+                      <div><span class="en-content en-text block">• Shapes the cells</span><span class="ar-content text-slate-600 dark:text-slate-400">(تعطي الخلايا شكلها)</span></div>
+                      <div><span class="en-content en-text block">• Cell and organelle movement</span><span class="ar-content text-slate-600 dark:text-slate-400">(حركة الخلية والعضيات)</span></div>
+                      <div><span class="en-content en-text block">• Anchors at cell junctions</span><span class="ar-content text-slate-600 dark:text-slate-400">(التثبيت عند المواصل الخلوية)</span></div>
+                      <div><span class="en-content en-text block">• Drives <strong>muscle contraction</strong></span><span class="ar-content text-slate-600 dark:text-slate-400">(تقود <strong>التقلّص العضلي</strong>)</span></div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- 2. Intermediate Filaments -->
+            <h4 class="font-extrabold text-base text-medical-700 dark:text-medical-300 mb-3">2. الخيوط المتوسطة — واسمات نوعية للخلايا (Intermediate Filaments - Cell-Specific Markers):</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-5">
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm">
+                <div class="font-extrabold text-indigo-700 dark:text-indigo-300 mb-1">Keratin | الكيراتين</div>
+                <p class="en-content en-text text-xs mb-1">Located in <strong>epithelial cells</strong> (e.g., skin cells) to stabilize cell junctions.</p>
+                <p class="ar-content text-xs text-slate-600 dark:text-slate-300">يوجد في <strong>الخلايا الظهارية</strong> (مثل خلايا الجلد) لتثبيت المواصل الخلوية.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm">
+                <div class="font-extrabold text-teal-700 dark:text-teal-300 mb-1">Vimentin | الفيمنتين</div>
+                <p class="en-content en-text text-xs mb-1">Found in <strong>mesenchymal cells</strong>.</p>
+                <p class="ar-content text-xs text-slate-600 dark:text-slate-300">يوجد في <strong>الخلايا المتوسطة (الميزنشيمية)</strong>.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm">
+                <div class="font-extrabold text-rose-700 dark:text-rose-300 mb-1">Desmin | الديزمين</div>
+                <p class="en-content en-text text-xs mb-1">Present in both <strong>smooth and striated muscles</strong>.</p>
+                <p class="ar-content text-xs text-slate-600 dark:text-slate-300">يوجد في كلٍّ من <strong>العضلات الملساء والمخطّطة</strong>.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm">
+                <div class="font-extrabold text-amber-700 dark:text-amber-300 mb-1">Neurofilaments | الخيوط العصبية</div>
+                <p class="en-content en-text text-xs mb-1">Found in <strong>nerve cells</strong> and their axons/dendrites.</p>
+                <p class="ar-content text-xs text-slate-600 dark:text-slate-300">توجد في <strong>الخلايا العصبية</strong> ومحاورها وتغصّناتها.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm">
+                <div class="font-extrabold text-emerald-700 dark:text-emerald-300 mb-1">Glial Filaments | الخيوط الدبقية</div>
+                <p class="en-content en-text text-xs mb-1">Found in <strong>astrocytic glial cells</strong> of the nervous system.</p>
+                <p class="ar-content text-xs text-slate-600 dark:text-slate-300">توجد في <strong>الخلايا الدبقية النجمية</strong> في الجهاز العصبي.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm">
+                <div class="font-extrabold text-purple-700 dark:text-purple-300 mb-1">Lamins | اللامينات</div>
+                <p class="en-content en-text text-xs mb-1">Form the inner layer of the <strong>nuclear membrane</strong>.</p>
+                <p class="ar-content text-xs text-slate-600 dark:text-slate-300">تشكّل الطبقة الداخلية لـ <strong>الغشاء النووي</strong>.</p>
+              </div>
+            </div>
+
+            <!-- Clinical Diagnostic Utility Box -->
+            <div class="p-5 rounded-2xl bg-rose-50/80 dark:bg-rose-950/30 border-r-4 border-rose-500 mb-6 space-y-2.5 text-sm">
+              <div class="font-extrabold text-rose-800 dark:text-rose-200 flex items-center gap-2">
+                <span>🩺</span> <span>الفائدة التشخيصية السريرية (Diagnostic Utility)</span>
+              </div>
+              <div>
+                <p class="en-content en-text font-medium">• <strong>Diagnostic Utility:</strong> Intermediate Filaments are tissue-specific and remain present in metastatic tumor cells.</p>
+                <p class="ar-content text-slate-700 dark:text-slate-300"><strong>الفائدة التشخيصية:</strong> الخيوط المتوسطة نوعية للنسيج وتبقى موجودة في الخلايا الورمية النقيلية (المنتشرة).</p>
+              </div>
+              <div>
+                <p class="en-content en-text font-medium">• <strong>Keratin Positivity:</strong> Confirms <strong>Carcinoma</strong> (Epithelial origin).</p>
+                <p class="ar-content text-slate-700 dark:text-slate-300"><strong>إيجابية الكيراتين:</strong> تؤكد وجود <strong>سرطانة (Carcinoma — ذات منشأ ظهاري)</strong>.</p>
+              </div>
+              <div>
+                <p class="en-content en-text font-medium">• <strong>Vimentin Positivity:</strong> Confirms <strong>Sarcoma</strong> (Mesenchymal origin).</p>
+                <p class="ar-content text-slate-700 dark:text-slate-300"><strong>إيجابية الفيمنتين:</strong> تؤكد وجود <strong>ساركوما (Sarcoma — ذات منشأ متوسط/ميزنشيمي)</strong>.</p>
+              </div>
+            </div>
+
+            <!-- Table 2: Microtubules -->
+            <h4 class="font-extrabold text-base text-medical-700 dark:text-medical-300 mb-2.5">3. الأنيبيبات الدقيقة (Microtubules):</h4>
+            <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
+              <table class="w-full text-xs sm:text-sm text-right">
+                <thead class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
+                  <tr>
+                    <th class="p-3 font-bold">عنصر الهيكل الخلوي<br><span class="en-text text-xs font-normal opacity-75">Cytoskeletal Element</span></th>
+                    <th class="p-3 font-bold">الحجم<br><span class="en-text text-xs font-normal opacity-75">Size</span></th>
+                    <th class="p-3 font-bold">الوحدات البروتينية<br><span class="en-text text-xs font-normal opacity-75">Protein Subunits</span></th>
+                    <th class="p-3 font-bold">المواقع الرئيسية والأنماط الفرعية<br><span class="en-text text-xs font-normal opacity-75">Major Locations &amp; Subtypes</span></th>
+                    <th class="p-3 font-bold">الوظائف الأساسية<br><span class="en-text text-xs font-normal opacity-75">Core Functions</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                  <tr class="bg-white dark:bg-slate-900">
+                    <td class="p-3 font-bold text-medical-700 dark:text-medical-300">الأنيبيبات الدقيقة<br><span class="en-text">Microtubules</span></td>
+                    <td class="p-3 font-bold">الأكبر<br><span class="en-text">Largest</span></td>
+                    <td class="p-3 font-bold">توبولين ألفا وبيتا<br><span class="en-text">α and β tubulin</span></td>
+                    <td class="p-3 space-y-1.5">
+                      <div><span class="en-content en-text block">• Found in almost all cells (except RBCs)</span><span class="ar-content text-slate-600 dark:text-slate-400">(توجد في معظم الخلايا تقريباً باستثناء كريات الدم الحمراء)</span></div>
+                      <div><span class="en-content en-text block">• Radiate from the <strong>centrosome</strong> / centrioles</span><span class="ar-content text-slate-600 dark:text-slate-400">(تتشعّع من <strong>الجسيم المركزي</strong> / المريكزات)</span></div>
+                      <div><span class="en-content en-text block">• Core component of <strong>cilia &amp; flagella</strong></span><span class="ar-content text-slate-600 dark:text-slate-400">(المكوّن الأساسي لـ <strong>الأهداب والسياط</strong>)</span></div>
+                    </td>
+                    <td class="p-3 space-y-1.5">
+                      <div><span class="en-content en-text block">• Dictates overall cell shape</span><span class="ar-content text-slate-600 dark:text-slate-400">(تحدّد الشكل العام للخلية)</span></div>
+                      <div><span class="en-content en-text block">• <strong>Intracellular transport</strong> of granules/organelles</span><span class="ar-content text-slate-600 dark:text-slate-400">(<strong>النقل داخل الخلوي</strong> للحبيبات والعضيات)</span></div>
+                      <div><span class="en-content en-text block">• Forms <strong>mitotic spindles</strong> for chromosome movement</span><span class="ar-content text-slate-600 dark:text-slate-400">(تشكّل <strong>مغازل الانقسام الخيطي</strong> لحركة الصبغيات)</span></div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- SECTION 5: NUCLEUS -->
+          <article id="sec-nucleus" class="lecture-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100 dark:border-slate-800">
+              <div>
+                <span class="text-xs font-bold text-medical-600 dark:text-medical-400">القسم 5</span>
+                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">النواة والغلاف النووي</h3>
+                <p class="en-text text-sm font-semibold text-slate-500 dark:text-slate-400">Nucleus and Nuclear Envelope</p>
+              </div>
+              <label class="inline-flex items-center gap-2 cursor-pointer px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition text-xs font-bold">
+                <input type="checkbox" class="section-check w-4 h-4 accent-emerald-600 rounded" data-section="sec-nucleus" />
+                <span>أتممت دراسته</span>
+              </label>
+            </div>
+
+            <div class="space-y-3 mb-5 text-sm">
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700">
+                <p class="en-content en-text font-medium mb-1">• Nucleus contains <strong>chromatin, nucleoli, nuclear matrix, and cellular DNA</strong>.</p>
+                <p class="ar-content text-slate-700 dark:text-slate-300">تحتوي النواة على الكروماتين، والنويّات، والمطرس النووي، والـ DNA الخلوي.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700">
+                <p class="en-content en-text font-medium mb-1">• Double membrane called the <strong>nuclear envelope</strong> surrounds the nucleus.</p>
+                <p class="ar-content text-slate-700 dark:text-slate-300">يحيط بالنواة غشاء مزدوج يُسمّى الغلاف النووي.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700">
+                <p class="en-content en-text font-medium mb-1">• <strong>Nucleus:</strong> Synthesizes all types of RNA; replicates its DNA.</p>
+                <p class="ar-content text-slate-700 dark:text-slate-300">النواة: تصطنع جميع أنواع الـ RNA، وتضاعف الـ DNA الخاص بها.</p>
+              </div>
+            </div>
+
+            <!-- Heterochromatin vs Euchromatin Comparison -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+              <div class="p-4 rounded-2xl bg-purple-950/10 dark:bg-purple-950/40 border border-purple-300 dark:border-purple-800">
+                <div class="font-extrabold text-purple-900 dark:text-purple-200 mb-1.5">🌑 الكروماتين المغاير (Heterochromatin)</div>
+                <p class="en-content en-text text-sm font-medium mb-1">Darkly stained, transcriptionally inactive and highly condensed DNA.</p>
+                <p class="ar-content text-sm text-slate-700 dark:text-slate-300">DNA متكثّف بشدة، يتلوّن بلون داكن، وغير نشط انتساخياً.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800">
+                <div class="font-extrabold text-sky-900 dark:text-sky-200 mb-1.5">🌕 الكروماتين الحقيقي (Euchromatin)</div>
+                <p class="en-content en-text text-sm font-medium mb-1">Lightly stained, transcriptionally active and dispersed DNA.</p>
+                <p class="ar-content text-sm text-slate-700 dark:text-slate-300">DNA مبعثر/ممتد، يتلوّن بلون فاتح، ونشط انتساخياً.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <div class="font-bold text-medical-700 dark:text-medical-300 mb-1">النويّة (Nucleolus)</div>
+                <p class="en-content en-text text-xs mb-1">Produces ribosomal RNA; assembles ribosome particles.</p>
+                <p class="ar-content text-xs text-slate-600 dark:text-slate-300">تنتج الـ RNA الريبوزومي (rRNA) وتجمّع جسيمات الريبوزومات.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <div class="font-bold text-medical-700 dark:text-medical-300 mb-1">الغلاف النووي (Nuclear envelope)</div>
+                <p class="en-content en-text text-xs mb-1">Segregates DNA from cytoplasmic constituents.</p>
+                <p class="ar-content text-xs text-slate-600 dark:text-slate-300">يعزل الـ DNA عن مكوّنات الهيولى (السيتوبلازم).</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <div class="font-bold text-medical-700 dark:text-medical-300 mb-1">الثقب النووي (Nuclear pore)</div>
+                <p class="en-content en-text text-xs mb-1">Controls access of molecules that move between the nucleus and the cytoplasm.</p>
+                <p class="ar-content text-xs text-slate-600 dark:text-slate-300">يتحكّم في عبور الجزيئات التي تنتقل بين النواة والهيولى (السيتوبلازم).</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- SECTION 6: CELL DIFFERENTIATION -->
+          <article id="sec-diff" class="lecture-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100 dark:border-slate-800">
+              <div>
+                <span class="text-xs font-bold text-medical-600 dark:text-medical-400">القسم 6</span>
+                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">تمايز الخلايا</h3>
+                <p class="en-text text-sm font-semibold text-slate-500 dark:text-slate-400">Cell Differentiation</p>
+              </div>
+              <label class="inline-flex items-center gap-2 cursor-pointer px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition text-xs font-bold">
+                <input type="checkbox" class="section-check w-4 h-4 accent-emerald-600 rounded" data-section="sec-diff" />
+                <span>أتممت دراسته</span>
+              </label>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-gradient-to-l from-teal-50 to-emerald-50 dark:from-teal-950/40 dark:to-emerald-950/40 border border-teal-200 dark:border-teal-800">
+              <h4 class="font-extrabold text-teal-800 dark:text-teal-200 mb-2">ما هو تمايز الخلايا؟ | What is Cell Differentiation?</h4>
+              <p class="en-content en-text text-sm sm:text-base font-semibold text-slate-900 dark:text-white mb-2">Cell differentiation is the process in which a less specialized cell develops to acquire a more specialized form and function.</p>
+              <p class="ar-content text-sm sm:text-base text-slate-700 dark:text-slate-300 mb-4">تمايز الخلايا هو العملية التي تتطوّر فيها خلية أقل تخصّصاً لتكتسب شكلاً ووظيفة أكثر تخصّصاً.</p>
+              <div class="flex flex-wrap items-center justify-center gap-3 p-3 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-teal-200/70 dark:border-teal-800 font-extrabold text-sm">
+                <span class="px-3 py-1.5 rounded-lg bg-teal-600 text-white">الخلايا الجذعية (STEM CELLS)</span>
+                <span class="text-teal-600 dark:text-teal-400 text-lg">←</span>
+                <span class="px-3 py-1.5 rounded-lg bg-medical-600 text-white">أنماط خلوية مختلفة (DIFFERENT CELL TYPES)</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- SECTION 7: PREPARATION OF TISSUES & H&E -->
+          <article id="sec-prep" class="lecture-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100 dark:border-slate-800">
+              <div>
+                <span class="text-xs font-bold text-medical-600 dark:text-medical-400">القسم 7</span>
+                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">تحضير الأنسجة للدراسة وتلوين H&amp;E</h3>
+                <p class="en-text text-sm font-semibold text-slate-500 dark:text-slate-400">Preparation of Tissues for Study &amp; H&amp;E Staining</p>
+              </div>
+              <label class="inline-flex items-center gap-2 cursor-pointer px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition text-xs font-bold">
+                <input type="checkbox" class="section-check w-4 h-4 accent-emerald-600 rounded" data-section="sec-prep" />
+                <span>أتممت دراسته</span>
+              </label>
+            </div>
+
+            <div class="space-y-3.5 mb-6 text-sm">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <span class="inline-block px-2.5 py-0.5 rounded-lg bg-medical-600 text-white text-xs font-bold mb-2">الخطوة 1: التثبيت (Fixation)</span>
+                <p class="en-content en-text font-medium mb-1"><strong>Chemical fixatives</strong> such as <strong>formalin</strong> are used to preserve tissue structure by cross-linking and denaturing proteins, inactivating enzymes, and preventing cell autolysis or self-digestion.</p>
+                <p class="ar-content text-slate-700 dark:text-slate-300">تُستخدم <strong>المثبّتات الكيميائية</strong> مثل <strong>الفورمالين</strong> للحفاظ على بنية النسيج عبر إحداث روابط متصالبة للبروتينات وتمسيخها، وتعطيل الإنزيمات، ومنع التحلّل الذاتي أو الهضم الذاتي للخلايا.</p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <span class="inline-block px-2.5 py-0.5 rounded-lg bg-medical-600 text-white text-xs font-bold mb-2">الخطوة 2: نزع الماء والترويق (Dehydration &amp; Clearing)</span>
+                <p class="en-content en-text font-medium mb-1"><strong>Dehydration</strong> of the fixed tissue in alcohol and clearing in organic solvents prepare it for embedding and sectioning.</p>
+                <p class="ar-content text-slate-700 dark:text-slate-300"><strong>نزع الماء (التجفيف)</strong> من النسيج المثبّت بواسطة الكحول، ثم الترويق بالمذيبات العضوية، يهيّئانه للطمر والتقطيع.</p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <span class="inline-block px-2.5 py-0.5 rounded-lg bg-medical-600 text-white text-xs font-bold mb-2">الخطوة 3: الطمر والتقطيع (Embedding &amp; Sectioning)</span>
+                <p class="en-content en-text font-medium mb-1"><strong>Embedding in paraffin wax</strong> allows the tissue to be cut into very thin sections (slices) with a <strong>microtome</strong>.</p>
+                <p class="ar-content text-slate-700 dark:text-slate-300"><strong>الطمر في شمع البارافين</strong> يتيح تقطيع النسيج إلى مقاطع (شرائح) رقيقة جداً باستخدام <strong>المشراح (microtome)</strong>.</p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <span class="inline-block px-2.5 py-0.5 rounded-lg bg-medical-600 text-white text-xs font-bold mb-2">الخطوة 4: التثبيت على الشرائح والتلوين (Mounting &amp; Staining)</span>
+                <p class="en-content en-text font-medium mb-1">Sections are mounted on glass slides for <strong>staining</strong>, which is required to reveal specific cellular and tissue components with the microscope.</p>
+                <p class="ar-content text-slate-700 dark:text-slate-300">تُثبّت المقاطع على شرائح زجاجية من أجل <strong>التلوين</strong>، وهو ضروري لإظهار المكوّنات الخلوية والنسيجية المحددة تحت المجهر.</p>
+              </div>
+            </div>
+
+            <!-- H&E Staining -->
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-4">
+              <div class="text-sm">
+                <p class="en-content en-text font-medium mb-1">• The most commonly used staining method is a combination of the stains <strong>H&amp;E</strong>, which act as basic and acidic dyes, respectively.</p>
+                <p class="ar-content text-slate-700 dark:text-slate-300">أكثر طرق التلوين شيوعاً هي مزيج من ملوّني <strong>الهيماتوكسيلين والأيوزين (H&amp;E)</strong>، اللذين يعملان كملوّن قاعدي (أساسي) وملوّن حامضي على التوالي.</p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-purple-100/70 dark:bg-purple-950/50 border-2 border-purple-400/60">
+                  <div class="font-extrabold text-purple-900 dark:text-purple-200 mb-1.5">🟣 الهيماتوكسيلين (Hematoxylin) ← Basophilic</div>
+                  <p class="en-content en-text text-xs sm:text-sm font-medium mb-1">Cell substances with a net negative (anionic) charge, such as <strong>DNA and RNA</strong>, react strongly with hematoxylin and basic stains; such material is said to be <strong>“basophilic.”</strong></p>
+                  <p class="ar-content text-xs sm:text-sm text-slate-800 dark:text-slate-200">تتفاعل المواد الخلوية ذات الشحنة السالبة الصافية (الأنيونية)، مثل <strong>الـ DNA والـ RNA</strong>، بقوة مع الهيماتوكسيلين والملوّنات القاعدية؛ وتوصَف هذه المواد بأنها <strong>«قاعدية الألفة / أساسية الألفة (basophilic)»</strong>.</p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-pink-100/70 dark:bg-pink-950/40 border-2 border-pink-400/60">
+                  <div class="font-extrabold text-pink-900 dark:text-pink-200 mb-1.5">🩷 الأيوزين (Eosin) ← Acidophilic</div>
+                  <p class="en-content en-text text-xs sm:text-sm font-medium mb-1">Cationic substances, such as <strong>collagen and many cytoplasmic proteins</strong> react with eosin and other acidic stains and are said to be <strong>“acidophilic.”</strong></p>
+                  <p class="ar-content text-xs sm:text-sm text-slate-800 dark:text-slate-200">تتفاعل المواد موجبة الشحنة (الكاتيونية)، مثل <strong>الكولاجين والعديد من البروتينات الهيولية</strong>، مع الأيوزين والملوّنات الحامضية الأخرى وتوصَف بأنها <strong>«حامضية الألفة (acidophilic)»</strong>.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- SECTION 8: SLIDE PREPARATION -->
+          <article id="sec-slides" class="lecture-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100 dark:border-slate-800">
+              <div>
+                <span class="text-xs font-bold text-medical-600 dark:text-medical-400">القسم 8</span>
+                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">تحضير الشرائح النسيجية</h3>
+                <p class="en-text text-sm font-semibold text-slate-500 dark:text-slate-400">Slide Preparation</p>
+              </div>
+              <label class="inline-flex items-center gap-2 cursor-pointer px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition text-xs font-bold">
+                <input type="checkbox" class="section-check w-4 h-4 accent-emerald-600 rounded" data-section="sec-slides" />
+                <span>أتممت دراسته</span>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-sm mb-5">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <div class="text-lg mb-1">🔪</div>
+                <p class="en-content en-text font-bold mb-1">The Microtome</p>
+                <p class="ar-content text-slate-700 dark:text-slate-300">المشراح النسيجي (الميكروتوم).</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <div class="text-lg mb-1">💧</div>
+                <p class="en-content en-text font-bold mb-1">Slides: using water bath</p>
+                <p class="ar-content text-slate-700 dark:text-slate-300">تحضير الشرائح باستخدام الحمام المائي.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <div class="text-lg mb-1">🧪</div>
+                <p class="en-content en-text font-bold mb-1">Unstained standard sections: for deparaffinization, rehydration, and staining</p>
+                <p class="ar-content text-slate-700 dark:text-slate-300">مقاطع قياسية غير ملونة: لإزالة البارافين، وإعادة الإماهة، والتلوين.</p>
+              </div>
+            </div>
+
+            <div class="text-center p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/80 text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">
+              شكراً لكم! | أسئلة وأجوبة — Thank you! | Questions &amp; Answers
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: ANKI FLASHCARDS SYSTEM (SPACED REPETITION + EXPORT)          -->
+    <!-- =================================================================== -->
+    <section id="tab-anki" class="tab-panel hidden animate-fade-in">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-8 shadow-sm">
+        <!-- Anki Header -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-100 dark:border-slate-800">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 text-xs font-bold mb-2">
+              <span>⚡</span> نظام التكرار المتباعد | Spaced Repetition
+            </span>
+            <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">بطاقات أنكي التفاعلية (Anki Deck)</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">36 بطاقة شاملة تغطي كل معلومة وجدول واستثناء في المحاضرة — مع إمكانية التصدير المباشر لبرنامج Anki.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="exportAnkiTSV()" class="px-4 py-2.5 rounded-xl bg-medical-600 hover:bg-medical-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-2">
+              <span>⬇️</span> <span>تصدير ملف Anki (.txt)</span>
+            </button>
+            <button onclick="copyAnkiToClipboard()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-bold transition flex items-center gap-2">
+              <span>📋</span> <span>نسخ البطاقات</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Filters & Stats -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+          <div class="flex flex-wrap gap-2" id="anki-filters">
+            <button onclick="filterAnki('all')" data-cat="all" class="anki-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-medical-600 text-white transition">الكل (36)</button>
+            <button onclick="filterAnki('membrane')" data-cat="membrane" class="anki-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">الغشاء والنقل</button>
+            <button onclick="filterAnki('organelles')" data-cat="organelles" class="anki-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">العضيات</button>
+            <button onclick="filterAnki('cytoskeleton')" data-cat="cytoskeleton" class="anki-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">الهيكل والأورام</button>
+            <button onclick="filterAnki('nucleus')" data-cat="nucleus" class="anki-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">النواة والتمايز</button>
+            <button onclick="filterAnki('histology')" data-cat="histology" class="anki-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">التحضير و H&amp;E</button>
+          </div>
+
+          <div class="flex items-center gap-3 text-xs font-bold">
+            <span class="px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300">المتبقي: <strong id="anki-remaining">0</strong></span>
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300">المتقن: <strong id="anki-mastered">0</strong></span>
+            <button onclick="resetAnkiSession()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">🔄 إعادة الجلسة</button>
+          </div>
+        </div>
+
+        <!-- 3D Flashcard Stage -->
+        <div class="max-w-2xl mx-auto">
+          <div class="perspective-1000 w-full min-h-[300px] sm:min-h-[340px] mb-5 cursor-pointer select-none" onclick="flipAnkiCard()">
+            <div id="anki-card-inner" class="relative w-full min-h-[300px] sm:min-h-[340px] transition-transform duration-500 transform-style-3d">
+              <!-- FRONT -->
+              <div class="absolute inset-0 backface-hidden rounded-3xl bg-gradient-to-br from-slate-50 to-blue-50/60 dark:from-slate-800 dark:to-slate-900 border-2 border-slate-200 dark:border-slate-700 p-6 sm:p-8 flex flex-col justify-between shadow-md">
+                <div class="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400">
+                  <span id="anki-card-tag" class="px-2.5 py-1 rounded-lg bg-medical-100 dark:bg-medical-900/60 text-medical-700 dark:text-medical-300">التصنيف</span>
+                  <span id="anki-card-index">1 / 36</span>
+                </div>
+                <div class="my-auto text-center py-4">
+                  <p id="anki-front-ar" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mb-3 leading-relaxed"></p>
+                  <p id="anki-front-en" class="en-text text-center text-sm sm:text-base font-semibold text-medical-700 dark:text-medical-300"></p>
+                </div>
+                <div class="text-center text-xs font-bold text-slate-400 dark:text-slate-500">
+                  اضغط على البطاقة أو زر المسافة (Space) لإظهار الإجابة 👆
+                </div>
+              </div>
+
+              <!-- BACK -->
+              <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl bg-gradient-to-br from-emerald-50 to-teal-50/70 dark:from-slate-800 dark:to-emerald-950/40 border-2 border-emerald-400/70 dark:border-emerald-700 p-6 sm:p-8 flex flex-col justify-between shadow-md">
+                <div class="flex items-center justify-between text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                  <span>✅ الإجابة النموذجية</span>
+                  <span id="anki-card-tag-back">التصنيف</span>
+                </div>
+                <div class="my-auto text-center py-3 space-y-3">
+                  <p id="anki-back-ar" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed"></p>
+                  <p id="anki-back-en" class="en-text text-center text-sm font-semibold text-teal-800 dark:text-teal-300"></p>
+                  <div id="anki-hint-box" class="hidden mt-2 p-2.5 rounded-xl bg-white/70 dark:bg-slate-900/60 text-xs text-slate-600 dark:text-slate-300 border border-emerald-200 dark:border-emerald-800"></div>
+                </div>
+                <div class="text-center text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                  قيّم مدى تذكّرك أدناه لجدولة المراجعة 👇
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Spaced Repetition Rating Buttons -->
+          <div id="anki-controls" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <button onclick="rateAnkiCard('again')" class="p-3 rounded-2xl bg-rose-100 hover:bg-rose-200 dark:bg-rose-950/60 dark:hover:bg-rose-900/70 border border-rose-300 dark:border-rose-800 text-rose-800 dark:text-rose-200 font-bold text-xs sm:text-sm transition">
+              <div>إعادة (Again)</div>
+              <div class="text-[11px] opacity-75">فوراً (1m)</div>
+            </button>
+            <button onclick="rateAnkiCard('hard')" class="p-3 rounded-2xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-950/60 dark:hover:bg-amber-900/70 border border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-200 font-bold text-xs sm:text-sm transition">
+              <div>صعب (Hard)</div>
+              <div class="text-[11px] opacity-75">قريباً (10m)</div>
+            </button>
+            <button onclick="rateAnkiCard('good')" class="p-3 rounded-2xl bg-emerald-100 hover:bg-emerald-200 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/70 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 font-bold text-xs sm:text-sm transition">
+              <div>جيد (Good)</div>
+              <div class="text-[11px] opacity-75">يوم واحد (1d)</div>
+            </button>
+            <button onclick="rateAnkiCard('easy')" class="p-3 rounded-2xl bg-sky-100 hover:bg-sky-200 dark:bg-sky-950/60 dark:hover:bg-sky-900/70 border border-sky-300 dark:border-sky-800 text-sky-800 dark:text-sky-200 font-bold text-xs sm:text-sm transition">
+              <div>سهل (Easy)</div>
+              <div class="text-[11px] opacity-75">4 أيام (4d)</div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: INTERACTIVE FEATURE 1 - CELL EXPLORER & PATHWAY SIMULATOR    -->
+    <!-- =================================================================== -->
+    <section id="tab-explorer" class="tab-panel hidden animate-fade-in space-y-6">
+      <!-- Part A: Interactive Cell Map -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm">
+        <div class="mb-5">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-100 dark:bg-teal-900/40 text-teal-800 dark:text-teal-300 text-xs font-bold mb-2">
+            <span>🔬</span> الميزة التفاعلية الأولى
+          </span>
+          <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">مستكشف الخلية التفاعلي وخريطة الربط الوظيفي</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400">اضغط على أي عضيّة أو بنية داخل الخلية لفهم وظيفتها الدقيقة وارتباطها ببقية العضيات في المحاضرة.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Interactive SVG Cell Diagram -->
+          <div class="lg:col-span-7 bg-slate-50 dark:bg-slate-950/80 rounded-3xl border border-slate-200 dark:border-slate-800 p-4 flex flex-col items-center">
+            <svg viewBox="0 0 560 400" class="w-full max-w-[540px] h-auto" role="img" aria-label="رسم تفاعلي للخلية الثديية">
+              <defs>
+                <radialGradient id="cytoGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.6"/>
+                </radialGradient>
+                <radialGradient id="nucGrad" cx="40%" cy="40%" r="60%">
+                  <stop offset="0%" stop-color="#a78bfa"/>
+                  <stop offset="100%" stop-color="#5b21b6"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Glycocalyx (outer fuzzy spikes) -->
+              <g class="organelle-node" data-org="glycocalyx" onclick="selectOrganelle('glycocalyx')">
+                <ellipse cx="280" cy="200" rx="255" ry="178" fill="none" stroke="#14b8a6" stroke-width="5" stroke-dasharray="6 8" opacity="0.85"/>
+                <text x="455" y="42" fill="#0f766e" font-size="11" font-weight="bold">Glycocalyx</text>
+              </g>
+
+              <!-- Plasma Membrane & Cytoplasm -->
+              <g class="organelle-node" data-org="membrane" onclick="selectOrganelle('membrane')">
+                <ellipse cx="280" cy="200" rx="242" ry="165" fill="url(#cytoGrad)" stroke="#0284c7" stroke-width="7"/>
+                <ellipse cx="280" cy="200" rx="236" ry="159" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
+              </g>
+
+              <!-- Cytoskeleton filaments background -->
+              <g class="organelle-node" data-org="cytoskeleton" onclick="selectOrganelle('cytoskeleton')" opacity="0.85">
+                <line x1="90" y1="120" x2="210" y2="290" stroke="#64748b" stroke-width="2.5" stroke-dasharray="5 3"/>
+                <line x1="360" y1="90" x2="470" y2="270" stroke="#64748b" stroke-width="2.5" stroke-dasharray="5 3"/>
+                <line x1="120" y1="280" x2="430" y2="305" stroke="#475569" stroke-width="3"/>
+              </g>
+
+              <!-- Nucleus & Nuclear Envelope & Pores -->
+              <g class="organelle-node" data-org="nucleus" onclick="selectOrganelle('nucleus')">
+                <circle cx="245" cy="185" r="72" fill="url(#nucGrad)" stroke="#3b0764" stroke-width="5" stroke-dasharray="18 5"/>
+                <!-- Euchromatin (light patches) & Heterochromatin (dark peripheral clumps) -->
+                <circle cx="220" cy="160" r="14" fill="#ddd6fe" opacity="0.45"/>
+                <circle cx="275" cy="215" r="16" fill="#ddd6fe" opacity="0.4"/>
+                <circle cx="195" cy="195" r="10" fill="#2e1065" opacity="0.7"/>
+                <circle cx="285" cy="155" r="11" fill="#2e1065" opacity="0.7"/>
+                <text x="245" y="133" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">Nucleus</text>
+              </g>
+
+              <!-- Nucleolus -->
+              <g class="organelle-node" data-org="nucleolus" onclick="selectOrganelle('nucleolus')">
+                <circle cx="245" cy="188" r="22" fill="#312e81" stroke="#c4b5fd" stroke-width="2"/>
+                <text x="245" y="192" text-anchor="middle" fill="#e0e7ff" font-size="9" font-weight="bold">Nucleolus</text>
+              </g>
+
+              <!-- Rough Endoplasmic Reticulum (RER) with Ribosomes -->
+              <g class="organelle-node" data-org="rer" onclick="selectOrganelle('rer')">
+                <path d="M150 135 Q125 185 152 240 Q162 252 172 238 Q150 185 170 140 Z" fill="#4f46e5" stroke="#312e81" stroke-width="2"/>
+                <path d="M126 145 Q102 185 130 232 Q140 242 147 228 Q124 185 144 150 Z" fill="#6366f1" stroke="#312e81" stroke-width="2"/>
+                <!-- Ribosome dots on RER -->
+                <circle cx="145" cy="155" r="2.5" fill="#fef08a"/><circle cx="140" cy="180" r="2.5" fill="#fef08a"/>
+                <circle cx="143" cy="205" r="2.5" fill="#fef08a"/><circle cx="122" cy="170" r="2.5" fill="#fef08a"/>
+                <circle cx="122" cy="195" r="2.5" fill="#fef08a"/><circle cx="128" cy="220" r="2.5" fill="#fef08a"/>
+                <text x="108" y="135" fill="#312e81" font-size="11" font-weight="bold">RER</text>
+              </g>
+
+              <!-- Smooth Endoplasmic Reticulum (SER) -->
+              <g class="organelle-node" data-org="ser" onclick="selectOrganelle('ser')">
+                <path d="M135 268 C150 250, 175 295, 195 275 C210 260, 225 305, 240 285" fill="none" stroke="#0d9488" stroke-width="11" stroke-linecap="round"/>
+                <path d="M135 268 C150 250, 175 295, 195 275 C210 260, 225 305, 240 285" fill="none" stroke="#5eead4" stroke-width="4" stroke-linecap="round"/>
+                <text x="188" y="314" text-anchor="middle" fill="#0f766e" font-size="11" font-weight="bold">SER</text>
+              </g>
+
+              <!-- Golgi Complex -->
+              <g class="organelle-node" data-org="golgi" onclick="selectOrganelle('golgi')">
+                <path d="M350 140 Q385 160 355 185" fill="none" stroke="#9333ea" stroke-width="9" stroke-linecap="round"/>
+                <path d="M368 135 Q405 160 373 190" fill="none" stroke="#a855f7" stroke-width="9" stroke-linecap="round"/>
+                <path d="M386 130 Q425 160 391 195" fill="none" stroke="#c084fc" stroke-width="9" stroke-linecap="round"/>
+                <text x="385" y="118" text-anchor="middle" fill="#6b21a8" font-size="11" font-weight="bold">Golgi</text>
+              </g>
+
+              <!-- Mitochondria -->
+              <g class="organelle-node" data-org="mitochondria" onclick="selectOrganelle('mitochondria')">
+                <ellipse cx="365" cy="265" rx="44" ry="22" transform="rotate(-18 365 265)" fill="#f97316" stroke="#9a3412" stroke-width="2.5"/>
+                <path d="M334 274 Q345 256 355 268 Q365 280 375 258 Q385 270 396 254" fill="none" stroke="#ffedd5" stroke-width="2.5" stroke-linecap="round"/>
+                <text x="368" y="302" text-anchor="middle" fill="#9a3412" font-size="11" font-weight="bold">Mitochondria</text>
+              </g>
+
+              <!-- Lysosome -->
+              <g class="organelle-node" data-org="lysosome" onclick="selectOrganelle('lysosome')">
+                <circle cx="448" cy="220" r="22" fill="#e11d48" stroke="#881337" stroke-width="2.5"/>
+                <circle cx="442" cy="215" r="3" fill="#ffe4e6"/><circle cx="454" cy="224" r="3.5" fill="#ffe4e6"/>
+                <circle cx="445" cy="228" r="2.5" fill="#ffe4e6"/>
+                <text x="448" y="255" text-anchor="middle" fill="#881337" font-size="11" font-weight="bold">Lysosome</text>
+              </g>
+
+              <!-- Vesicles -->
+              <g class="organelle-node" data-org="vesicles" onclick="selectOrganelle('vesicles')">
+                <circle cx="445" cy="145" r="12" fill="#0ea5e9" stroke="#0369a1" stroke-width="2"/>
+                <circle cx="472" cy="165" r="10" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
+                <text x="462" y="128" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="bold">Vesicles</text>
+              </g>
+
+              <!-- Free Ribosomes -->
+              <g class="organelle-node" data-org="ribosome" onclick="selectOrganelle('ribosome')">
+                <circle cx="290" cy="95" r="5" fill="#0284c7"/><circle cx="305" cy="102" r="5" fill="#0284c7"/>
+                <circle cx="298" cy="83" r="5" fill="#0284c7"/>
+                <text x="298" y="72" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="bold">Ribosomes</text>
+              </g>
+            </svg>
+
+            <!-- Quick Organelle Selector Buttons for easy mobile tapping -->
+            <div class="flex flex-wrap justify-center gap-1.5 mt-3">
+              <button onclick="selectOrganelle('membrane')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold hover:border-medical-500">الغشاء البلازمي</button>
+              <button onclick="selectOrganelle('glycocalyx')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold hover:border-medical-500">الغلاف السكري</button>
+              <button onclick="selectOrganelle('nucleus')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold hover:border-medical-500">النواة</button>
+              <button onclick="selectOrganelle('nucleolus')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold hover:border-medical-500">النويّة</button>
+              <button onclick="selectOrganelle('rer')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold hover:border-medical-500">RER</button>
+              <button onclick="selectOrganelle('ser')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold hover:border-medical-500">SER</button>
+              <button onclick="selectOrganelle('golgi')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold hover:border-medical-500">غولجي</button>
+              <button onclick="selectOrganelle('mitochondria')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold hover:border-medical-500">المتقدرات</button>
+              <button onclick="selectOrganelle('lysosome')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold hover:border-medical-500">الجسيم الحال</button>
+              <button onclick="selectOrganelle('cytoskeleton')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold hover:border-medical-500">الهيكل الخلوي</button>
+            </div>
+          </div>
+
+          <!-- Organelle Info & Functional Connections Panel -->
+          <div class="lg:col-span-5 bg-slate-50 dark:bg-slate-800/60 rounded-3xl border border-slate-200 dark:border-slate-700 p-5 sm:p-6 space-y-4">
+            <div>
+              <span id="org-badge" class="inline-block px-2.5 py-1 rounded-lg bg-medical-600 text-white text-xs font-bold mb-2">عضيّة خلوية</span>
+              <h3 id="org-title-ar" class="text-xl font-extrabold text-slate-900 dark:text-white">النواة والغلاف النووي</h3>
+              <p id="org-title-en" class="en-text text-sm font-semibold text-medical-600 dark:text-medical-400">Nucleus &amp; Nuclear Envelope</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700 space-y-2 text-sm">
+              <p id="org-desc-ar" class="text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+              <p id="org-desc-en" class="en-text text-xs text-slate-500 dark:text-slate-400"></p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-sm">
+              <div class="font-extrabold text-emerald-800 dark:text-emerald-300 mb-1">🔗 كيف ترتبط بباقي المحاضرة؟</div>
+              <p id="org-link" class="text-xs sm:text-sm text-emerald-900/90 dark:text-emerald-200 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part B: Interactive Pathway Stepper -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+          <div>
+            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">محاكي المسارات الخلوية (اربط العضيات معاً!)</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">تتبّع المسار خطوة بخطوة لترى كيف تتعاون العضيات والغشاء البلازمي كمنظومة واحدة.</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="loadPathway('secretory')" id="btn-path-secretory" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-medical-600 text-white transition">مسار الإفراز (Exocytosis)</button>
+            <button onclick="loadPathway('endocytosis')" id="btn-path-endocytosis" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">التقام LDL والأنسولين</button>
+          </div>
+        </div>
+
+        <div id="pathway-steps" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-4"></div>
+        <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+          <div id="pathway-active-detail" class="text-sm font-semibold text-slate-800 dark:text-slate-200"></div>
+          <button onclick="nextPathwayStep()" class="shrink-0 mr-3 px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition">الخطوة التالية ⬅️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: INTERACTIVE FEATURE 2 - PATHOLOGY & H&E HISTOLOGY LAB        -->
+    <!-- =================================================================== -->
+    <section id="tab-lab" class="tab-panel hidden animate-fade-in space-y-6">
+      <!-- Lab 1: Tumor Immunohistochemistry Simulator -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-800 dark:text-rose-300 text-xs font-bold mb-2">
+              <span>🧪</span> الميزة التفاعلية الثانية — مختبر التشخيص
+            </span>
+            <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">محاكي تشخيص الأنسجة والأورام بالخيوط المتوسطة</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">طبّق الواسم المناعي (Intermediate Filament Marker) المناسب لتحديد منشأ العيّنة الورمية أو النسيجية.</p>
+          </div>
+          <div class="px-4 py-2 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-sm font-extrabold text-emerald-700 dark:text-emerald-300">
+            النتيجة: <span id="lab-score">0</span> / 6
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- Case Card -->
+          <div class="lg:col-span-7 p-5 rounded-3xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span id="case-badge" class="px-3 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold">الحالة 1 من 6</span>
+                <span class="text-xs font-bold text-slate-400">Immunohistochemistry Lab</span>
+              </div>
+              <h3 id="case-title" class="text-lg font-extrabold text-slate-900 dark:text-white mb-2"></h3>
+              <p id="case-desc" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-4"></p>
+            </div>
+
+            <div id="case-feedback" class="hidden p-4 rounded-2xl text-sm font-semibold mb-3"></div>
+
+            <div class="flex justify-end">
+              <button id="next-case-btn" onclick="nextTumorCase()" class="hidden px-4 py-2 rounded-xl bg-medical-600 hover:bg-medical-700 text-white text-xs sm:text-sm font-bold transition">الحالة التالية ⬅️</button>
+            </div>
+          </div>
+
+          <!-- Marker Stain Buttons -->
+          <div class="lg:col-span-5 grid grid-cols-2 gap-3" id="marker-buttons">
+            <button onclick="checkMarker('Keratin')" class="marker-btn p-4 rounded-2xl bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-500 text-right transition">
+              <div class="font-extrabold text-indigo-700 dark:text-indigo-300">Keratin</div>
+              <div class="text-xs text-slate-500">الكيراتين</div>
+            </button>
+            <button onclick="checkMarker('Vimentin')" class="marker-btn p-4 rounded-2xl bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 hover:border-teal-500 text-right transition">
+              <div class="font-extrabold text-teal-700 dark:text-teal-300">Vimentin</div>
+              <div class="text-xs text-slate-500">الفيمنتين</div>
+            </button>
+            <button onclick="checkMarker('Desmin')" class="marker-btn p-4 rounded-2xl bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 hover:border-rose-500 text-right transition">
+              <div class="font-extrabold text-rose-700 dark:text-rose-300">Desmin</div>
+              <div class="text-xs text-slate-500">الديزمين</div>
+            </button>
+            <button onclick="checkMarker('Neurofilaments')" class="marker-btn p-4 rounded-2xl bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 hover:border-amber-500 text-right transition">
+              <div class="font-extrabold text-amber-700 dark:text-amber-300">Neurofilaments</div>
+              <div class="text-xs text-slate-500">الخيوط العصبية</div>
+            </button>
+            <button onclick="checkMarker('Glial Filaments')" class="marker-btn p-4 rounded-2xl bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-right transition">
+              <div class="font-extrabold text-emerald-700 dark:text-emerald-300">Glial Filaments</div>
+              <div class="text-xs text-slate-500">الخيوط الدبقية</div>
+            </button>
+            <button onclick="checkMarker('Lamins')" class="marker-btn p-4 rounded-2xl bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 hover:border-purple-500 text-right transition">
+              <div class="font-extrabold text-purple-700 dark:text-purple-300">Lamins</div>
+              <div class="text-xs text-slate-500">اللامينات</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lab 2: Interactive H&E Staining Microscope + Tissue Prep Pipeline -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- H&E Interactive Microscope -->
+        <div class="lg:col-span-6 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-1">🔬 محاكي تلوين H&amp;E وتحليل الشحنات</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">جرّب إضافة الملوّن القاعدي والحامضي ولاحظ كيف ترتبط الشحنات المتعاكسة!</p>
+
+          <div class="flex flex-wrap gap-2 mb-4">
+            <button onclick="setStainMode('none')" id="stain-none" class="stain-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200">غير ملون (Unstained)</button>
+            <button onclick="setStainMode('hema')" id="stain-hema" class="stain-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-100 text-purple-800">Hematoxylin فقط</button>
+            <button onclick="setStainMode('eosin')" id="stain-eosin" class="stain-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-pink-100 text-pink-800">Eosin فقط</button>
+            <button onclick="setStainMode('he')" id="stain-he" class="stain-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-medical-600 text-white">مزيج H&amp;E الكامل</button>
+          </div>
+
+          <!-- Microscope Circle SVG -->
+          <div class="flex flex-col items-center">
+            <svg viewBox="0 0 280 220" class="w-64 h-52 rounded-full border-4 border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-950 shadow-inner mb-3">
+              <!-- Collagen / Extracellular Matrix (Cationic -> Acidophilic) -->
+              <rect x="0" y="0" width="280" height="220" id="svg-ecm" fill="#f1f5f9"/>
+              <path d="M15 45 Q90 25 180 55 T270 40" fill="none" id="svg-collagen1" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round"/>
+              <path d="M10 185 Q110 165 200 190 T275 175" fill="none" id="svg-collagen2" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round"/>
+              <!-- Cell Cytoplasm (Cationic proteins -> Acidophilic) -->
+              <ellipse cx="140" cy="112" rx="85" ry="55" id="svg-cyto" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+              <!-- Nucleus (DNA -> Anionic -> Basophilic) -->
+              <circle cx="140" cy="112" r="28" id="svg-dna" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+              <!-- Nucleolus & RNA -->
+              <circle cx="146" cy="108" r="8" id="svg-rna" fill="#94a3b8"/>
+              <text x="140" y="116" text-anchor="middle" font-size="9" font-weight="bold" fill="#ffffff" opacity="0.9">DNA/RNA (-)</text>
+              <text x="140" y="156" text-anchor="middle" font-size="9" font-weight="bold" fill="#334155">Cytoplasm (+)</text>
+            </svg>
+            <div id="stain-explanation" class="w-full p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm leading-relaxed"></div>
+          </div>
+        </div>
+
+        <!-- Tissue Prep Step Ordering Challenge -->
+        <div class="lg:col-span-6 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-1">⚙️ تحدّي ترتيب خطوات تحضير الشريحة النسيجية</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">اضغط على الخطوات بالترتيب الصحيح من أخذ النسيج حتى التلوين بالمجهر!</p>
+
+            <!-- Selected sequence display -->
+            <div class="mb-4">
+              <div class="text-xs font-bold text-slate-500 mb-1.5">مسار التحضير الخاص بك:</div>
+              <div id="prep-selected-list" class="min-h-[68px] p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-dashed border-slate-300 dark:border-slate-700 flex flex-wrap gap-2 items-center text-xs text-slate-400">
+                اختر الخطوة الأولى من الأسفل...
+              </div>
+            </div>
+
+            <!-- Shuffled step buttons -->
+            <div id="prep-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4"></div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <span id="prep-status" class="text-xs font-bold text-slate-600 dark:text-slate-300">0 / 6 خطوات</span>
+            <button onclick="initPrepChallenge()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">🔄 إعادة التحدي</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-auto py-5 border-t border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 text-center text-xs text-slate-500 dark:text-slate-400">
+    منصة دراسية تفاعلية لمحاضرة <strong>الخلية والهيولى (The Cell &amp; The Cytoplasm)</strong> — د. علياء العيتوني | صُمّمت لدعم الفهم العميق والاستذكار النشط.
+  </footer>
+
+  <!-- =================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                        -->
+  <!-- =================================================================== -->
+  <script>
+    // -------------------------------------------------------------------
+    // 1. UTILITY: TOAST NOTIFICATIONS (Never use alert/confirm)
+    // -------------------------------------------------------------------
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        info: 'bg-slate-900 text-white dark:bg-white dark:text-slate-900',
+        success: 'bg-emerald-600 text-white',
+        warning: 'bg-amber-500 text-white',
+        error: 'bg-rose-600 text-white'
+      };
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-bold animate-fade-in ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // -------------------------------------------------------------------
+    // 2. THEME TOGGLE (DARK / LIGHT MODE)
+    // -------------------------------------------------------------------
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    try {
+      if (localStorage.getItem('cell_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+
+    themeToggleBtn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem('cell_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+      } catch (e) {}
+    });
+
+    // -------------------------------------------------------------------
+    // 3. TAB NAVIGATION
+    // -------------------------------------------------------------------
+    const navTabs = document.querySelectorAll('.nav-tab');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    navTabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        navTabs.forEach(b => {
+          b.classList.remove('bg-medical-600', 'text-white', 'shadow-sm');
+          b.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+        });
+        btn.classList.add('bg-medical-600', 'text-white', 'shadow-sm');
+        btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+
+        tabPanels.forEach(panel => panel.classList.add('hidden'));
+        document.getElementById(`tab-${target}`).classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // -------------------------------------------------------------------
+    // 4. LECTURE CONTROLS: LANGUAGE MODE, SEARCH, PROGRESS TRACKER
+    // -------------------------------------------------------------------
+    function setLangMode(mode) {
+      document.body.classList.remove('mode-en', 'mode-ar');
+      if (mode === 'en') document.body.classList.add('mode-en');
+      if (mode === 'ar') document.body.classList.add('mode-ar');
+
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.classList.remove('bg-white', 'text-medical-700', 'shadow-sm');
+        b.classList.add('text-white/90');
+      });
+      const activeBtn = document.getElementById(`btn-lang-${mode}`);
+      activeBtn.classList.add('bg-white', 'text-medical-700', 'shadow-sm');
+      activeBtn.classList.remove('text-white/90');
+    }
+
+    // Live search within lecture cards
+    document.getElementById('lecture-search').addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('.lecture-card').forEach(card => {
+        const match = card.textContent.toLowerCase().includes(q);
+        card.style.display = match ? '' : 'none';
+      });
+    });
+
+    // Study progress checkboxes
+    const sectionChecks = document.querySelectorAll('.section-check');
+    function updateLectureProgress() {
+      const total = sectionChecks.length;
+      let checked = 0;
+      const saved = {};
+      sectionChecks.forEach(cb => {
+        if (cb.checked) checked++;
+        saved[cb.dataset.section] = cb.checked;
+      });
+      const pct = Math.round((checked / total) * 100);
+      document.getElementById('lecture-progress-bar').style.width = `${pct}%`;
+      document.getElementById('studied-counter').textContent = `${checked}/${total}`;
+      document.getElementById('header-progress-text').textContent = `${pct}%`;
+      try { localStorage.setItem('cell_lecture_progress', JSON.stringify(saved)); } catch (e) {}
+    }
+
+    try {
+      const savedProgress = JSON.parse(localStorage.getItem('cell_lecture_progress') || '{}');
+      sectionChecks.forEach(cb => {
+        if (savedProgress[cb.dataset.section]) cb.checked = true;
+        cb.addEventListener('change', updateLectureProgress);
+      });
+      updateLectureProgress();
+    } catch (e) {
+      sectionChecks.forEach(cb => cb.addEventListener('change', updateLectureProgress));
+    }
+
+    // -------------------------------------------------------------------
+    // 5. ANKI FLASHCARDS SYSTEM (36 COMPREHENSIVE CARDS)
+    // -------------------------------------------------------------------
+    const ankiDeckAll = [
+      // Intro & Membrane
+      { cat: 'membrane', tag: 'مقدمة', frontAr: 'ما هي الوحدة البنيوية والوظيفية الأساسية في الجسم؟ وماذا يُسمّى تجمّع الخلايا المتشابهة؟', frontEn: 'What is the basic structural & functional unit of the body, and what is a group of similar cells called?', backAr: 'الخلية (Cell) هي الوحدة الأساسية، ومجموعة الخلايا المتشابهة البنية والوظيفة تُسمّى النسيج (TISSUE).', backEn: 'The Cell is the basic unit; similar cells performing common/related functions form a TISSUE.' },
+      { cat: 'membrane', tag: 'مقدمة', frontAr: 'ما هو الاستثناء الوحيد لقاعدة أن جميع خلايا الثدييات تتكوّن من غشاء بلازمي وهيولى ونواة؟', frontEn: 'What is the exception to mammalian cells having a plasma membrane, cytoplasm, and a nucleus?', backAr: 'خلايا الدم الحمراء الناضجة (Mature red blood cells) لا تحتوي على نواة.', backEn: 'Except for mature red blood cells (RBCs).' },
+      { cat: 'membrane', tag: 'مقدمة', frontAr: 'كيف يرتبط علم النسج (Histology) بالتشريح العياني (Gross Anatomy)؟', frontEn: 'How does histology relate to gross anatomy and organ physiology?', backAr: 'علم النسج يُكمّل التشريح العياني، ومعاً يوفران الأساس البنيوي لفهم فيزيولوجيا الأعضاء.', backEn: 'Histology complements gross anatomy; together they provide the structural basis for understanding organ physiology.' },
+      { cat: 'membrane', tag: 'الغشاء البلازمي', frontAr: 'ممّ يتكوّن الغشاء البلازمي كيميائياً؟', frontEn: 'What are the three main chemical components of the plasma membrane?', backAr: 'طبقة فوسفوليبيدية مزدوجة + بروتينات + كربوهيدرات (شحوم سكرية أو بروتينات سكرية).', backEn: 'Phospholipid bilayer + proteins + carbohydrates (glycolipids or glycoproteins).' },
+      { cat: 'membrane', tag: 'الغشاء البلازمي', frontAr: 'كيف يتوضّع الطرف المحب للماء (Hydrophilic) والطرف الكاره للماء (Hydrophobic) في جزيء الفوسفوليبيد؟', frontEn: 'How are the hydrophilic and hydrophobic parts of phospholipids oriented?', backAr: 'الرأس المحب للماء يتجه نحو الحيز خارج الخلوي أو داخل الخلوي، والطرف الكاره للماء يتجه نحو داخل الغشاء.', backEn: 'Hydrophilic head faces extracellular/intracellular compartments; hydrophobic part faces inside the membrane.' },
+      { cat: 'membrane', tag: 'الغشاء البلازمي', frontAr: 'ما هما نوعا بروتينات الغشاء البلازمي؟', frontEn: 'What are the two types of membrane proteins?', backAr: 'بروتينات مندمجة/متكاملة (Integral: قنوات ومضخات عابرة للغشاء) وبروتينات محيطية (Peripheral).', backEn: 'Integral (transmembrane channels, pumps) and Peripheral proteins.' },
+      { cat: 'membrane', tag: 'الغشاء البلازمي', frontAr: 'ما هو الغلاف السكري (Glycocalyx) وما وظيفته الأساسية؟', frontEn: 'What is the Glycocalyx and its main function?', backAr: 'غطاء كربوهيدراتي خارجي ضروري للتعرّف الخلوي (cell recognition) والالتصاق بين الخلايا (cell-to-cell adhesion).', backEn: 'Outer carbohydrate coat essential for cell recognition and cell-to-cell adhesion.' },
+      { cat: 'membrane', tag: 'الغشاء البلازمي', frontAr: 'اذكر الوظائف الأربع الملخّصة للغشاء البلازمي.', frontEn: 'Name the 4 core functions of the plasma membrane.', backAr: '1. حاجز فيزيائي 2. النفوذية الاصطفائية 3. التدرّجات الكهروكيميائية 4. التواصل عبر المستقبلات.', backEn: '1. Physical barrier, 2. Selective permeability, 3. Electrochemical gradients, 4. Communication.' },
+      { cat: 'membrane', tag: 'الغشاء البلازمي', frontAr: 'ما هي البنى التي تساعد تحوّرات الغشاء البلازمي في تشكيلها؟', frontEn: 'What structures do plasma membrane modifications help form?', backAr: 'المواصل الخلوية (cellular junctions)، والزغيبات الدقيقة (microvilli)، والأهداب (cilia).', backEn: 'Cellular junctions, microvilli, and cilia.' },
+      { cat: 'membrane', tag: 'النقل الخلوي', frontAr: 'قارن بين الإخراج الخلوي (Exocytosis) والالتقام الخلوي (Endocytosis).', frontEn: 'Differentiate between Exocytosis and Endocytosis.', backAr: 'Exocytosis: طرح/تحرير المواد لخارج الخلية. Endocytosis: إدخال/ابتلاع المواد خارج الخلوية لداخل الخلية.', backEn: 'Exocytosis = release of material from cell; Endocytosis = ingestion of extracellular material into cell.' },
+      { cat: 'membrane', tag: 'النقل الخلوي', frontAr: 'ما الفرق بين الاحتساء الخلوي (Pinocytosis) والبلعمة (Phagocytosis)؟', frontEn: 'Differentiate between Pinocytosis and Phagocytosis.', backAr: 'Pinocytosis: إدخال السائل خارج الخلوي. Phagocytosis: ابتلاع الجسيمات الصلبة الكبيرة.', backEn: 'Pinocytosis = ingestion of extracellular fluid; Phagocytosis = uptake of large, solid particles.' },
+      { cat: 'membrane', tag: 'النقل الخلوي', frontAr: 'ما هي آلية الالتقام الخلوي المتواسَط بالمستقبلات؟ واذكر مثالين عليه من المحاضرة.', frontEn: 'How does Receptor-mediated endocytosis work, and what are two examples?', backAr: 'يتم عبر مستقبلات على الغشاء مع تشكّل وهاد مغطاة بالكلاثرين (clathrin-coated pits). الأمثلة: LDL والأنسولين.', backEn: 'Via membrane receptors forming clathrin-coated pits. Examples: Low-density lipoproteins (LDL) and insulin.' },
+
+      // Organelles
+      { cat: 'organelles', tag: 'العضيات', frontAr: 'ما وظيفة المتقدرات (Mitochondria)؟', frontEn: 'What is the function of Mitochondria?', backAr: 'توليد جزيئات الطاقة (ATP) والمساهمة في اصطناع بعض الجزيئات.', backEn: 'Generate ATP and contribute to synthesis of some molecules.' },
+      { cat: 'organelles', tag: 'العضيات', frontAr: 'ما وظيفة الريبوزوم (Ribosome)؟', frontEn: 'What is the function of the Ribosome?', backAr: 'ترجمة الحمض النووي الريبي المرسال (mRNA) إلى عديدات الببتيد (polypeptides).', backEn: 'Translates mRNA to polypeptides.' },
+      { cat: 'organelles', tag: 'العضيات', frontAr: 'ما الذي يميّز الشبكة الهيولية الخشنة (RER) وما وظيفتها؟', frontEn: 'What characterizes Rough Endoplasmic Reticulum (RER) and its function?', backAr: 'مرصّعة بالريبوزومات؛ تصطنع البروتينات الإفرازية (secretory) وبروتينات الغشاء (membrane proteins).', backEn: 'Studded with ribosomes; synthesizes secretory and membrane proteins.' },
+      { cat: 'organelles', tag: 'العضيات', frontAr: 'اذكر الوظائف الأربع للشبكة الهيولية الملساء (SER).', frontEn: 'List the 4 functions of Smooth Endoplasmic Reticulum (SER).', backAr: 'تخلو من الريبوزومات؛ تعمل في: 1. اصطناع الشحوم 2. استقلاب الغليكوجين 3. إزالة سمّية الأدوية 4. تنظيم الكالسيوم.', backEn: 'Lacks ribosomes; lipid synthesis, glycogen metabolism, drug detoxification, and calcium regulation.' },
+      { cat: 'organelles', tag: 'العضيات', frontAr: 'ما وظيفة جهاز غولجي (Golgi complex)؟', frontEn: 'What is the function of the Golgi complex?', backAr: 'تعديل البروتينات، وتغليفها، وتوجيه نقلها وتوزيعها (Modifies, packages, and traffics proteins).', backEn: 'Modifies, packages, and traffics proteins.' },
+      { cat: 'organelles', tag: 'العضيات', frontAr: 'ما الفرق بين وظيفة الجسيم الحال (Lysosome) والحويصلات (Vesicles)؟', frontEn: 'Differentiate between Lysosome and Vesicles.', backAr: 'الجسيم الحال يفكّك المواد الدخيلة/الغريبة، بينما الحويصلات تعزل الجزيئات عن العصارة الخلوية (السيتوسول).', backEn: 'Lysosome degrades extraneous material; Vesicles segregate molecules from cytosol.' },
+
+      // Cytoskeleton
+      { cat: 'cytoskeleton', tag: 'الهيكل الخلوي', frontAr: 'ما هي الوحدات البروتينية للخيوط الدقيقة (Microfilaments) وما حجمها النسبي؟', frontEn: 'What are the protein subunits and relative size of Microfilaments?', backAr: 'هي الأرفع (Thinnest) وتتكون من بروتين الأكتين (Actin).', backEn: 'Thinnest cytoskeletal element; composed of Actin subunits.' },
+      { cat: 'cytoskeleton', tag: 'الهيكل الخلوي', frontAr: 'أين توجد الخيوط الدقيقة (Microfilaments) وما وظائفها الأساسية؟', frontEn: 'Where are Microfilaments located and what are their core functions?', backAr: 'المواقع: محيط الغشاء، لبّ الزغيبات الدقيقة والشبكة الانتهائية، العضلات مع الميوزين. الوظائف: شكل الخلية، حركة الخلية/العضيات، التثبيت بالمواصل، التقلص العضلي.', backEn: 'Locations: peripheral membrane, microvilli core & terminal web, muscles with myosin. Functions: cell shape, movement, junction anchoring, muscle contraction.' },
+      { cat: 'cytoskeleton', tag: 'الخيوط المتوسطة', frontAr: 'أين يوجد الكيراتين (Keratin) وما وظيفته؟', frontEn: 'Where is Keratin located and what is its role?', backAr: 'في الخلايا الظهارية (مثل خلايا الجلد) لتثبيت المواصل الخلوية.', backEn: 'In epithelial cells (e.g., skin cells) to stabilize cell junctions.' },
+      { cat: 'cytoskeleton', tag: 'الخيوط المتوسطة', frontAr: 'ما هي الخيوط المتوسطة الموجودة في: 1. الخلايا المتوسطة (الميزنشيمية) 2. العضلات الملساء والمخططة؟', frontEn: 'Which intermediate filaments are found in mesenchymal cells and muscles?', backAr: '1. الفيمنتين (Vimentin) في الخلايا المتوسطة. 2. الديزمين (Desmin) في العضلات الملساء والمخططة.', backEn: '1. Vimentin (mesenchymal cells); 2. Desmin (smooth and striated muscles).' },
+      { cat: 'cytoskeleton', tag: 'الخيوط المتوسطة', frontAr: 'ما هي الخيوط المتوسطة في: الخلايا العصبية، الخلايا الدبقية النجمية، والطبقة الداخلية للغشاء النووي؟', frontEn: 'Name the intermediate filaments in neurons, astrocytes, and the inner nuclear membrane.', backAr: 'الخيوط العصبية (Neurofilaments)، الخيوط الدبقية (Glial filaments)، واللامينات (Lamins) على التوالي.', backEn: 'Neurofilaments (nerve cells), Glial filaments (astrocytic glial cells), Lamins (inner layer of nuclear membrane).' },
+      { cat: 'cytoskeleton', tag: 'تشخيص الأورام', frontAr: 'لماذا تُعدّ الخيوط المتوسطة مفيدة جداً في تشخيص الأورام النقيلية؟ وكيف نفرّق بين Carcinoma و Sarcoma؟', frontEn: 'Why are intermediate filaments diagnostically useful in metastatic tumors? Distinguish Carcinoma vs Sarcoma.', backAr: 'لأنها نوعية للنسيج وتبقى في الخلايا الورمية النقيلية. إيجابية Keratin تؤكد Carcinoma (ظهاري)، وإيجابية Vimentin تؤكد Sarcoma (متوسط/ميزنشيمي).', backEn: 'Tissue-specific and retained in metastases. Keratin+ = Carcinoma (epithelial); Vimentin+ = Sarcoma (mesenchymal).' },
+      { cat: 'cytoskeleton', tag: 'الأنيبيبات الدقيقة', frontAr: 'ما هو حجم الأنيبيبات الدقيقة (Microtubules) وما وحداتها البروتينية؟ وأي خلية تخلو منها؟', frontEn: 'What is the size, subunit, and cellular exception for Microtubules?', backAr: 'الأكبر (Largest)، تتكون من توبولين ألفا وبيتا (α & β tubulin)، وتوجد في معظم الخلايا باستثناء كريات الدم الحمراء (RBCs).', backEn: 'Largest; α and β tubulin subunits; found in almost all cells except RBCs.' },
+      { cat: 'cytoskeleton', tag: 'الأنيبيبات الدقيقة', frontAr: 'من أين تتشعّع الأنيبيبات الدقيقة وما هي وظائفها الثلاث الأساسية؟', frontEn: 'Where do Microtubules radiate from and what are their 3 core functions?', backAr: 'تتشعع من الجسيم المركزي/المريكزات وتكوّن لبّ الأهداب والسياط. وظائفها: تحديد الشكل العام، النقل داخل الخلوي للحبيبات والعضيات، تشكيل مغازل الانقسام الخيطي.', backEn: 'Radiate from centrosome/centrioles; core of cilia & flagella. Functions: cell shape, intracellular transport, mitotic spindles.' },
+
+      // Nucleus & Differentiation
+      { cat: 'nucleus', tag: 'النواة', frontAr: 'ما هي الوظائف الرئيسية للنواة ومكوّناتها؟', frontEn: 'What does the nucleus contain and what are its main functions?', backAr: 'تحتوي على الكروماتين، النويّات، المطرس النووي، والـ DNA. وظيفتها: اصطناع جميع أنواع الـ RNA ومضاعفة الـ DNA.', backEn: 'Contains chromatin, nucleoli, nuclear matrix, DNA. Synthesizes all types of RNA and replicates DNA.' },
+      { cat: 'nucleus', tag: 'النواة', frontAr: 'قارن بين الكروماتين المغاير (Heterochromatin) والكروماتين الحقيقي (Euchromatin).', frontEn: 'Compare Heterochromatin and Euchromatin.', backAr: 'Heterochromatin: داكن التلوّن، متكثّف بشدة، غير نشط انتساخياً. Euchromatin: فاتح التلوّن، مبعثر، نشط انتساخياً.', backEn: 'Heterochromatin: darkly stained, condensed, inactive. Euchromatin: lightly stained, dispersed, transcriptionally active.' },
+      { cat: 'nucleus', tag: 'النواة', frontAr: 'ما وظيفة كل من: النويّة (Nucleolus)، الغلاف النووي، والثقب النووي؟', frontEn: 'What are the roles of Nucleolus, Nuclear envelope, and Nuclear pore?', backAr: 'النويّة: إنتاج rRNA وتجميع الريبوزومات. الغلاف النووي: عزل DNA عن الهيولى. الثقب النووي: التحكم بعبور الجزيئات بين النواة والهيولى.', backEn: 'Nucleolus: rRNA & ribosome assembly. Envelope: segregates DNA. Pore: controls molecule traffic.' },
+      { cat: 'nucleus', tag: 'التمايز', frontAr: 'عرّف تمايز الخلايا (Cell Differentiation).', frontEn: 'Define Cell Differentiation.', backAr: 'العملية التي تتطوّر فيها خلية أقل تخصّصاً (الخلايا الجذعية) لتكتسب شكلاً ووظيفة أكثر تخصّصاً (أنماط خلوية مختلفة).', backEn: 'Process in which a less specialized cell develops to acquire a more specialized form and function (Stem cells -> Different cell types).' },
+
+      // Histology & H&E
+      { cat: 'histology', tag: 'تحضير الأنسجة', frontAr: 'كيف يحافظ الفورمالين (Formalin) كمثبّت كيميائي على بنية النسيج؟', frontEn: 'How do chemical fixatives like formalin preserve tissue structure?', backAr: 'عبر إحداث روابط متصالبة للبروتينات وتمسيخها، وتعطيل الإنزيمات، ومنع التحلّل الذاتي (autolysis) أو الهضم الذاتي.', backEn: 'By cross-linking and denaturing proteins, inactivating enzymes, and preventing cell autolysis/self-digestion.' },
+      { cat: 'histology', tag: 'تحضير الأنسجة', frontAr: 'ما الغرض من نزع الماء بالكحول (Dehydration) والترويق بالمذيبات العضوية (Clearing)؟', frontEn: 'What is the purpose of dehydration in alcohol and clearing in organic solvents?', backAr: 'تهيئة النسيج المثبّت لعملية الطمر (embedding) في شمع البارافين والتقطيع (sectioning).', backEn: 'Prepare the fixed tissue for embedding and sectioning.' },
+      { cat: 'histology', tag: 'تحضير الأنسجة', frontAr: 'لماذا نطمر النسيج في شمع البارافين؟ وما الأداة المستخدمة لتقطيعه؟', frontEn: 'Why embed tissue in paraffin wax and what instrument cuts it?', backAr: 'لإتاحة تقطيعه إلى مقاطع (شرائح) رقيقة جداً باستخدام المشراح النسيجي (Microtome).', backEn: 'Allows cutting into very thin sections (slices) using a microtome.' },
+      { cat: 'histology', tag: 'تلوين H&E', frontAr: 'ما طبيعة ملوّن الهيماتوكسيلين (Hematoxylin) وما هي المواد التي يرتبط بها؟ وكيف توصَف؟', frontEn: 'What type of dye is Hematoxylin, what does it bind, and what are those substances called?', backAr: 'ملوّن قاعدي (أساسي)؛ يرتبط بالمواد سالبة الشحنة (الأنيونية) مثل DNA و RNA، وتوصَف بأنها «قاعدية الألفة / Basophilic».', backEn: 'Basic dye; binds anionic (negative) substances like DNA & RNA, termed "basophilic".' },
+      { cat: 'histology', tag: 'تلوين H&E', frontAr: 'ما طبيعة ملوّن الأيوزين (Eosin) وما هي المواد التي يرتبط بها؟ وكيف توصَف؟', frontEn: 'What type of dye is Eosin, what does it bind, and what are those substances called?', backAr: 'ملوّن حامضي؛ يرتبط بالمواد موجبة الشحنة (الكاتيونية) مثل الكولاجين والعديد من البروتينات الهيولية، وتوصَف بأنها «حامضية الألفة / Acidophilic».', backEn: 'Acidic dye; binds cationic (positive) substances like collagen & cytoplasmic proteins, termed "acidophilic".' },
+      { cat: 'histology', tag: 'تحضير الشرائح', frontAr: 'ماذا نستخدم لتثبيت المقاطع على الشرائح؟ وما الخطوات اللازمة للمقاطع القياسية غير الملونة قبل التلوين؟', frontEn: 'What is used for mounting slides, and what are the steps for unstained standard sections?', backAr: 'نستخدم الحمام المائي (water bath)، والمقاطع القياسية غير الملونة تخضع لـ: إزالة البارافين (deparaffinization)، إعادة الإماهة (rehydration)، ثم التلوين (staining).', backEn: 'Water bath for slides; unstained sections undergo deparaffinization, rehydration, and staining.' }
+    ];
+
+    let ankiQueue = [...ankiDeckAll];
+    let ankiMasteredCount = 0;
+    let ankiIsFlipped = false;
+
+    function renderAnkiCard() {
+      const inner = document.getElementById('anki-card-inner');
+      inner.classList.remove('rotate-y-180');
+      ankiIsFlipped = false;
+
+      document.getElementById('anki-remaining').textContent = ankiQueue.length;
+      document.getElementById('anki-mastered').textContent = ankiMasteredCount;
+
+      if (ankiQueue.length === 0) {
+        document.getElementById('anki-card-tag').textContent = '🎉 أحسنت!';
+        document.getElementById('anki-card-index').textContent = 'مكتمل';
+        document.getElementById('anki-front-ar').textContent = 'لقد أتقنت جميع البطاقات في هذا القسم!';
+        document.getElementById('anki-front-en').textContent = 'You have mastered all cards in this deck!';
+        document.getElementById('anki-back-ar').textContent = 'اضغط على "إعادة الجلسة" للمراجعة مجدداً.';
+        document.getElementById('anki-back-en').textContent = 'Click Reset Session to review again.';
+        return;
+      }
+
+      const card = ankiQueue[0];
+      document.getElementById('anki-card-tag').textContent = card.tag;
+      document.getElementById('anki-card-tag-back').textContent = card.tag;
+      document.getElementById('anki-card-index').textContent = `متبقي ${ankiQueue.length}`;
+      document.getElementById('anki-front-ar').textContent = card.frontAr;
+      document.getElementById('anki-front-en').textContent = card.frontEn;
+      document.getElementById('anki-back-ar').textContent = card.backAr;
+      document.getElementById('anki-back-en').textContent = card.backEn;
+    }
+
+    function flipAnkiCard() {
+      if (ankiQueue.length === 0) return;
+      ankiIsFlipped = !ankiIsFlipped;
+      document.getElementById('anki-card-inner').classList.toggle('rotate-y-180', ankiIsFlipped);
+    }
+
+    function rateAnkiCard(rating) {
+      if (ankiQueue.length === 0) return;
+      const current = ankiQueue.shift();
+
+      if (rating === 'again') {
+        // Insert back 2 positions later for immediate recall
+        ankiQueue.splice(Math.min(2, ankiQueue.length), 0, current);
+        showToast('تمت إعادة البطاقة للمراجعة الفورية 🔁', 'warning');
+      } else if (rating === 'hard') {
+        // Insert back near middle
+        ankiQueue.splice(Math.min(5, ankiQueue.length), 0, current);
+        showToast('ستظهر البطاقة مجدداً قريباً', 'info');
+      } else {
+        ankiMasteredCount++;
+        showToast(rating === 'easy' ? 'ممتاز! تم إتقان البطاقة 🌟' : 'جيد جداً! تم حفظ التقدّم ✅', 'success');
+      }
+      renderAnkiCard();
+    }
+
+    function filterAnki(category) {
+      document.querySelectorAll('.anki-cat-btn').forEach(b => {
+        b.classList.remove('bg-medical-600', 'text-white');
+        b.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+      });
+      const active = document.querySelector(`.anki-cat-btn[data-cat="${category}"]`);
+      if (active) {
+        active.classList.add('bg-medical-600', 'text-white');
+        active.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+      }
+      ankiQueue = category === 'all' ? [...ankiDeckAll] : ankiDeckAll.filter(c => c.cat === category);
+      ankiMasteredCount = 0;
+      renderAnkiCard();
+    }
+
+    function resetAnkiSession() {
+      filterAnki('all');
+      showToast('تمت إعادة ضبط جلسة البطاقات', 'info');
+    }
+
+    // Export Anki Deck as Tab-Separated Text File (directly importable into Anki)
+    function buildAnkiTSV() {
+      return ankiDeckAll.map(c => {
+        const front = `${c.frontAr}<br><small>${c.frontEn}</small>`;
+        const back = `${c.backAr}<br><small>${c.backEn}</small>`;
+        return `${front}\t${back}\t${c.tag}`;
+      }).join('\n');
+    }
+
+    function exportAnkiTSV() {
+      try {
+        const blob = new Blob([buildAnkiTSV()], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'The_Cell_And_Cytoplasm_Anki_Deck.txt';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('تم تحميل ملف بطاقات Anki بنجاح! يمكنك استيراده مباشرة في تطبيق Anki.', 'success');
+      } catch (err) {
+        showToast('حدث خطأ أثناء التصدير، جرّب زر النسخ.', 'error');
+      }
+    }
+
+    function copyAnkiToClipboard() {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = buildAnkiTSV();
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast('تم نسخ جميع بطاقات Anki إلى الحافظة بنجاح 📋', 'success');
+      } catch (err) {
+        showToast('تعذّر النسخ إلى الحافظة.', 'error');
+      }
+    }
+
+    // Keyboard shortcuts for Anki
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('tab-anki').classList.contains('hidden')) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        flipAnkiCard();
+      } else if (e.key === '1') rateAnkiCard('again');
+      else if (e.key === '2') rateAnkiCard('hard');
+      else if (e.key === '3') rateAnkiCard('good');
+      else if (e.key === '4') rateAnkiCard('easy');
+    });
+
+    // -------------------------------------------------------------------
+    // 6. INTERACTIVE FEATURE 1: CELL EXPLORER & PATHWAY SIMULATOR
+    // -------------------------------------------------------------------
+    const organelleData = {
+      membrane: {
+        badge: 'حاجز وتواصل',
+        ar: 'الغشاء البلازمي',
+        en: 'Plasma Membrane',
+        descAr: 'طبقة فوسفوليبيدية مزدوجة (رؤوس محبة للماء للخارج/الداخل، وطرف كاره للماء للداخل) مع بروتينات مندمجة ومحيطية وكربوهيدرات. يحمي الخلية، ينظم النفوذية الاصطفائية، يحفظ التدرجات الكهروكيميائية، ويقوم بنقل الإشارات والإدخال والإخراج الخلوي.',
+        descEn: 'Phospholipid bilayer + integral/peripheral proteins + carbohydrates. Physical barrier, selective permeability, electrochemical gradients, communication, endocytosis/exocytosis.',
+        link: 'تحوّراته تشكّل المواصل الخلوية والزغيبات الدقيقة (التي يدعم لبّها خيوط الأكتين الدقيقة) والأهداب (التي تكوّن لبّها الأنيبيبات الدقيقة).'
+      },
+      glycocalyx: {
+        badge: 'غطاء سكري خارجي',
+        ar: 'الغلاف السكري (الكأس السكرية)',
+        en: 'Glycocalyx',
+        descAr: 'غطاء كربوهيدراتي خارجي (من الشحوم السكرية والبروتينات السكرية) يحيط بالغشاء البلازمي.',
+        descEn: 'Outer carbohydrate coat essential for cell recognition and cell-to-cell adhesion.',
+        link: 'يرتبط مباشرة بوظيفة الغشاء في تنظيم التفاعلات بين الخلايا (cell-cell interactions) والتعرّف على المستضدات.'
+      },
+      nucleus: {
+        badge: 'مركز التحكم الوراثي',
+        ar: 'النواة والغلاف النووي والثقوب',
+        en: 'Nucleus, Nuclear Envelope & Pores',
+        descAr: 'تحتوي على الكروماتين (المغاير الداكن غير النشط والحقيقي الفاتح النشط)، النويّات، المطرس النووي، و DNA. تصطنع جميع أنواع RNA وتضاعف DNA. يحيط بها غلاف نووي مزدوج يعزل DNA وتتحكم الثقوب النووية بعبور الجزيئات.',
+        descEn: 'Contains chromatin (heterochromatin & euchromatin), nucleoli, matrix, DNA. Surrounded by double nuclear envelope with nuclear pores.',
+        link: 'الطبقة الداخلية للغلاف النووي تُدعم بخيوط متوسطة تُدعى اللامينات (Lamins). وبسبب شحنة DNA السالبة يتلوّن بالهيماتوكسيلين القاعدي (Basophilic).'
+      },
+      nucleolus: {
+        badge: 'مصنع الريبوزومات',
+        ar: 'النويّة',
+        en: 'Nucleolus',
+        descAr: 'بنية داخل النواة تنتج الـ RNA الريبوزومي (rRNA) وتجمّع جسيمات الريبوزومات.',
+        descEn: 'Produces ribosomal RNA (rRNA); assembles ribosome particles.',
+        link: 'تخرج جسيمات الريبوزومات عبر الثقوب النووية (Nuclear pores) إلى الهيولى أو تلتصق بالشبكة الهيولية الخشنة (RER) لترجمة mRNA.'
+      },
+      ribosome: {
+        badge: 'آلة الترجمة',
+        ar: 'الريبوزومات',
+        en: 'Ribosomes',
+        descAr: 'تترجم الحمض النووي الريبي المرسال (mRNA) إلى سلاسل عديدات الببتيد (polypeptides).',
+        descEn: 'Translates mRNA to polypeptides.',
+        link: 'تُصنع أجزاؤها في النويّة، وتلتصق بالـ RER لصنع البروتينات الإفرازية والغشائية. وباحتوائها على RNA سالب الشحنة تعطي صفة Basophilic.'
+      },
+      rer: {
+        badge: 'اصطناع البروتين',
+        ar: 'الشبكة الهيولية الباطنة الخشنة',
+        en: 'Rough Endoplasmic Reticulum (RER)',
+        descAr: 'شبكة غشائية مرصّعة بالريبوزومات؛ تصطنع البروتينات الإفرازية وبروتينات الغشاء.',
+        descEn: 'Studded with ribosomes; synthesizes secretory and membrane proteins.',
+        link: 'تُرسل البروتينات المصطنعة داخل حويصلات ناقلة إلى جهاز غولجي (Golgi complex) لتعديلها وتغليفها.'
+      },
+      ser: {
+        badge: 'شحوم وسميّة وكالسيوم',
+        ar: 'الشبكة الهيولية الباطنة الملساء',
+        en: 'Smooth Endoplasmic Reticulum (SER)',
+        descAr: 'تخلو من الريبوزومات؛ تعمل في اصطناع الشحوم، استقلاب الغليكوجين، إزالة سمّية الأدوية، وتنظيم الكالسيوم.',
+        descEn: 'Lacks ribosomes; lipid synthesis, glycogen metabolism, drug detoxification, and calcium regulation.',
+        link: 'تنظيم الكالسيوم في الـ SER ضروري جداً لعملية التقلّص العضلي التي تقودها خيوط الأكتين والميوزين الدقيقة!'
+      },
+      golgi: {
+        badge: 'مركز التغليف والتوزيع',
+        ar: 'جهاز / معقّد غولجي',
+        en: 'Golgi Complex',
+        descAr: 'يعدّل البروتينات القادمة من الـ RER ويغلّفها ويوجّه نقلها وتوزيعها.',
+        descEn: 'Modifies, packages, and traffics proteins.',
+        link: 'يغلّف البروتينات في حويصلات (Vesicles) تتجه عبر الأنيبيبات الدقيقة إلى الغشاء البلازمي لطرحها بالإخراج الخلوي (Exocytosis).'
+      },
+      mitochondria: {
+        badge: 'محطة الطاقة',
+        ar: 'المتقدرات (الميتوكوندريا)',
+        en: 'Mitochondria',
+        descAr: 'تولّد جزيئات الطاقة (ATP) وتساهم في اصطناع بعض الجزيئات.',
+        descEn: 'Generate ATP and contribute to synthesis of some molecules.',
+        link: 'توفّر الطاقة اللازمة للمضخات العابرة للغشاء (Integral pumps)، ولحركة الأنيبيبات الدقيقة والخيوط الدقيقة.'
+      },
+      lysosome: {
+        badge: 'الهضم والتفكيك',
+        ar: 'الجسيم الحال (الليزوزوم)',
+        en: 'Lysosome',
+        descAr: 'يفكّك ويحلّل المواد الدخيلة والغريبة (Degrades extraneous material).',
+        descEn: 'Degrades extraneous material.',
+        link: 'يتعامل مع المواد الداخلة بالبلعمة (Phagocytosis) والالتقام الخلوي، وعند تحضير الأنسجة نستخدم الفورمالين لتعطيل إنزيماته ومنع التحلّل الذاتي (autolysis)!'
+      },
+      vesicles: {
+        badge: 'عزل ونقل',
+        ar: 'الحويصلات',
+        en: 'Vesicles',
+        descAr: 'تعزل الجزيئات عن العصارة الخلوية (السيتوسول).',
+        descEn: 'Segregate molecules from cytosol.',
+        link: 'تعمل كعربات نقل تتحرك على سكك الأنيبيبات الدقيقة (Microtubules) بين الـ RER وغولجي والغشاء البلازمي.'
+      },
+      cytoskeleton: {
+        badge: 'دعامة وحركة وتشخيص',
+        ar: 'الهيكل الخلوي',
+        en: 'Cytoskeleton',
+        descAr: 'شبكة منظمة من الخيوط الدقيقة (الأكتين - الأرفع)، الخيوط المتوسطة (واسمات نوعية للخلايا والأورام)، والأنيبيبات الدقيقة (توبولين α و β - الأكبر).',
+        descEn: 'Microfilaments (Actin), Intermediate filaments (tissue-specific markers), Microtubules (α & β tubulin).',
+        link: 'الأنيبيبات الدقيقة تنقل العضيات وتشكّل مغازل الانقسام؛ والخيوط المتوسطة (Keratin/Vimentin) تشخّص منشأ الأورام النقيلية!'
+      }
+    };
+
+    function selectOrganelle(key) {
+      const data = organelleData[key];
+      if (!data) return;
+      document.querySelectorAll('.organelle-node').forEach(el => el.classList.remove('organelle-active'));
+      const node = document.querySelector(`.organelle-node[data-org="${key}"]`);
+      if (node) node.classList.add('organelle-active');
+
+      document.getElementById('org-badge').textContent = data.badge;
+      document.getElementById('org-title-ar').textContent = data.ar;
+      document.getElementById('org-title-en').textContent = data.en;
+      document.getElementById('org-desc-ar').textContent = data.descAr;
+      document.getElementById('org-desc-en').textContent = data.descEn;
+      document.getElementById('org-link').textContent = data.link;
+    }
+
+    // Pathway Simulator
+    const pathways = {
+      secretory: [
+        { title: '1. النواة (Euchromatin)', detail: 'يُنتسخ الـ DNA النشط (Euchromatin) في النواة لإنتاج mRNA، وتصنع النويّة الـ rRNA والريبوزومات.' },
+        { title: '2. الثقوب النووية → RER', detail: 'يعبر mRNA عبر الثقب النووي إلى الريبوزومات المرصّعة على الشبكة الهيولية الخشنة (RER) لصنع البروتين الإفرازي.' },
+        { title: '3. الحويصلات والأنيبيبات', detail: 'تُعزل البروتينات داخل حويصلات (Vesicles) وتُنقل داخل الخلية عبر الأنيبيبات الدقيقة (Microtubules).' },
+        { title: '4. جهاز غولجي (Golgi)', detail: 'يستقبل جهاز غولجي البروتينات، يعدّلها ويغلّفها ويوجّه نقلها نحو الغشاء البلازمي.' },
+        { title: '5. الإخراج (Exocytosis)', detail: 'تندمج الحويصلة مع الغشاء البلازمي وتُطرح المادة إلى خارج الخلية بعملية Exocytosis.' }
+      ],
+      endocytosis: [
+        { title: '1. الارتباط بالمستقبلات', detail: 'ترتبط جزيئات محددة مثل البروتينات الشحمية منخفضة الكثافة (LDL) أو الأنسولين بمستقبلاتها على الغشاء البلازمي.' },
+        { title: '2. وهاد الكلاثرين', detail: 'يتغمّد الغشاء البلازمي مشكّلاً وهاداً/نُقَراً مغطاة بالكلاثرين (Clathrin-coated pits).' },
+        { title: '3. الالتقام (Endocytosis)', detail: 'تنفصل الحويصلة إلى داخل الهيولى بعملية الالتقام الخلوي المتواسَط بالمستقبلات (Receptor-mediated endocytosis).' },
+        { title: '4. النقل بالحويصلات', detail: 'تعزل الحويصلة المادة عن السيتوسول وتتحرك داخل الخلية بمساعدة الهيكل الخلوي (الأنيبيبات الدقيقة).' },
+        { title: '5. المعالجة أو الليزوزوم', detail: 'تُوجَّه المادة إما للاستفادة منها أو تُفكّك المواد الدخيلة بواسطة الجسيم الحال (Lysosome).' }
+      ]
+    };
+
+    let currentPathKey = 'secretory';
+    let currentPathIdx = 0;
+
+    function loadPathway(key) {
+      currentPathKey = key;
+      currentPathIdx = 0;
+      document.getElementById('btn-path-secretory').className = key === 'secretory'
+        ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-medical-600 text-white transition'
+        : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition';
+      document.getElementById('btn-path-endocytosis').className = key === 'endocytosis'
+        ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-medical-600 text-white transition'
+        : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition';
+      renderPathway();
+    }
+
+    function renderPathway() {
+      const steps = pathways[currentPathKey];
+      const container = document.getElementById('pathway-steps');
+      container.innerHTML = steps.map((s, i) => `
+        <button onclick="setPathwayStep(${i})" class="p-3.5 rounded-2xl text-right border-2 transition ${
+          i === currentPathIdx
+            ? 'bg-medical-50 dark:bg-medical-950/50 border-medical-600 shadow-sm'
+            : i < currentPathIdx
+              ? 'bg-emerald-50/60 dark:bg-emerald-950/20 border-emerald-300 dark:border-emerald-800'
+              : 'bg-slate-50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 opacity-75'
+        }">
+          <div class="text-xs font-extrabold ${i === currentPathIdx ? 'text-medical-700 dark:text-medical-300' : 'text-slate-700 dark:text-slate-300'}">${s.title}</div>
+        </button>
+      `).join('');
+      document.getElementById('pathway-active-detail').textContent = steps[currentPathIdx].detail;
+    }
+
+    function setPathwayStep(idx) {
+      currentPathIdx = idx;
+      renderPathway();
+    }
+
+    function nextPathwayStep() {
+      currentPathIdx = (currentPathIdx + 1) % pathways[currentPathKey].length;
+      renderPathway();
+    }
+
+    // -------------------------------------------------------------------
+    // 7. INTERACTIVE FEATURE 2: TUMOR LAB, H&E MICROSCOPE & PREP PIPELINE
+    // -------------------------------------------------------------------
+    const tumorCases = [
+      {
+        title: 'حالة ورم نقيلي (Metastatic Tumor) — الاشتباه بسرطانة (Carcinoma)',
+        desc: 'خزعة من ورم منتشر غير معروف المنشأ؛ نريد التأكد مما إذا كان منشأ الورم ظهارياً (Epithelial origin / Carcinoma) مثل خلايا الجلد. أي واسم من الخيوط المتوسطة سيُعطي نتيجة إيجابية؟',
+        answer: 'Keratin',
+        explain: 'صحيح! إيجابية الكيراتين (Keratin) تؤكد المنشأ الظهاري للورم (Carcinoma)، فالكيراتين يوجد في الخلايا الظهارية لتثبيت المواصل الخلوية.'
+      },
+      {
+        title: 'حالة ورم نقيلي — الاشتباه بساركوما (Sarcoma)',
+        desc: 'أظهر الفحص النسيجي ورماً خبيثاً يُشتبه بأن منشأه خلايا متوسطة/ميزنشيمية (Mesenchymal origin). ما الواسم الذي يؤكد تشخيص Sarcoma؟',
+        answer: 'Vimentin',
+        explain: 'ممتاز! إيجابية الفيمنتين (Vimentin) تؤكد المنشأ المتوسط/الميزنشيمي وبالتالي تشخيص Sarcoma.'
+      },
+      {
+        title: 'عيّنة من نسيج عضلي (ملساء ومخططة)',
+        desc: 'نريد تمييز الخلايا العضلية الملساء والمخططة باستخدام خيوطها المتوسطة النوعية. أي واسم نختار؟',
+        answer: 'Desmin',
+        explain: 'أحسنت! الديزمين (Desmin) هو الخيط المتوسط النوعي الموجود في كلٍّ من العضلات الملساء والمخططة.'
+      },
+      {
+        title: 'فحص محاور وتغصّنات الخلايا العصبية',
+        desc: 'لدينا مقطع من الجهاز العصبي ونريد إظهار البنية الداعمة داخل الخلايا العصبية ومحاورها وتغصّناتها. أي خيط متوسط يوجد فيها؟',
+        answer: 'Neurofilaments',
+        explain: 'صحيح! الخيوط العصبية (Neurofilaments) توجد في الخلايا العصبية ومحاورها وتغصّناتها.'
+      },
+      {
+        title: 'تمييز الخلايا الدبقية النجمية (Astrocytes)',
+        desc: 'في الجهاز العصبي المركزي، أي نوع من الخيوط المتوسطة يُميّز الخلايا الدبقية النجمية (Astrocytic glial cells)؟',
+        answer: 'Glial Filaments',
+        explain: 'رائع! الخيوط الدبقية (Glial Filaments) توجد في الخلايا الدبقية النجمية في الجهاز العصبي.'
+      },
+      {
+        title: 'دراسة الطبقة الداخلية للغلاف النووي',
+        desc: 'أي من الخيوط المتوسطة لا يوجد في الهيولى وإنما يشكّل الطبقة الداخلية للغشاء النووي (Inner layer of nuclear membrane)؟',
+        answer: 'Lamins',
+        explain: 'ممتاز! اللامينات (Lamins) تشكّل الطبقة الداخلية للغلاف النووي.'
+      }
+    ];
+
+    let currentCaseIdx = 0;
+    let labScore = 0;
+    let caseAnswered = false;
+
+    function renderTumorCase() {
+      const c = tumorCases[currentCaseIdx];
+      caseAnswered = false;
+      document.getElementById('case-badge').textContent = `الحالة ${currentCaseIdx + 1} من ${tumorCases.length}`;
+      document.getElementById('case-title').textContent = c.title;
+      document.getElementById('case-desc').textContent = c.desc;
+      document.getElementById('case-feedback').classList.add('hidden');
+      document.getElementById('next-case-btn').classList.add('hidden');
+    }
+
+    function checkMarker(chosen) {
+      if (caseAnswered) return;
+      const c = tumorCases[currentCaseIdx];
+      const fb = document.getElementById('case-feedback');
+      fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'dark:bg-emerald-950/60', 'dark:text-emerald-200', 'bg-rose-100', 'text-rose-900', 'dark:bg-rose-950/60', 'dark:text-rose-200');
+
+      if (chosen === c.answer) {
+        caseAnswered = true;
+        labScore++;
+        document.getElementById('lab-score').textContent = labScore;
+        fb.classList.add('bg-emerald-100', 'text-emerald-900', 'dark:bg-emerald-950/60', 'dark:text-emerald-200');
+        fb.textContent = '✅ ' + c.explain;
+        document.getElementById('next-case-btn').classList.remove('hidden');
+        document.getElementById('next-case-btn').textContent = currentCaseIdx === tumorCases.length - 1 ? 'إعادة المختبر 🔄' : 'الحالة التالية ⬅️';
+      } else {
+        fb.classList.add('bg-rose-100', 'text-rose-900', 'dark:bg-rose-950/60', 'dark:text-rose-200');
+        fb.textContent = `❌ اختيار (${chosen}) غير مطابق لهذه الحالة. تذكّر نوع النسيج المطلوب وحاول مجدداً!`;
+      }
+    }
+
+    function nextTumorCase() {
+      if (currentCaseIdx === tumorCases.length - 1) {
+        currentCaseIdx = 0;
+        labScore = 0;
+        document.getElementById('lab-score').textContent = 0;
+      } else {
+        currentCaseIdx++;
+      }
+      renderTumorCase();
+    }
+
+    // H&E Microscope Simulator
+    function setStainMode(mode) {
+      const ecm = document.getElementById('svg-ecm');
+      const col1 = document.getElementById('svg-collagen1');
+      const col2 = document.getElementById('svg-collagen2');
+      const cyto = document.getElementById('svg-cyto');
+      const dna = document.getElementById('svg-dna');
+      const rna = document.getElementById('svg-rna');
+      const exp = document.getElementById('stain-explanation');
+
+      document.querySelectorAll('.stain-btn').forEach(b => b.classList.remove('ring-2', 'ring-medical-500'));
+      document.getElementById(`stain-${mode}`).classList.add('ring-2', 'ring-medical-500');
+
+      if (mode === 'none') {
+        ecm.setAttribute('fill', '#f1f5f9');
+        col1.setAttribute('stroke', '#cbd5e1');
+        col2.setAttribute('stroke', '#cbd5e1');
+        cyto.setAttribute('fill', '#e2e8f0');
+        dna.setAttribute('fill', '#cbd5e1');
+        rna.setAttribute('fill', '#94a3b8');
+        exp.innerHTML = '<strong>مقطع غير ملون (Unstained):</strong> يصعب تمييز مكوّنات الخلية والنسيج تحت المجهر الضوئي قبل إزالة البارافين وإعادة الإماهة والتلوين.';
+      } else if (mode === 'hema') {
+        ecm.setAttribute('fill', '#f1f5f9');
+        col1.setAttribute('stroke', '#cbd5e1');
+        col2.setAttribute('stroke', '#cbd5e1');
+        cyto.setAttribute('fill', '#e2e8f0');
+        dna.setAttribute('fill', '#5b21b6');
+        rna.setAttribute('fill', '#3b0764');
+        exp.innerHTML = '<strong>الهيماتوكسيلين (ملوّن قاعدي / Basic):</strong> يرتبط بقوة مع المواد سالبة الشحنة (الأنيونية) مثل <strong>DNA و RNA</strong> فتتلون بالأزرق البنفسجي وتُسمّى <strong>Basophilic (قاعدية الألفة)</strong>.';
+      } else if (mode === 'eosin') {
+        ecm.setAttribute('fill', '#fdf2f8');
+        col1.setAttribute('stroke', '#ec4899');
+        col2.setAttribute('stroke', '#ec4899');
+        cyto.setAttribute('fill', '#fbcfe8');
+        dna.setAttribute('fill', '#cbd5e1');
+        rna.setAttribute('fill', '#94a3b8');
+        exp.innerHTML = '<strong>الأيوزين (ملوّن حامضي / Acidic):</strong> يرتبط بالمواد موجبة الشحنة (الكاتيونية) مثل <strong>الكولاجين والبروتينات الهيولية</strong> فتتلون بالوردي وتُسمّى <strong>Acidophilic (حامضية الألفة)</strong>.';
+      } else {
+        ecm.setAttribute('fill', '#fdf2f8');
+        col1.setAttribute('stroke', '#ec4899');
+        col2.setAttribute('stroke', '#ec4899');
+        cyto.setAttribute('fill', '#fbcfe8');
+        dna.setAttribute('fill', '#5b21b6');
+        rna.setAttribute('fill', '#3b0764');
+        exp.innerHTML = '<strong>مزيج H&amp;E الكامل:</strong> أكثر طرق التلوين شيوعاً؛ يُظهر النواة والـ RNA باللون البنفسجي (Basophilic) والهيولى والكولاجين باللون الوردي (Acidophilic) بتباين مثالي!';
+      }
+    }
+
+    // Tissue Prep Ordering Challenge
+    const prepCorrectOrder = [
+      { id: 1, label: '1. التثبيت بالفورمالين (Fixation)' },
+      { id: 2, label: '2. نزع الماء بالكحول والترويق (Dehydration & Clearing)' },
+      { id: 3, label: '3. الطمر في شمع البارافين (Paraffin Embedding)' },
+      { id: 4, label: '4. التقطيع بالمشراح (Microtome Sectioning)' },
+      { id: 5, label: '5. التثبيت على الشرائح بالحمام المائي (Water Bath Mounting)' },
+      { id: 6, label: '6. إزالة البارافين، إعادة الإماهة، والتلوين بـ H&E' }
+    ];
+    let prepSelected = [];
+
+    function initPrepChallenge() {
+      prepSelected = [];
+      const shuffled = [...prepCorrectOrder].sort(() => Math.random() - 0.5);
+      const opts = document.getElementById('prep-options');
+      opts.innerHTML = shuffled.map(step => `
+        <button id="prep-btn-${step.id}" onclick="pickPrepStep(${step.id})" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-medical-500 text-right text-xs font-bold transition">
+          ${step.label.replace(/^\d+\.\s/, '')}
+        </button>
+      `).join('');
+      renderPrepState();
+    }
+
+    function pickPrepStep(stepId) {
+      const expectedId = prepSelected.length + 1;
+      if (stepId === expectedId) {
+        const stepObj = prepCorrectOrder.find(s => s.id === stepId);
+        prepSelected.push(stepObj);
+        const btn = document.getElementById(`prep-btn-${stepId}`);
+        btn.disabled = true;
+        btn.classList.add('opacity-40', 'line-through', 'cursor-not-allowed');
+        renderPrepState();
+        if (prepSelected.length === prepCorrectOrder.length) {
+          showToast('🎉 ممتاز! رتّبت جميع خطوات تحضير الشريحة النسيجية بنجاح!', 'success');
+        }
+      } else {
+        showToast('ترتيب غير صحيح! فكّر في الخطوة المنطقية التالية في المختبر.', 'warning');
+      }
+    }
+
+    function renderPrepState() {
+      const list = document.getElementById('prep-selected-list');
+      document.getElementById('prep-status').textContent = `${prepSelected.length} / ${prepCorrectOrder.length} خطوات`;
+      if (prepSelected.length === 0) {
+        list.innerHTML = 'اختر الخطوة الأولى من الأسفل...';
+        return;
+      }
+      list.innerHTML = prepSelected.map(s => `
+        <span class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 font-bold">${s.label}</span>
+      `).join(' <span class="text-slate-400">←</span> ');
+    }
+
+    // -------------------------------------------------------------------
+    // 8. INITIALIZE ALL MODULES ON LOAD
+    // -------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAnkiCard();
+      selectOrganelle('nucleus');
+      loadPathway('secretory');
+      renderTumorCase();
+      setStainMode('he');
+      initPrepChallenge();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1268 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- UNIVERSAL PREAMBLE BLOCK ---
+\usepackage[a4paper, landscape, top=1.6cm, bottom=1.8cm, left=1.8cm, right=1.8cm]{geometry}
+\usepackage{fontspec}
+
+\usepackage[english, bidi=basic, provide=*]{babel}
+
+\babelprovide[import, onchar=ids fonts]{arabic}
+\babelprovide[import, onchar=ids fonts]{english}
+
+% Set default/Latin font to Sans Serif in the main (rm) slot
+\babelfont{rm}{Noto Sans}
+% Assign the matching Noto Sans Arabic font for Arabic text
+\babelfont[arabic]{rm}{Noto Sans Arabic}
+
+% --- ADDITIONAL ESSENTIAL PACKAGES ---
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+
+\setlist[itemize]{label=-}
+
+% --- MEDICAL ACADEMIC COLOR PALETTE ---
+\definecolor{mednavy}{HTML}{0F2942}
+\definecolor{medteal}{HTML}{0D6E6E}
+\definecolor{medmint}{HTML}{14B8A6}
+\definecolor{medrose}{HTML}{9D174D}
+\definecolor{textdark}{HTML}{0F172A}
+\definecolor{textmuted}{HTML}{475569}
+\definecolor{softbg}{HTML}{F4F7FA}
+\definecolor{mintbg}{HTML}{EDF7F6}
+\definecolor{rosebg}{HTML}{FDF2F8}
+\definecolor{bordergray}{HTML}{CBD5E1}
+
+% --- PAGE HEADER & FOOTER ---
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{bordergray}\leaders\hrule height \footrulewidth\hfill}}
+\fancyfoot[L]{\footnotesize\color{textmuted}Al-Sham Private University (ASPU) --- General Histology \textbar{} Glandular Epithelium \textbar{} Dr. Aliaa Alaitouni}
+\fancyfoot[R]{\footnotesize\color{mednavy}\textbf{Slide \thepage}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% --- HELPER MACROS FOR CLEAN BILINGUAL SLIDE LAYOUT ---
+
+% Bilingual slide title bar (English Left, Arabic Right)
+\newcommand{\slideheader}[2]{%
+  \noindent
+  \begin{minipage}[b]{0.56\textwidth}
+    \raggedright\color{mednavy}\fontsize{18}{22}\selectfont\textbf{#1}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.42\textwidth}
+    {\selectlanguage{arabic}\color{medteal}\fontsize{16}{21}\selectfont\textbf{#2}\par}
+  \end{minipage}
+  \par\vspace{5pt}
+  {\color{medteal}\hrule height 1.5pt}
+  \vspace{14pt}
+}
+
+% Standard full-width bilingual content card
+\newcommand{\bilingualcard}[2]{%
+  \noindent\setlength{\fboxsep}{10pt}%
+  \colorbox{softbg}{%
+    \begin{minipage}{\dimexpr\textwidth-20pt\relax}
+      {\color{textdark}\fontsize{12.5}{17}\selectfont #1\par}
+      \vspace{6pt}
+      {\selectlanguage{arabic}\color{medteal}\fontsize{12.5}{18}\selectfont #2\par}
+    \end{minipage}%
+  }\par\vspace{10pt}%
+}
+
+% Highlighted mint-tinted full-width bilingual card
+\newcommand{\bilingualmint}[2]{%
+  \noindent\setlength{\fboxsep}{10pt}%
+  \colorbox{mintbg}{%
+    \begin{minipage}{\dimexpr\textwidth-20pt\relax}
+      {\color{mednavy}\fontsize{12.5}{17}\selectfont\textbf{#1}\par}
+      \vspace{6pt}
+      {\selectlanguage{arabic}\color{medteal}\fontsize{12.5}{18}\selectfont\textbf{#2}\par}
+    \end{minipage}%
+  }\par\vspace{10pt}%
+}
+
+% Highlighted rose-tinted full-width bilingual card
+\newcommand{\bilingualrose}[2]{%
+  \noindent\setlength{\fboxsep}{10pt}%
+  \colorbox{rosebg}{%
+    \begin{minipage}{\dimexpr\textwidth-20pt\relax}
+      {\color{medrose}\fontsize{12.5}{17}\selectfont\textbf{#1}\par}
+      \vspace{6pt}
+      {\selectlanguage{arabic}\color{medteal}\fontsize{12.5}{18}\selectfont #2\par}
+    \end{minipage}%
+  }\par\vspace{10pt}%
+}
+
+% Compact bilingual item inside column cards
+\newcommand{\colitem}[2]{%
+  {\color{textdark}\fontsize{11.5}{15.5}\selectfont #1\par}%
+  \vspace{3pt}%
+  {\selectlanguage{arabic}\color{medteal}\fontsize{11.5}{16.5}\selectfont #2\par}%
+  \vspace{8pt}%
+}
+
+% Bilingual pair inside table cells
+\newcommand{\tcell}[2]{%
+  {\color{textdark}\fontsize{11.5}{15}\selectfont #1\par}%
+  \vspace{3pt}%
+  {\selectlanguage{arabic}\color{medteal}\fontsize{11.5}{16}\selectfont #2\par}%
+}
+
+\begin{document}
+
+% =========================================================================
+% SLIDE 1: TITLE SLIDE (Original Pages 1 & 2)
+% =========================================================================
+\thispagestyle{empty}
+
+\noindent\setlength{\fboxsep}{22pt}%
+\colorbox{mednavy}{%
+  \begin{minipage}{\dimexpr\textwidth-44pt\relax}
+    \begin{minipage}[t]{0.55\linewidth}
+      {\color{medmint}\fontsize{12}{16}\selectfont\textbf{AL-SHAM PRIVATE UNIVERSITY (ASPU --- 2011)}\par}
+      \vspace{4pt}
+      {\color{white}\fontsize{12}{16}\selectfont Faculty of Human Medicine --- General Histology\par}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.42\linewidth}
+      {\selectlanguage{arabic}\color{white}\fontsize{14}{19}\selectfont\textbf{جامعة الشام الخاصة --- كلية الطب البشري}\par}
+      \vspace{2pt}
+      {\selectlanguage{arabic}\color{medmint}\fontsize{12}{17}\selectfont مقرر: علم الأنسجة العام \textbar{} الرمز:\par}
+    \end{minipage}
+
+    \vspace{42pt}
+    {\color{medmint}\rule{60pt}{3pt}}\par
+    \vspace{14pt}
+    {\color{white}\fontsize{38}{44}\selectfont\textbf{Glandular Epithelium}\par}
+    \vspace{10pt}
+    {\selectlanguage{arabic}\color{medmint}\fontsize{28}{34}\selectfont\textbf{الظهارة الغدية}\par}
+
+    \vspace{48pt}
+    {\color{medteal}\hrule height 0.8pt}
+    \vspace{14pt}
+
+    \begin{minipage}[b]{0.55\linewidth}
+      {\color{white}\fontsize{15}{20}\selectfont\textbf{Dr. Aliaa Alaitouni}\par}
+      \vspace{3pt}
+      {\color{bordergray}\fontsize{11}{15}\selectfont Course Instructor --- General Histology\par}
+    \end{minipage}\hfill
+    \begin{minipage}[b]{0.42\linewidth}
+      {\selectlanguage{arabic}\color{white}\fontsize{15}{20}\selectfont\textbf{مدرس المقرر: د. علياء الأيتوني}\par}
+      \vspace{3pt}
+      {\selectlanguage{arabic}\color{bordergray}\fontsize{11}{16}\selectfont نسخة مترجمة بالكامل (إنجليزي --- عربي)\par}
+    \end{minipage}
+  \end{minipage}%
+}
+
+\newpage
+
+% =========================================================================
+% SLIDE 2: OVERVIEW 1/2 (Original Page 3, Bullets 1-2)
+% =========================================================================
+\slideheader{Glandular Epithelium --- Overview (1/2)}{الظهارة الغدية --- نظرة عامة (١/٢)}
+
+\vspace{10pt}
+
+\bilingualcard{%
+  \textbf{$\bullet$} Epithelial cells that function mainly to produce and secrete various macromolecules may occur in epithelia with other major functions or comprise specialized organs called glands.
+}{%
+  $\bullet$ قد توجد الخلايا الظهارية التي تتمثل وظيفتها الأساسية في إنتاج وإفراز جزيئات كبيرة متنوعة ضمن ظهارات ذات وظائف رئيسية أخرى، أو قد تشكّل أعضاءً متخصصة تُسمى الغدد.
+}
+
+\vspace{8pt}
+
+\bilingualcard{%
+  \textbf{$\bullet$} Secretory cells may synthesize, store, and release proteins (eg, in the pancreas), lipids (eg, adrenal, sebaceous glands), or complexes of carbohydrates and proteins (eg, salivary glands).
+}{%
+  $\bullet$ قد تقوم الخلايا المفرزة بتصنيع وتخزين وإطلاق البروتينات (مثل البنكرياس)، أو الدهون (مثل الغدد الكظرية والدهنية)، أو معقدات من السكريات والبروتينات (مثل الغدد اللعابية).
+}
+
+\newpage
+
+% =========================================================================
+% SLIDE 3: OVERVIEW 2/2 (Original Page 3, Bullets 3-4)
+% =========================================================================
+\slideheader{Secretory Diversity in Glands (2/2)}{تنوع الإفرازات في الغدد (٢/٢)}
+
+\vspace{16pt}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+  \setlength{\fboxsep}{14pt}%
+  \colorbox{rosebg}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-28pt\relax}
+      {\color{medrose}\fontsize{15}{19}\selectfont\textbf{Mammary Glands}\par}
+      {\selectlanguage{arabic}\color{medrose}\fontsize{14}{19}\selectfont\textbf{الغدد الثديية}\par}
+      \vspace{10pt}
+      \colitem{$\bullet$ Epithelia of mammary glands secrete all three substances.}{$\bullet$ تفرز ظهارة الغدد الثديية المواد الثلاث جميعها (البروتينات، والدهون، ومعقدات السكريات والبروتينات).}
+    \end{minipage}%
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \setlength{\fboxsep}{14pt}%
+  \colorbox{mintbg}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-28pt\relax}
+      {\color{medteal}\fontsize{15}{19}\selectfont\textbf{Sweat Glands}\par}
+      {\selectlanguage{arabic}\color{medteal}\fontsize{14}{19}\selectfont\textbf{الغدد العرقية}\par}
+      \vspace{10pt}
+      \colitem{$\bullet$ The cells of some glands (eg, sweat glands) have little synthetic activity and secrete mostly water and electrolytes (ions) transferred from the blood.}{$\bullet$ تمتلك خلايا بعض الغدد (مثل الغدد العرقية) نشاطاً تصنيعياً ضئيلاً، وتفرز في الغالب الماء والشوارد (الأيونات) المنقولة من الدم.}
+    \end{minipage}%
+  }
+\end{minipage}
+
+\newpage
+
+% =========================================================================
+% SLIDE 4: GLANDULAR CLASSIFICATION (Original Page 4)
+% =========================================================================
+\slideheader{Glandular Classification --- According to:}{تصنيف الغدد --- وفقاً لـ:}
+
+\bilingualcard{%
+  \textbf{1.} Presence and absence of ducts (endocrine / exocrine glands)
+}{%
+  ١. وجود القنوات وغيابها (غدد صماء / غدد خارجية الإفراز)
+}
+
+\bilingualcard{%
+  \textbf{2.} Number of secretory cells. (unicellular / multicellular glands)
+}{%
+  ٢. عدد الخلايا المفرزة (غدد وحيدة الخلية / غدد عديدة الخلايا)
+}
+
+\bilingualcard{%
+  \textbf{3.} Nature of secretion. (serous / mucinous / mixed glands)
+}{%
+  ٣. طبيعة الإفراز (غدد مصلية / مخاطية / مختلطة)
+}
+
+\bilingualcard{%
+  \textbf{4.} Mechanism of secretion. (merocrine / apocrine / holocrine)
+}{%
+  ٤. آلية الإفراز (إفراز فارز / قمي / كلي)
+}
+
+\bilingualcard{%
+  \textbf{5.} Shape of secretory units \& Arrangement of Duct (branching in exocrine structure).
+}{%
+  ٥. شكل الوحدات المفرزة وترتيب القناة (التفرع في بنية الغدد خارجية الإفراز).
+}
+
+\newpage
+
+% =========================================================================
+% SLIDE 5: PRESENCE & ABSENCE OF DUCTS 1/2 (Original Page 5, Part 1)
+% =========================================================================
+\slideheader{1. Presence \& Absence of Ducts (1/2)}{١. التصنيف حسب وجود القنوات وغيابها (١/٢)}
+
+\vspace{12pt}
+
+\bilingualmint{%
+  Glands can be classified as endocrine and exocrine according to how the secretory product leaves the gland.
+}{%
+  يمكن تصنيف الغدد إلى غدد صماء وغدد خارجية الإفراز وفقاً للطريقة التي يغادر بها الناتج الإفرازي الغدة.
+}
+
+\vspace{10pt}
+
+\bilingualcard{%
+  \textbf{$\bullet$ \textcolor{medrose}{Endocrine glands}} release their products into interstitial fluid or directly into the bloodstream. (No duct)
+}{%
+  $\bullet$ تطلق \textbf{الغدد الصماء} نواتجها في السائل الخلالي أو مباشرةً إلى مجرى الدم. (لا توجد قناة)
+}
+
+\newpage
+
+% =========================================================================
+% SLIDE 6: EXOCRINE & PARACRINE GLANDS (Original Page 5, Part 2)
+% =========================================================================
+\slideheader{Exocrine \& Paracrine Glands (2/2)}{الغدد خارجية الإفراز ونظيرة الصماوية (٢/٢)}
+
+\vspace{10pt}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+  \setlength{\fboxsep}{14pt}%
+  \colorbox{softbg}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-28pt\relax}
+      {\color{mednavy}\fontsize{15}{19}\selectfont\textbf{Exocrine Glands}\par}
+      {\selectlanguage{arabic}\color{medteal}\fontsize{14}{19}\selectfont\textbf{الغدد خارجية الإفراز}\par}
+      \vspace{10pt}
+      \colitem{$\bullet$ Exocrine glands secrete their products either through ducts into the lumen of an organ or directly onto the body surfaces. Exocrine glands can be classified into several categories according to various criteria.}{$\bullet$ تفرز الغدد خارجية الإفراز نواتجها إما عبر قنوات إلى لمعة عضو ما، أو مباشرةً على سطوح الجسم. ويمكن تصنيف الغدد خارجية الإفراز إلى عدة فئات وفقاً لمعايير مختلفة.}
+    \end{minipage}%
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \setlength{\fboxsep}{14pt}%
+  \colorbox{rosebg}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-28pt\relax}
+      {\color{medrose}\fontsize{15}{19}\selectfont\textbf{Paracrine Glands}\par}
+      {\selectlanguage{arabic}\color{medrose}\fontsize{14}{19}\selectfont\textbf{الغدد نظيرة الصماوية}\par}
+      \vspace{10pt}
+      \colitem{$\bullet$ In some epithelium, individual cells secrete a substance that does not reach the bloodstream but rather affects other cells within the same epithelium, this called paracrine glands.}{$\bullet$ في بعض الظهارات، تفرز خلايا مفردة مادةً لا تصل إلى مجرى الدم، بل تؤثر على خلايا أخرى ضمن الظهارة نفسها، وتُسمى هذه الغدد نظيرة الصماوية (مجاورة الإفراز).}
+    \end{minipage}%
+  }
+\end{minipage}
+
+\newpage
+
+% =========================================================================
+% SLIDE 7: DEVELOPMENT OF GLANDS — DIAGRAM LABELS (Original Page 6)
+% =========================================================================
+\slideheader{Development of Exocrine \& Endocrine Glands}{تشكل الغدد خارجية الإفراز والغدد الصماء}
+
+\bilingualmint{%
+  Origin Layers: Epithelium $\rightarrow$ Basal lamina $\rightarrow$ Connective tissue
+}{%
+  طبقات المنشأ: الظهارة $\leftarrow$ الصفيحة القاعدية $\leftarrow$ النسيج الضام
+}
+
+\bilingualcard{%
+  \textbf{Initial Step:} Proliferation of cells and their downgrowth into the subjacent connective tissue.
+}{%
+  \textbf{الخطوة الأولية:} تكاثر الخلايا ونموها نحو الأسفل داخل النسيج الضام الواقع تحتها.
+}
+
+\vspace{6pt}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+  \setlength{\fboxsep}{12pt}%
+  \colorbox{softbg}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-24pt\relax}
+      {\color{medteal}\fontsize{14}{18}\selectfont\textbf{Pathway 1: Exocrine Glands}\par}
+      {\selectlanguage{arabic}\color{medteal}\fontsize{13}{18}\selectfont\textbf{المسار الأول: الغدد خارجية الإفراز}\par}
+      \vspace{8pt}
+      \colitem{$\bullet$ \textbf{Duct} (connection to surface epithelium is maintained)}{$\bullet$ \textbf{القناة} (يبقى الاتصال بالظهارة السطحية)}
+      \colitem{$\bullet$ \textbf{Secretory portion}}{$\bullet$ \textbf{الجزء المفرز}}
+    \end{minipage}%
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \setlength{\fboxsep}{12pt}%
+  \colorbox{rosebg}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-24pt\relax}
+      {\color{medrose}\fontsize{14}{18}\selectfont\textbf{Pathway 2: Endocrine Glands}\par}
+      {\selectlanguage{arabic}\color{medrose}\fontsize{13}{18}\selectfont\textbf{المسار الثاني: الغدد الصماء}\par}
+      \vspace{8pt}
+      \colitem{$\bullet$ \textbf{Disappearance of duct cells}}{$\bullet$ \textbf{اختفاء خلايا القناة}}
+      \colitem{$\bullet$ \textbf{Capillaries} \& \textbf{Secretory portion}}{$\bullet$ \textbf{الشعيرات الدموية} و\textbf{الجزء المفرز}}
+    \end{minipage}%
+  }
+\end{minipage}
+
+\newpage
+
+% =========================================================================
+% SLIDE 8: ENDOCRINE GLANDS — CHARACTERISTICS (Original Page 7, Bullets 1-2)
+% =========================================================================
+\slideheader{Endocrine Glands --- Characteristics}{الغدد الصماء --- الخصائص الأساسية}
+
+\vspace{20pt}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+  \setlength{\fboxsep}{18pt}%
+  \colorbox{softbg}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-36pt\relax}
+      {\color{medrose}\fontsize{15}{20}\selectfont\textbf{$\bullet$ No ductal system}\par}
+      \vspace{12pt}
+      {\selectlanguage{arabic}\color{medteal}\fontsize{15}{21}\selectfont\textbf{$\bullet$ لا تمتلك جهازاً قنوياً (عديمة القنوات).}\par}
+    \end{minipage}%
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \setlength{\fboxsep}{18pt}%
+  \colorbox{mintbg}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-36pt\relax}
+      {\color{mednavy}\fontsize{15}{20}\selectfont\textbf{$\bullet$ Highly vascularized (rich capillary networks).}\par}
+      \vspace{12pt}
+      {\selectlanguage{arabic}\color{medteal}\fontsize{15}{21}\selectfont\textbf{$\bullet$ غزيرة التوعية الدموية (شبكات غنية من الشعيرات الدموية).}\par}
+    \end{minipage}%
+  }
+\end{minipage}
+
+\newpage
+
+% =========================================================================
+% SLIDE 9: ENDOCRINE GLANDS — ORGANIZATION (Original Page 7, Bullet 3)
+% =========================================================================
+\slideheader{Endocrine Glands --- Structural Forms}{الغدد الصماء --- أشكال التنظيم البنيوي}
+
+\bilingualmint{%
+  Endocrine glands can exist in three structural forms:
+}{%
+  يمكن أن توجد الغدد الصماء في ثلاثة أشكال بنيوية:
+}
+
+\vspace{6pt}
+
+\noindent
+\begin{minipage}[t]{0.315\textwidth}
+  \setlength{\fboxsep}{11pt}%
+  \colorbox{softbg}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-22pt\relax}
+      {\color{medrose}\fontsize{13}{17}\selectfont\textbf{1. Individual Cells}\par}
+      \vspace{6pt}
+      \colitem{Can be either individual cells (unicellular glands) as seen in the digestive system organs (enteroendocrine cells),}{إما خلايا مفردة (غدد وحيدة الخلية) كما يُشاهد في أعضاء الجهاز الهضمي (الخلايا المعوية الصماوية)،}
+    \end{minipage}%
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.315\textwidth}
+  \setlength{\fboxsep}{11pt}%
+  \colorbox{softbg}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-22pt\relax}
+      {\color{medteal}\fontsize{13}{17}\selectfont\textbf{2. Mixed Glands}\par}
+      \vspace{6pt}
+      \colitem{Endocrine tissue in mixed glands (both endocrine and exocrine) as seen in pancreas,}{أو نسيج صماوي ضمن غدد مختلطة (صماء وخارجية الإفراز معاً) كما يُشاهد في البنكرياس،}
+    \end{minipage}%
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.315\textwidth}
+  \setlength{\fboxsep}{11pt}%
+  \colorbox{softbg}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-22pt\relax}
+      {\color{mednavy}\fontsize{13}{17}\selectfont\textbf{3. Separate Organs}\par}
+      \vspace{6pt}
+      \colitem{Or as separate endocrine organs as the pituitary gland, thyroid glands, parathyroid glands, and adrenal glands.}{أو كأعضاء صماوية مستقلة مثل الغدة النخامية، والغدد الدرقية، وجارات الدرق، والغدد الكظرية.}
+    \end{minipage}%
+  }
+\end{minipage}
+
+\newpage
+
+% =========================================================================
+% SLIDE 10: EXOCRINE GLANDS (Original Page 8)
+% =========================================================================
+\slideheader{Exocrine Glands}{الغدد خارجية الإفراز}
+
+\noindent
+\begin{minipage}[t]{0.57\textwidth}
+  \setlength{\fboxsep}{9pt}%
+  \colorbox{softbg}{%
+    \begin{minipage}{\dimexpr\linewidth-18pt\relax}
+      \colitem{\textbf{$\bullet$} Have ductal system.}{$\bullet$ تمتلك جهازاً قنوياً.}
+    \end{minipage}%
+  }\par\vspace{7pt}
+  \colorbox{softbg}{%
+    \begin{minipage}{\dimexpr\linewidth-18pt\relax}
+      \colitem{\textbf{$\bullet$} Release internally or externally.}{$\bullet$ تطلق إفرازاتها داخلياً (إلى تجاويف الأعضاء) أو خارجياً (إلى سطح الجسم).}
+    \end{minipage}%
+  }\par\vspace{7pt}
+  \colorbox{softbg}{%
+    \begin{minipage}{\dimexpr\linewidth-18pt\relax}
+      \colitem{\textbf{$\bullet$} Secrete ear-wax, digestive enzymes and saliva.}{$\bullet$ تفرز شمع الأذن (الصملاخ)، والإنزيمات الهاضمة، واللعاب.}
+    \end{minipage}%
+  }\par\vspace{7pt}
+  \colorbox{softbg}{%
+    \begin{minipage}{\dimexpr\linewidth-18pt\relax}
+      \colitem{\textbf{$\bullet$} Multicellular or unicellular.}{$\bullet$ قد تكون عديدة الخلايا أو وحيدة الخلية.}
+    \end{minipage}%
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.39\textwidth}
+  \setlength{\fboxsep}{14pt}%
+  \colorbox{mintbg}{%
+    \begin{minipage}{\dimexpr\linewidth-28pt\relax}
+      {\color{medrose}\fontsize{14}{18}\selectfont\textbf{Important Note --- The Pancreas}\par}
+      {\selectlanguage{arabic}\color{medrose}\fontsize{13}{18}\selectfont\textbf{ملاحظة هامة --- البنكرياس}\par}
+      \vspace{12pt}
+      \colitem{\textbf{The pancreas is a unique organ with dual functions, both endocrine and exocrine.}}{\textbf{البنكرياس عضو فريد ذو وظيفتين مزدوجتين، صماوية وخارجية الإفراز معاً.}}
+    \end{minipage}%
+  }
+\end{minipage}
+
+\newpage
+
+% =========================================================================
+% SLIDE 11: PANCREAS ANATOMY & HISTOLOGY (Original Page 9)
+% =========================================================================
+\slideheader{Pancreas: Exocrine \& Endocrine Structure}{البنكرياس: البنية خارجية الإفراز والصماوية}
+
+\bilingualmint{%
+  Anatomical Labels: Head of pancreas \textbar{} Tail of pancreas \textbar{} Lobules \textbar{} Pancreatic duct \textbar{} Common bile duct
+}{%
+  التسميات التشريحية: رأس البنكرياس \textbar{} ذيل البنكرياس \textbar{} الفصيصات \textbar{} القناة البنكرياسية \textbar{} القناة الصفراوية المشتركة
+}
+
+\bilingualcard{%
+  \textbf{$\bullet$} Acinar cells secrete digestive enzymes.
+}{%
+  $\bullet$ تفرز الخلايا العنبية الإنزيمات الهاضمة.
+}
+
+\bilingualrose{%
+  $\bullet$ Pancreatic islet cells secrete hormones.
+}{%
+  $\bullet$ تفرز خلايا جزر البنكرياس (لانغرهانس) الهرمونات.
+}
+
+\bilingualcard{%
+  \textbf{$\bullet$} Exocrine cells secrete pancreatic juice (drained via the Pancreatic duct).
+}{%
+  $\bullet$ تفرز الخلايا خارجية الإفراز العصارة البنكرياسية (التي تُصرّف عبر القناة البنكرياسية).
+}
+
+\newpage
+
+% =========================================================================
+% SLIDE 12: MYOEPITHELIAL CELLS (Original Pages 10 & 11)
+% =========================================================================
+\slideheader{Myoepithelial Cells}{الخلايا الظهارية العضلية}
+
+\bilingualcard{%
+  \textbf{$\bullet$} In addition to secretory cells, epithelia of many exocrine glands (eg, sweat, salivary, and mammary glands) contain contractile myoepithelial cells at the basal ends of the secretory cells and ductal cells.
+}{%
+  $\bullet$ بالإضافة إلى الخلايا المفرزة، تحتوي ظهارة العديد من الغدد خارجية الإفراز (مثل الغدد العرقية واللعابية والثديية) على خلايا ظهارية عضلية قلوصة عند النهايات القاعدية للخلايا المفرزة وخلايا القنوات.
+}
+
+\bilingualcard{%
+  \textbf{$\bullet$} Strong contractions in these cells serve to help propel secretory products from acini into the duct system.
+}{%
+  $\bullet$ تعمل التقلصات القوية في هذه الخلايا على المساعدة في دفع النواتج الإفرازية من العنبات إلى الجهاز القنوي.
+}
+
+\bilingualmint{%
+  Diagram Labels (Pages 10 \& 11): Myoepithelial cells \textbar{} Intercalated duct \textbar{} Basal lamina \textbar{} Secretory cell \textbar{} Secretory end piece
+}{%
+  تسميات الأشكال التوضيحية: الخلايا الظهارية العضلية \textbar{} القناة المقحمة \textbar{} الصفيحة القاعدية \textbar{} الخلية المفرزة \textbar{} القطعة النهائية المفرزة
+}
+
+\newpage
+
+% =========================================================================
+% SLIDE 13: 2. NUMBER OF SECRETORY CELLS (Original Page 12)
+% =========================================================================
+\slideheader{2. Number of Secretory Cells}{٢. التصنيف حسب عدد الخلايا المفرزة}
+
+\vspace{10pt}
+
+\noindent
+\begin{minipage}[t]{0.54\textwidth}
+  \setlength{\fboxsep}{14pt}%
+  \colorbox{rosebg}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-28pt\relax}
+      {\color{medrose}\fontsize{15}{19}\selectfont\textbf{UNICELLULAR GLANDS}\par}
+      {\selectlanguage{arabic}\color{medrose}\fontsize{14}{19}\selectfont\textbf{الغدد وحيدة الخلية}\par}
+      \vspace{10pt}
+      \colitem{\textbf{$\bullet$} UNICELLULAR GLANDS are composed of only single cells.}{$\bullet$ تتكون الغدد وحيدة الخلية من خلايا مفردة فقط.}
+      \colitem{\textbf{--} The secretory products are released directly onto the surface of an epithelium.}{-- تُطلق النواتج الإفرازية مباشرةً على سطح الظهارة.}
+      \colitem{\textbf{--} Goblet cells are an example of this type of gland.}{-- تُعد الخلايا الكأسية مثالاً على هذا النوع من الغدد.}
+    \end{minipage}%
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.43\textwidth}
+  \setlength{\fboxsep}{14pt}%
+  \colorbox{mintbg}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-28pt\relax}
+      {\color{medteal}\fontsize{15}{19}\selectfont\textbf{MULTICELLULAR GLANDS}\par}
+      {\selectlanguage{arabic}\color{medteal}\fontsize{14}{19}\selectfont\textbf{الغدد عديدة الخلايا}\par}
+      \vspace{10pt}
+      \colitem{\textbf{$\bullet$} MULTICELLULAR GLANDS consist of numbers of secretory cells arranged in different organizations.}{$\bullet$ تتألف الغدد عديدة الخلايا من أعداد من الخلايا المفرزة المرتبة في تنظيمات بنيوية مختلفة.}
+    \end{minipage}%
+  }
+\end{minipage}
+
+\newpage
+
+% =========================================================================
+% SLIDE 14: UNICELLULAR — EXOCRINE (Original Page 13)
+% =========================================================================
+\slideheader{First: Unicellular --- Exocrine}{أولاً: وحيدة الخلية --- خارجية الإفراز}
+
+\vspace{8pt}
+
+\bilingualrose{%
+  First: Unicellular --- Exocrine (ex: Goblet cells)
+}{%
+  أولاً: وحيدة الخلية --- خارجية الإفراز (مثال: الخلايا الكأسية)
+}
+
+\vspace{8pt}
+
+\noindent
+\begin{tabular}{p{0.46\textwidth} p{0.48\textwidth}}
+\toprule
+\textbf{\color{mednavy}Ultrastructure Diagram Label (English)} & {\selectlanguage{arabic}\color{mednavy}\textbf{الترجمة العربية (تسميات الشكل التوضيحي)}\par} \\
+\midrule
+Microvilli & {\selectlanguage{arabic}\color{medteal}الزغيبات الدقيقة\par} \\[6pt]
+Mucinogen granules & {\selectlanguage{arabic}\color{medteal}حبيبات مولد المخاطين (الموسينوجين)\par} \\[6pt]
+Golgi complex & {\selectlanguage{arabic}\color{medteal}معقد غولجي\par} \\[6pt]
+rER (Rough Endoplasmic Reticulum) & {\selectlanguage{arabic}\color{medteal}الشبكة الهيولية الباطنة الخشنة\par} \\
+\bottomrule
+\end{tabular}
+
+\newpage
+
+% =========================================================================
+% SLIDE 15: UNICELLULAR — ENDOCRINE (Original Page 14)
+% =========================================================================
+\slideheader{First: Unicellular --- Endocrine}{أولاً: وحيدة الخلية --- صماوية}
+
+\vspace{18pt}
+
+\bilingualrose{%
+  First: Unicellular --- Endocrine (ex: Enteroendocrine cells)
+}{%
+  أولاً: وحيدة الخلية --- صماوية (مثال: الخلايا المعوية الصماوية)
+}
+
+\vspace{10pt}
+
+\bilingualcard{%
+  \textbf{Histological Figure Label:} Enteroendocrine cell
+}{%
+  \textbf{تسمية الشكل النسيجي:} خلية معوية صماوية
+}
+
+\newpage
+
+% =========================================================================
+% SLIDE 16: MULTICELLULAR — EXOCRINE (Original Page 15)
+% =========================================================================
+\slideheader{Second: Multicellular --- Exocrine}{ثانياً: عديدة الخلايا --- خارجية الإفراز}
+
+\vspace{6pt}
+
+\bilingualmint{%
+  Second: Multicellular --- Exocrine (ex: Endometrial glands)
+}{%
+  ثانياً: عديدة الخلايا --- خارجية الإفراز (مثال: غدد بطانة الرحم)
+}
+
+\vspace{8pt}
+
+\noindent
+\begin{tabular}{p{0.50\textwidth} p{0.44\textwidth}}
+\toprule
+\textbf{\color{mednavy}Histological Figure Label (English)} & {\selectlanguage{arabic}\color{mednavy}\textbf{الترجمة العربية (تسميات المحضر النسيجي)}\par} \\
+\midrule
+Simple columnar epithelium (glandular cells) & {\selectlanguage{arabic}\color{medteal}ظهارة أسطوانية بسيطة (خلايا غدية)\par} \\[6pt]
+Endometrial glands & {\selectlanguage{arabic}\color{medteal}غدد بطانة الرحم\par} \\[6pt]
+Secreted material & {\selectlanguage{arabic}\color{medteal}المادة المفرزة\par} \\[6pt]
+Endometrial stroma & {\selectlanguage{arabic}\color{medteal}سدى بطانة الرحم\par} \\
+\bottomrule
+\end{tabular}
+
+\newpage
+
+% =========================================================================
+% SLIDE 17: MULTICELLULAR — ENDOCRINE (Original Page 16)
+% =========================================================================
+\slideheader{Second: Multicellular --- Endocrine}{ثانياً: عديدة الخلايا --- صماوية}
+
+\vspace{24pt}
+
+\bilingualrose{%
+  Second: Multicellular --- Endocrine (ex: Thyroid gland)
+}{%
+  ثانياً: عديدة الخلايا --- صماوية (مثال: الغدة الدرقية)
+}
+
+\newpage
+
+% =========================================================================
+% SLIDE 18: 3. NATURE OF SECRETION & SEROUS GLANDS (Original Page 17)
+% =========================================================================
+\slideheader{3. Nature of Secretion --- Serous Glands}{٣. طبيعة الإفراز --- الغدد المصلية}
+
+\bilingualmint{%
+  Exocrine glands can be classified as serous glands, mucous glands, mixed glands (seromucous), and sebaceous glands, depending on what type of secretion is produced.
+}{%
+  يمكن تصنيف الغدد خارجية الإفراز إلى غدد مصلية، وغدد مخاطية، وغدد مختلطة (مصلية مخاطية)، وغدد دهنية (زهمية)، وذلك اعتماداً على نوع الإفراز المُنتَج.
+}
+
+\vspace{4pt}
+{\color{medrose}\fontsize{14}{18}\selectfont\textbf{1- Serous glands}} \hfill {\selectlanguage{arabic}\color{medrose}\fontsize{14}{18}\selectfont\textbf{١- الغدد المصلية}\par}
+\vspace{8pt}
+
+\bilingualcard{%
+  \textbf{$\bullet$} Secrete a watery proteinaceous fluid.
+}{%
+  $\bullet$ تفرز سائلاً مائياً غنياً بالبروتين.
+}
+
+\bilingualcard{%
+  \textbf{$\bullet$} The parotid gland, the gland of von Ebner of the tongue, the pancreas, and sweat glands are examples of this type of gland.
+}{%
+  $\bullet$ تُعد الغدة النكفية، وغدة فون إبنر في اللسان، والبنكرياس، والغدد العرقية أمثلةً على هذا النوع من الغدد.
+}
+
+\newpage
+
+% =========================================================================
+% SLIDE 19: SEROUS CELLS HISTOLOGY (Original Page 18)
+% =========================================================================
+\slideheader{Serous Cells --- Histological Features}{الخلايا المصلية --- الخصائص النسيجية}
+
+\bilingualcard{%
+  \textbf{$\bullet$} The serous cells are polyhedral or pyramidal, with central, rounded nuclei and well-defined polarity.
+}{%
+  $\bullet$ تكون الخلايا المصلية متعددة السطوح أو هرمية الشكل، ذات نوى مركزية مستديرة وقطبية واضحة المعالم.
+}
+
+\bilingualcard{%
+  \textbf{$\bullet$} Serous secreting cells show marked basophilia in the basal portion of the cytoplasm owing to the presence of many ribosomes, most attached to the rough endoplasmic reticulum.
+}{%
+  $\bullet$ تُظهر الخلايا المفرزة المصلية أسسيةً (قعدية) واضحة في الجزء القاعدي من الهيولى، وذلك بسبب وجود العديد من الريبوزومات المرتبط معظمها بالشبكة الهيولية الباطنة الخشنة.
+}
+
+\bilingualmint{%
+  Histological Figure Labels: Serous acinus \textbar{} Duct \textbar{} CA (Centroacinar cells)
+}{%
+  تسميات الشكل النسيجي: عنبة مصلية \textbar{} قناة \textbar{} خلايا مركزية العنبة (CA)
+}
+
+\newpage
+
+% =========================================================================
+% SLIDE 20: 2. MUCOUS GLANDS (Original Page 19)
+% =========================================================================
+\slideheader{2. Mucous Glands}{٢. الغدد المخاطية}
+
+\vspace{12pt}
+
+\bilingualrose{%
+  $\bullet$ Secrete mucus, a viscous mixture of glycoprotein and water.
+}{%
+  $\bullet$ تفرز المخاط، وهو مزيج لزج من البروتينات السكرية والماء.
+}
+
+\vspace{8pt}
+
+\bilingualcard{%
+  \textbf{$\bullet$} Goblet cells in the small and large intestines, respiratory epithelium and stomach epithelium, salivary glands, and genital tract are examples of mucous glands.
+}{%
+  $\bullet$ تُعد الخلايا الكأسية في الأمعاء الدقيقة والغليظة، والظهارة التنفسية، وظهارة المعدة، والغدد اللعابية، والسبيل التناسلي أمثلةً على الغدد المخاطية.
+}
+
+\newpage
+
+% =========================================================================
+% SLIDE 21: MUCOUS ACINI HISTOLOGY (Original Page 20)
+% =========================================================================
+\slideheader{Mucous Acini --- Histological Features}{العنبات المخاطية --- الخصائص النسيجية}
+
+\bilingualcard{%
+  \textbf{$\bullet$} Mucous acini appear pale and foamy because the water-soluble mucinogen granules wash out during processing.
+}{%
+  $\bullet$ تبدو العنبات المخاطية شاحبة ورغوية المظهر لأن حبيبات مولد المخاطين المنحلة بالماء تُغسل وتزول أثناء تحضير المحضّر النسيجي.
+}
+
+\bilingualcard{%
+  \textbf{$\bullet$} They feature columnar cells, distinctly visible cell boundaries, and basally compressed, flattened nuclei.
+}{%
+  $\bullet$ تتميز بخلايا أسطوانية، وحدود خلوية واضحة الرؤية تماماً، ونوى مسطحة ومنضغطة نحو القاعدة.
+}
+
+\bilingualcard{%
+  \textbf{$\bullet$} Oligosaccharide components of mucus stain poorly with routine H\&E but stain well with Periodic Acid Schiff stain.
+}{%
+  $\bullet$ تتلون مكونات قليلات السكاريد في المخاط بشكل ضعيف بالتلوين الروتيني \foreignlanguage{english}{H\&E}، لكنها تتلون جيداً بملون حمض البيريوديك شيف (\foreignlanguage{english}{PAS}).
+}
+
+\newpage
+
+% =========================================================================
+% SLIDE 22: ACINUS COMPARISON A, B, C (Original Page 21)
+% =========================================================================
+\slideheader{Acinar Types: Serous, Mucous \& Seromucous}{مقارنة العنبات: المصلية، المخاطية، والمختلطة}
+
+\noindent
+\begin{minipage}[t]{0.315\textwidth}
+  \setlength{\fboxsep}{10pt}%
+  \colorbox{rosebg}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-20pt\relax}
+      {\color{medrose}\fontsize{13}{17}\selectfont\textbf{A: Serous Acinus}\par}
+      {\selectlanguage{arabic}\color{medrose}\fontsize{12.5}{17}\selectfont\textbf{أ: العنبة المصلية}\par}
+      \vspace{6pt}
+      \colitem{$\bullet$ Pyramidal cell}{خلية هرمية}
+      \colitem{$\bullet$ Basement membrane}{الغشاء القاعدي}
+      \colitem{$\bullet$ Spherical subcentral nucleus}{نواة كروية تحت مركزية}
+      \colitem{$\bullet$ Apical secretory granules}{حبيبات إفرازية قمية}
+      \colitem{$\bullet$ Lumen}{اللمعة}
+      \colitem{$\bullet$ Myoepithelial cell}{خلية ظهارية عضلية}
+    \end{minipage}%
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.315\textwidth}
+  \setlength{\fboxsep}{10pt}%
+  \colorbox{mintbg}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-20pt\relax}
+      {\color{medteal}\fontsize{13}{17}\selectfont\textbf{B: Mucous Acinus}\par}
+      {\selectlanguage{arabic}\color{medteal}\fontsize{12.5}{17}\selectfont\textbf{ب: العنبة المخاطية}\par}
+      \vspace{6pt}
+      \colitem{$\bullet$ Mucous cell with pale cytoplasm}{خلية مخاطية ذات هيولى شاحبة}
+      \colitem{$\bullet$ Flat nuclei at base}{نوى مسطحة عند القاعدة}
+      \colitem{$\bullet$ Myoepithelial cell}{خلية ظهارية عضلية}
+      \colitem{$\bullet$ Lumen}{اللمعة}
+    \end{minipage}%
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.315\textwidth}
+  \setlength{\fboxsep}{10pt}%
+  \colorbox{softbg}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-20pt\relax}
+      {\color{mednavy}\fontsize{13}{17}\selectfont\textbf{C: Seromucous Acinus}\par}
+      {\selectlanguage{arabic}\color{mednavy}\fontsize{12.5}{17}\selectfont\textbf{ج: العنبة المصلية المخاطية}\par}
+      \vspace{6pt}
+      \colitem{\textbf{$\bullet$ Serous demilune}}{\textbf{الهلال المصلي}}
+      \colitem{$\bullet$ Mucous cell with pale cytoplasm}{خلية مخاطية ذات هيولى شاحبة}
+      \colitem{$\bullet$ Flat nuclei at base}{نوى مسطحة عند القاعدة}
+      \colitem{$\bullet$ Myoepithelial cell}{خلية ظهارية عضلية}
+      \colitem{$\bullet$ Lumen}{اللمعة}
+    \end{minipage}%
+  }
+\end{minipage}
+
+\newpage
+
+% =========================================================================
+% SLIDE 23: 3. MIXED GLANDS (Original Page 22)
+% =========================================================================
+\slideheader{3. Mixed Glands (Seromucous)}{٣. الغدد المختلطة (المصلية المخاطية)}
+
+\vspace{8pt}
+
+\bilingualcard{%
+  \textbf{$\bullet$} Both serous and mucous secretions.
+}{%
+  $\bullet$ تنتج إفرازات مصلية ومخاطية معاً.
+}
+
+\bilingualcard{%
+  \textbf{$\bullet$} Include the submandibular gland, sublingual gland.
+}{%
+  $\bullet$ تشمل الغدة تحت الفك السفلي والغدة تحت اللسان.
+}
+
+\bilingualmint{%
+  Histological Figure Labels: Mucous acinus \textbar{} Serous acinus
+}{%
+  تسميات الشكل النسيجي: عنبة مخاطية \textbar{} عنبة مصلية
+}
+
+\newpage
+
+% =========================================================================
+% SLIDE 24: 4. SEBACEOUS GLANDS (Original Page 23)
+% =========================================================================
+\slideheader{4. Sebaceous Glands}{٤. الغدد الدهنية (الزهمية)}
+
+\bilingualrose{%
+  $\bullet$ Produce lipids.
+}{%
+  $\bullet$ تُنتج الدهون (الشحوم).
+}
+
+\bilingualcard{%
+  \textbf{$\bullet$} The sebaceous glands in the skin are good examples.
+}{%
+  $\bullet$ تُعد الغدد الدهنية في الجلد أمثلةً جيدة عليها.
+}
+
+\bilingualmint{%
+  Figure Label: Lipid secretory cells --- Figure 3-18D. Skin (scalp). H\&E, $\times$306. An example of a sebaceous gland in the scalp.
+}{%
+  تسمية الشكل: خلايا مفرزة للدهون --- الشكل \foreignlanguage{english}{3-18D}: جلد (فروة الرأس)، تلوين \foreignlanguage{english}{H\&E}، تكبير $\times$306. مثال على غدة دهنية في فروة الرأس.
+}
+
+\newpage
+
+% =========================================================================
+% SLIDE 25: 4. MECHANISMS OF SECRETION (Original Pages 24 & 25)
+% =========================================================================
+\slideheader{4. Mechanisms of Secretion}{٤. آليات الإفراز}
+
+\bilingualcard{%
+  Exocrine glands can be classified into merocrine secretion, apocrine secretion, and holocrine secretion based on the pathway by which the secretory products are released from the cell.
+}{%
+  يمكن تصنيف الغدد خارجية الإفراز إلى إفراز فارز (ميروكريني)، وإفراز قمي (أبوكريني)، وإفراز كلي (هولوكريني) بناءً على المسار الذي تُطلق به النواتج الإفرازية من الخلية.
+}
+
+\vspace{6pt}
+
+\noindent
+\begin{minipage}[t]{0.315\textwidth}
+  \setlength{\fboxsep}{12pt}%
+  \colorbox{mintbg}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-24pt\relax}
+      {\color{mednavy}\fontsize{13.5}{18}\selectfont\textbf{EXOCRINE GLANDS}\par}
+      {\selectlanguage{arabic}\color{medteal}\fontsize{13}{18}\selectfont\textbf{الغدد خارجية الإفراز}\par}
+      \vspace{8pt}
+      \colitem{$\bullet$ Merocrine}{فارز (ميروكريني)}
+      \colitem{$\bullet$ Apocrine}{قمي (أبوكريني)}
+      \colitem{$\bullet$ Holocrine}{كلي (هولوكريني)}
+    \end{minipage}%
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.315\textwidth}
+  \setlength{\fboxsep}{12pt}%
+  \colorbox{rosebg}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-24pt\relax}
+      {\color{medrose}\fontsize{13.5}{18}\selectfont\textbf{ENDOCRINE GLANDS}\par}
+      {\selectlanguage{arabic}\color{medrose}\fontsize{13}{18}\selectfont\textbf{الغدد الصماء}\par}
+      \vspace{8pt}
+      \colitem{Secretion directly into the bloodstream (via capillaries).}{إفراز مباشر إلى مجرى الدم (عبر الشعيرات الدموية).}
+    \end{minipage}%
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.315\textwidth}
+  \setlength{\fboxsep}{12pt}%
+  \colorbox{softbg}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-24pt\relax}
+      {\color{medteal}\fontsize{13.5}{18}\selectfont\textbf{PARACRINE SIGNALING}\par}
+      {\selectlanguage{arabic}\color{medteal}\fontsize{13}{18}\selectfont\textbf{الإشارة نظيرة الصماوية}\par}
+      \vspace{8pt}
+      \colitem{Local signaling affecting neighboring cells within the same epithelium.}{تأثير موضعي على الخلايا المجاورة ضمن الظهارة نفسها.}
+    \end{minipage}%
+  }
+\end{minipage}
+
+\newpage
+
+% =========================================================================
+% SLIDE 26: 1. MEROCRINE SECRETION (Original Page 26)
+% =========================================================================
+\slideheader{1. Merocrine Secretion}{١. الإفراز الفارز (الميروكريني)}
+
+\vspace{8pt}
+
+\bilingualcard{%
+  \textbf{$\bullet$} The secretory product is released from the cell by exocytosis without the loss of cell material (cytoplasm).
+}{%
+  $\bullet$ يُطلق الناتج الإفرازي من الخلية عن طريق الإيماس الخلوي (الإخراج الخلوي) دون فقدان أي مادة خلوية (هيولى).
+}
+
+\bilingualrose{%
+  $\bullet$ The most common mode.
+}{%
+  $\bullet$ وهو النمط الأكثر شيوعاً.
+}
+
+\bilingualmint{%
+  $\bullet$ Ex: secretion in exocrine part of pancreas.
+}{%
+  $\bullet$ مثال: الإفراز في القسم خارجي الإفراز من البنكرياس.
+}
+
+\newpage
+
+% =========================================================================
+% SLIDE 27: 2. APOCRINE & 3. HOLOCRINE SECRETION (Original Page 27)
+% =========================================================================
+\slideheader{2. Apocrine \& 3. Holocrine Secretion}{٢. الإفراز القمي و ٣. الإفراز الكلي}
+
+\vspace{8pt}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+  \setlength{\fboxsep}{14pt}%
+  \colorbox{mintbg}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-28pt\relax}
+      {\color{medteal}\fontsize{15}{19}\selectfont\textbf{2- Apocrine secretion}\par}
+      {\selectlanguage{arabic}\color{medteal}\fontsize{14}{19}\selectfont\textbf{٢- الإفراز القمي (الأبوكريني)}\par}
+      \vspace{10pt}
+      \colitem{$\bullet$ The secretory product is released together with part of the apical cytoplasm of the secretory cell.}{$\bullet$ يُطلق الناتج الإفرازي مع جزء من الهيولى القمية للخلية المفرزة.}
+      \colitem{\textbf{$\bullet$ Ex: mammary gland.}}{\textbf{$\bullet$ مثال: الغدة الثديية.}}
+    \end{minipage}%
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \setlength{\fboxsep}{14pt}%
+  \colorbox{rosebg}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-28pt\relax}
+      {\color{medrose}\fontsize{15}{19}\selectfont\textbf{3- Holocrine secretion}\par}
+      {\selectlanguage{arabic}\color{medrose}\fontsize{14}{19}\selectfont\textbf{٣- الإفراز الكلي (الهولوكريني)}\par}
+      \vspace{10pt}
+      \colitem{$\bullet$ The secretory product is released by disintegration of the entire cell.}{$\bullet$ يُطلق الناتج الإفرازي عن طريق تفكك الخلية بأكملها.}
+      \colitem{$\bullet$ The secretory cell dies and a new secretory cell is formed from a nearby basal cell.}{$\bullet$ تموت الخلية المفرزة وتتشكّل خلية مفرزة جديدة من خلية قاعدية مجاورة.}
+      \colitem{\textbf{$\bullet$ Ex: sebaceous glands.}}{\textbf{$\bullet$ مثال: الغدد الدهنية (الزهمية).}}
+    \end{minipage}%
+  }
+\end{minipage}
+
+\newpage
+
+% =========================================================================
+% SLIDE 28: 5. SHAPE OF SECRETORY UNITS (Original Page 28)
+% =========================================================================
+\slideheader{5. Shape of Secretory Units \& Arrangement of Duct}{٥. شكل الوحدات المفرزة وترتيب القناة}
+
+\vspace{6pt}
+
+\bilingualcard{%
+  \textbf{$\bullet$} The secretory portions of exocrine glands may form round, saclike acini (also called alveoli) or elongated tubules; both types of secretory units may themselves branch.
+}{%
+  $\bullet$ قد تشكّل الأجزاء المفرزة في الغدد خارجية الإفراز عنبات مستديرة تشبه الكيس (تُسمى أيضاً أسناخاً أو حويصلات) أو نبيبات متطاولة؛ وقد يتفرع كلا النوعين من الوحدات المفرزة بحد ذاتهما.
+}
+
+\vspace{12pt}
+
+\noindent
+\begin{minipage}[t]{0.315\textwidth}
+  \setlength{\fboxsep}{14pt}%
+  \colorbox{softbg}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-28pt\relax}
+      \centering
+      {\color{mednavy}\fontsize{16}{20}\selectfont\textbf{Tubular}\par}
+      \vspace{6pt}
+      {\selectlanguage{arabic}\color{medteal}\fontsize{15}{20}\selectfont\textbf{أنبوبي (نبيبي)}\par}
+    \end{minipage}%
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.315\textwidth}
+  \setlength{\fboxsep}{14pt}%
+  \colorbox{mintbg}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-28pt\relax}
+      \centering
+      {\color{mednavy}\fontsize{16}{20}\selectfont\textbf{Acinar}\par}
+      \vspace{6pt}
+      {\selectlanguage{arabic}\color{medteal}\fontsize{15}{20}\selectfont\textbf{عنبي}\par}
+    \end{minipage}%
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.315\textwidth}
+  \setlength{\fboxsep}{14pt}%
+  \colorbox{rosebg}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-28pt\relax}
+      \centering
+      {\color{medrose}\fontsize{16}{20}\selectfont\textbf{Alveolar}\par}
+      \vspace{6pt}
+      {\selectlanguage{arabic}\color{medteal}\fontsize{15}{20}\selectfont\textbf{سنخي (حويصلي)}\par}
+    \end{minipage}%
+  }
+\end{minipage}
+
+\newpage
+
+% =========================================================================
+% SLIDE 29: CLASSIFICATION BASED ON DUCT STRUCTURE (Original Page 29)
+% =========================================================================
+\slideheader{Classification Based on Duct Structure}{التصنيف بناءً على بنية القناة}
+
+\bilingualcard{%
+  \textbf{$\bullet$} Glands are also classified based on their duct structure.
+}{%
+  $\bullet$ تُصنّف الغدد أيضاً بناءً على بنية قنواتها.
+}
+
+\bilingualmint{%
+  $\bullet$ SIMPLE Glands: Ducts Do Not Branch.
+}{%
+  $\bullet$ الغدد البسيطة: القنوات لا تتفرع.
+}
+
+\bilingualrose{%
+  $\bullet$ COMPOUND Glands: Ducts from Several Secretory Units Converge into Larger Ducts.
+}{%
+  $\bullet$ الغدد المركبة: تتجمع القنوات الآتية من عدة وحدات مفرزة لتصب في قنوات أكبر.
+}
+
+\bilingualcard{%
+  \textbf{Figure 3-21B.} Large intestine. H\&E, $\times$99 --- Simple Tubular glands. \textbf{Labels:} Surface epithelium \textbar{} Secretory cells \textbar{} Lumen.
+}{%
+  \textbf{الشكل \foreignlanguage{english}{3-21B}:} الأمعاء الغليظة، تلوين \foreignlanguage{english}{H\&E}، تكبير $\times$99 --- غدد أنبوبية بسيطة. \textbf{التسميات:} الظهارة السطحية \textbar{} الخلايا المفرزة \textbar{} اللمعة.
+}
+
+\newpage
+
+% =========================================================================
+% SLIDE 30: SIMPLE GLANDS TABLE 1/2 (Original Page 30, Rows 1-3)
+% =========================================================================
+\slideheader{SIMPLE Glands (Ducts Do Not Branch) --- 1/2}{الغدد البسيطة (القنوات لا تتفرع) --- ١/٢}
+
+\bilingualmint{%
+  Components: Duct \textbar{} Secretory portion
+}{%
+  المكونات: القناة \textbar{} الجزء المفرز
+}
+
+\vspace{4pt}
+
+\noindent
+\begin{tabular}{p{0.32\textwidth} p{0.62\textwidth}}
+\toprule
+\textbf{\color{mednavy}Class --- التصنيف} & \textbf{\color{mednavy}Examples --- الأمثلة} \\
+\midrule
+\tcell{\textbf{Simple Tubular}}{أنبوبية بسيطة} &
+\tcell{Mucous glands of colon; intestinal glands or crypts (of Lieberkühn)}{الغدد المخاطية في القولون؛ الغدد المعوية أو خبايا (ليبركون)} \\
+\midrule
+\tcell{\textbf{Branched Tubular}}{أنبوبية متفرعة} &
+\tcell{Glands in the uterus and stomach}{الغدد في الرحم والمعدة} \\
+\midrule
+\tcell{\textbf{Coiled Tubular}}{أنبوبية ملتفة} &
+\tcell{Sweat glands}{الغدد العرقية} \\
+\bottomrule
+\end{tabular}
+
+\newpage
+
+% =========================================================================
+% SLIDE 31: SIMPLE GLANDS TABLE 2/2 (Original Page 30, Rows 4-5)
+% =========================================================================
+\slideheader{SIMPLE Glands (Ducts Do Not Branch) --- 2/2}{الغدد البسيطة (القنوات لا تتفرع) --- ٢/٢}
+
+\vspace{16pt}
+
+\noindent
+\begin{tabular}{p{0.34\textwidth} p{0.60\textwidth}}
+\toprule
+\textbf{\color{mednavy}Class --- التصنيف} & \textbf{\color{mednavy}Examples --- الأمثلة} \\
+\midrule
+\tcell{\textbf{Acinar (or Alveolar)}}{عنبية (أو سنخية) بسيطة} &
+\tcell{Small mucous glands along the urethra}{الغدد المخاطية الصغيرة على طول الإحليل} \\
+\midrule
+\tcell{\textbf{Branched Acinar}}{عنبية متفرعة} &
+\tcell{Sebaceous glands of the skin}{الغدد الدهنية (الزهمية) في الجلد} \\
+\bottomrule
+\end{tabular}
+
+\newpage
+
+% =========================================================================
+% SLIDE 32: COMPOUND GLANDS TABLE (Original Page 31)
+% =========================================================================
+\slideheader{COMPOUND Glands}{الغدد المركبة}
+
+\bilingualmint{%
+  Ducts from Several Secretory Units Converge into Larger Ducts (Duct \& Secretory portions)
+}{%
+  تتجمع القنوات الآتية من عدة وحدات مفرزة لتصب في قنوات أكبر (القناة والأجزاء المفرزة)
+}
+
+\vspace{4pt}
+
+\noindent
+\begin{tabular}{p{0.34\textwidth} p{0.60\textwidth}}
+\toprule
+\textbf{\color{mednavy}Class --- التصنيف} & \textbf{\color{mednavy}Examples --- الأمثلة} \\
+\midrule
+\tcell{\textbf{Compound Tubular}}{أنبوبية مركبة} &
+\tcell{Submucosal mucous glands (of Brunner) in the duodenum}{الغدد المخاطية تحت المخاطية (غدد برونر) في الاثني عشري (العفج)} \\
+\midrule
+\tcell{\textbf{Compound Acinar (Alveolar)}}{عنبية (سنخية) مركبة} &
+\tcell{Exocrine pancreas}{البنكرياس خارجي الإفراز} \\
+\midrule
+\tcell{\textbf{Compound Tubuloacinar}}{أنبوبية عنبية مركبة} &
+\tcell{Salivary glands}{الغدد اللعابية} \\
+\bottomrule
+\end{tabular}
+
+\newpage
+
+% =========================================================================
+% SLIDE 33: EPITHELIAL LINING OF DUCT SYSTEM 1/2 (Original Page 32, Steps 1-3)
+% =========================================================================
+\slideheader{Epithelial Lining of Exocrine Duct System (1/2)}{البطانة الظهارية للجهاز القنوي في الغدد خارجية الإفراز (١/٢)}
+
+\vspace{14pt}
+
+\noindent
+\begin{minipage}[t]{0.315\textwidth}
+  \setlength{\fboxsep}{12pt}%
+  \colorbox{softbg}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-24pt\relax}
+      {\color{medrose}\fontsize{11}{14}\selectfont\textbf{STEP 01}\par}
+      \vspace{4pt}
+      \colitem{\textbf{Secretory acini}}{\textbf{العنبات المفرزة}}
+      \colitem{(Serous, mucous, or mixed cells)}{(خلايا مصلية، أو مخاطية، أو مختلطة)}
+    \end{minipage}%
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.315\textwidth}
+  \setlength{\fboxsep}{12pt}%
+  \colorbox{mintbg}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-24pt\relax}
+      {\color{medrose}\fontsize{11}{14}\selectfont\textbf{STEP 02}\par}
+      \vspace{4pt}
+      \colitem{\textbf{Small intralobular duct (intercalated duct)}}{\textbf{القناة الصغيرة داخل الفصيص (القناة المقحمة)}}
+      \colitem{(Simple, low, cuboidal, epithelium)}{(ظهارة مكعبة بسيطة منخفضة)}
+    \end{minipage}%
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.315\textwidth}
+  \setlength{\fboxsep}{12pt}%
+  \colorbox{softbg}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-24pt\relax}
+      {\color{medrose}\fontsize{11}{14}\selectfont\textbf{STEP 03}\par}
+      \vspace{4pt}
+      \colitem{\textbf{Large intralobular duct}}{\textbf{القناة الكبيرة داخل الفصيص}}
+      \colitem{(In salivary gland, includes striated duct) (Simple cuboidal to columnar epithelium)}{(تشمل القناة المخططة في الغدة اللعابية) (ظهارة مكعبة بسيطة إلى أسطوانية)}
+    \end{minipage}%
+  }
+\end{minipage}
+
+\newpage
+
+% =========================================================================
+% SLIDE 34: EPITHELIAL LINING OF DUCT SYSTEM 2/2 (Original Page 32, Steps 4-6)
+% =========================================================================
+\slideheader{Epithelial Lining of Exocrine Duct System (2/2)}{البطانة الظهارية للجهاز القنوي في الغدد خارجية الإفراز (٢/٢)}
+
+\vspace{14pt}
+
+\noindent
+\begin{minipage}[t]{0.315\textwidth}
+  \setlength{\fboxsep}{12pt}%
+  \colorbox{softbg}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-24pt\relax}
+      {\color{medrose}\fontsize{11}{14}\selectfont\textbf{STEP 04}\par}
+      \vspace{4pt}
+      \colitem{\textbf{Interlobular duct}}{\textbf{القناة بين الفصيصات}}
+      \colitem{(Stratified cuboidal to columnar epithelium)}{(ظهارة مطبّقة مكعبة إلى أسطوانية)}
+    \end{minipage}%
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.315\textwidth}
+  \setlength{\fboxsep}{12pt}%
+  \colorbox{softbg}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-24pt\relax}
+      {\color{medrose}\fontsize{11}{14}\selectfont\textbf{STEP 05}\par}
+      \vspace{4pt}
+      \colitem{\textbf{Lobar duct}}{\textbf{القناة الفصية}}
+      \colitem{(Stratified columnar epithelium)}{(ظهارة أسطوانية مطبّقة)}
+    \end{minipage}%
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.315\textwidth}
+  \setlength{\fboxsep}{12pt}%
+  \colorbox{mintbg}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-24pt\relax}
+      {\color{medrose}\fontsize{11}{14}\selectfont\textbf{STEP 06}\par}
+      \vspace{4pt}
+      \colitem{\textbf{Main duct}}{\textbf{القناة الرئيسية}}
+      \colitem{Final excretory duct of the gland}{القناة الإطراحية النهائية للغدة}
+    \end{minipage}%
+  }
+\end{minipage}
+
+\newpage
+
+% =========================================================================
+% SLIDE 35: CLOSING SLIDE (Original Page 33)
+% =========================================================================
+\thispagestyle{empty}
+
+\vspace*{2.2cm}
+\noindent\setlength{\fboxsep}{28pt}%
+\colorbox{mednavy}{%
+  \begin{minipage}{\dimexpr\textwidth-56pt\relax}
+    \centering
+    {\color{medmint}\rule{64pt}{3pt}}\par
+    \vspace{18pt}
+    {\color{white}\fontsize{40}{46}\selectfont\textbf{Thank You}\par}
+    \vspace{12pt}
+    {\selectlanguage{arabic}\centering\color{medmint}\fontsize{28}{34}\selectfont\textbf{شكراً لكم}\par}
+    \vspace{24pt}
+    {\color{bordergray}\fontsize{14}{19}\selectfont Glandular Epithelium --- Dr. Aliaa Alaitouni\par}
+    \vspace{6pt}
+    {\selectlanguage{arabic}\centering\color{white}\fontsize{14}{20}\selectfont الظهارة الغدية --- د. علياء الأيتوني \textbar{} جامعة الشام الخاصة\par}
+  \end{minipage}%
+}
+
+\end{document}

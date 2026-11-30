@@ -1,0 +1,2245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medical Terminology Mastery Hub — منصة إتقان المصطلحات الطبية (المحاضرة 1)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Medical Bilingual Typography: Cairo (Arabic) & Plus Jakarta Sans (English) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --navy: #0F2942;
+      --teal: #0D6E6E;
+      --mint: #14B8A6;
+      --rose: #9D174D;
+    }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #F1F5F9;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+    .en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .ltr-block {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      direction: ltr;
+      text-align: left;
+    }
+    /* 3D Flashcard Flip Animation */
+    .perspective { perspective: 1200px; }
+    .card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 320px;
+      transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .card-inner.flipped { transform: rotateY(180deg); }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .card-back { transform: rotateY(180deg); }
+
+    /* Interactive Hotspot Pulse */
+    @keyframes hotspotPulse {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.22); opacity: 1; }
+    }
+    .hotspot-dot {
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .hotspot-dot:hover {
+      filter: drop-shadow(0 0 6px rgba(157, 23, 77, 0.8));
+    }
+    .hotspot-active {
+      animation: hotspotPulse 1.6s infinite ease-in-out;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #E2E8F0; }
+    ::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 99px; }
+
+    /* Clean Print Styles for Slides */
+    @media print {
+      header, nav, .no-print, #section-lab, #section-flashcards, #section-quiz, #section-cheatsheet, footer {
+        display: none !important;
+      }
+      #section-slides { display: block !important; }
+      body { background: #FFFFFF !important; }
+      .slide-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+        border: 1.5px solid #CBD5E1 !important;
+        margin-bottom: 16px !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ======================================================================= -->
+  <!-- TOP MEDICAL HEADER & NAVIGATION                                         -->
+  <!-- ======================================================================= -->
+  <header class="bg-[#0F2942] text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-teal-500/20 border border-teal-400/40 flex items-center justify-center text-teal-300 shrink-0">
+          <i class="fa-solid fa-staff-snake text-xl"></i>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg md:text-xl font-extrabold leading-tight">منصة إتقان المصطلحات الطبية — المحاضرة ١</h1>
+          <p class="text-[11px] sm:text-xs text-teal-200/90 en">Introduction to Medical Terminology • ASPU — Prof. Dr. Ayman Albalkhi</p>
+        </div>
+      </div>
+
+      <!-- Global Mastery Progress Badge -->
+      <div class="flex items-center gap-3 bg-white/10 px-3.5 py-1.5 rounded-xl border border-white/10">
+        <div class="text-right">
+          <div class="text-[11px] text-slate-300">جاهزيتك للامتحان</div>
+          <div id="global-readiness-text" class="text-xs sm:text-sm font-bold text-teal-300">0% مكتمل</div>
+        </div>
+        <div class="w-10 h-10 rounded-full bg-[#0D6E6E] flex items-center justify-center font-extrabold text-xs border-2 border-teal-300" id="global-readiness-circle">
+          0%
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-[#0B2034] border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-3 flex overflow-x-auto gap-1.5 py-2">
+        <button onclick="switchTab('slides')" id="tab-slides" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-teal-600 text-white shadow">
+          <i class="fa-solid fa-display"></i> الشرائح المترجمة كاملة (86 شريحة)
+        </button>
+        <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 text-slate-300 hover:bg-white/10">
+          <i class="fa-solid fa-flask-vial"></i> المختبر التفاعلي للمصطلحات
+        </button>
+        <button onclick="switchTab('flashcards')" id="tab-flashcards" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 text-slate-300 hover:bg-white/10">
+          <i class="fa-solid fa-layer-group"></i> بطاقات Anki الذكية (24)
+        </button>
+        <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 text-slate-300 hover:bg-white/10">
+          <i class="fa-solid fa-stethoscope"></i> محاكي الامتحان (20 سؤال)
+        </button>
+        <button onclick="switchTab('cheatsheet')" id="tab-cheatsheet" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 text-slate-300 hover:bg-white/10">
+          <i class="fa-solid fa-clipboard-check"></i> الواجب المنزلي وفخاخ الامتحان
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- MAIN CONTENT AREA                                                       -->
+  <!-- ======================================================================= -->
+  <main class="max-w-6xl w-full mx-auto px-3 sm:px-4 py-6 flex-grow">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: COMPLETE BILINGUAL SLIDES DECK (ALL 86 PAGES — ZERO OMISSIONS) -->
+    <!-- ===================================================================== -->
+    <section id="section-slides" class="space-y-5">
+
+      <!-- Toolbar: Search, Mode Switch, Section Filter -->
+      <div class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-[#0F2942] flex items-center gap-2">
+              <i class="fa-solid fa-book-medical text-teal-600"></i>
+              المحاضرة الأولى كاملة ومترجمة جملة بجملة (86 صفحة بدون حذف أي حرف)
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">كل جملة إنجليزية تتبعها ترجمتها الطبية العربية الدقيقة مباشرةً تحتها — يمكنك التصفح شريحةً بشريحة أو قراءتها كاملةً</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- View Mode Toggle -->
+            <div class="bg-slate-100 p-1 rounded-xl flex items-center">
+              <button onclick="setSlideViewMode('deck')" id="mode-deck-btn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0F2942] text-white shadow transition">
+                <i class="fa-solid fa-tv ml-1"></i> عرض شريحة بشريحة
+              </button>
+              <button onclick="setSlideViewMode('all')" id="mode-all-btn" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+                <i class="fa-solid fa-list ml-1"></i> عرض الكل
+              </button>
+            </div>
+            <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 text-xs font-bold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-print"></i> طباعة الشرائح
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Category Filter -->
+        <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center">
+          <div class="relative flex-1">
+            <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+            <input id="slide-search" type="text" oninput="handleSlideSearch()" placeholder="ابحث عن أي مصطلح إنجليزي أو عربي أو رقم صفحة (مثال: Bradycardia, Thorax, برونر, 34)..." class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20" />
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="slide-section-filters">
+            <button onclick="filterSlidesBySection('all')" data-sec="all" class="sec-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0F2942] text-white">الكل</button>
+            <button onclick="filterSlidesBySection('intro')" data-sec="intro" class="sec-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">المقدمة والأجزاء (1-14)</button>
+            <button onclick="filterSlidesBySection('roots')" data-sec="roots" class="sec-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">الجذور والوصل (15-22)</button>
+            <button onclick="filterSlidesBySection('prefixes')" data-sec="prefixes" class="sec-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">السوابق (23-32)</button>
+            <button onclick="filterSlidesBySection('suffixes')" data-sec="suffixes" class="sec-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">اللواحق (33-43)</button>
+            <button onclick="filterSlidesBySection('rules')" data-sec="rules" class="sec-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">البناء والجمع (44-53)</button>
+            <button onclick="filterSlidesBySection('arabic')" data-sec="arabic" class="sec-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">القسم العربي (54-79)</button>
+            <button onclick="filterSlidesBySection('cases')" data-sec="cases" class="sec-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">التمارين والواجب (80-86)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Single-Slide Deck Navigation Controls -->
+      <div id="deck-controls" class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <button onclick="prevSlide()" id="btn-prev-slide" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0F2942] font-bold text-xs sm:text-sm transition flex items-center gap-2">
+          <i class="fa-solid fa-chevron-right"></i> الشريحة السابقة
+        </button>
+
+        <div class="flex items-center gap-3">
+          <span id="deck-counter" class="text-xs sm:text-sm font-extrabold text-[#0F2942]">شريحة 1 من 86</span>
+          <select id="slide-jump-select" onchange="jumpToSlide(this.value)" class="text-xs border border-slate-300 rounded-lg px-2.5 py-1.5 bg-slate-50 font-semibold text-slate-700 max-w-[200px] sm:max-w-[280px] focus:outline-none focus:border-teal-600"></select>
+        </div>
+
+        <button onclick="nextSlide()" id="btn-next-slide" class="px-4 py-2 rounded-xl bg-[#0F2942] hover:bg-[#173A5C] text-white font-bold text-xs sm:text-sm transition flex items-center gap-2 shadow">
+          الشريحة التالية <i class="fa-solid fa-chevron-left"></i>
+        </button>
+      </div>
+
+      <!-- Slides Render Container -->
+      <div id="slides-container" class="space-y-6"></div>
+
+      <!-- Bottom Deck Controls (for easy thumb navigation on mobile) -->
+      <div id="deck-controls-bottom" class="no-print flex items-center justify-between gap-3">
+        <button onclick="prevSlide()" class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-[#0F2942] font-bold text-sm transition flex items-center justify-center gap-2 shadow-sm">
+          <i class="fa-solid fa-chevron-right"></i> السابقة
+        </button>
+        <button onclick="nextSlide()" class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow">
+          التالية <i class="fa-solid fa-chevron-left"></i>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: INTERACTIVE MEDICAL TERMINOLOGY LAB                            -->
+    <!-- ===================================================================== -->
+    <section id="section-lab" class="hidden space-y-6">
+
+      <!-- LAB 1: INTERACTIVE WORD BUILDER & COMBINING VOWEL ENGINE -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-slate-50 border-b border-slate-200 px-5 py-4">
+          <h2 class="text-lg font-extrabold text-[#0F2942] flex items-center gap-2">
+            <i class="fa-solid fa-puzzle-piece text-[#9D174D]"></i>
+            ١. محرك بناء المصطلحات وقواعد حرف الوصل (Interactive Word Builder)
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">اختر السابقة والجذر واللاحقة وشاهد كيف يطبّق المحرك قواعد حرف الوصل (<span class="en font-bold">o</span>) وقواعد التحويل الإملائي تلقائياً!</p>
+        </div>
+
+        <div class="p-5 space-y-5">
+          <!-- Preset Quick Examples from the Lecture -->
+          <div>
+            <div class="text-xs font-extrabold text-slate-500 mb-2">جرّب أمثلة المحاضرة الشهيرة بضغطة زر:</div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="loadPresetTerm('none','neur','','-logy')" class="px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-900 text-xs font-bold en">neur/o + -logy</button>
+              <button onclick="loadPresetTerm('none','neur','','-itis')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-900 text-xs font-bold en">neur + -itis (Drop o!)</button>
+              <button onclick="loadPresetTerm('none','gastr','enter','-itis')" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold en">gastr/o + enter + -itis (Keep o!)</button>
+              <button onclick="loadPresetTerm('hyper-','thyroid','','-ism')" class="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-900 text-xs font-bold en">hyper- + thyroid + -ism</button>
+              <button onclick="loadPresetTerm('sub-','hepat','','-ic')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-bold en">sub- + hepat + -ic</button>
+              <button onclick="loadPresetTerm('none','cardi','my','-pathy')" class="px-3 py-1.5 rounded-lg bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-900 text-xs font-bold en">cardi/o + my/o + -pathy</button>
+              <button onclick="loadPresetTerm('none','thorax','','-otomy')" class="px-3 py-1.5 rounded-lg bg-pink-50 hover:bg-pink-100 border border-pink-200 text-pink-900 text-xs font-bold en">thorax + -otomy (x→c)</button>
+              <button onclick="loadPresetTerm('none','hem','','-rhage')" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 text-red-900 text-xs font-bold en">hem/o + -rhage (rh→rrh)</button>
+            </div>
+          </div>
+
+          <!-- 4 Selectors -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-3">
+              <label class="block text-xs font-extrabold text-indigo-900 mb-1.5">١. السابقة (Prefix — اختياري)</label>
+              <select id="wb-prefix" onchange="buildMedicalWord()" class="w-full p-2 rounded-lg border border-indigo-300 bg-white text-xs font-bold text-slate-800">
+                <option value="none">— بدون سابقة —</option>
+                <option value="hyper-">hyper- (فوق الطبيعي / زائد)</option>
+                <option value="hypo-">hypo- (تحت / ناقص)</option>
+                <option value="brady-">brady- (بطيء)</option>
+                <option value="tachy-">tachy- (سريع)</option>
+                <option value="sub-">sub- (تحت)</option>
+                <option value="retro-">retro- (خلف)</option>
+                <option value="trans-">trans- (عبر)</option>
+                <option value="endo-">endo- (داخل)</option>
+                <option value="peri-">peri- (حول)</option>
+                <option value="poly-">poly- (متعدد)</option>
+              </select>
+            </div>
+
+            <div class="bg-teal-50/70 border border-teal-200 rounded-xl p-3">
+              <label class="block text-xs font-extrabold text-teal-900 mb-1.5">٢. الجذر الأول (Root 1)</label>
+              <select id="wb-root1" onchange="buildMedicalWord()" class="w-full p-2 rounded-lg border border-teal-300 bg-white text-xs font-bold text-slate-800">
+                <option value="cardi">cardi/o (القلب)</option>
+                <option value="gastr">gastr/o (المعدة)</option>
+                <option value="neur">neur/o (العصب)</option>
+                <option value="hepat">hepat/o (الكبد)</option>
+                <option value="nephr">nephr/o (الكلية)</option>
+                <option value="oste">oste/o (العظم)</option>
+                <option value="arthr">arthr/o (المفصل)</option>
+                <option value="derm">derm/o (الجلد)</option>
+                <option value="thyroid">thyroid/o (الغدة الدرقية)</option>
+                <option value="thorax">thorax (الصدر — ينتهي بـ x)</option>
+                <option value="pharynx">pharynx (البلعوم — ينتهي بـ x)</option>
+                <option value="hem">hem/o (الدم)</option>
+              </select>
+            </div>
+
+            <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3">
+              <label class="block text-xs font-extrabold text-emerald-900 mb-1.5">٣. جذر ثانٍ (Root 2 — اختياري)</label>
+              <select id="wb-root2" onchange="buildMedicalWord()" class="w-full p-2 rounded-lg border border-emerald-300 bg-white text-xs font-bold text-slate-800">
+                <option value="">— بدون جذر ثانٍ —</option>
+                <option value="enter">enter/o (الأمعاء — يبدأ بحرف علة!)</option>
+                <option value="arthr">arthr/o (المفصل — يبدأ بحرف علة!)</option>
+                <option value="my">my/o (العضلة)</option>
+              </select>
+            </div>
+
+            <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-3">
+              <label class="block text-xs font-extrabold text-rose-900 mb-1.5">٤. اللاحقة (Suffix — إلزامي)</label>
+              <select id="wb-suffix" onchange="buildMedicalWord()" class="w-full p-2 rounded-lg border border-rose-300 bg-white text-xs font-bold text-slate-800">
+                <option value="-itis">-itis (التهاب — يبدأ بعلة)</option>
+                <option value="-logy">-logy (علم / دراسة — ساكن)</option>
+                <option value="-megaly">-megaly (تضخم — ساكن)</option>
+                <option value="-pathy">-pathy (اعتلال / مرض — ساكن)</option>
+                <option value="-scopy">-scopy (تنظير — ساكن)</option>
+                <option value="-ectomy">-ectomy (استئصال — يبدأ بعلة)</option>
+                <option value="-otomy">-otomy (بضع / شق — يبدأ بعلة)</option>
+                <option value="-ic">-ic (متعلق بـ — يبدأ بعلة)</option>
+                <option value="-eal">-eal (متعلق بـ — يبدأ بعلة)</option>
+                <option value="-ia">-ia (حالة — يبدأ بعلة)</option>
+                <option value="-ism">-ism (حالة — يبدأ بعلة)</option>
+                <option value="-rhage">-rhage (انفجار/نزف — يبدأ بـ rh)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Dynamic Result Display -->
+          <div id="wb-result-card" class="rounded-2xl bg-gradient-to-br from-[#0F2942] to-[#163B5E] text-white p-5 sm:p-6 shadow-md space-y-4"></div>
+        </div>
+      </div>
+
+      <!-- LAB 2: INTERACTIVE HUMAN BODY COMBINING FORMS (FIGURE 1.3 + GREEK/LATIN) -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-slate-50 border-b border-slate-200 px-5 py-4">
+          <h2 class="text-lg font-extrabold text-[#0F2942] flex items-center gap-2">
+            <i class="fa-solid fa-person text-teal-600"></i>
+            ٢. مستكشف الصيغ المركبة على جسم الإنسان (Figure 1.3 — Slide 17 &amp; Slide 74)
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">اضغط على أي نقطة مضيئة على الجسم أو على الأزرار لاستعراض الصيغة المركبة ومثالها السريري وجذرها اللاتيني/اليوناني</p>
+        </div>
+
+        <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Interactive Anatomical Silhouette SVG -->
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 w-full max-w-[300px] flex justify-center">
+              <svg viewBox="0 0 220 430" class="w-56 h-[370px]">
+                <!-- Clean Anatomical Human Silhouette -->
+                <circle cx="110" cy="46" r="28" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/>
+                <!-- Neck -->
+                <rect x="98" y="72" width="24" height="22" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/>
+                <!-- Torso -->
+                <path d="M 62 96 Q 110 86 158 96 L 150 232 L 70 232 Z" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/>
+                <!-- Arms -->
+                <path d="M 62 98 L 36 196 Q 34 206 44 208 L 54 204 L 72 126" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/>
+                <path d="M 158 98 L 184 196 Q 186 206 176 208 L 166 204 L 148 126" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/>
+                <!-- Legs -->
+                <path d="M 72 232 L 68 386 L 94 386 L 106 254 L 114 254 L 126 386 L 152 386 L 148 232 Z" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/>
+                <!-- Feet -->
+                <ellipse cx="78" cy="396" rx="18" ry="8" fill="#CBD5E1" stroke="#64748B" stroke-width="2"/>
+                <ellipse cx="142" cy="396" rx="18" ry="8" fill="#CBD5E1" stroke="#64748B" stroke-width="2"/>
+
+                <!-- Internal Subtle Organ Hints -->
+                <ellipse cx="110" cy="36" rx="15" ry="10" fill="#DDD6FE" opacity="0.8"/>
+                <rect x="106" y="74" width="8" height="32" rx="3" fill="#BAE6FD"/>
+                <ellipse cx="94" cy="128" rx="16" ry="22" fill="#FECDD3" opacity="0.65"/>
+                <ellipse cx="126" cy="128" rx="16" ry="22" fill="#FECDD3" opacity="0.65"/>
+                <circle cx="115" cy="134" r="11" fill="#F43F5E" opacity="0.8"/>
+                <path d="M 108 164 Q 134 162 128 186 Q 112 194 102 180 Z" fill="#FDBA74" opacity="0.85"/>
+                <line x1="138" y1="260" x2="138" y2="368" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+
+                <!-- Clickable Hotspots (all 12 from Fig 1.3) -->
+                <g id="body-hotspots"></g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Hotspot Quick Selector + Detail Panel -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex flex-wrap gap-1.5" id="body-buttons"></div>
+            <div id="body-detail-box" class="rounded-2xl bg-gradient-to-l from-teal-50 to-slate-50 border-2 border-teal-200 p-5 space-y-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 3: PLURALS & SPELLING/PRONUNCIATION TRAPS LAB -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Plural Transformer -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-[#0F2942] text-white px-5 py-3.5 flex items-center justify-between">
+            <h3 class="font-extrabold text-sm"><i class="fa-solid fa-arrows-left-right ml-1.5 text-teal-300"></i> ٣. مختبر قواعد المفرد والجمع (Slides 52–53 &amp; 75)</h3>
+            <button onclick="toggleAllPlurals()" id="toggle-plural-btn" class="text-xs bg-teal-600 hover:bg-teal-500 px-3 py-1 rounded-lg font-bold transition">اكشف جميع الجموع</button>
+          </div>
+          <div class="p-4">
+            <p class="text-xs text-slate-500 mb-3">اضغط على أي صف لاختبار نفسك وإظهار صيغة الجمع اللاتينية/اليونانية الصحيحة:</p>
+            <div id="plurals-list" class="space-y-2 max-h-[380px] overflow-y-auto pl-1"></div>
+          </div>
+        </div>
+
+        <!-- Look-Alike & Sound-Alike Traps -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-[#9D174D] text-white px-5 py-3.5">
+            <h3 class="font-extrabold text-sm"><i class="fa-solid fa-ear-listen ml-1.5 text-pink-200"></i> ٤. فخاخ الإملاء والنطق المتشابه (Slides 50–51 &amp; 76)</h3>
+          </div>
+          <div class="p-4 space-y-3">
+            <div class="rounded-xl bg-rose-50/70 border border-rose-200 p-3.5">
+              <div class="text-xs font-extrabold text-[#9D174D] mb-2">حرف واحد يغيّر المعنى كلياً (Spelling Changes Meaning):</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                <div class="bg-white p-2.5 rounded-lg border border-rose-100">
+                  <div class="en font-extrabold text-[#0F2942]">a<span class="text-rose-600 underline">b</span>duction</div>
+                  <div class="text-slate-600 mt-0.5">Moving away — <strong>التبعيد</strong></div>
+                </div>
+                <div class="bg-white p-2.5 rounded-lg border border-rose-100">
+                  <div class="en font-extrabold text-[#0F2942]">a<span class="text-teal-600 underline">d</span>duction</div>
+                  <div class="text-slate-600 mt-0.5">Moving towards — <strong>التقريب</strong></div>
+                </div>
+                <div class="bg-white p-2.5 rounded-lg border border-rose-100">
+                  <div class="en font-extrabold text-[#0F2942]">il<span class="text-rose-600 underline">e</span>um</div>
+                  <div class="text-slate-600 mt-0.5">Small intestine — <strong>اللفائفي (الأمعاء الدقيقة)</strong></div>
+                </div>
+                <div class="bg-white p-2.5 rounded-lg border border-rose-100">
+                  <div class="en font-extrabold text-[#0F2942]">il<span class="text-teal-600 underline">i</span>um</div>
+                  <div class="text-slate-600 mt-0.5">Hip bone — <strong>عظم الحرقفة (الورك)</strong></div>
+                </div>
+                <div class="bg-white p-2.5 rounded-lg border border-rose-100">
+                  <div class="en font-extrabold text-[#0F2942]">uret<span class="text-rose-600 underline">er</span></div>
+                  <div class="text-slate-600 mt-0.5"><strong>الحالب</strong> (من الكلية للمثانة)</div>
+                </div>
+                <div class="bg-white p-2.5 rounded-lg border border-rose-100">
+                  <div class="en font-extrabold text-[#0F2942]">urethr<span class="text-teal-600 underline">a</span></div>
+                  <div class="text-slate-600 mt-0.5"><strong>الإحليل</strong> (من المثانة للخارج)</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-indigo-50/70 border border-indigo-200 p-3.5">
+              <div class="text-xs font-extrabold text-indigo-900 mb-2">أصوات متشابهة بتهجئة مختلفة (Same Sounds Spelled Differently):</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                <div class="bg-white p-2.5 rounded-lg border border-indigo-100">
+                  <div class="text-[11px] font-bold text-indigo-600 en">Sounds like "si":</div>
+                  <div class="mt-1"><strong class="en">psy</strong> → <span class="en font-bold">psychiatry</span> (الطب النفسي)</div>
+                  <div><strong class="en">cy</strong> → <span class="en font-bold">cytology</span> (علم الخلايا)</div>
+                </div>
+                <div class="bg-white p-2.5 rounded-lg border border-indigo-100">
+                  <div class="text-[11px] font-bold text-indigo-600 en">Sounds like "dis":</div>
+                  <div class="mt-1"><strong class="en">dys</strong> → <span class="en font-bold">dyspepsia</span> (عسر الهضم)</div>
+                  <div><strong class="en">dis</strong> → <span class="en font-bold">dislocation</span> (خلع المفصل)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: SMART ANKI FLASHCARDS (24 CARDS)                               -->
+    <!-- ===================================================================== -->
+    <section id="section-flashcards" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-[#0F2942]">بطاقات الاستدعاء النشط الذكية (Anki Mode)</h2>
+            <p class="text-xs text-slate-500">تغطي الواجب المنزلي كاملاً + القواعد + اللواحق الجراحية والإجرائية + الجموع + الاختصارات</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="filterFlashcards('all')" data-cat="all" class="fc-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0F2942] text-white">الكل (24)</button>
+            <button onclick="filterFlashcards('homework')" data-cat="homework" class="fc-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">الواجب المنزلي</button>
+            <button onclick="filterFlashcards('rules')" data-cat="rules" class="fc-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">القواعد والجمع</button>
+            <button onclick="filterFlashcards('suffixes')" data-cat="suffixes" class="fc-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">جراحية وإجرائية</button>
+            <button onclick="filterFlashcards('clinical')" data-cat="clinical" class="fc-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">اختصارات وسريريات</button>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="mb-5">
+          <div class="flex justify-between text-xs font-bold text-slate-600 mb-1.5">
+            <span id="fc-counter">البطاقة 1 من 24</span>
+            <span class="text-teal-700" id="fc-mastered-count">تم إتقان: 0 / 24</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div id="fc-progress-bar" class="h-full bg-gradient-to-l from-teal-500 to-[#0F2942] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- 3D Flip Card -->
+        <div class="max-w-2xl mx-auto perspective cursor-pointer select-none" onclick="flipCard()">
+          <div id="fc-card-inner" class="card-inner">
+            <div class="card-face bg-gradient-to-br from-[#0F2942] to-[#163B5E] text-white rounded-2xl p-6 md:p-8 shadow-lg flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span id="fc-cat-badge" class="text-[11px] font-bold bg-teal-400/20 text-teal-200 px-3 py-1 rounded-full">تصنيف</span>
+                <span class="text-xs text-slate-300 flex items-center gap-1"><i class="fa-solid fa-rotate"></i> اضغط لقلب البطاقة</span>
+              </div>
+              <div class="my-5 text-center space-y-3">
+                <p id="fc-front-en" class="text-lg md:text-xl font-bold en text-white leading-relaxed"></p>
+                <p id="fc-front-ar" class="text-base md:text-lg font-semibold text-teal-200 leading-relaxed"></p>
+              </div>
+              <div class="text-center text-xs text-slate-400">استرجع الإجابة في ذهنك أولاً ثم اضغط للتحقق</div>
+            </div>
+
+            <div class="card-face card-back bg-white border-2 border-teal-500 rounded-2xl p-6 md:p-8 shadow-lg flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold bg-teal-100 text-teal-800 px-3 py-1 rounded-full">الإجابة النموذجية</span>
+                <span class="text-[11px] font-bold bg-rose-100 text-rose-800 px-2.5 py-1 rounded-full">موضع سؤال</span>
+              </div>
+              <div class="my-4 text-center space-y-2.5">
+                <p id="fc-back-en" class="text-base md:text-lg font-bold en text-[#0F2942] leading-relaxed"></p>
+                <p id="fc-back-ar" class="text-base md:text-lg font-bold text-[#0D6E6E] leading-relaxed"></p>
+              </div>
+              <div id="fc-note" class="bg-amber-50 border border-amber-200 rounded-xl px-4 py-2 text-xs text-amber-900 text-center font-semibold"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="max-w-2xl mx-auto mt-5 flex flex-wrap items-center justify-center gap-3">
+          <button onclick="markCard(false)" class="flex-1 min-w-[140px] py-3 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 font-bold text-sm transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-clock-rotate-left"></i> صعبة — أعدها لاحقاً
+          </button>
+          <button onclick="flipCard()" class="py-3 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+            <i class="fa-solid fa-repeat"></i> اقلب
+          </button>
+          <button onclick="markCard(true)" class="flex-1 min-w-[140px] py-3 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-check-double"></i> أتقنتها تماماً
+          </button>
+        </div>
+        <div class="text-center mt-4">
+          <button onclick="resetFlashcards()" class="text-xs text-slate-500 hover:text-[#0F2942] underline font-semibold">إعادة تعيين جميع البطاقات</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: MEDICAL EXAM MCQ SIMULATOR (20 QUESTIONS)                      -->
+    <!-- ===================================================================== -->
+    <section id="section-quiz" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 md:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-5">
+          <div>
+            <h2 class="text-lg font-extrabold text-[#0F2942]">محاكي امتحان المصطلحات الطبية (20 سؤالاً)</h2>
+            <p class="text-xs text-slate-500">أسئلة دقيقة تغطي جميع شرائح المحاضرة الـ 86 مع الشرح العلمي الفوري لكل إجابة</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="bg-teal-50 text-teal-800 border border-teal-200 px-3 py-1 rounded-lg text-xs font-extrabold" id="quiz-score-pill">النتيجة: 0 / 20</span>
+            <button onclick="restartQuiz()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3 py-1.5 rounded-lg transition">
+              <i class="fa-solid fa-rotate-right"></i> إعادة الاختبار
+            </button>
+          </div>
+        </div>
+
+        <div id="quiz-active-area">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-500 mb-2">
+            <span id="quiz-q-num">السؤال 1 من 20</span>
+            <span id="quiz-q-topic" class="text-[#9D174D]"></span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-5">
+            <div id="quiz-progress" class="h-full bg-[#9D174D] transition-all duration-300" style="width: 5%"></div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 mb-5">
+            <p id="quiz-q-en" class="text-base md:text-lg font-bold text-[#0F2942] en mb-2 leading-relaxed"></p>
+            <p id="quiz-q-ar" class="text-sm md:text-base font-semibold text-[#0D6E6E] leading-relaxed"></p>
+          </div>
+
+          <div id="quiz-options" class="grid grid-cols-1 gap-3 mb-5"></div>
+
+          <div id="quiz-explanation" class="hidden rounded-2xl p-4 mb-5 border text-sm"></div>
+
+          <div class="flex justify-end">
+            <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden px-6 py-2.5 rounded-xl bg-[#0F2942] hover:bg-[#173A5C] text-white font-bold text-sm shadow transition">
+              السؤال التالي <i class="fa-solid fa-arrow-left mr-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="quiz-result-area" class="hidden text-center py-6 space-y-5">
+          <div class="w-24 h-24 mx-auto rounded-full bg-teal-50 border-4 border-teal-500 flex flex-col items-center justify-center">
+            <span id="quiz-final-percent" class="text-2xl font-extrabold text-[#0F2942]">0%</span>
+            <span class="text-[11px] font-bold text-teal-700">تقييمك</span>
+          </div>
+          <div>
+            <h3 id="quiz-final-title" class="text-xl font-extrabold text-[#0F2942]"></h3>
+            <p id="quiz-final-msg" class="text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div id="quiz-mistakes-summary" class="text-right max-w-2xl mx-auto space-y-2.5"></div>
+          <button onclick="restartQuiz()" class="px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow">
+            <i class="fa-solid fa-rotate-right ml-1"></i> أعد المحاولة الآن
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 5: HOMEWORK CHECKLIST, MNEMONICS & EXAM TRAPS                     -->
+    <!-- ===================================================================== -->
+    <section id="section-cheatsheet" class="hidden space-y-6">
+
+      <!-- Interactive Homework Tracker (Slide 85) -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-[#0F2942] flex items-center gap-2">
+              <i class="fa-solid fa-list-check text-teal-600"></i>
+              الواجب المنزلي الرسمي للمحاضرة (الشريحة 85) — اضغط على كل عنصر عند حفظه!
+            </h2>
+            <p class="text-xs text-slate-500">10 جذور + 8 سوابق + 8 لواحق طلب أ.د. أيمن البلخي حفظها حرفياً</p>
+          </div>
+          <span id="hw-counter-badge" class="bg-teal-100 text-teal-900 font-extrabold text-xs px-3 py-1.5 rounded-full">0 / 26 محفوظ</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="homework-tracker"></div>
+      </div>
+
+      <!-- Golden Mnemonics & Exam Traps -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white rounded-2xl shadow-sm border border-amber-200 p-5 space-y-3">
+          <h3 class="text-base font-extrabold text-amber-900 flex items-center gap-2">
+            <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i>
+            حيل الحفظ السريع (Medical Mnemonics)
+          </h3>
+          <div class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+            <div class="bg-amber-50/70 p-3 rounded-xl">
+              <strong>١. الفرق بين اللواحق الثلاثة المتشابهة (<span class="en">-ectomy / -otomy / -ostomy</span>):</strong><br>
+              • <span class="en font-bold">-ectomy</span> = <strong>E</strong>xit / استئصال كامل.<br>
+              • <span class="en font-bold">-otomy</span> = شق جراحي (بضع) فقط.<br>
+              • <span class="en font-bold">-ostomy</span> = حرف <strong>O</strong> يشبه الفتحة (فغر / إحداث فتحة جديدة!).
+            </div>
+            <div class="bg-amber-50/70 p-3 rounded-xl">
+              <strong>٢. الفرق بين (<span class="en">-gram / -graph / -graphy</span>):</strong><br>
+              • <span class="en font-bold">-gram</span> = الصورة أو التخطيط الناتج (تذكر Insta<strong>gram</strong> = صورة!).<br>
+              • <span class="en font-bold">-graph</span> = الجهاز/الأداة.<br>
+              • <span class="en font-bold">-graphy</span> = العملية نفسها (Process).
+            </div>
+            <div class="bg-amber-50/70 p-3 rounded-xl">
+              <strong>٣. قاعدة الـ <span class="en">Ileum</span> و <span class="en">Ilium</span>:</strong><br>
+              • <span class="en font-bold">Il<strong>e</strong>um</span> فيها حرف <strong>e</strong> مثل <strong>E</strong>ating (الأمعاء الدقيقة — اللفائفي).<br>
+              • <span class="en font-bold">Il<strong>i</strong>um</span> فيها حرف <strong>i</strong> مثل h<strong>i</strong>p bone (عظم الحرقفة في الورك).
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-rose-200 p-5 space-y-3">
+          <h3 class="text-base font-extrabold text-[#9D174D] flex items-center gap-2">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            أخطر ٥ فخاخ امتحانية في المحاضرة الأولى
+          </h3>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+            <li class="bg-rose-50/60 p-3 rounded-xl">
+              <strong>١. الجزء الإلزامي الوحيد:</strong> اللاحقة (<strong>Suffix</strong>) هي الجزء الإلزامي الوحيد في كل مصطلح طبي، ويمكن بناء مصطلح بدون جذر مثل <strong>Hypertrophy</strong> (`hyper-` + `-trophy`)!
+            </li>
+            <li class="bg-rose-50/60 p-3 rounded-xl">
+              <strong>٢. فخ حرف الوصل بين جذرين:</strong> يبقى حرف الوصل `o` بين جذرين <strong>حتى لو بدأ الجذر الثاني بحرف علة</strong>: نكتب <span class="en font-bold">gastroenteritis</span> وليس <span class="en line-through">gastrenteritis</span>!
+            </li>
+            <li class="bg-rose-50/60 p-3 rounded-xl">
+              <strong>٣. المصطلحات غير المركّبة (Non-constructed):</strong> لا تُحلَّل إلى أجزاء بل تُحفظ حفظاً، وتشمل: <span class="en font-bold">Impetigo, Coma, Cushing syndrome, Cancer</span> والأسماء المنسوبة (Eponyms) والاختصارات (Acronyms).
+            </li>
+            <li class="bg-rose-50/60 p-3 rounded-xl">
+              <strong>٤. قاعدتا `x` و `rh`:</strong> عند إضافة لاحقة لكلمة تنتهي بـ `x` تتحول إلى `g` أو `c` (`pharynx → pharyngeal`, `thorax → thoracotomy`)، وعند إضافة لاحقة تبدأ بـ `rh` نضاعف الـ `r` (`hemorrhage`, `menorrhea`).
+            </li>
+            <li class="bg-rose-50/60 p-3 rounded-xl">
+              <strong>٥. الجموع الشاذة:</strong> <span class="en font-bold">atrium → atria</span> (وليس atriums)، بينما <span class="en font-bold">ventricle → ventricles</span> (قاعدة إنجليزية)؛ و <span class="en font-bold">sarcoma → sarcomata</span>، و <span class="en font-bold">phalanx → phalanges</span>!
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="no-print text-center py-4 text-xs text-slate-500 border-t border-slate-200 bg-white mt-8">
+    صُمم خصيصاً لك يا دكتور لإتقان محاضرة <strong>مقدمة في المصطلحات الطبية (أ.د. أيمن البلخي)</strong> — شاملةً الـ 86 صفحة بالكامل.
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT APPLICATION LOGIC & COMPLETE 86-SLIDE DATASET                -->
+  <!-- ======================================================================= -->
+  <script>
+    // =========================================================================
+    // 1. COMPLETE BILINGUAL DATASET FOR ALL 86 SLIDES (ZERO OMISSIONS)
+    // =========================================================================
+    const allSlidesData = [
+      {
+        num: '1–2', sec: 'intro', dark: true,
+        titleEn: 'Lecture 1: Introduction to Medical Terminology',
+        titleAr: 'المحاضرة ١: مقدمة في المصطلحات الطبية',
+        badge: 'غلاف الجامعة (الصفحات 1 – 2)',
+        items: [
+          { en: 'Al-Sham Private University (ASPU — 2011) | Faculty of Medicine', ar: 'جامعة الشام الخاصة (ASPU — 2011) | كلية الطب البشري' },
+          { en: 'Course: Medical Terminology | Code: —', ar: 'مقرر: مصطلحات طبية | الرمز: —' },
+          { en: 'Instructor: Prof. Dr. Ayman Albalkhi', ar: 'مدرس المقرر: أ.د. أيمن البلخي' }
+        ]
+      },
+      {
+        num: '3', sec: 'intro',
+        titleEn: 'Textbook Reference — Chapter 1',
+        titleAr: 'المرجع المعتمد — الفصل الأول',
+        badge: 'صفحة 3',
+        items: [
+          { en: 'Medical Terminology: A Living Language — Fifth Edition (PEARSON • Always Learning)', ar: 'المصطلحات الطبية: لغة حية — الطبعة الخامسة (دار نشر بيرسون — تعلّم دائم)' },
+          { en: 'CHAPTER 1: Introduction to Medical Terminology', ar: 'الفصل الأول: مقدمة في المصطلحات الطبية' },
+          { en: 'Authors: Bonnie F. Fremgen & Suzanne S. Frucht', ar: 'المؤلفتان: بوني ف. فريمجن وسوزان س. فروخت' }
+        ]
+      },
+      {
+        num: '4', sec: 'intro',
+        titleEn: 'Objectives',
+        titleAr: 'الأهداف التعليمية للمحاضرة',
+        badge: 'صفحة 4',
+        items: [
+          { en: '1. Recognize that medical terminology has both constructed and non constructed terms.', ar: '١. إدراك أن المصطلحات الطبية تضم مصطلحات مركّبة (مبنية من أجزاء) ومصطلحات غير مركّبة.' },
+          { en: '2. Identify each of the 3 word parts (word roots, prefixes, and suffixes) used to construct medical terms.', ar: '٢. التعرّف على كل جزء من أجزاء الكلمة الثلاثة (جذور الكلمات، والسوابق، واللواحق) المستخدمة لبناء المصطلحات الطبية.' },
+          { en: '3. Identify the function of a combining vowel that is added to a word root to form a combining form.', ar: '٣. تحديد وظيفة حرف الوصل الذي يُضاف إلى جذر الكلمة لتشكيل الصيغة المركبة (Combining Form).' },
+          { en: '4. Apply basic principles of medical word building.', ar: '٤. تطبيق المبادئ الأساسية لبناء الكلمات الطبية.' },
+          { en: '5. Correctly pronounce medical terms.', ar: '٥. نطق المصطلحات الطبية بشكل صحيح.' },
+          { en: '6. Define common medical terms.', ar: '٦. تعريف المصطلحات الطبية الشائعة.' },
+          { en: '7. Relate common medical terms to human anatomy and physiology; common disease states, and diagnostic tests.', ar: '٧. ربط المصطلحات الطبية الشائعة بتشريح الإنسان وفيزيولوجيته، والحالات المرضية الشائعة، والفحوصات التشخيصية.' },
+          { en: '8. Identify the medical terminology in medical record reports.', ar: '٨. التعرّف على المصطلحات الطبية في تقارير السجلات الطبية.' }
+        ]
+      },
+      {
+        num: '5', sec: 'intro',
+        titleEn: 'Define Medical Terminology?',
+        titleAr: 'عرّف المصطلحات الطبية؟',
+        badge: 'صفحة 5',
+        items: [
+          { en: 'Medical terminology is a special vocabulary used by health care professionals for effective and accurate communication.', ar: 'المصطلحات الطبية هي مفردات خاصة يستخدمها المختصون في الرعاية الصحية من أجل تواصل فعّال ودقيق.' },
+          { en: 'Because it is based mainly on Greek and Latin words, medical terminology is consistent and uniform throughout the world.', ar: 'ولأنها تعتمد بشكل أساسي على كلمات يونانية ولاتينية، فإن المصطلحات الطبية متّسقة وموحّدة في جميع أنحاء العالم.' }
+        ]
+      },
+      {
+        num: '6', sec: 'intro',
+        titleEn: 'Medical Terminology at a Glance',
+        titleAr: 'لمحة سريعة عن المصطلحات الطبية',
+        badge: 'صفحة 6',
+        items: [
+          { en: '• Studying medical terminology is like learning a new language.', ar: '• دراسة المصطلحات الطبية تشبه تعلّم لغة جديدة.' },
+          { en: '• Basic rules for building terms will help you both build and translate many different words.', ar: '• القواعد الأساسية لبناء المصطلحات ستساعدك على بناء وترجمة العديد من الكلمات المختلفة على حد سواء.' },
+          { en: '• You must be able to put words together or build words from their parts — Like piecing together a puzzle.', ar: '• يجب أن تكون قادراً على تركيب الكلمات معاً أو بنائها من أجزائها — تماماً مثل تجميع قطع الأحجية (البازل).' }
+        ]
+      },
+      {
+        num: '7', sec: 'intro',
+        titleEn: 'Constructed and Non constructed Terms',
+        titleAr: 'المصطلحات المركّبة وغير المركّبة',
+        badge: 'صفحة 7',
+        items: [
+          { en: '• Constructed medical terms are made up of multiple word parts.', ar: '• تتكوّن المصطلحات الطبية المركّبة من عدة أجزاء كلامية.' },
+          { en: '• Constructed medical terms: Many medical terms are "constructed" from a combination of word parts... prefixes, Greek or Roman root words, and suffixes.', ar: '• المصطلحات الطبية المركّبة: تُبنى العديد من المصطلحات الطبية من مزيج من أجزاء الكلمة... السوابق، وجذور الكلمات اليونانية أو الرومانية (اللاتينية)، واللواحق.' },
+          { en: '• Determine the meaning of the whole word by the meaning of the suffix, then the prefix, and finally the root word.', ar: '• حدّد معنى الكلمة الكاملة بالبدء بمعنى اللاحقة، ثم السابقة، وأخيراً جذر الكلمة.' }
+        ]
+      },
+      {
+        num: '8', sec: 'intro',
+        titleEn: 'The Word Parts',
+        titleAr: 'أجزاء الكلمة',
+        badge: 'صفحة 8',
+        items: [
+          { en: '• The three primary types of word parts are: Prefix — Word root — Suffix.', ar: '• الأنواع الرئيسية الثلاثة لأجزاء الكلمة هي: السابقة (Prefix) — جذر الكلمة (Word root) — اللاحقة (Suffix).' },
+          { en: '• Combining vowels (o) & Combining form (Root + o).', ar: '• حروف الوصل (o) والصيغة المركبة (الجذر + حرف الوصل o).' },
+          { en: '• Diagram Equations: [Prefix + Root] | [Prefix + Root + Suffix] | [Root + o (Combining form) + Suffix].', ar: '• معادلات الشكل التوضيحي: [سابقة + جذر] | [سابقة + جذر + لاحقة] | [جذر + o (صيغة مركبة) + لاحقة].' },
+          { en: '*Roots shown with a combining vowel are called combining forms.', ar: '*الجذور التي تظهر مع حرف وصل تُسمى الصيغ المركبة (Combining forms).' }
+        ]
+      },
+      {
+        num: '9', sec: 'intro',
+        titleEn: 'Assembling Word Parts & Simplifying Medical Terminology',
+        titleAr: 'تجميع أجزاء الكلمة وتبسيط المصطلحات الطبية',
+        badge: 'صفحة 9',
+        items: [
+          { en: 'Most medical terms are formed by assembling word parts: -ion (process) + con- (together) + struct (build) = construction (Process of building together).', ar: 'تتشكّل معظم المصطلحات الطبية عن طريق تجميع أجزاء الكلمة: -ion (عملية) + con- (معاً) + struct (بناء) = construction (عملية البناء معاً).' },
+          { en: 'Prefix = Beginning (Descriptive): Location, Direction, Number, Quantity, Amount, Size, Color, Etc.', ar: 'السابقة = البداية (وصفية): الموقع، الاتجاه، العدد، الكمية، المقدار، الحجم، اللون، إلخ.' },
+          { en: 'Root = Middle (Subject): Often pertains to a body part or system.', ar: 'الجذر = الوسط (الموضوع): غالباً ما يتعلق بجزء من الجسم أو جهاز.' },
+          { en: 'Suffix = Ending (Meaning): Disease, Disorder, Condition, Procedure, Process, Specialty, Test, Etc.', ar: 'اللاحقة = النهاية (المعنى): المرض، الاضطراب، الحالة، الإجراء، العملية، الاختصاص، الفحص، إلخ.' },
+          { en: 'Example: Hyperthyroidism = Hyper- (Prefix: Over/In Excess) + thyroid (Root: Thyroid Gland) + -ism (Suffix: Condition) → Condition in which the thyroid gland is overactive.', ar: 'مثال: فرط نشاط الغدة الدرقية = Hyper- (زائد/فوق الحد) + thyroid (الغدة الدرقية) + -ism (حالة) ← حالة تكون فيها الغدة الدرقية مفرطة النشاط.' }
+        ]
+      },
+      {
+        num: '10', sec: 'intro',
+        titleEn: 'Basic Word Parts (Word Parts Are Like Parts of a Puzzle!)',
+        titleAr: 'أجزاء الكلمة الأساسية (أجزاء الكلمة كقطع الأحجية!)',
+        badge: 'صفحة 10',
+        items: [
+          { en: 'Words are formed from roots, prefixes, and suffixes: [PREFIX | ROOT | SUFFIX].', ar: 'تتكون الكلمات من جذور وسوابق ولواحق: [سابقة | جذر | لاحقة].' },
+          { en: '1) Word Root: Gives the essential meaning of the term. It is the fundamental unit of each medical word. This establishes the basic meaning of the word and is the part to which modifying prefixes and suffixes are added.', ar: '١) جذر الكلمة: يعطي المعنى الأساسي للمصطلح، وهو الوحدة الأساسية لكل كلمة طبية، ويرسّخ معناها الأساسي وهو الجزء الذي تُضاف إليه السوابق واللواحق المعدِّلة.' },
+          { en: '2) Combining Forms: Connect other word parts. Is the combination of the root and the combining vowel.', ar: '٢) الصيغ المركبة: تربط أجزاء الكلمة الأخرى، وهي مزيج من الجذر وحرف الوصل.' },
+          { en: '3) A prefix: Modify the word Root. Small or short word part added before a root or to the beginning of a term to modify its meaning, such as pre-.', ar: '٣) السابقة: تعدّل جذر الكلمة؛ وهي جزء كلامي قصير يُضاف قبل الجذر أو في بداية المصطلح لتعديل معناه، مثل pre-.' },
+          { en: '4) A suffix: Is the word ending. Modify the word Root. It is a short word part or series of parts added at the end of a root to modify its meaning, such as -itis.', ar: '٤) اللاحقة: هي نهاية الكلمة وتعدّل جذر الكلمة؛ وهي جزء كلامي قصير أو سلسلة أجزاء تُضاف في نهاية الجذر لتعديل معناه، مثل -itis.' }
+        ]
+      },
+      {
+        num: '11', sec: 'intro',
+        titleEn: 'Examples of Constructed Terms',
+        titleAr: 'أمثلة على المصطلحات المركّبة',
+        badge: 'صفحة 11',
+        items: [
+          { en: '• Pathology = (path/o - disease) + (-logy - study of)', ar: '• علم الأمراض (Pathology) = مرض (path/o) + دراسة/علم (-logy).' },
+          { en: '• Tonsillectomy = (tonsill/o - tonsil) + (-ectomy - surgical excision, removal)', ar: '• استئصال اللوزتين (Tonsillectomy) = اللوزة (tonsill/o) + استئصال أو إزالة جراحية (-ectomy).' },
+          { en: '• Neonatologist = (neo - new) + (nat/o - birth) + (-logist - one who studies)', ar: '• اختصاصي حديثي الولادة (Neonatologist) = جديد (neo) + ولادة (nat/o) + المختص بدراسة (-logist).' },
+          { en: '• Diagram: hyperthyroidism = higher-than-normal + thyroid gland + condition of → condition of an overactive thyroid gland.', ar: '• الشكل: فرط الدرقية = أعلى من الطبيعي + الغدة الدرقية + حالة من ← حالة فرط نشاط الغدة الدرقية.' }
+        ]
+      },
+      {
+        num: '12', sec: 'intro',
+        titleEn: 'Non constructed Terms',
+        titleAr: 'المصطلحات غير المركّبة',
+        badge: 'صفحة 12',
+        items: [
+          { en: '• Non constructed terms are not formed from individual word parts.', ar: '• المصطلحات غير المركّبة لا تتشكّل من أجزاء كلامية منفصلة.' },
+          { en: '• They include eponyms, acronyms, and terms derived from other languages.', ar: '• وتشمل الأسماء المنسوبة إلى أشخاص (Eponyms)، والاختصارات الحرفية (Acronyms)، والمصطلحات المشتقة من لغات أخرى.' },
+          { en: '• Non constructed words must be memorized.', ar: '• يجب حفظ الكلمات غير المركّبة.' },
+          { en: '• Examples of non constructed terms: Impetigo • Coma • Cushing syndrome • Cancer.', ar: '• أمثلة على المصطلحات غير المركّبة: القوباء (Impetigo) • السبات/الغيبوبة (Coma) • متلازمة كوشينغ (Cushing syndrome) • السرطان (Cancer).' },
+          { en: '• Box (Source: Wikipedia) — Impetigo: A common bacterial infection of the skin. It mostly affects babies and kids though young adults and adults can also get it.', ar: '• بطاقة تعريفية (المصدر: ويكيبيديا) — القوباء: عدوى بكتيرية شائعة في الجلد تصيب في الغالب الرضّع والأطفال، ومع ذلك قد يُصاب بها اليافعون والبالغون أيضاً.' }
+        ]
+      },
+      {
+        num: '13', sec: 'intro',
+        titleEn: 'The Word Parts (Examples & Notes)',
+        titleAr: 'أجزاء الكلمة (أمثلة وملاحظات هامة)',
+        badge: 'صفحة 13',
+        items: [
+          { en: '• Bradycardia: brady- = slow | cardi = heart | -ia = condition of', ar: '• بطء القلب (Bradycardia): بطيء + قلب + حالة.' },
+          { en: '• Gastritis: gastr = stomach | -itis = inflammation', ar: '• التهاب المعدة (Gastritis): معدة + التهاب.' },
+          { en: '• Gastroenteritis: gastr = stomach | enter = intestine | -itis = inflammation', ar: '• التهاب المعدة والأمعاء (Gastroenteritis): معدة + أمعاء + التهاب.' },
+          { en: '• Gastroenterocolitis: gastr = stomach | enter = intestine | col = colon | -itis = inflammation', ar: '• التهاب المعدة والأمعاء والقولون (Gastroenterocolitis): معدة + أمعاء + قولون + التهاب.' },
+          { en: 'NOTES: (1) Not every medical term has all three word parts. (2) Some medical terms have more than one word root. (3) Some medical terms are made simply of a prefix and a suffix. (4) A fourth word part—the combining vowel—may also be used.', ar: 'ملاحظات: (١) لا يحتوي كل مصطلح طبي على أجزاء الكلمة الثلاثة جميعها. (٢) بعض المصطلحات الطبية لها أكثر من جذر واحد. (٣) بعض المصطلحات الطبية تتكون ببساطة من سابقة ولاحقة فقط. (٤) قد يُستخدم جزء رابع للكلمة وهو حرف الوصل.' }
+        ]
+      },
+      {
+        num: '14', sec: 'intro',
+        titleEn: 'Origin of Medical Terms',
+        titleAr: 'أصل المصطلحات الطبية',
+        badge: 'صفحة 14',
+        items: [
+          { en: '• Most medical terms come from Latin and Greek.', ar: '• تأتي معظم المصطلحات الطبية من اللغتين اللاتينية واليونانية.' },
+          { en: '• The ancient Greeks are considered the fathers of modern medicine.', ar: '• يُعد الإغريق (اليونانيون) القدماء آباء الطب الحديث.' },
+          { en: '• The Romans advanced medicine with their own experiments and observations and added Latin terms to the growing body of medical language.', ar: '• طوّر الرومان الطب بتجاربهم وملاحظاتهم الخاصة وأضافوا المصطلحات اللاتينية إلى الرصيد المتنامي للغة الطبية.' }
+        ]
+      },
+      {
+        num: '15', sec: 'roots',
+        titleEn: 'Word Root',
+        titleAr: 'جذر الكلمة',
+        badge: 'صفحة 15',
+        items: [
+          { en: '• Medical terms may have more than one root → osteoarthritis.', ar: '• قد تحتوي المصطلحات الطبية على أكثر من جذر واحد ← الفصال العظمي (osteoarthritis).' },
+          { en: '• Medical terms may be built without a word root:', ar: '• وقد تُبنى المصطلحات الطبية دون جذر للكلمة:' },
+          { en: 'hyper- (prefix meaning excessive) + -trophy (suffix meaning development) = hypertrophy (excessive development).', ar: 'hyper- (سابقة تعني مفرط/زائد) + -trophy (لاحقة تعني نمو/تطور) = التضخم (hypertrophy: نمو مفرط).' }
+        ]
+      },
+      {
+        num: '16', sec: 'roots',
+        titleEn: 'Combining Vowel',
+        titleAr: 'حرف الوصل',
+        badge: 'صفحة 16',
+        items: [
+          { en: '• Make it possible to pronounce long terms: Important connector between the root to aid in pronunciation.', ar: '• يجعل نطق المصطلحات الطويلة ممكناً؛ فهو رابط مهم بين الجذور للمساعدة في النطق.' },
+          { en: '• Combines two word parts: (1) Between two Word Roots or links to the other roots. (2) Between word root and suffix: it comes to link the root to the suffix.', ar: '• يربط بين جزأين من أجزاء الكلمة: (١) بين جذرين أو يربط الجذر بالجذور الأخرى. (٢) بين جذر الكلمة واللاحقة لربطهما معاً.' },
+          { en: '• There is no need to use a combining vowel between a prefix and a word root.', ar: '• لا حاجة لاستخدام حرف وصل بين السابقة وجذر الكلمة.' },
+          { en: '• A combining vowel is usually the letter (O), which has no meaning of its own. O is the most common; I and E are used occasionally.', ar: '• يكون حرف الوصل عادةً الحرف (O) وليس له معنى بحد ذاته؛ والحرف O هو الأكثر شيوعاً، ويُستخدم I و E أحياناً.' },
+          { en: '• Example: Gastroenterocolitis. It is not used if the ending (suffix) begins with a vowel as in neuritis.', ar: '• مثال: Gastroenterocolitis. ولا يُستخدم حرف الوصل إذا كانت النهاية (اللاحقة) تبدأ بحرف علة كما في neuritis (التهاب العصب).' }
+        ]
+      },
+      {
+        num: '17', sec: 'roots',
+        titleEn: 'Figure 1.3: The Human Body with Common Combining Forms',
+        titleAr: 'الشكل 1.3: جسم الإنسان مع الصيغ المركبة الشائعة',
+        badge: 'صفحة 17',
+        table: {
+          headers: ['Combining Form', 'English Meaning', 'المعنى بالعربية'],
+          rows: [
+            ['cephal/o', 'head', 'الرأس'],
+            ['encephal/o', 'brain', 'الدماغ'],
+            ['ocul/o', 'eye', 'العين'],
+            ['ot/o', 'ear', 'الأذن'],
+            ['trache/o', 'trachea', 'الرغامى (القصبة الهوائية)'],
+            ['angi/o', 'vessel', 'الوعاء الدموي'],
+            ['bronch/o', 'airway', 'المجرى الهوائي (القصبة)'],
+            ['cardi/o', 'heart', 'القلب'],
+            ['gastr/o', 'stomach', 'المعدة'],
+            ['muscul/o', 'muscle', 'العضلة'],
+            ['oste/o', 'bone', 'العظم'],
+            ['pod/o', 'foot', 'القدم']
+          ]
+        }
+      },
+      {
+        num: '18', sec: 'roots',
+        titleEn: 'Word Parts: Word Root / Combining Vowel',
+        titleAr: 'أجزاء الكلمة: الجذر وحرف الوصل',
+        badge: 'صفحة 18',
+        items: [
+          { en: '• Append/o, appendic/o (appendix) • Cardi/o (heart) • Cerebr/o (cerebrum/brain) • Dermat/o (skin).', ar: '• Append/o, appendic/o (الزائدة الدودية) • Cardi/o (القلب) • Cerebr/o (المخ) • Dermat/o (الجلد).' },
+          { en: '• Example: Dermat/o (skin) + -logy (study of) = dermatology.', ar: '• مثال: Dermat/o (جلد) + -logy (دراسة) = طب الأمراض الجلدية (dermatology).' }
+        ]
+      },
+      {
+        num: '19', sec: 'roots',
+        titleEn: 'Combining Vowel Rules',
+        titleAr: 'قواعد حرف الوصل (بين جذرين)',
+        badge: 'صفحة 19',
+        items: [
+          { en: '• Combining vowel is typically kept between two word roots, even if the second word root begins with a vowel.', ar: '• يُحتفظ بحرف الوصل عادةً بين جذرين، حتى لو بدأ الجذر الثاني بحرف علة.' },
+          { en: '• Example: gastroenteritis, not gastrenteritis.', ar: '• مثال: نكتب gastroenteritis (التهاب المعدة والأمعاء)، وليس gastrenteritis.' }
+        ]
+      },
+      {
+        num: '20', sec: 'roots',
+        titleEn: 'Combining Forms',
+        titleAr: 'الصيغ المركبة (Combining Forms)',
+        badge: 'صفحة 20',
+        items: [
+          { en: '• Is the combination of word root with the combining vowel (o). Typically used to write Word roots.', ar: '• هي مزيج جذر الكلمة مع حرف الوصل (o)، وتُستخدم عادةً لكتابة جذور الكلمات.' },
+          { en: '• Rules for appropriate use: (1) Use the combining form when adding a suffix that begins with a consonant. (2) Use the combining form to combine two roots.', ar: '• قواعد الاستخدام الصحيح: (١) استخدم الصيغة المركبة عند إضافة لاحقة تبدأ بحرف ساكن. (٢) استخدم الصيغة المركبة لربط جذرين.' },
+          { en: '• Examples: (1) Cardi/o consists of cardi (heart) + combining vowel (o). (2) Gastr/O = Stomach. (3) Arthr/O = Joint.', ar: '• أمثلة: (١) Cardi/o تتكون من الجذر cardi (القلب) + حرف الوصل (o). (٢) Gastr/O = المعدة. (٣) Arthr/O = المفصل.' }
+        ]
+      },
+      {
+        num: '21', sec: 'roots',
+        titleEn: 'Combining Forms — Detailed Examples',
+        titleAr: 'الصيغ المركبة — أمثلة تفصيلية',
+        badge: 'صفحة 21',
+        items: [
+          { en: '• A combining vowel may be added between a root and a suffix. When a suffix beginning with a consonant is added to a root, a vowel (usually an o) is inserted between the root and the suffix to aid in pronunciation.', ar: '• قد يُضاف حرف وصل بين الجذر واللاحقة؛ فعند إضافة لاحقة تبدأ بحرف ساكن إلى جذر، يُدرج حرف علة (عادةً o) بينهما لتسهيل النطق.' },
+          { en: '• Thus, when the suffix -logy ("study of") is added to the root neur ("nerve or nervous system"), a combining vowel is added: neur + o + logy = neurology (study of the nervous system).', ar: '• وهكذا عند إضافة اللاحقة -logy (دراسة) إلى الجذر neur (عصب أو جهاز عصبي) يُضاف حرف وصل: neur + o + logy = neurology (طب / دراسة الجهاز العصبي).' },
+          { en: '• Note: A combining vowel usually is not used if the ending begins with a vowel. The root neur is combined with the suffix -itis ("inflammation of") in this way: neur + itis = neuritis (inflammation of a nerve).', ar: '• ملاحظة: لا يُستخدم حرف الوصل عادةً إذا بدأت النهاية بحرف علة؛ فيُدمج الجذر neur مع اللاحقة -itis (التهاب) هكذا: neur + itis = neuritis (التهاب العصب).' }
+        ]
+      },
+      {
+        num: '22', sec: 'roots',
+        titleEn: 'Common Combining Forms',
+        titleAr: 'صيغ مركبة شائعة',
+        badge: 'صفحة 22',
+        items: [
+          { en: '• ot/o — ear', ar: '• ot/o — الأذن' },
+          { en: '• path/o — disease', ar: '• path/o — المرض' },
+          { en: '• pulmon/o — lung', ar: '• pulmon/o — الرئة' },
+          { en: '• rhin/o — nose', ar: '• rhin/o — الأنف' }
+        ]
+      },
+      {
+        num: '23', sec: 'prefixes',
+        titleEn: 'Prefix',
+        titleAr: 'السابقة (Prefix)',
+        badge: 'صفحة 23',
+        items: [
+          { en: '• Not all medical terms have a prefix.', ar: '• ليست كل المصطلحات الطبية تحتوي على سابقة.' },
+          { en: '• When written by itself, followed by a hyphen: intra- | hyper- | multi-.', ar: '• عندما تُكتب السابقة بمفردها، تُتبع بشرطة (-): intra- (داخل) | hyper- (فرط) | multi- (متعدد).' }
+        ]
+      },
+      {
+        num: '24', sec: 'prefixes',
+        titleEn: 'Common Prefixes',
+        titleAr: 'سوابق شائعة',
+        badge: 'صفحة 24',
+        items: [
+          { en: '• trans- : through, across', ar: '• trans- : عبر، خلال' },
+          { en: '• ultra- : beyond, excess', ar: '• ultra- : ما وراء، مفرط' },
+          { en: '• un- : not', ar: '• un- : غير (للنفي)' }
+        ]
+      },
+      {
+        num: '25', sec: 'prefixes',
+        titleEn: 'Number Prefixes',
+        titleAr: 'سوابق الأعداد',
+        badge: 'صفحة 25',
+        table: {
+          headers: ['Prefix', 'English', 'المعنى بالعربية'],
+          rows: [
+            ['primi-', 'first', 'الأول'],
+            ['mono-', 'one', 'واحد'],
+            ['bi-', 'two', 'اثنان'],
+            ['tri-', 'three', 'ثلاثة'],
+            ['quadri- / tetra-', 'four', 'أربعة'],
+            ['hemi-', 'half', 'نصف'],
+            ['semi-', 'partial, half', 'جزئي، نصف'],
+            ['multi- / poly-', 'many', 'كثير / متعدد'],
+            ['nulli-', 'none', 'معدوم / لا شيء']
+          ]
+        }
+      },
+      {
+        num: '26', sec: 'prefixes',
+        titleEn: 'Word Parts: 1. Prefixes',
+        titleAr: 'أجزاء الكلمة: ١. السوابق',
+        badge: 'صفحة 26',
+        items: [
+          { en: 'A prefix usually requires no change when another word part unites with it to form a new term.', ar: 'لا تتطلب السابقة عادةً أي تغيير عندما يتّحد بها جزء كلامي آخر لتشكيل مصطلح جديد.' },
+          { en: '• Anti- means against: antibiotic (a substance used to kill microorganisms and cure infections).', ar: '• Anti- تعني ضد: مضاد حيوي (مادة تُستخدم لقتل الكائنات الدقيقة وعلاج العدوى).' },
+          { en: '• Brady- means "slow": bradycardia (which roughly means "slow heart").', ar: '• Brady- تعني بطيء: بطء القلب (bradycardia).' },
+          { en: '• Endo- means "within, inner": Endoscope.', ar: '• Endo- تعني داخل: منظار داخلي (Endoscope).' },
+          { en: '• Epi- means "upon" and over: epicardium.', ar: '• Epi- تعني فوق / على: النخاب (epicardium — الطبقة الخارجية للقلب).' },
+          { en: '• Neo- means new: neonatal. | Pre- means before: premedication.', ar: '• Neo- تعني جديد: حديث الولادة (neonatal). | Pre- تعني قبل: التحضير الدوائي المسبق (premedication).' }
+        ]
+      },
+      {
+        num: '27', sec: 'prefixes',
+        titleEn: 'Examples for Prefixes (hyper- vs. hypo-)',
+        titleAr: 'أمثلة على السوابق (الفرط مقابل النقص)',
+        badge: 'صفحة 27',
+        items: [
+          { en: '• hyper- = above normal: Hypernatremia | Hypercalcemia | Hypertension | Hyperglycemia.', ar: '• hyper- = أعلى من الطبيعي: فرط صوديوم الدم | فرط كالسيوم الدم | ارتفاع ضغط الدم | ارتفاع سكر الدم.' },
+          { en: '• hypo- = below normal: Hyponatremia | Hypocalcemia | Hypotension | Hypoglycemia.', ar: '• hypo- = أقل من الطبيعي: نقص صوديوم الدم | نقص كالسيوم الدم | انخفاض ضغط الدم | انخفاض سكر الدم.' }
+        ]
+      },
+      {
+        num: '28–29', sec: 'prefixes',
+        titleEn: 'More Prefix Examples (Quality & Direction)',
+        titleAr: 'سوابق تدل على صفة محددة وأمثلة إضافية',
+        badge: 'صفحتان 28 – 29',
+        items: [
+          { en: '• Prefixes That Indicate a Specific Quality about a Term (Slide 28): tachy- (rapid) + cardi/o (heart) + -ia (condition of) = tachycardia.', ar: '• سوابق تدل على صفة محددة (ص 28): tachy- (سريع) + cardi/o (قلب) + -ia (حالة) = تسرّع القلب (tachycardia).' },
+          { en: '• anti- (against) + bi/o (life) + -ic (pertaining to) = antibiotic.', ar: '• anti- (ضد) + bi/o (حياة) + -ic (متعلق بـ) = مضاد حيوي (antibiotic).' },
+          { en: '• con- (with/together) | Contra- = against → Contraindication.', ar: '• con- (مع/معاً) | Contra- = ضد ← مضاد استطباب (Contraindication).' },
+          { en: '• meta- = after, beyond → Metastasis.', ar: '• meta- = بعد، ما وراء ← نقيلة سرطانية / انتقال الورم (Metastasis).' }
+        ]
+      },
+      {
+        num: '30', sec: 'prefixes',
+        titleEn: 'Examples for Prefixes (SUB / TRANS / RETRO)',
+        titleAr: 'سوابق الموقع التشريحي مع المعدة',
+        badge: 'صفحة 30',
+        items: [
+          { en: '• SUB/gastr/ic (prefix: below) — means pertaining to below the stomach.', ar: '• SUB/gastr/ic (تحت) — يعني متعلقاً بما تحت المعدة.' },
+          { en: '• TRANS/gastr/ic (prefix: across) — means pertaining to across the stomach.', ar: '• TRANS/gastr/ic (عبر) — يعني متعلقاً بما يعبر المعدة.' },
+          { en: '• RETRO/gastr/ic (prefix: behind) — means pertaining to behind the stomach.', ar: '• RETRO/gastr/ic (خلف) — يعني متعلقاً بما خلف المعدة.' }
+        ]
+      },
+      {
+        num: '31–32', sec: 'prefixes',
+        titleEn: 'Figure 3.2 (Endoscope) & Figure 3.4 (Skin Layers)',
+        titleAr: 'الشكل 3.2 (المنظار الداخلي) والشكل 3.4 (طبقات الجلد)',
+        badge: 'صفحتان 31 – 32',
+        items: [
+          { en: '• Figure 3.2 (Slide 31): Endogastric procedure using an endoscope to observe the internal stomach lining. Labels: Endoscope | Stomach | Light with camera.', ar: '• الشكل 3.2 (ص 31): إجراء داخل المعدة باستخدام المنظار الداخلي لفحص البطانة الداخلية للمعدة. التسميات: منظار داخلي | المعدة | ضوء مع كاميرا.' },
+          { en: '• Figure 3.4 (Slide 32): Skin layers. The epidermis is on top of the dermis, and the hypodermis (or subcutaneous layer) is below the dermis.', ar: '• الشكل 3.4 (ص 32): طبقات الجلد. تقع البشرة (Epidermis) فوق الأدمة (Dermis)، وتقع تحت الأدمة (Hypodermis أو الطبقة تحت الجلدية) أسفل الأدمة.' },
+          { en: '• Skin Diagram Labels: Epidermis • Dermis • Hypodermis • Pore of sweat gland • Sweat gland • Sensory receptors • Sebaceous gland • Arrector pili muscle • Hair • Nerve • Vein • Artery.', ar: '• تسميات الشكل: البشرة • الأدمة • تحت الأدمة • مسام الغدة العرقية • الغدة العرقية • المستقبلات الحسية • الغدة الدهنية • العضلة الناصبة للشعرة • الشعرة • العصب • الوريد • الشريان.' }
+        ]
+      },
+      {
+        num: '33', sec: 'suffixes',
+        titleEn: 'Suffix',
+        titleAr: 'اللاحقة (Suffix)',
+        badge: 'صفحة 33',
+        items: [
+          { en: '• All medical terms must have a suffix — Only mandatory word part.', ar: '• يجب أن تحتوي جميع المصطلحات الطبية على لاحقة — فهي الجزء الإلزامي الوحيد في الكلمة.' },
+          { en: '• When written by itself, precede with a hyphen: -logy | -sclerosis | -cyte.', ar: '• عندما تُكتب بمفردها، تُسبق بشرطة (-): -logy (علم/دراسة) | -sclerosis (تصلّب) | -cyte (خلية).' }
+        ]
+      },
+      {
+        num: '34', sec: 'suffixes',
+        titleEn: 'Special Suffix Spelling Rules (Words Ending in x & Suffixes Beginning with rh)',
+        titleAr: 'قواعد إملائية خاصة باللواحق (الكلمات المنتهية بـ x واللواحق البادئة بـ rh)',
+        badge: 'صفحة 34',
+        items: [
+          { en: '1- Words Ending in x: When a word ending in x has a suffix added, the x is changed to a g or a c.', ar: '١- الكلمات المنتهية بالحرف x: عند إضافة لاحقة إليها، يُحوّل الحرف x إلى g أو c:' },
+          { en: '• pharynx (throat) → pharyngeal (fa-RIN-je-al) = "pertaining to the throat". | coccyx (terminal portion of the vertebral column) → coccygeal (kok-SIJ-e-al) = "pertaining to the coccyx". | thorax (chest) → thoracotomy (thor-a-KOT-o-me) = "an incision into the chest".', ar: '• البلعوم (pharynx) ← بلعومي (pharyngeal). | العصعص (coccyx — الجزء النهائي من العمود الفقري) ← عصعصي (coccygeal). | الصدر (thorax) ← بضع/شق الصدر (thoracotomy).' },
+          { en: '2- Suffixes Beginning With rh: When a suffix beginning with rh is added to a root, the r is doubled:', ar: '٢- اللواحق التي تبدأ بـ rh: عند إضافتها إلى جذر، يُضاعف الحرف r:' },
+          { en: '• hem/o (blood) + -rhage (bursting forth) = hemorrhage (a bursting forth of blood). | men/o (menses) + -rhea (flow, discharge) = menorrhea (menstrual flow).', ar: '• دم (hem/o) + انفجار/تدفق (-rhage) = نزف (hemorrhage). | حيض (men/o) + سيلان (-rhea) = تدفق الحيض/الطمث (menorrhea).' }
+        ]
+      },
+      {
+        num: '35–37', sec: 'suffixes',
+        titleEn: 'Common Suffixes & Adjective Suffixes',
+        titleAr: 'اللواحق الشائعة ولواحق الصفات',
+        badge: 'صفحات 35 – 37',
+        items: [
+          { en: '• Common Suffixes (Slide 35): -stenosis (narrowing) • -therapy (treatment) • -trophy (nourishment, development) • -ule (small).', ar: '• لواحق شائعة (ص 35): -stenosis (تضيّق) • -therapy (علاج) • -trophy (تغذية، نمو/تطور) • -ule (صغير).' },
+          { en: '• Adjective Suffixes (Slide 36 — meaning "pertaining to"): -ac, -al, -an, -ar, -ary, -atic, -eal, -iac, -ic, -ile, -ine, -ior, -nic, -ory, -ose, -ous, -tic.', ar: '• لواحق الصفات (ص 36 — وتعني جميعاً "متعلق بـ"): -ac, -al, -an, -ar, -ary, -atic, -eal, -iac, -ic, -ile, -ine, -ior, -nic, -ory, -ose, -ous, -tic.' },
+          { en: '• Adjective Suffix Example (Slide 37): To state that a patient has an ulcer in his or her stomach → gastr/o (stomach) + -ic (pertaining to) = gastric (pertaining to the stomach) → gastric ulcer (ulcer found in the stomach).', ar: '• مثال على لاحقة الصفة (ص 37): للتعبير عن وجود قرحة في معدة المريض ← معدة (gastr/o) + متعلق بـ (-ic) = معدي (gastric) ← قرحة معدية (gastric ulcer: قرحة توجد في المعدة).' }
+        ]
+      },
+      {
+        num: '38', sec: 'suffixes',
+        titleEn: 'Surgical Suffixes',
+        titleAr: 'اللواحق الجراحية',
+        badge: 'صفحة 38',
+        table: {
+          headers: ['Suffix', 'English Meaning', 'المعنى بالعربية'],
+          rows: [
+            ['-centesis', 'puncture to withdraw fluid', 'بزل لسحب سائل'],
+            ['-ectomy', 'surgical removal', 'استئصال جراحي'],
+            ['-ostomy', 'surgically create an opening', 'فغر (إحداث فتحة جراحية)'],
+            ['-otomy', 'cutting into', 'بضع (شق جراحي)'],
+            ['-pexy', 'surgical fixation', 'تثبيت جراحي'],
+            ['-plasty', 'surgical repair', 'رأب (إصلاح جراحي)'],
+            ['-rrhaphy', 'suture', 'خياطة جراحية (رفو)']
+          ]
+        }
+      },
+      {
+        num: '39', sec: 'suffixes',
+        titleEn: 'Procedural Suffixes',
+        titleAr: 'اللواحق الإجرائية والتشخيصية',
+        badge: 'صفحة 39',
+        table: {
+          headers: ['Suffix', 'English Meaning', 'المعنى بالعربية'],
+          rows: [
+            ['-gram', 'record or picture', 'تسجيل أو صورة / تخطيط'],
+            ['-graph', 'instrument for recording', 'جهاز / أداة للتسجيل'],
+            ['-graphy', 'process of recording', 'عملية التسجيل / التصوير'],
+            ['-meter', 'instrument for measuring', 'جهاز / أداة للقياس'],
+            ['-metry', 'process of measuring', 'عملية القياس'],
+            ['-scope', 'instrument for viewing', 'منظار (أداة للرؤية)'],
+            ['-scopy', 'process of visually examining', 'تنظير (عملية الفحص البصري)']
+          ]
+        }
+      },
+      {
+        num: '40–41', sec: 'suffixes',
+        titleEn: 'Suffixes Examples',
+        titleAr: 'أمثلة تطبيقية على اللواحق',
+        badge: 'صفحتان 40 – 41',
+        items: [
+          { en: '• -ectomy: tonsillectomy (removal or excision) | -emia: blood → Anemia | -gram: record → electrocardiogram.', ar: '• -ectomy: استئصال اللوزتين | -emia: دم ← فقر الدم (Anemia) | -gram: تسجيل ← تخطيط كهربائية القلب (electrocardiogram).' },
+          { en: '• Gastr/o is the combining form for stomach:', ar: '• Gastr/o هي الصيغة المركبة للمعدة:' },
+          { en: '— Gastroscopy: Examination of the inside of the stomach using a gastroscope. | Gastrostomy: -stomy means "A new opening". | Gastrologist: specialist trained to diagnose and treat problems in gastrointestinal (GI) tract. | Gastroplasty: surgical repair of the stomach as a treatment for obesity. | Gastrectomy: surgical removal.', ar: '— تنظير المعدة (فحص داخلها بمنظار المعدة) | فغر المعدة (إحداث فتحة جديدة) | اختصاصي أمراض الجهاز الهضمي (المدرّب على تشخيص وعلاج مشاكله) | رأب المعدة (إصلاح جراحي لعلاج السمنة) | استئصال المعدة الجراحي.' },
+          { en: '• Slide 41: -al (pertaining to) • -ic (pertaining to) • -itis (inflammation) • -scope • -scopy. Example: lapar/o (abdomen) + -scopy (process of viewing) = laparoscopy.', ar: '• ص 41: -al و -ic (متعلق بـ) • -itis (التهاب) • -scope (منظار) • -scopy (تنظير). مثال: البطن (lapar/o) + عملية الرؤية (-scopy) = تنظير البطن (laparoscopy).' }
+        ]
+      },
+      {
+        num: '42–43', sec: 'suffixes',
+        titleEn: 'Figure 2.1 (Laparoscopy) & Figure 2.4 (Gastroplasty)',
+        titleAr: 'الشكل 2.1 (تنظير البطن) والشكل 2.4 (رأب المعدة)',
+        badge: 'صفحتان 42 – 43',
+        items: [
+          { en: '• Figure 2.1 (Slide 42): Laparoscopy is a surgical procedure of the abdominal cavity using a laparoscope, which is a tubular instrument inserted into the cavity. It includes a small camera for viewing the procedure on a monitor and surgical tools for working on internal organs.', ar: '• الشكل 2.1 (ص 42): تنظير البطن هو إجراء جراحي لتجويف البطن باستخدام منظار البطن، وهو أداة أنبوبية تُدخل إلى التجويف، وتضم كاميرا صغيرة لمشاهدة الإجراء على شاشة وأدوات جراحية للعمل على الأعضاء الداخلية.' },
+          { en: '• Figure 2.4 (Slide 43): Gastroplasty. Illustration of a surgical repair of the stomach as a treatment for obesity, in which a band and staples are inserted to create a small pouch that serves to reduce stomach volume.', ar: '• الشكل 2.4 (ص 43): رأب المعدة. رسم توضيحي لإصلاح جراحي للمعدة كعلاج للسمنة، حيث يُدخل رباط (حزام) ودبابيس لإنشاء جيب صغير يعمل على تقليل حجم المعدة.' },
+          { en: '• Diagram Labels: Band and staples are used to create a small stomach pouch • Pouch.', ar: '• تسميات الشكل: يُستخدم الرباط والدبابيس لإنشاء جيب معدي صغير • الجيب (Pouch).' }
+        ]
+      },
+      {
+        num: '44–45', sec: 'rules',
+        titleEn: 'Word Building & Interpreting Medical Terms',
+        titleAr: 'بناء الكلمات الطبية وتفسيرها',
+        badge: 'صفحتان 44 – 45',
+        items: [
+          { en: '• Word Building (Slide 44): hypo- (below or under) + derm/o (meaning the skin) + -ic (meaning pertaining to) → Combine to form: Hypodermic (Meaning: pertaining to under the skin).', ar: '• بناء الكلمة (ص 44): تحت (hypo-) + الجلد (derm/o) + متعلق بـ (-ic) ← ندمجها لتشكيل Hypodermic (تحت جلدي / متعلق بما تحت الجلد).' },
+          { en: '• Interpreting Medical Terms (Slide 45): Define each word part → gastr (stomach) + o (combining vowel, no meaning) + enter (small intestine) + o (combining vowel, no meaning) + -logy (study of) → Combine meanings: study of the stomach and small intestine (gastroenterology).', ar: '• تفسير المصطلحات (ص 45): عرّف كل جزء ← معدة (gastr) + حرف وصل بلا معنى (o) + أمعاء دقيقة (enter) + حرف وصل بلا معنى (o) + دراسة (-logy) ← المعنى الكلي: دراسة المعدة والأمعاء الدقيقة.' }
+        ]
+      },
+      {
+        num: '46–48', sec: 'rules',
+        titleEn: 'The 3 Golden Rules & Breakdown Diagrams',
+        titleAr: 'القواعد الذهبية الثلاث ومخططات التحليل',
+        badge: 'صفحات 46 – 48',
+        items: [
+          { en: '★ Rule 1 (Slide 46): Read the meaning of the medical term from the suffix to the beginning of the word and then across.', ar: '★ القاعدة ١: اقرأ معنى المصطلح الطبي بدءاً من اللاحقة إلى بداية الكلمة ثم استمر عبر بقية الأجزاء.' },
+          { en: '★ Rule 2 (Slide 46): Drop the combining vowel before a suffix beginning with a vowel (a, o, e, i, u).', ar: '★ القاعدة ٢: احذف حرف الوصل قبل اللاحقة التي تبدأ بحرف علة (a, o, e, i, u).' },
+          { en: '★ Rule 3 (Slide 46): Keep combining vowel between root and other root even if the second root begins with vowel.', ar: '★ القاعدة ٣: احتفظ بحرف الوصل بين جذر وجذر آخر حتى لو بدأ الجذر الثاني بحرف علة.' },
+          { en: '• Slide 47 Diagram: ELECTR (root: electricity) / O (combining vowel) / CARDI (root: heart) / O (combining vowel) / GRAM (suffix: record).', ar: '• مخطط ص 47: كهرباء (ELECTR) + حرف وصل (O) + قلب (CARDI) + حرف وصل (O) + تسجيل (GRAM) = تخطيط كهربائية القلب.' },
+          { en: '• Slide 48 Diagrams: CARDI (root: heart) / AC (suffix: pertaining to) | GASTR (root: stomach) / O / ENTER (root: intestines) / ITIS (suffix: inflammation).', ar: '• مخططا ص 48: قلبي (CARDI/AC) | التهاب المعدة والأمعاء (GASTR/O/ENTER/ITIS).' }
+        ]
+      },
+      {
+        num: '49–51', sec: 'rules',
+        titleEn: 'Pronunciation, Spelling & Same Sounds Spelled Differently',
+        titleAr: 'النطق، الإملاء، والأصوات المتشابهة بتهجئة مختلفة',
+        badge: 'صفحات 49 – 51',
+        items: [
+          { en: '• Pronunciation (Slide 49): Will differ according to place of birth and education. When in doubt, ask for spelling. New terms in the book are introduced in boldface type, with phonetic spelling in parentheses. Stressed syllable will be in capital letters: pericarditis (per ih car DYE tis).', ar: '• النطق (ص 49): يختلف حسب مكان الولادة والتعليم؛ وعند الشك اطلب التهجئة. تُقدّم المصطلحات الجديدة بالخط العريض مع التهجئة الصوتية بين قوسين والمقطع المشدّد بأحرف كبيرة مثل: pericarditis (per ih car DYE tis).' },
+          { en: '• Spelling (Slide 50): Only one correct way to spell a term. Changing one letter can change the meaning: abduction (moving away) vs. adduction (moving towards) | ileum (small intestine) vs. ilium (hip bone).', ar: '• الإملاء (ص 50): توجد طريقة واحدة صحيحة فقط للتهجئة، وتغيير حرف واحد قد يغيّر المعنى: abduction (التبعيد) مقابل adduction (التقريب) | ileum (اللفائفي بالأمعاء الدقيقة) مقابل ilium (عظم الحرقفة بالورك).' },
+          { en: '• Same Sounds Spelled Differently (Slide 51): Sounds like "si": psy → psychiatry; cy → cytology. | Sounds like "dis": dys → dyspepsia; dis → dislocation.', ar: '• أصوات متشابهة بتهجئة مختلفة (ص 51): صوت "si": psy ← الطب النفسي (psychiatry)؛ cy ← علم الخلايا (cytology). | صوت "dis": dys ← عسر الهضم (dyspepsia)؛ dis ← الخلع (dislocation).' }
+        ]
+      },
+      {
+        num: '52–53', sec: 'rules',
+        titleEn: 'Singular and Plural Endings — General Rules for Plurals',
+        titleAr: 'نهايات المفرد والجمع — القواعد العامة للجمع',
+        badge: 'صفحتان 52 – 53',
+        items: [
+          { en: '• Slide 52: Many medical terms come from Greek or Latin words. Rules for forming plurals for these languages are different from English: Plural of atrium is atria, not atriums. Other words will use English rules: Plural of ventricle is ventricles.', ar: '• ص 52: تأتي العديد من المصطلحات الطبية من اليونانية أو اللاتينية وتختلف قواعد جمعها عن الإنجليزية: جمع أذين atrium هو atria وليس atriums، بينما تستخدم كلمات أخرى القواعد الإنجليزية مثل جمع بطين ventricle وهو ventricles.' }
+        ],
+        table: {
+          headers: ['Word Ends In', 'Singular', 'Plural', 'المعنى بالعربية'],
+          rows: [
+            ['-a', 'vertebra', 'vertebrae', 'فقرة / فقرات'],
+            ['-ax', 'thorax', 'thoraces', 'صدر / صدور'],
+            ['-ex or -ix', 'appendix', 'appendices', 'زائدة / زوائد'],
+            ['-is', 'metastasis', 'metastases', 'نقيلة / نقائل'],
+            ['-ma', 'sarcoma', 'sarcomata', 'ساركوما (غرن) / ساركومات'],
+            ['-nx', 'phalanx', 'phalanges', 'سلامية / سلاميات'],
+            ['-on', 'ganglion', 'ganglia', 'عقدة عصبية / عقد عصبية'],
+            ['-um', 'ovum', 'ova', 'بويضة / بويضات'],
+            ['-us', 'nucleus', 'nuclei', 'نواة / نوى'],
+            ['-y', 'biopsy', 'biopsies', 'خزعة / خزعات']
+          ]
+        }
+      },
+      {
+        num: '54–58', sec: 'arabic',
+        titleEn: 'Section 1 (Arabic): Why Study Medical Terminology & Historical Overview',
+        titleAr: 'القسم الأول: لماذا ندرس هذا المقرر؟ ما المصطلح الطبي؟ لمحة تاريخية',
+        badge: 'صفحات 54 – 58',
+        items: [
+          { en: 'Slide 54 — Why study this course?', ar: 'الطب ليس مجرد معرفة الأمراض والأدوية، بل يحتاج الطبيب إلى لغة علمية دقيقة تمكّنه من: وصف الأعضاء والتراكيب التشريحية • فهم أسماء الأمراض والاضطرابات • قراءة التقارير الطبية والمخبرية والشعاعية • التواصل الدقيق مع الأطباء والفرق الصحية • فهم الكتب والمراجع والأبحاث الطبية باللغة الإنكليزية.' },
+          { en: 'Slide 55 — Definition of Medical Term & Examples', ar: 'المصطلح الطبي (Medical Term) هو كلمة أو مجموعة كلمات ذات معنى طبي محدد، تُستخدم لوصف تركيب تشريحي أو وظيفة أو مرض أو عرض أو إجراء تشخيصي أو علاجي. أمثلة: Cardiology (طب القلب) • Nephrology (طب الكلى) • Hepatitis (التهاب الكبد) • Neurology (طب الأعصاب) • Gastroscopy (تنظير المعدة). والهدف ليس استبدال اللغة البسيطة دائماً، بل معرفة المصطلح الدقيق وفهمه واستخدامه في السياق المناسب.' },
+          { en: 'Slide 56 — Is it an independent language?', ar: 'ليست لغة مستقلة تماماً، بل هي مفردات علمية متخصصة لها قواعد بناء ومعانٍ محددة، وتعتمد بدرجة كبيرة على جذور ومقاطع من اليونانية واللاتينية، إلى جانب مصطلحات حديثة واختصارات وأسماء منسوبة إلى أشخاص.' },
+          { en: 'Slide 57 — Historical Overview', ar: 'اليونانية: مصدر مهم للجذور الطبية مثل Cardio و Neuro. | اللاتينية: مصدر مهم للمصطلحات التشريحية مثل Femur و Ulna. | الإنكليزية الحديثة: ساهمت في ظهور مصطلحات وتقنيات حديثة. | الاختصارات والأسماء المنسوبة: مثل CT و Parkinson disease.' },
+          { en: 'Slide 58 — General vs. Medical Expressions', ar: 'ألم في الصدر = Chest pain | صعوبة التنفس = Dyspnea | التهاب الكبد = Hepatitis | تضخم القلب = Cardiomegaly | نزف من الأنف = Epistaxis.' }
+        ]
+      },
+      {
+        num: '59–64', sec: 'arabic',
+        titleEn: 'Section 2 (Arabic): Building Medical Terms (Root, Prefix, Suffix, Vowel, Form)',
+        titleAr: 'القسم الثاني: كيف يُبنى المصطلح الطبي؟ (العناصر الأربعة)',
+        badge: 'صفحات 59 – 64',
+        items: [
+          { en: 'Slide 59 — Four Core Elements', ar: '١- السابقة (Prefix): تأتي في بداية الكلمة وتضيف معنى. ٢- الجذر (Root): يحمل المعنى الأساسي وغالباً يشير إلى عضو أو نسيج. ٣- اللاحقة (Suffix): تأتي في نهاية الكلمة وتحدد الحالة أو المرض أو الإجراء. ٤- حرف الوصل (Combining vowel): غالباً حرف o ويساعد على ربط الأجزاء ونطقها. (ليس من الضروري أن يحتوي كل مصطلح على جميع هذه العناصر).' },
+          { en: 'Slide 60 — Root Examples', ar: 'Cardi (القلب: Cardiology) • Gastr (المعدة: Gastritis) • Nephr (الكلية: Nephrology) • Hepat (الكبد: Hepatitis) • Oste (العظم: Osteoporosis).' },
+          { en: 'Slide 61 — Prefix Examples', ar: 'Hyper- (مرتفع/زائد: Hypertension) • Hypo- (منخفض/ناقص: Hypoglycemia) • Brady- (بطيء: Bradycardia) • Tachy- (سريع: Tachycardia) • Poly- (متعدد/كثير: Polyuria) • A-/An- (غياب/انعدام: Apnea) • Peri- (حول: Pericardium) • Endo- (داخل: Endoscopy).' },
+          { en: 'Slide 62 — Suffix Examples', ar: '-itis (التهاب: Gastritis) • -algia (ألم: Neuralgia) • -ectomy (استئصال جراحي: Appendectomy) • -scopy (تنظير: Endoscopy) • -logy (علم/اختصاص: Cardiology) • -megaly (تضخم: Cardiomegaly) • -emia (حالة متعلقة بالدم: Anemia) • -pathy (مرض/اعتلال: Neuropathy).' },
+          { en: 'Slides 63–64 — Combining Vowel & Combining Form', ar: 'حرف الوصل غالباً O لتسهيل النطق وربط الأجزاء: Cardi+o+logy=Cardiology | Gastr+o+scopy=Gastroscopy | Oste+o+arthr+itis=Osteoarthritis. وعند إضافة حرف الوصل إلى الجذر نحصل على الصيغة المركبة (Combining form): Cardi→Cardi/o | Gastr→Gastr/o | Nephr→Nephr/o | Oste→Oste/o | Neur→Neur/o.' }
+        ]
+      },
+      {
+        num: '65–67', sec: 'arabic',
+        titleEn: 'Section 3 (Arabic): Rules of Term Analysis & Applications',
+        titleAr: 'القسم الثالث: قواعد تحليل المصطلحات وتطبيقاتها',
+        badge: 'صفحات 65 – 67',
+        items: [
+          { en: 'Slide 65 — Rule 1: Start with the Suffix', ar: 'القاعدة الأولى (ابدأ باللاحقة): عند تحليل كثير من المصطلحات المركبة نبدأ بتفسير اللاحقة ثم ننتقل إلى الجذر والسوابق. مثال: Gastritis ← -itis (التهاب) + Gastr (المعدة) = التهاب المعدة.' },
+          { en: 'Slide 66 — Rule 2: When to Use the Combining Vowel?', ar: '• عند ربط جذر بجذر نستخدم حرف الوصل عادةً. • عند ربط الجذر بلاحقة تبدأ بحرف ساكن نستخدم حرف الوصل عادةً. • إذا بدأت اللاحقة بحرف علة غالباً لا نستخدم حرف الوصل. • لا نضع حرف الوصل عادةً بين السابقة والجذر. أمثلة: Cardiology (Cardi/o + -logy) | Arthritis (Arthr + -itis) | Arthropathy (Arthr/o + -pathy) | Subhepatic (Sub- + hepat + -ic). (ملاحظة: هذه قواعد عامة وهناك استثناءات ومصطلحات يجب تعلمها كما وردت في الاستعمال الطبي).' },
+          { en: 'Slide 67 — Practice Breakdown', ar: 'CARDIOMEGALY (تضخم القلب) = CARDI (القلب) + O (حرف وصل) + MEGALY (تضخم). | Nephritis = Nephr + itis (التهاب الكلية). | Hepatomegaly = Hepat + o + megaly (تضخم الكبد). | Neuropathy = Neur + o + pathy (اعتلال الأعصاب). | Hypoglycemia = Hypo + glyc + emia (انخفاض سكر الدم). | Tachycardia = Tachy + cardi + ia (تسرّع القلب).' }
+        ]
+      },
+      {
+        num: '68–69', sec: 'arabic',
+        titleEn: 'Section 4 (Arabic): Types of Medical Terms',
+        titleAr: 'القسم الرابع: أنواع المصطلحات الطبية (تشريحية، وظيفية، مرضية، تشخيصية، علاجية)',
+        badge: 'صفحتان 68 – 69',
+        table: {
+          headers: ['الفئة (Category)', 'المصطلحات ومعانيها الدقيقة'],
+          rows: [
+            ['مصطلحات تشريحية (Anatomical Terms)', 'Cranium: الجمجمة • Sternum: عظم القص • Femur: عظم الفخذ • Vertebra: فقرة • Diaphragm: الحجاب الحاجز'],
+            ['مصطلحات وظيفية (Physiological Terms)', 'Bradycardia: بطء القلب • Tachypnea: تسرّع التنفس • Hematopoiesis: تكوّن خلايا الدم • Hemostasis: إيقاف النزف'],
+            ['مصطلحات مرضية (Pathological Terms)', 'Pneumonia: التهاب الرئة • Nephritis: التهاب الكلية • Myocarditis: التهاب عضلة القلب • Osteoporosis: هشاشة العظام'],
+            ['مصطلحات تشخيصية (Diagnostic Terms)', 'Biopsy: خزعة • Endoscopy: تنظير • Radiography: التصوير بالأشعة • Electrocardiography: تخطيط كهربائية القلب • Echocardiography: تخطيط صدى القلب'],
+            ['مصطلحات علاجية وإجرائية (Therapeutic Terms)', 'Appendectomy: استئصال الزائدة الدودية • Tracheostomy: فغر الرغامى • Thoracentesis: بزل جوف الجنب • Angioplasty: رأب الوعاء']
+          ]
+        }
+      },
+      {
+        num: '70–72', sec: 'arabic',
+        titleEn: 'Abbreviations & Acronyms',
+        titleAr: 'الاختصارات الطبية والاختصارات الحرفية (Abbreviations & Acronyms)',
+        badge: 'صفحات 70 – 72',
+        items: [
+          { en: '• Abbreviations (Slide 70): Commonly used to save time • Can be confusing • If you are concerned about confusion, spell out the term • Do not use your own personal abbreviations.', ar: '• الاختصارات (ص 70): تُستخدم بكثرة لتوفير الوقت • قد تكون مربكة • إذا خشيت الالتباس فاكتب المصطلح كاملاً • لا تستخدم اختصاراتك الشخصية.' },
+          { en: '• Acronyms (Slide 71): AIDS (Acquired Immunodeficiency Syndrome) • SARS (Severe Acute Respiratory Syndrome) • COPD (Chronic Obstructive Pulmonary Disease) • ARDS (Acute Respiratory Distress Syndrome).', ar: '• الاختصارات المكوّنة من الحروف الأولى (ص 71): الإيدز (متلازمة نقص المناعة المكتسب) • سارس (المتلازمة التنفسية الحادة الوخيمة) • الداء الرئوي الانسدادي المزمن (COPD) • متلازمة الضائقة التنفسية الحادة (ARDS).' },
+          { en: '• Medical Abbreviations (Slide 72): BP (Blood Pressure) • HR (Heart Rate) • RR (Respiratory Rate) • CBC (Complete Blood Count) • ECG (Electrocardiogram) • CT (Computed Tomography) • MRI (Magnetic Resonance Imaging) • ICU (Intensive Care Unit).', ar: '• الاختصارات الطبية الشائعة (ص 72 — يجب التأكد من معناها حسب السياق): ضغط الدم (BP) • معدل ضربات القلب (HR) • معدل التنفس (RR) • تعداد الدم الكامل (CBC) • تخطيط كهربائية القلب (ECG) • الطبقي المحوري (CT) • الرنين المغناطيسي (MRI) • العناية المشددة (ICU). تنبيه: قد يحمل الاختصار الواحد أكثر من معنى، لذا ينبغي تجنب الاختصارات غير المعتمدة أو الملتبسة في التوثيق والوصفات الطبية.' }
+        ]
+      },
+      {
+        num: '73–74', sec: 'arabic',
+        titleEn: 'Section 5 (Arabic): Eponyms & Greek/Latin Dual Origins',
+        titleAr: 'القسم الخامس: مصادر المصطلحات الطبية وأنماطها (Eponyms وأصول اليونانية واللاتينية)',
+        badge: 'صفحتان 73 – 74',
+        items: [
+          { en: 'Slide 73 — Eponyms', ar: 'المصطلحات المنسوبة إلى أشخاص (Eponyms): تحمل اسم شخص ارتبط بوصف المرض أو العلامة أو الإجراء. أمثلة: Parkinson disease (باركنسون) • Alzheimer disease (ألزهايمر) • Hodgkin lymphoma (لمفوما هودجكن) • Down syndrome (متلازمة داون). لا يمكن دائماً تحليل هذه الأسماء إلى جذر وسابقة ولاحقة؛ لذلك يجب تعلّم معناها الطبي.' },
+          { en: 'Slide 74 — Greek & Latin Origins for the Same Organ', ar: 'قد نجد اسماً تشريحياً لاتينياً ومصطلحاً سريرياً ذا أصل يوناني يشيران إلى العضو نفسه، ومن المفيد أن يعرف الطالب أن العضو الواحد قد يكون له أكثر من جذر بحسب أصل الكلمة والسياق:' }
+        ],
+        table: {
+          headers: ['العضو', 'مصطلح شائع', 'مصطلح آخر'],
+          rows: [
+            ['القلب', 'Cardi/o', 'Cor'],
+            ['الكلية', 'Nephr/o', 'Ren'],
+            ['الكبد', 'Hepat/o', 'Jecur'],
+            ['الرئة', 'Pneumon/o', 'Pulmon/o']
+          ]
+        }
+      },
+      {
+        num: '75–77', sec: 'arabic',
+        titleEn: 'Section 6 (Arabic): Plurals, Pronunciation & Study Strategy',
+        titleAr: 'القسم السادس: قواعد مهمة في الكتابة والنطق وكيف نتعلم المصطلحات؟',
+        badge: 'صفحات 75 – 77',
+        items: [
+          { en: 'Slide 75 — Singular & Plural Table', ar: 'المفرد والجمع في المصطلحات الطبية: Vertebra → Vertebrae | Bacterium → Bacteria | Diagnosis → Diagnoses | Prognosis → Prognoses | Thrombus → Thrombi | Fungus → Fungi.' },
+          { en: 'Slide 76 — Importance of Correct Pronunciation', ar: 'قد يؤدي الخطأ في نطق المصطلح إلى صعوبة التواصل أو سوء الفهم. أمثلة: Ileum (اللفائفي) • Ilium (عظم الحرقفة) • Ureter (الحالب) • Urethra (الإحليل). تنبيه: يجب الانتباه إلى أن التشابه في الكتابة أو النطق لا يعني تطابق المعنى.' },
+          { en: 'Slide 77 — How Do We Learn Medical Terminology?', ar: '١- فهم معنى الجذر بدلاً من حفظ الكلمة كاملة. ٢- حفظ السوابق واللواحق الأكثر استخداماً. ٣- ربط المصطلحات بالتشريح والوظائف والأمراض. ٤- تحليل المصطلح إلى أجزائه. ٥- استخدام المصطلحات في جمل وحالات سريرية. ٦- مراجعة المصطلحات بصورة متكررة.' }
+        ]
+      },
+      {
+        num: '78–79', sec: 'arabic',
+        titleEn: 'Section 7 (Arabic): Body Systems Approach',
+        titleAr: 'القسم السابع: الدخول إلى صلب المقرر — كيف سنتناول أجهزة الجسم؟',
+        badge: 'صفحتان 78 – 79',
+        items: [
+          { en: 'Approach (Slide 78)', ar: '١. سنتعلّم المصطلحات وفق أجهزة الجسم. ٢. مع تكرار طريقة التحليل نفسها في كل جهاز.' }
+        ],
+        table: {
+          headers: ['الجهاز (Body System)', 'أمثلة للمصطلحات (Examples)'],
+          rows: [
+            ['الجهاز القلبي الوعائي', 'Cardiology (طب القلب)، Arrhythmia (اضطراب النظم)'],
+            ['الجهاز التنفسي', 'Pneumonia (التهاب الرئة)، Bronchoscopy (تنظير القصبات)'],
+            ['الجهاز الهضمي', 'Gastritis (التهاب المعدة)، Hepatomegaly (تضخم الكبد)'],
+            ['الجهاز البولي', 'Nephritis (التهاب الكلية)، Cystoscopy (تنظير المثانة)'],
+            ['الجهاز العصبي', 'Neuropathy (اعتلال الأعصاب)، Encephalitis (التهاب الدماغ)'],
+            ['الجهاز العضلي الهيكلي', 'Myalgia (ألم عضلي)، Osteoporosis (هشاشة العظام)'],
+            ['جهاز الغدد الصماء', 'Hyperthyroidism (فرط الدرقية)، Diabetes (الداء السكري)'],
+            ['الجهاز التناسلي', 'Gynecology (طب النسائية)، Hysterectomy (استئصال الرحم)']
+          ]
+        }
+      },
+      {
+        num: '80–81', sec: 'cases',
+        titleEn: 'Integrative Clinical Case & Answers',
+        titleAr: 'مثال سريري تكاملي مع الإجابات النموذجية',
+        badge: 'صفحتان 80 – 81',
+        items: [
+          { en: 'Case Presentation (Slide 80): 60-year-old patient presented with Dyspnea, Tachycardia, Hypertension, Hypoxemia.', ar: 'مريض عمره 60 سنة حضر إلى المستشفى بسبب: Dyspnea • Tachycardia • Hypertension • Hypoxemia. المطلوب: (١) ما معنى كل مصطلح؟ (٢) ما السابقة أو الجذر أو اللاحقة في كل مصطلح؟ (٣) ما الذي تصفه هذه المصطلحات: أعراض، علامات، أم اضطرابات؟' },
+          { en: 'Answers (Slide 81): Dyspnea • Tachycardia • Hypertension • Hypoxemia.', ar: 'الإجابات: Dyspnea = صعوبة أو ضيق التنفس | Tachycardia = تسرّع القلب | Hypertension = ارتفاع ضغط الدم | Hypoxemia = انخفاض الأوكسجين في الدم.' }
+        ]
+      },
+      {
+        num: '82–84', sec: 'cases',
+        titleEn: 'Practical Analysis Exercise, Model Answers & Suggested Terms',
+        titleAr: 'التمرين التطبيقي، الإجابات النموذجية، والمصطلحات المقترحة',
+        badge: 'صفحات 82 – 84',
+        table: {
+          headers: ['المصطلح (Term)', 'التحليل النموذجي (Analysis)', 'المعنى الطبي (Meaning)'],
+          rows: [
+            ['1) Gastroenteritis', 'Gastr/o + enter + itis', 'التهاب المعدة والأمعاء'],
+            ['2) Cardiomyopathy', 'Cardi/o + my/o + pathy', 'اعتلال عضلة القلب'],
+            ['3) Nephrolithiasis', 'Nephr/o + lith + iasis', 'تشكّل حصيات الكلية'],
+            ['4) Hyperglycemia', 'Hyper + glyc + emia', 'ارتفاع سكر الدم'],
+            ['5) Osteoarthritis', 'Oste/o + arthr + itis', 'التهاب المفاصل / الفصال العظمي التنكسي']
+          ]
+        },
+        items: [
+          { en: 'Educational Note (Slide 83)', ar: 'ملاحظة تعليمية: بعض المصطلحات لا يكون تحليلها الحرفي كافياً لتحديد المعنى السريري الدقيق؛ لذلك يجب ربطها بالسياق الطبي.' },
+          { en: 'Suggested Terms (Slide 84): Endocarditis • Bronchoscopy • Hepatomegaly • Polyneuropathy • Hypothermia.', ar: 'المصطلحات المقترحة للتدريب (ص 84): التهاب الشغاف (Endocarditis) • تنظير القصبات (Bronchoscopy) • تضخم الكبد (Hepatomegaly) • اعتلال الأعصاب المتعدد (Polyneuropathy) • انخفاض حرارة الجسم (Hypothermia).' }
+        ]
+      },
+      {
+        num: '85–86', sec: 'cases', dark: true,
+        titleEn: 'Core Message, Homework & References',
+        titleAr: 'الرسالة الأساسية، الواجب المنزلي، والمراجع',
+        badge: 'صفحتان 85 – 86',
+        items: [
+          { en: 'Core Message (Slide 85)', ar: 'لا تحفظ المصطلح فقط، بل افهم كيف بُني؛ فعندما تفهم مكونات المصطلح الطبي تستطيع تحليل وفهم عدد كبير من الكلمات الطبية الجديدة حتى قبل أن تحفظها.' },
+          { en: 'Homework — 10 Roots: Cardi, Gastr, Hepat, Nephr, Neur, Oste, My, Hemat, Derm, Arthr.', ar: 'الواجب المنزلي — حفظ الجذور العشرة: القلب، المعدة، الكبد، الكلية، العصب، العظم، العضلة، الدم، الجلد، المفصل.' },
+          { en: 'Homework — 8 Prefixes: Hyper, Hypo, Brady, Tachy, Poly, An, Peri, Endo. | 8 Suffixes: Itis, Algia, Megaly, Ectomy, Scopy, Logy, Pathy, Emia.', ar: 'حفظ السوابق (8): فرط، نقص، بطيء، سريع، متعدد، انعدام، حول، داخل. | حفظ اللواحق (8): التهاب، ألم، تضخم، استئصال، تنظير، علم، اعتلال، حالة دموية.' },
+          { en: 'References (Slide 86): (1) Ernstmeyer K, Christman E, editors. Medical Terminology. 2nd edition. Open RN; 2024. 1st chapter: Foundational Concepts — Identifying Word Parts. (2) The Language of Medical Terminology. Open Educational Alberta — Chapter 1.', ar: 'المراجع (ص 86): (١) كتاب المصطلحات الطبية — الطبعة الثانية (Open RN; 2024)، الفصل الأول: المفاهيم التأسيسية وتحديد أجزاء الكلمة. (٢) لغة المصطلحات الطبية (Open Educational Alberta — الفصل الأول).' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // GLOBAL READINESS TRACKER
+    // =========================================================================
+    let viewedSlides = new Set([0]);
+    let labInteractions = new Set(['wb-init']);
+    let masteredFlashcardIds = new Set();
+    let bestQuizScore = 0;
+    let hwChecked = new Set();
+
+    function updateGlobalReadiness() {
+      const slidePct = Math.min(viewedSlides.size / 12, 1) * 20;
+      const labPct = Math.min(labInteractions.size / 10, 1) * 15;
+      const fcPct = (masteredFlashcardIds.size / flashcardsData.length) * 30;
+      const quizPct = (bestQuizScore / quizData.length) * 35;
+      const total = Math.round(slidePct + labPct + fcPct + quizPct);
+      document.getElementById('global-readiness-text').textContent = `${total}% مكتمل`;
+      document.getElementById('global-readiness-circle').textContent = `${total}%`;
+    }
+
+    // =========================================================================
+    // TAB SWITCHING
+    // =========================================================================
+    function switchTab(tabName) {
+      ['slides', 'lab', 'flashcards', 'quiz', 'cheatsheet'].forEach(t => {
+        document.getElementById(`section-${t}`).classList.toggle('hidden', t !== tabName);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tabName) {
+          btn.className = 'tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-teal-600 text-white shadow';
+        } else {
+          btn.className = 'tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 text-slate-300 hover:bg-white/10';
+        }
+      });
+    }
+
+    // =========================================================================
+    // SLIDES VIEWER ENGINE (DECK MODE & FULL READING MODE)
+    // =========================================================================
+    let filteredSlides = [...allSlidesData];
+    let currentSlideIdx = 0;
+    let slideViewMode = 'deck'; // 'deck' or 'all'
+    let activeSectionFilter = 'all';
+
+    function setSlideViewMode(mode) {
+      slideViewMode = mode;
+      document.getElementById('mode-deck-btn').className = mode === 'deck'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0F2942] text-white shadow transition'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+      document.getElementById('mode-all-btn').className = mode === 'all'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0F2942] text-white shadow transition'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+
+      document.getElementById('deck-controls').classList.toggle('hidden', mode !== 'deck');
+      document.getElementById('deck-controls-bottom').classList.toggle('hidden', mode !== 'deck');
+      renderSlides();
+    }
+
+    function filterSlidesBySection(sec) {
+      activeSectionFilter = sec;
+      document.querySelectorAll('.sec-filter-btn').forEach(b => {
+        const active = b.dataset.sec === sec;
+        b.className = active
+          ? 'sec-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0F2942] text-white'
+          : 'sec-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+      handleSlideSearch();
+    }
+
+    function handleSlideSearch() {
+      const q = document.getElementById('slide-search').value.trim().toLowerCase();
+      filteredSlides = allSlidesData.filter(s => {
+        const secMatch = activeSectionFilter === 'all' || s.sec === activeSectionFilter;
+        if (!secMatch) return false;
+        if (!q) return true;
+        const haystack = JSON.stringify(s).toLowerCase();
+        return haystack.includes(q);
+      });
+      currentSlideIdx = 0;
+      populateJumpSelect();
+      renderSlides();
+    }
+
+    function populateJumpSelect() {
+      const sel = document.getElementById('slide-jump-select');
+      sel.innerHTML = filteredSlides.map((s, idx) => `<option value="${idx}">ص ${s.num}: ${s.titleAr}</option>`).join('');
+      if (filteredSlides.length > 0) sel.value = currentSlideIdx;
+    }
+
+    function jumpToSlide(idx) {
+      currentSlideIdx = parseInt(idx, 10) || 0;
+      viewedSlides.add(currentSlideIdx);
+      renderSlides();
+      updateGlobalReadiness();
+    }
+
+    function prevSlide() {
+      if (currentSlideIdx > 0) {
+        currentSlideIdx--;
+        viewedSlides.add(currentSlideIdx);
+        renderSlides();
+        updateGlobalReadiness();
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlideIdx < filteredSlides.length - 1) {
+        currentSlideIdx++;
+        viewedSlides.add(currentSlideIdx);
+        renderSlides();
+        updateGlobalReadiness();
+      }
+    }
+
+    function renderSingleSlideCard(s) {
+      const isDark = !!s.dark;
+      const cardBg = isDark
+        ? 'bg-gradient-to-br from-[#0F2942] to-[#173B5E] text-white border-[#1E4970]'
+        : 'bg-white text-slate-900 border-slate-200';
+
+      let itemsHTML = '';
+      if (s.items && s.items.length) {
+        itemsHTML += `<div class="space-y-3">` + s.items.map(it => {
+          if (isDark) {
+            return `
+              <div class="bg-white/10 rounded-xl p-4 border border-white/10 space-y-1.5">
+                <p class="ltr-block text-sm sm:text-base font-bold text-white leading-relaxed">${it.en}</p>
+                <p class="text-sm sm:text-base font-semibold text-teal-200 leading-relaxed">${it.ar}</p>
+              </div>`;
+          }
+          return `
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+              <p class="ltr-block text-sm sm:text-base font-bold text-[#0F172A] leading-relaxed">${it.en}</p>
+              <p class="text-sm sm:text-base font-semibold text-[#0D6E6E] leading-relaxed">${it.ar}</p>
+            </div>`;
+        }).join('') + `</div>`;
+      }
+
+      let tableHTML = '';
+      if (s.table) {
+        tableHTML = `
+          <div class="overflow-x-auto rounded-xl border border-slate-200 mt-4">
+            <table class="w-full text-xs sm:text-sm">
+              <thead class="bg-[#0F2942] text-white">
+                <tr>${s.table.headers.map(h => `<th class="p-3 font-extrabold text-right">${h}</th>`).join('')}</tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white text-slate-800">
+                ${s.table.rows.map((r, rIdx) => `
+                  <tr class="${rIdx % 2 === 1 ? 'bg-slate-50' : ''}">
+                    ${r.map((cell, cIdx) => `<td class="p-3 ${cIdx === 0 ? 'font-extrabold text-[#9D174D]' : 'font-semibold'}">${cell}</td>`).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>`;
+      }
+
+      return `
+        <article class="slide-card rounded-2xl border shadow-sm overflow-hidden ${cardBg}">
+          <div class="px-5 sm:px-7 py-4 border-b ${isDark ? 'border-white/15 bg-black/15' : 'border-slate-200 bg-slate-50/70'} flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="ltr-block text-base sm:text-xl font-extrabold ${isDark ? 'text-white' : 'text-[#0F2942]'}">${s.titleEn}</h3>
+              <h4 class="text-sm sm:text-lg font-extrabold ${isDark ? 'text-teal-300' : 'text-[#0D6E6E]'} mt-0.5">${s.titleAr}</h4>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold ${isDark ? 'bg-teal-400/20 text-teal-200' : 'bg-[#0F2942] text-white'} shrink-0">
+              ${s.badge}
+            </span>
+          </div>
+          <div class="p-5 sm:p-7">
+            ${itemsHTML}
+            ${tableHTML}
+          </div>
+        </article>`;
+    }
+
+    function renderSlides() {
+      const container = document.getElementById('slides-container');
+      if (filteredSlides.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-10 text-center text-slate-500 font-bold border border-slate-200">لم يتم العثور على شرائح مطابقة لبحثك. جرّب كلمة أخرى!</div>`;
+        document.getElementById('deck-counter').textContent = '0 نتائج';
+        return;
+      }
+
+      if (slideViewMode === 'deck') {
+        const s = filteredSlides[currentSlideIdx];
+        container.innerHTML = renderSingleSlideCard(s);
+        document.getElementById('deck-counter').textContent = `بطاقة ${currentSlideIdx + 1} من ${filteredSlides.length} (ص ${s.num})`;
+        document.getElementById('slide-jump-select').value = currentSlideIdx;
+        document.getElementById('btn-prev-slide').disabled = currentSlideIdx === 0;
+        document.getElementById('btn-next-slide').disabled = currentSlideIdx === filteredSlides.length - 1;
+      } else {
+        container.innerHTML = filteredSlides.map(s => renderSingleSlideCard(s)).join('');
+      }
+    }
+
+    // =========================================================================
+    // LAB 1: INTERACTIVE WORD BUILDER ENGINE
+    // =========================================================================
+    const wbDict = {
+      prefixes: {
+        'none': { en: '', ar: '' },
+        'hyper-': { en: 'excessive / above normal', ar: 'فرط / أعلى من الطبيعي' },
+        'hypo-': { en: 'below / deficient', ar: 'تحت / نقص' },
+        'brady-': { en: 'slow', ar: 'بطء' },
+        'tachy-': { en: 'rapid', ar: 'تسرّع' },
+        'sub-': { en: 'below', ar: 'تحت' },
+        'retro-': { en: 'behind', ar: 'خلف' },
+        'trans-': { en: 'across', ar: 'عبر' },
+        'endo-': { en: 'within / inner', ar: 'داخل' },
+        'peri-': { en: 'around', ar: 'حول' },
+        'poly-': { en: 'many', ar: 'متعدد' }
+      },
+      roots: {
+        'cardi': { en: 'heart', ar: 'القلب' },
+        'gastr': { en: 'stomach', ar: 'المعدة' },
+        'neur': { en: 'nerve', ar: 'العصب' },
+        'hepat': { en: 'liver', ar: 'الكبد' },
+        'nephr': { en: 'kidney', ar: 'الكلية' },
+        'oste': { en: 'bone', ar: 'العظم' },
+        'arthr': { en: 'joint', ar: 'المفصل' },
+        'derm': { en: 'skin', ar: 'الجلد' },
+        'thyroid': { en: 'thyroid gland', ar: 'الغدة الدرقية' },
+        'thorax': { en: 'chest', ar: 'الصدر' },
+        'pharynx': { en: 'throat', ar: 'البلعوم' },
+        'hem': { en: 'blood', ar: 'الدم' },
+        'enter': { en: 'intestine', ar: 'الأمعاء' },
+        'my': { en: 'muscle', ar: 'العضلة' }
+      },
+      suffixes: {
+        '-itis': { en: 'inflammation of', ar: 'التهاب' },
+        '-logy': { en: 'study of', ar: 'علم / دراسة' },
+        '-megaly': { en: 'enlargement of', ar: 'تضخم' },
+        '-pathy': { en: 'disease of', ar: 'اعتلال / مرض' },
+        '-scopy': { en: 'visual examination of', ar: 'تنظير' },
+        '-ectomy': { en: 'surgical removal of', ar: 'استئصال جراحي' },
+        '-otomy': { en: 'cutting into / incision of', ar: 'بضع / شق جراحي' },
+        '-ic': { en: 'pertaining to', ar: 'متعلق بـ' },
+        '-eal': { en: 'pertaining to', ar: 'متعلق بـ' },
+        '-ia': { en: 'condition of', ar: 'حالة' },
+        '-ism': { en: 'condition of', ar: 'حالة' },
+        '-rhage': { en: 'bursting forth / bleeding', ar: 'انفجار / نزف' }
+      }
+    };
+
+    function loadPresetTerm(p, r1, r2, s) {
+      document.getElementById('wb-prefix').value = p;
+      document.getElementById('wb-root1').value = r1;
+      document.getElementById('wb-root2').value = r2;
+      document.getElementById('wb-suffix').value = s;
+      buildMedicalWord();
+    }
+
+    function buildMedicalWord() {
+      const p = document.getElementById('wb-prefix').value;
+      const r1 = document.getElementById('wb-root1').value;
+      const r2 = document.getElementById('wb-root2').value;
+      const s = document.getElementById('wb-suffix').value;
+      labInteractions.add(`wb-${p}-${r1}-${r2}-${s}`);
+
+      const vowels = ['a', 'e', 'i', 'o', 'u'];
+      let pClean = p === 'none' ? '' : p.replace('-', '');
+      let sClean = s.replace('-', '');
+      let r1Form = r1;
+      let ruleApplied = [];
+
+      // Rule: Prefix + Root needs NO combining vowel
+      if (pClean) {
+        ruleApplied.push('لا نضع حرف وصل بين السابقة والجذر (No combining vowel between prefix and root).');
+      }
+
+      // Special Rule: Words ending in x -> g or c (Slide 34)
+      if (r1 === 'thorax') {
+        r1Form = 'thorac';
+        ruleApplied.push('قاعدة الحرف x (الشريحة 34): عند إضافة لاحقة إلى thorax يتحوّل حرف x إلى c ليصبح thorac.');
+      } else if (r1 === 'pharynx') {
+        r1Form = 'pharyng';
+        ruleApplied.push('قاعدة الحرف x (الشريحة 34): عند إضافة لاحقة إلى pharynx يتحوّل حرف x إلى g ليصبح pharyng.');
+      }
+
+      // Special Rule: Suffix beginning with rh doubles the r (Slide 34)
+      if (sClean.startsWith('rh')) {
+        sClean = 'r' + sClean;
+        ruleApplied.push('قاعدة اللاحقة البادئة بـ rh (الشريحة 34): يُضاعف الحرف r عند دمجها بالجذر فتصبح -rrhage.');
+      }
+
+      let assembled = pClean + r1Form;
+      let partsBadges = [];
+      if (pClean) partsBadges.push(`<span class="px-2.5 py-1 rounded-lg bg-indigo-500/30 border border-indigo-300/40 en font-bold text-xs">${p}</span>`);
+      partsBadges.push(`<span class="px-2.5 py-1 rounded-lg bg-teal-500/30 border border-teal-300/40 en font-bold text-xs">${r1Form}</span>`);
+
+      // Between Root 1 and Root 2: ALWAYS keep combining vowel 'o' (Rule 3, Slide 19 & 46)
+      if (r2) {
+        assembled += 'o' + r2;
+        partsBadges.push(`<span class="px-2 py-1 rounded-lg bg-amber-400/30 border border-amber-300/50 en font-extrabold text-xs text-amber-200">+ o +</span>`);
+        partsBadges.push(`<span class="px-2.5 py-1 rounded-lg bg-emerald-500/30 border border-emerald-300/40 en font-bold text-xs">${r2}</span>`);
+        ruleApplied.push(`قاعدة الجذرين (الشريحة 19 و 46): أبقينا حرف الوصل (o) بين الجذر الأول والثاني (${r2}) حتى لو بدأ الجذر الثاني بحرف علة!`);
+      }
+
+      // Between last root and suffix
+      const suffixStartsWithVowel = vowels.includes(sClean[0].toLowerCase());
+      if (!suffixStartsWithVowel) {
+        assembled += 'o' + sClean;
+        partsBadges.push(`<span class="px-2 py-1 rounded-lg bg-amber-400/30 border border-amber-300/50 en font-extrabold text-xs text-amber-200">+ o +</span>`);
+        ruleApplied.push(`اللاحقة (${s}) تبدأ بحرف ساكن ← أضفنا حرف الوصل (o) لتسهيل النطق!`);
+      } else {
+        // Special exception: thorax + -otomy keeps o -> thoracotomy
+        if (r1 === 'thorax' && s === '-otomy') {
+          assembled += sClean;
+        } else {
+          assembled += sClean;
+        }
+        partsBadges.push(`<span class="px-2 py-1 rounded-lg bg-rose-500/30 border border-rose-300/40 text-xs font-bold text-rose-200">حُذف o</span>`);
+        ruleApplied.push(`اللاحقة (${s}) تبدأ بحرف علة (${sClean[0]}) ← حذفنا حرف الوصل (o) طبقاً للقاعدة الذهبية!`);
+      }
+      partsBadges.push(`<span class="px-2.5 py-1 rounded-lg bg-rose-500/30 border border-rose-300/40 en font-bold text-xs">-${sClean}</span>`);
+
+      // Build Meaning Reading from Suffix -> Prefix -> Root(s)
+      const sufAr = wbDict.suffixes[s].ar;
+      const preAr = wbDict.prefixes[p].ar;
+      const r1Ar = wbDict.roots[r1].ar;
+      const r2Ar = r2 ? ` و${wbDict.roots[r2].ar}` : '';
+      const meaningAr = `${sufAr}${preAr ? ' (' + preAr + ')' : ''} ${r1Ar}${r2Ar}`;
+
+      const sufEn = wbDict.suffixes[s].en;
+      const preEn = wbDict.prefixes[p].en;
+      const r1En = wbDict.roots[r1].en;
+      const r2En = r2 ? ` and ${wbDict.roots[r2].en}` : '';
+      const meaningEn = `${sufEn} ${preEn ? preEn + ' ' : ''}${r1En}${r2En}`;
+
+      document.getElementById('wb-result-card').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-xs text-teal-300 font-bold mb-1">المصطلح الناتج (Constructed Term):</div>
+            <div class="en text-2xl sm:text-3xl font-extrabold tracking-wide text-white">${assembled}</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">${partsBadges.join('')}</div>
+        </div>
+        <div class="bg-white/10 rounded-xl p-3.5 border border-white/10 space-y-1">
+          <div class="text-xs text-amber-300 font-bold">تفسير المعنى (نبدأ باللاحقة ← السابقة ← الجذر):</div>
+          <div class="text-base font-extrabold text-teal-200">${meaningAr}</div>
+          <div class="en text-xs font-semibold text-slate-200">${meaningEn}</div>
+        </div>
+        <div class="text-xs text-slate-200 space-y-1">
+          ${ruleApplied.map(r => `<div><i class="fa-solid fa-circle-check text-teal-400 ml-1.5"></i>${r}</div>`).join('')}
+        </div>
+      `;
+      updateGlobalReadiness();
+    }
+
+    // =========================================================================
+    // LAB 2: INTERACTIVE BODY COMBINING FORMS (FIGURE 1.3 + SLIDE 74)
+    // =========================================================================
+    const bodyOrgans = [
+      { id: 'cephal', form: 'cephal/o', en: 'head', ar: 'الرأس', x: 110, y: 20, ex: 'Cephalalgia (صداع / ألم الرأس)', dual: '' },
+      { id: 'encephal', form: 'encephal/o', en: 'brain', ar: 'الدماغ', x: 110, y: 38, ex: 'Encephalitis (التهاب الدماغ)', dual: 'Cerebr/o = المخ (Slide 18)' },
+      { id: 'ocul', form: 'ocul/o', en: 'eye', ar: 'العين', x: 99, y: 49, ex: 'Ocular (عيني / متعلق بالعين)', dual: '' },
+      { id: 'ot', form: 'ot/o', en: 'ear', ar: 'الأذن', x: 138, y: 49, ex: 'Otitis (التهاب الأذن)', dual: 'مذكورة أيضاً في Slide 22' },
+      { id: 'trache', form: 'trache/o', en: 'trachea', ar: 'الرغامى (القصبة الهوائية)', x: 110, y: 84, ex: 'Tracheostomy (فغر الرغامى — Slide 69)', dual: '' },
+      { id: 'angi', form: 'angi/o', en: 'vessel', ar: 'الوعاء الدموي', x: 74, y: 110, ex: 'Angioplasty (رأب الوعاء — Slide 69)', dual: '' },
+      { id: 'bronch', form: 'bronch/o', en: 'airway', ar: 'المجرى الهوائي (القصبات)', x: 92, y: 126, ex: 'Bronchoscopy (تنظير القصبات — Slide 78)', dual: 'الرئة: Pneumon/o (يوناني) و Pulmon/o (لاتيني — Slide 74)' },
+      { id: 'cardi', form: 'cardi/o', en: 'heart', ar: 'القلب', x: 116, y: 134, ex: 'Cardiology / Cardiomegaly / Bradycardia', dual: 'الجذر الآخر اللاتيني: Cor (Slide 74)' },
+      { id: 'gastr', form: 'gastr/o', en: 'stomach', ar: 'المعدة', x: 118, y: 176, ex: 'Gastritis / Gastroscopy / Gastroplasty', dual: 'مذكورة مع: الكلية Nephr/o vs Ren | الكبد Hepat/o vs Jecur (Slide 74)' },
+      { id: 'muscul', form: 'muscul/o', en: 'muscle', ar: 'العضلة', x: 84, y: 274, ex: 'Muscular / Myalgia (ألم عضلي)', dual: 'الجذر اليوناني للعضلة: My/o (Slide 85)' },
+      { id: 'oste', form: 'oste/o', en: 'bone', ar: 'العظم', x: 138, y: 312, ex: 'Osteoarthritis / Osteoporosis', dual: '' },
+      { id: 'pod', form: 'pod/o', en: 'foot', ar: 'القدم', x: 142, y: 396, ex: 'Podiatry / Podiatrist (طب القدم)', dual: '' }
+    ];
+
+    function selectBodyOrgan(id) {
+      labInteractions.add(`body-${id}`);
+      const org = bodyOrgans.find(o => o.id === id) || bodyOrgans[0];
+
+      // Render SVG hotspots
+      document.getElementById('body-hotspots').innerHTML = bodyOrgans.map(o => {
+        const active = o.id === org.id;
+        return `
+          <g onclick="selectBodyOrgan('${o.id}')" class="hotspot-dot ${active ? 'hotspot-active' : ''}" style="transform-origin:${o.x}px ${o.y}px;">
+            <circle cx="${o.x}" cy="${o.y}" r="${active ? 9 : 6.5}" fill="${active ? '#9D174D' : '#0D6E6E'}" stroke="#FFFFFF" stroke-width="2.5"/>
+          </g>`;
+      }).join('');
+
+      // Render selector pills
+      document.getElementById('body-buttons').innerHTML = bodyOrgans.map(o => `
+        <button onclick="selectBodyOrgan('${o.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition en ${o.id === org.id ? 'bg-[#9D174D] text-white shadow' : 'bg-slate-100 text-slate-700 hover:bg-teal-100'}">
+          ${o.form}
+        </button>
+      `).join('');
+
+      // Render detail box
+      document.getElementById('body-detail-box').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="en text-2xl font-extrabold text-[#0F2942]">${org.form}</span>
+          <span class="px-3 py-1 rounded-full bg-[#0F2942] text-teal-300 text-xs font-extrabold">${org.ar} (<span class="en">${org.en}</span>)</span>
+        </div>
+        <div class="bg-white rounded-xl p-3.5 border border-teal-200/80 text-xs sm:text-sm font-bold text-slate-800">
+          <i class="fa-solid fa-stethoscope text-teal-600 ml-1.5"></i> مثال طبي من المحاضرة: <span class="text-[#0D6E6E]">${org.ex}</span>
+        </div>
+        ${org.dual ? `<div class="bg-amber-50 rounded-xl p-3 border border-amber-200 text-xs font-bold text-amber-900"><i class="fa-solid fa-globe ml-1.5"></i> ملاحظة الجذور المزدوجة: ${org.dual}</div>` : ''}
+      `;
+      updateGlobalReadiness();
+    }
+
+    // =========================================================================
+    // LAB 3: PLURALS INTERACTIVE LIST
+    // =========================================================================
+    const pluralsData = [
+      { rule: '-a → -ae', sing: 'vertebra', plur: 'vertebrae', ar: 'فقرة / فقرات' },
+      { rule: '-ax → -aces', sing: 'thorax', plur: 'thoraces', ar: 'صدر / صدور' },
+      { rule: '-ex/-ix → -ices', sing: 'appendix', plur: 'appendices', ar: 'زائدة / زوائد' },
+      { rule: '-is → -es', sing: 'metastasis', plur: 'metastases', ar: 'نقيلة / نقائل' },
+      { rule: '-is → -es', sing: 'diagnosis / prognosis', plur: 'diagnoses / prognoses', ar: 'تشخيص / إنذار' },
+      { rule: '-ma → -mata', sing: 'sarcoma', plur: 'sarcomata', ar: 'ساركوما (غرن)' },
+      { rule: '-nx → -nges', sing: 'phalanx', plur: 'phalanges', ar: 'سلامية / سلاميات' },
+      { rule: '-on → -a', sing: 'ganglion', plur: 'ganglia', ar: 'عقدة عصبية' },
+      { rule: '-um → -a', sing: 'ovum / atrium / bacterium', plur: 'ova / atria / bacteria', ar: 'بويضة / أذين / جرثومة' },
+      { rule: '-us → -i', sing: 'nucleus / thrombus / fungus', plur: 'nuclei / thrombi / fungi', ar: 'نواة / خثرة / فطر' },
+      { rule: '-y → -ies', sing: 'biopsy', plur: 'biopsies', ar: 'خزعة / خزعات' },
+      { rule: 'English Rule (+s)', sing: 'ventricle', plur: 'ventricles', ar: 'بطين / بطينات' }
+    ];
+    let revealedPlurals = new Set();
+
+    function renderPlurals() {
+      document.getElementById('plurals-list').innerHTML = pluralsData.map((p, idx) => {
+        const rev = revealedPlurals.has(idx);
+        return `
+          <div onclick="togglePluralRow(${idx})" class="cursor-pointer p-3 rounded-xl border transition flex items-center justify-between gap-2 ${rev ? 'bg-teal-50 border-teal-300' : 'bg-slate-50 border-slate-200 hover:border-teal-400'}">
+            <div>
+              <span class="text-[11px] font-extrabold text-[#9D174D] en bg-rose-50 px-2 py-0.5 rounded">${p.rule}</span>
+              <span class="en font-extrabold text-sm text-[#0F2942] mr-2">${p.sing}</span>
+              <span class="text-xs text-slate-500">(${p.ar})</span>
+            </div>
+            <div class="en font-extrabold text-sm ${rev ? 'text-teal-800' : 'text-slate-400'}">
+              ${rev ? `→ ${p.plur}` : 'اضغط للكشف'}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function togglePluralRow(idx) {
+      labInteractions.add(`plur-${idx}`);
+      if (revealedPlurals.has(idx)) revealedPlurals.delete(idx);
+      else revealedPlurals.add(idx);
+      renderPlurals();
+      updateGlobalReadiness();
+    }
+
+    function toggleAllPlurals() {
+      if (revealedPlurals.size === pluralsData.length) {
+        revealedPlurals.clear();
+        document.getElementById('toggle-plural-btn').textContent = 'اكشف جميع الجموع';
+      } else {
+        pluralsData.forEach((_, i) => revealedPlurals.add(i));
+        document.getElementById('toggle-plural-btn').textContent = 'أخفِ الجموع للاختبار';
+      }
+      renderPlurals();
+    }
+
+    // =========================================================================
+    // TAB 3: SMART ANKI FLASHCARDS (24 CARDS)
+    // =========================================================================
+    const flashcardsData = [
+      { id: 1, cat: 'homework', catAr: 'واجب: الجذور', fEn: 'Define the 5 Homework Roots: Cardi, Gastr, Hepat, Nephr, Neur', fAr: 'ما معنى الجذور الخمسة الأولى من الواجب المنزلي؟', bEn: 'Cardi (Heart), Gastr (Stomach), Hepat (Liver), Nephr (Kidney), Neur (Nerve).', bAr: 'القلب، المعدة، الكبد، الكلية، العصب.', note: 'الجذور اللاتينية البديلة: القلب Cor، الكلية Ren، الكبد Jecur.' },
+      { id: 2, cat: 'homework', catAr: 'واجب: الجذور', fEn: 'Define the remaining 5 Homework Roots: Oste, My, Hemat, Derm, Arthr', fAr: 'ما معنى الجذور الخمسة الثانية من الواجب المنزلي؟', bEn: 'Oste (Bone), My (Muscle), Hemat (Blood), Derm (Skin), Arthr (Joint).', bAr: 'العظم، العضلة، الدم، الجلد، المفصل.', note: 'أمثلة: Osteoporosis, Myalgia, Hematopoiesis, Dermatology, Arthritis.' },
+      { id: 3, cat: 'homework', catAr: 'واجب: السوابق', fEn: 'Define the 8 Homework Prefixes: Hyper, Hypo, Brady, Tachy, Poly, An, Peri, Endo', fAr: 'ما معنى السوابق الثماني المطلوبة في الواجب المنزلي؟', bEn: 'Hyper (high/excess), Hypo (low), Brady (slow), Tachy (rapid), Poly (many), An (without/absence), Peri (around), Endo (within/inner).', bAr: 'مرتفع/زائد، منخفض/ناقص، بطيء، سريع، متعدد/كثير، غياب/انعدام، حول، داخل.', note: 'مطلوبة نصاً في الشريحة 85!' },
+      { id: 4, cat: 'homework', catAr: 'واجب: اللواحق', fEn: 'Define the 8 Homework Suffixes: -itis, -algia, -megaly, -ectomy, -scopy, -logy, -pathy, -emia', fAr: 'ما معنى اللواحق الثماني المطلوبة في الواجب المنزلي؟', bEn: '-itis (inflammation), -algia (pain), -megaly (enlargement), -ectomy (surgical removal), -scopy (viewing), -logy (study of), -pathy (disease), -emia (blood condition).', bAr: 'التهاب، ألم، تضخم، استئصال جراحي، تنظير، علم/دراسة، مرض/اعتلال، حالة دموية.', note: 'تذكر أن اللاحقة هي الجزء الإلزامي الوحيد في المصطلح الطبي.' },
+      { id: 5, cat: 'rules', catAr: 'قواعد أساسية', fEn: 'Which word part is the ONLY mandatory part in every medical term?', fAr: 'ما هو الجزء الإلزامي الوحيد الذي يجب وجوده في كل مصطلح طبي؟', bEn: 'The Suffix (e.g., hypertrophy has only prefix hyper- + suffix -trophy without a root).', bAr: 'اللاحقة (Suffix) — ويمكن بناء مصطلح دون جذر مثل Hypertrophy.', note: 'الشريحة 15 و 33 — سؤال امتحاني مضمون!' },
+      { id: 6, cat: 'rules', catAr: 'قواعد أساسية', fEn: 'What are the 3 Golden Rules for interpreting & using the combining vowel?', fAr: 'ما هي القواعد الذهبية الثلاث للتحليل وحرف الوصل (الشريحة 46)؟', bEn: '1) Read from suffix to beginning then across. 2) Drop combining vowel before a vowel suffix. 3) Keep combining vowel between two roots even if the 2nd starts with a vowel.', bAr: '١) اقرأ من اللاحقة للبداية ثم للوسط. ٢) احذف حرف الوصل قبل لاحقة تبدأ بعلة. ٣) أبقِ حرف الوصل بين جذرين حتى لو بدأ الثاني بعلة.', note: 'مثال القاعدة ٣: gastroenteritis وليس gastrenteritis!' },
+      { id: 7, cat: 'rules', catAr: 'قواعد إملائية', fEn: 'What happens when a suffix is added to a word ending in "x" (pharynx, coccyx, thorax)?', fAr: 'ماذا يحدث عند إضافة لاحقة لكلمة تنتهي بالحرف x؟', bEn: 'The "x" changes to "g" or "c": pharyngeal, coccygeal, thoracotomy.', bAr: 'يتحوّل حرف x إلى g أو c: بلعومي (pharyngeal)، عصعصي (coccygeal)، بضع الصدر (thoracotomy).', note: 'مذكورة بالتفصيل في الشريحة 34.' },
+      { id: 8, cat: 'rules', catAr: 'قواعد إملائية', fEn: 'What happens when a suffix beginning with "rh" is added to a root?', fAr: 'ماذا يحدث عند إضافة لاحقة تبدأ بـ rh إلى جذر؟', bEn: 'The "r" is doubled: hem/o + -rhage = hemorrhage | men/o + -rhea = menorrhea.', bAr: 'يُضاعف الحرف r فتصبح hemorrhage (نزف) و menorrhea (تدفق الحيض).', note: 'الشريحة 34.' },
+      { id: 9, cat: 'rules', catAr: 'المصطلحات غير المركبة', fEn: 'What are Non-constructed terms? Give 4 examples from the lecture.', fAr: 'ما هي المصطلحات غير المركّبة؟ اذكر 4 أمثلة من المحاضرة.', bEn: 'Terms not formed from individual word parts (eponyms, acronyms, other languages) — must be memorized: Impetigo, Coma, Cushing syndrome, Cancer.', bAr: 'لا تتكون من أجزاء بل تُحفظ حفظاً، وتشمل الأسماء المنسوبة والاختصارات: القوباء، السبات، متلازمة كوشينغ، السرطان.', note: 'الشريحة 12.' },
+      { id: 10, cat: 'rules', catAr: 'سوابق الأعداد', fEn: 'Match these Number Prefixes: primi-, nulli-, hemi-/semi-, quadri-/tetra-, poly-/multi-', fAr: 'ما معنى سوابق الأعداد هذه؟', bEn: 'primi- (first), nulli- (none), hemi-/semi- (half/partial), quadri-/tetra- (four), poly-/multi- (many).', bAr: 'الأول، لا شيء/معدوم، نصف/جزئي، أربعة، كثير/متعدد.', note: 'الشريحة 25.' },
+      { id: 11, cat: 'rules', catAr: 'الجمع', fEn: 'Give the correct plural of: vertebra, thorax, appendix, metastasis, sarcoma.', fAr: 'ما هو الجمع الصحيح لكل من: vertebra, thorax, appendix, metastasis, sarcoma؟', bEn: 'vertebrae, thoraces, appendices, metastases, sarcomata.', bAr: 'فقرات، صدور، زوائد، نقائل، ساركومات.', note: 'الشريحة 53.' },
+      { id: 12, cat: 'rules', catAr: 'الجمع', fEn: 'Give the correct plural of: phalanx, ganglion, ovum, nucleus, atrium, ventricle.', fAr: 'ما الجمع الصحيح لـ phalanx, ganglion, ovum, nucleus, atrium, ventricle؟', bEn: 'phalanges, ganglia, ova, nuclei, atria, ventricles.', bAr: 'سلاميات، عقد عصبية، بويضات، نوى، أذينات، بطينات.', note: 'انتبه: atrium → atria (لاتيني)، بينما ventricle → ventricles (إنجليزي).' },
+      { id: 13, cat: 'suffixes', catAr: 'لواحق جراحية', fEn: 'Differentiate: -centesis, -pexy, -plasty, -rrhaphy', fAr: 'فرّق بين اللواحق الجراحية: -centesis, -pexy, -plasty, -rrhaphy', bEn: '-centesis (puncture to withdraw fluid), -pexy (surgical fixation), -plasty (surgical repair), -rrhaphy (suture).', bAr: 'بزل لسحب سائل، تثبيت جراحي، رأب/إصلاح جراحي، خياطة جراحية (رفو).', note: 'الشريحة 38 — مهمة جداً في الامتحان.' },
+      { id: 14, cat: 'suffixes', catAr: 'لواحق جراحية', fEn: 'Differentiate: -ectomy, -otomy, -ostomy', fAr: 'فرّق بين: -ectomy و -otomy و -ostomy', bEn: '-ectomy (surgical removal), -otomy (cutting into), -ostomy (surgically create an opening).', bAr: 'استئصال جراحي، بضع (شق جراحي)، فغر (إحداث فتحة جراحية جديدة).', note: 'مثال: Gastrectomy / Thoracotomy / Gastrostomy.' },
+      { id: 15, cat: 'suffixes', catAr: 'لواحق إجرائية', fEn: 'Differentiate: -gram, -graph, -graphy AND -scope, -scopy', fAr: 'فرّق بين لواحق التسجيل والتنظير الإجرائية', bEn: '-gram (record/picture), -graph (instrument for recording), -graphy (process of recording); -scope (viewing instrument), -scopy (process of viewing).', bAr: 'صورة/تخطيط، جهاز التسجيل، عملية التسجيل؛ منظار، عملية التنظير.', note: 'ومثلها: -meter (جهاز قياس) و -metry (عملية قياس).' },
+      { id: 16, cat: 'suffixes', catAr: 'لواحق شائعة', fEn: 'Define: -stenosis, -therapy, -trophy, -ule', fAr: 'عرّف اللواحق الشائعة: -stenosis, -therapy, -trophy, -ule', bEn: '-stenosis (narrowing), -therapy (treatment), -trophy (nourishment, development), -ule (small).', bAr: 'تضيّق، علاج، تغذية/نمو وتطور، صغير (تصغير).', note: 'الشريحة 35.' },
+      { id: 17, cat: 'clinical', catAr: 'اختصارات Acronyms', fEn: 'Expand the 4 Acronyms from Slide 71: AIDS, SARS, COPD, ARDS', fAr: 'ما مدلول الاختصارات الأربعة في الشريحة 71؟', bEn: 'AIDS (Acquired Immunodeficiency Syndrome), SARS (Severe Acute Respiratory Syndrome), COPD (Chronic Obstructive Pulmonary Disease), ARDS (Acute Respiratory Distress Syndrome).', bAr: 'متلازمة نقص المناعة المكتسب، المتلازمة التنفسية الحادة الوخيمة، الداء الرئوي الانسدادي المزمن، متلازمة الضائقة التنفسية الحادة.', note: 'تأتي كثيراً في أسئلة الاختيار من متعدد.' },
+      { id: 18, cat: 'clinical', catAr: 'فخاخ الإملاء', fEn: 'Differentiate: abduction vs. adduction | ileum vs. ilium | ureter vs. urethra', fAr: 'فرّق بدقة بين هذه الأزواج المتشابهة!', bEn: 'abduction (moving away) vs. adduction (moving towards) | ileum (small intestine) vs. ilium (hip bone) | ureter (الحالب) vs. urethra (الإحليل).', bAr: 'التبعيد مقابل التقريب | اللفائفي مقابل عظم الحرقفة | الحالب مقابل الإحليل.', note: 'الشرائح 50 و 76.' },
+      { id: 19, cat: 'clinical', catAr: 'مصطلحات وظيفية ومرضية', fEn: 'Define: Hematopoiesis, Hemostasis, Epistaxis, Dyspnea', fAr: 'ما معنى: Hematopoiesis, Hemostasis, Epistaxis, Dyspnea؟', bEn: 'Hematopoiesis (blood cell formation), Hemostasis (stopping bleeding), Epistaxis (nosebleed), Dyspnea (difficulty breathing).', bAr: 'تكوّن خلايا الدم، إيقاف النزف، نزف من الأنف (رعاف)، صعوبة/ضيق التنفس.', note: 'الشرائح 58 و 68.' },
+      { id: 20, cat: 'clinical', catAr: 'تحليل التمارين', fEn: 'Break down & define: Nephrolithiasis & Cardiomyopathy', fAr: 'حلّل وعرّف: Nephrolithiasis و Cardiomyopathy', bEn: 'Nephrolithiasis = Nephr/o + lith + -iasis (kidney stones formation). Cardiomyopathy = Cardi/o + my/o + -pathy (heart muscle disease).', bAr: 'تشكّل حصيات الكلية | اعتلال عضلة القلب.', note: 'من التمرين التطبيقي (الشريحة 83).' },
+      { id: 21, cat: 'clinical', catAr: 'سوابق شائعة', fEn: 'Define: Contraindication, Metastasis, Epicardium, Subgastric, Retrogastric', fAr: 'ما معنى هذه المصطلحات المبدوءة بسوابق؟', bEn: 'Contraindication (against indication), Metastasis (after/beyond - tumor spread), Epicardium (upon heart), Subgastric (below stomach), Retrogastric (behind stomach).', bAr: 'مضاد استطباب، نقيلة سرطانية، النخاب (فوق القلب)، تحت المعدة، خلف المعدة.', note: 'الشرائح 26 و 29 و 30.' },
+      { id: 22, cat: 'clinical', catAr: 'الحالة السريرية', fEn: 'In the 60-year-old clinical case (Slide 80), define: Dyspnea, Tachycardia, Hypertension, Hypoxemia', fAr: 'عرّف المصطلحات الأربعة في المثال السريري التكاملي (الشريحة 80–81).', bEn: 'Dyspnea (difficulty breathing), Tachycardia (rapid heart rate), Hypertension (high blood pressure), Hypoxemia (low oxygen in blood).', bAr: 'ضيق التنفس، تسرّع القلب، ارتفاع ضغط الدم، انخفاض الأوكسجين في الدم.', note: 'انتبه للاحقة -emia في Hypoxemia (حالة دموية).' },
+      { id: 23, cat: 'clinical', catAr: 'Eponyms', fEn: 'What are Eponyms? Give the 4 examples from Slide 73.', fAr: 'ما هي المصطلحات المنسوبة لأشخاص (Eponyms) وأمثلتها الأربعة؟', bEn: 'Terms named after a person linked to a disease/sign/procedure: Parkinson disease, Alzheimer disease, Hodgkin lymphoma, Down syndrome.', bAr: 'داء باركنسون، داء ألزهايمر، لمفوما هودجكن، متلازمة داون — تُحفظ ولا تُحلّل لأجزاء.', note: 'الشريحة 73.' },
+      { id: 24, cat: 'clinical', catAr: 'الجذور المزدوجة', fEn: 'Give BOTH roots (Greek/Latin) for: Heart, Kidney, Liver, Lung (Slide 74)', fAr: 'اذكر الجذرين (الشائع والآخر) لكل من: القلب، الكلية، الكبد، الرئة.', bEn: 'Heart: Cardi/o & Cor | Kidney: Nephr/o & Ren | Liver: Hepat/o & Jecur | Lung: Pneumon/o & Pulmon/o.', bAr: 'القلب (Cardi/o و Cor) | الكلية (Nephr/o و Ren) | الكبد (Hepat/o و Jecur) | الرئة (Pneumon/o و Pulmon/o).', note: 'جدول هام جداً في الشريحة 74!' }
+    ];
+
+    let fcQueue = [...flashcardsData];
+    let fcIndex = 0;
+    let fcFlipped = false;
+
+    function filterFlashcards(cat) {
+      document.querySelectorAll('.fc-filter-btn').forEach(b => {
+        const active = b.dataset.cat === cat;
+        b.className = active
+          ? 'fc-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0F2942] text-white'
+          : 'fc-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+      fcQueue = cat === 'all' ? [...flashcardsData] : flashcardsData.filter(c => c.cat === cat);
+      fcIndex = 0;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const card = fcQueue[fcIndex];
+      document.getElementById('fc-card-inner').classList.remove('flipped');
+      fcFlipped = false;
+      document.getElementById('fc-cat-badge').textContent = card.catAr;
+      document.getElementById('fc-front-en').textContent = card.fEn;
+      document.getElementById('fc-front-ar').textContent = card.fAr;
+      document.getElementById('fc-back-en').textContent = card.bEn;
+      document.getElementById('fc-back-ar').textContent = card.bAr;
+      document.getElementById('fc-note').textContent = `💡 تلميح: ${card.note}`;
+      document.getElementById('fc-counter').textContent = `البطاقة ${fcIndex + 1} من ${fcQueue.length}`;
+      document.getElementById('fc-mastered-count').textContent = `تم إتقان: ${masteredFlashcardIds.size} / ${flashcardsData.length}`;
+      document.getElementById('fc-progress-bar').style.width = `${(masteredFlashcardIds.size / flashcardsData.length) * 100}%`;
+    }
+
+    function flipCard() {
+      fcFlipped = !fcFlipped;
+      document.getElementById('fc-card-inner').classList.toggle('flipped', fcFlipped);
+    }
+
+    function markCard(mastered) {
+      const current = fcQueue[fcIndex];
+      if (mastered) {
+        masteredFlashcardIds.add(current.id);
+        fcIndex = (fcIndex + 1) % fcQueue.length;
+      } else {
+        masteredFlashcardIds.delete(current.id);
+        if (fcQueue.length > 2) {
+          const [removed] = fcQueue.splice(fcIndex, 1);
+          const insertAt = Math.min(fcIndex + 2, fcQueue.length);
+          fcQueue.splice(insertAt, 0, removed);
+          if (fcIndex >= fcQueue.length) fcIndex = 0;
+        } else {
+          fcIndex = (fcIndex + 1) % fcQueue.length;
+        }
+      }
+      renderFlashcard();
+      updateGlobalReadiness();
+    }
+
+    function resetFlashcards() {
+      masteredFlashcardIds.clear();
+      filterFlashcards('all');
+      updateGlobalReadiness();
+    }
+
+    // =========================================================================
+    // TAB 4: MEDICAL EXAM MCQ SIMULATOR (20 QUESTIONS)
+    // =========================================================================
+    const quizData = [
+      {
+        topic: 'Word Parts',
+        qEn: 'Which of the following is the ONLY mandatory word part that every medical term must have?',
+        qAr: 'أي مما يلي هو الجزء الإلزامي الوحيد الذي يجب أن يوجد في كل مصطلح طبي؟',
+        options: ['Prefix — السابقة', 'Word root — جذر الكلمة', 'Suffix — اللاحقة', 'Combining vowel — حرف الوصل'],
+        ans: 2,
+        exp: 'اللاحقة (Suffix) هي الجزء الإلزامي الوحيد في كل مصطلح طبي، وهناك مصطلحات تُبنى دون جذر مثل Hypertrophy (سابقة + لاحقة فقط).'
+      },
+      {
+        topic: 'Combining Vowel Rules',
+        qEn: 'Which spelling is CORRECT when combining the roots gastr/o (stomach), enter/o (intestine), and the suffix -itis (inflammation)?',
+        qAr: 'ما هي التهجئة الصحيحة عند دمج الجذرين gastr/o و enter/o مع اللاحقة -itis؟',
+        options: ['gastrenteritis', 'gastroenteritis', 'gastroenteroitis', 'gastrenteroitis'],
+        ans: 1,
+        exp: 'نحتفظ بحرف الوصل (o) بين الجذرين (gastr + o + enter) حتى لو بدأ الجذر الثاني بحرف علة، بينما نحذفه قبل اللاحقة -itis لأنها تبدأ بحرف علة!'
+      },
+      {
+        topic: 'Non-constructed Terms',
+        qEn: 'Which of the following is an example of a NON-CONSTRUCTED medical term that must be memorized?',
+        qAr: 'أي مما يلي يُعد مثالاً على مصطلح طبي غير مركّب (يجب حفظه ولا يُحلَّل لأجزاء)؟',
+        options: ['Tonsillectomy', 'Neonatologist', 'Impetigo', 'Gastroenterocolitis'],
+        ans: 2,
+        exp: 'Impetigo (القوباء) مع Coma و Cushing syndrome و Cancer هي أمثلة المحاضرة على المصطلحات غير المركّبة (الشريحة 12).'
+      },
+      {
+        topic: 'Special Spelling Rule (x)',
+        qEn: 'According to the rule for words ending in "x", what is the correct term meaning "an incision into the chest"?',
+        qAr: 'وفقاً لقاعدة الكلمات المنتهية بـ x، ما هو المصطلح الصحيح الذي يعني "شقاً جراحياً في الصدر"؟',
+        options: ['Thoraxotomy', 'Thoragotomy', 'Thoracotomy', 'Thoracostomy'],
+        ans: 2,
+        exp: 'عند إضافة لاحقة لكلمة تنتهي بـ x يتحول الحرف x إلى c أو g؛ فتصبح thorax + -otomy ← thoracotomy (بضع الصدر)، بينما pharynx ← pharyngeal و coccyx ← coccygeal.'
+      },
+      {
+        topic: 'Special Spelling Rule (rh)',
+        qEn: 'When combining hem/o (blood) with the suffix -rhage (bursting forth), what is the correct resulting spelling?',
+        qAr: 'عند دمج hem/o مع اللاحقة -rhage، ما هي الكتابة الصحيحة للمصطلح الناتج؟',
+        options: ['hemorhage', 'hemorrhage', 'hemrage', 'hemorrage'],
+        ans: 1,
+        exp: 'عند إضافة لاحقة تبدأ بـ rh إلى جذر، يُضاعف حرف r فتصبح hemorrhage (ومثلها menorrhea).'
+      },
+      {
+        topic: 'Surgical Suffixes',
+        qEn: 'What does the surgical suffix "-centesis" mean?',
+        qAr: 'ماذا تعني اللاحقة الجراحية "-centesis"؟',
+        options: ['Surgical fixation — تثبيت جراحي', 'Surgical repair — إصلاح جراحي (رأب)', 'Puncture to withdraw fluid — بزل لسحب سائل', 'Suture — خياطة جراحية'],
+        ans: 2,
+        exp: '-centesis تعني البزل لسحب سائل (مثل Thoracentesis: بزل جوف الجنب)، بينما -pexy تثبيت، و -plasty رأب، و -rrhaphy خياطة.'
+      },
+      {
+        topic: 'Surgical Suffixes',
+        qEn: 'Surgical repair of the stomach as a treatment for obesity (creating a small pouch with a band and staples) is called:',
+        qAr: 'الإصلاح الجراحي للمعدة كعلاج للسمنة (بإنشاء جيب صغير برباط ودبابيس) يُسمى:',
+        options: ['Gastrectomy', 'Gastrostomy', 'Gastroplasty', 'Gastroscopy'],
+        ans: 2,
+        exp: 'Gastroplasty (الشريحة 40 و 43) = رأب المعدة (-plasty = surgical repair).'
+      },
+      {
+        topic: 'Procedural Suffixes',
+        qEn: 'Which suffix refers specifically to the "instrument for recording" rather than the record itself?',
+        qAr: 'أي لاحقة تشير تحديداً إلى "الجهاز/الأداة المستخدمة في التسجيل" وليس التسجيل نفسه؟',
+        options: ['-gram', '-graph', '-graphy', '-scopy'],
+        ans: 1,
+        exp: '-graph = جهاز التسجيل، بينما -gram = التسجيل/الصورة نفسها، و -graphy = عملية التسجيل.'
+      },
+      {
+        topic: 'Prefixes',
+        qEn: 'Which prefix means "behind", as in pertaining to behind the stomach?',
+        qAr: 'أي سابقة تعني "خلف"، كما في "متعلق بما خلف المعدة"؟',
+        options: ['sub- (subgastric)', 'trans- (transgastric)', 'retro- (retrogastric)', 'peri- (perigastric)'],
+        ans: 2,
+        exp: 'retro- تعني خلف (retrogastric)، بينما sub- تعني تحت، و trans- تعني عبر (الشريحة 30).'
+      },
+      {
+        topic: 'Number Prefixes',
+        qEn: 'Which pair of number prefixes BOTH mean "four"?',
+        qAr: 'أي زوج من سوابق الأعداد يعني كلاهما "أربعة"؟',
+        options: ['hemi- and semi-', 'multi- and poly-', 'quadri- and tetra-', 'primi- and mono-'],
+        ans: 2,
+        exp: 'quadri- و tetra- تعنيان أربعة، بينما hemi-/semi- نصف، و multi-/poly- كثير/متعدد (الشريحة 25).'
+      },
+      {
+        topic: 'Spelling Traps',
+        qEn: 'Changing one letter changes the meaning completely. Which term refers to the "hip bone"?',
+        qAr: 'تغيير حرف واحد يغيّر المعنى كلياً؛ أي مصطلح يشير إلى "عظم الحرقفة في الورك"؟',
+        options: ['Ileum', 'Ilium', 'Ureter', 'Urethra'],
+        ans: 1,
+        exp: 'Ilium (بحرف i) = عظم الحرقفة في الورك، أما Ileum (بحرف e) = اللفائفي في الأمعاء الدقيقة.'
+      },
+      {
+        topic: 'Same Sounds',
+        qEn: 'Which pair demonstrates the SAME "dis" sound spelled differently in medical terminology?',
+        qAr: 'أي زوج يوضّح الصوت نفسه "dis" مكتوباً بطريقتين مختلفتين في المصطلحات الطبية؟',
+        options: ['Psychiatry & Cytology', 'Dyspepsia & Dislocation', 'Abduction & Adduction', 'Atrium & Ventricle'],
+        ans: 1,
+        exp: 'Dyspepsia (عسر الهضم — dys) و Dislocation (الخلع — dis) تشتركان بصوت "dis" (الشريحة 51).'
+      },
+      {
+        topic: 'Plurals',
+        qEn: 'What are the correct plural forms of "sarcoma" and "phalanx"?',
+        qAr: 'ما هما صيغتا الجمع الصحيحتان لكل من "sarcoma" و "phalanx"؟',
+        options: ['sarcomas & phalanxs', 'sarcomata & phalanges', 'sarcomae & phalangi', 'sarcomices & phalanga'],
+        ans: 1,
+        exp: 'نهاية -ma تُجمع بـ -mata (sarcomata)، ونهاية -nx تُجمع بـ -nges (phalanges) — الشريحة 53.'
+      },
+      {
+        topic: 'Plurals',
+        qEn: 'What is the correct plural of "atrium" versus "ventricle"?',
+        qAr: 'ما هو الجمع الصحيح لـ "atrium" مقابل "ventricle"؟',
+        options: ['atriums & ventricla', 'atria & ventricles', 'atriae & ventricli', 'atrii & ventricles'],
+        ans: 1,
+        exp: 'atrium تتبع القاعدة اللاتينية فتُجمع إلى atria، بينما ventricle تتبع القاعدة الإنجليزية فتُجمع إلى ventricles (الشريحة 52).'
+      },
+      {
+        topic: 'Dual Origins',
+        qEn: 'Which organ is referred to by BOTH "Hepat/o" and "Jecur"?',
+        qAr: 'أي عضو يُشار إليه بكلا الجذرين "Hepat/o" و "Jecur"؟',
+        options: ['Heart — القلب', 'Kidney — الكلية', 'Liver — الكبد', 'Lung — الرئة'],
+        ans: 2,
+        exp: 'الكبد: Hepat/o و Jecur | القلب: Cardi/o و Cor | الكلية: Nephr/o و Ren | الرئة: Pneumon/o و Pulmon/o (الشريحة 74).'
+      },
+      {
+        topic: 'Medical vs General',
+        qEn: 'What is the accurate medical term for "nosebleed (نزف من الأنف)"?',
+        qAr: 'ما هو المصطلح الطبي الدقيق لـ "نزف من الأنف"؟',
+        options: ['Dyspnea', 'Hemostasis', 'Epistaxis', 'Hematopoiesis'],
+        ans: 2,
+        exp: 'Epistaxis = نزف من الأنف (الشريحة 58)، بينما Hemostasis إيقاف النزف و Hematopoiesis تكوّن خلايا الدم.'
+      },
+      {
+        topic: 'Acronyms',
+        qEn: 'What does the acronym "ARDS" stand for?',
+        qAr: 'إلى ماذا يرمز الاختصار "ARDS"؟',
+        options: ['Acquired Respiratory Disease Syndrome', 'Acute Respiratory Distress Syndrome', 'Acute Renal Dysfunction Syndrome', 'Chronic Obstructive Pulmonary Disease'],
+        ans: 1,
+        exp: 'ARDS = Acute Respiratory Distress Syndrome (متلازمة الضائقة التنفسية الحادة — الشريحة 71).'
+      },
+      {
+        topic: 'Eponyms',
+        qEn: 'Which of the following statements about Eponyms (e.g., Parkinson disease, Hodgkin lymphoma) is TRUE?',
+        qAr: 'أي من العبارات التالية صحيحة حول الأسماء المنسوبة لأشخاص (Eponyms)؟',
+        options: ['They are always broken down into prefix, root, and suffix', 'They carry the name of a person and their medical meaning must be learned', 'They are strictly Greek anatomical words', 'They always end in -itis'],
+        ans: 1,
+        exp: 'الـ Eponyms تحمل اسم شخص ارتبط بالمرض أو العلامة أو الإجراء، ولا يمكن دائماً تحليلها إلى أجزاء بل يجب تعلّم معناها الطبي (الشريحة 73).'
+      },
+      {
+        topic: 'Word Analysis',
+        qEn: 'What is the correct breakdown and meaning of "Nephrolithiasis"?',
+        qAr: 'ما هو التحليل الصحيح ومعنى مصطلح "Nephrolithiasis"؟',
+        options: ['Nephr/o + lith + -iasis = Kidney stones formation (تشكّل حصيات الكلية)', 'Nephr/o + -itis = Kidney inflammation (التهاب الكلية)', 'Nephr/o + -megaly = Enlarged kidney (تضخم الكلية)', 'Nephr/o + -scopy = Kidney viewing (تنظير الكلية)'],
+        ans: 0,
+        exp: 'Nephrolithiasis = Nephr/o (الكلية) + lith (حصاة) + -iasis (حالة/تشكّل) = تشكّل حصيات الكلية (الشريحة 83).'
+      },
+      {
+        topic: 'Clinical Case',
+        qEn: 'In the 60-year-old patient case (Slide 80), what does "Hypoxemia" mean?',
+        qAr: 'في الحالة السريرية للمريض ذي الـ 60 عاماً (الشريحة 80–81)، ماذا يعني مصطلح "Hypoxemia"؟',
+        options: ['High blood pressure — ارتفاع ضغط الدم', 'Rapid heart rate — تسرّع القلب', 'Low oxygen in the blood — انخفاض الأوكسجين في الدم', 'Difficulty breathing — صعوبة التنفس'],
+        ans: 2,
+        exp: 'Hypo- (نقص/انخفاض) + ox (أوكسجين) + -emia (في الدم) = انخفاض الأوكسجين في الدم.'
+      }
+    ];
+
+    let qIdx = 0, qScore = 0, qAnswered = false, qMistakes = [];
+
+    function renderQuestion() {
+      const q = quizData[qIdx];
+      qAnswered = false;
+      document.getElementById('quiz-q-num').textContent = `السؤال ${qIdx + 1} من ${quizData.length}`;
+      document.getElementById('quiz-q-topic').textContent = q.topic;
+      document.getElementById('quiz-progress').style.width = `${((qIdx + 1) / quizData.length) * 100}%`;
+      document.getElementById('quiz-q-en').textContent = q.qEn;
+      document.getElementById('quiz-q-ar').textContent = q.qAr;
+      document.getElementById('quiz-explanation').classList.add('hidden');
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('quiz-options').innerHTML = q.options.map((opt, idx) => `
+        <button onclick="selectAnswer(${idx})" id="q-opt-${idx}" class="w-full text-right p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-teal-500 hover:bg-teal-50/30 transition flex items-center gap-3 font-semibold text-sm text-slate-800">
+          <span class="w-7 h-7 rounded-lg bg-slate-100 text-[#0F2942] font-extrabold text-xs flex items-center justify-center shrink-0 en">${letters[idx]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectAnswer(choice) {
+      if (qAnswered) return;
+      qAnswered = true;
+      const q = quizData[qIdx];
+      const isCorrect = choice === q.ans;
+      if (isCorrect) qScore++;
+      else qMistakes.push({ q: q.qAr, correct: q.options[q.ans], exp: q.exp });
+
+      if (qScore > bestQuizScore) {
+        bestQuizScore = qScore;
+        updateGlobalReadiness();
+      }
+      document.getElementById('quiz-score-pill').textContent = `النتيجة: ${qScore} / ${quizData.length}`;
+
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`q-opt-${idx}`);
+        btn.disabled = true;
+        if (idx === q.ans) {
+          btn.className = 'w-full text-right p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-bold text-sm flex items-center gap-3';
+        } else if (idx === choice && !isCorrect) {
+          btn.className = 'w-full text-right p-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-900 font-bold text-sm flex items-center gap-3';
+        } else {
+          btn.className = 'w-full text-right p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-400 text-sm flex items-center gap-3';
+        }
+      });
+
+      const expBox = document.getElementById('quiz-explanation');
+      expBox.classList.remove('hidden');
+      expBox.className = isCorrect
+        ? 'rounded-2xl p-4 mb-5 border bg-emerald-50 border-emerald-200 text-emerald-950 text-sm'
+        : 'rounded-2xl p-4 mb-5 border bg-rose-50 border-rose-200 text-rose-950 text-sm';
+      expBox.innerHTML = `<div class="font-extrabold mb-1">${isCorrect ? '✅ إجابة صحيحة ممتازة!' : '❌ إجابة غير دقيقة — راجع القاعدة:'}</div><p class="leading-relaxed">${q.exp}</p>`;
+
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextBtn.classList.remove('hidden');
+      nextBtn.innerHTML = qIdx === quizData.length - 1
+        ? 'عرض النتيجة النهائية <i class="fa-solid fa-trophy mr-1"></i>'
+        : 'السؤال التالي <i class="fa-solid fa-arrow-left mr-1"></i>';
+    }
+
+    function nextQuestion() {
+      if (qIdx < quizData.length - 1) { qIdx++; renderQuestion(); }
+      else showQuizResults();
+    }
+
+    function showQuizResults() {
+      document.getElementById('quiz-active-area').classList.add('hidden');
+      document.getElementById('quiz-result-area').classList.remove('hidden');
+      const pct = Math.round((qScore / quizData.length) * 100);
+      document.getElementById('quiz-final-percent').textContent = `${pct}%`;
+
+      if (pct >= 90) {
+        document.getElementById('quiz-final-title').textContent = 'أداء استثنائي يليق بطبيب متفوق!';
+        document.getElementById('quiz-final-msg').textContent = `أجبت على ${qScore} من ${quizData.length} بشكل صحيح — أنت متقن تماماً للمحاضرة الأولى!`;
+      } else if (pct >= 70) {
+        document.getElementById('quiz-final-title').textContent = 'نتيجة جيدة جداً!';
+        document.getElementById('quiz-final-msg').textContent = `أجبت على ${qScore} من ${quizData.length}. راجع الأخطاء القليلة أدناه للوصول إلى 100%.`;
+      } else {
+        document.getElementById('quiz-final-title').textContent = 'بداية طيبة — راجع البطاقات وأعد المحاولة!';
+        document.getElementById('quiz-final-msg').textContent = `أجبت على ${qScore} من ${quizData.length}. استخدم المختبر التفاعلي وبطاقات Anki ثم أعد الاختبار.`;
+      }
+
+      const mBox = document.getElementById('quiz-mistakes-summary');
+      if (qMistakes.length === 0) {
+        mBox.innerHTML = '<div class="bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-xl p-4 text-center font-bold text-sm">🎉 علامة كاملة بدون أي خطأ!</div>';
+      } else {
+        mBox.innerHTML = `<div class="font-extrabold text-sm text-[#9D174D] mb-2">ملخص النقاط التي تحتاج مراجعة (${qMistakes.length}):</div>` +
+          qMistakes.map(m => `
+            <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-3.5 text-xs space-y-1">
+              <div class="font-bold text-slate-900">${m.q}</div>
+              <div class="font-extrabold text-emerald-800">الإجابة الصحيحة: ${m.correct}</div>
+              <div class="text-slate-600">${m.exp}</div>
+            </div>
+          `).join('');
+      }
+    }
+
+    function restartQuiz() {
+      qIdx = 0; qScore = 0; qMistakes = [];
+      document.getElementById('quiz-score-pill').textContent = `النتيجة: 0 / ${quizData.length}`;
+      document.getElementById('quiz-active-area').classList.remove('hidden');
+      document.getElementById('quiz-result-area').classList.add('hidden');
+      renderQuestion();
+    }
+
+    // =========================================================================
+    // TAB 5: INTERACTIVE HOMEWORK TRACKER (SLIDE 85)
+    // =========================================================================
+    const hwGroups = [
+      {
+        title: '١. الجذور العشرة (10 Roots)',
+        color: 'teal',
+        items: [
+          ['Cardi', 'القلب'], ['Gastr', 'المعدة'], ['Hepat', 'الكبد'], ['Nephr', 'الكلية'], ['Neur', 'العصب'],
+          ['Oste', 'العظم'], ['My', 'العضلة'], ['Hemat', 'الدم'], ['Derm', 'الجلد'], ['Arthr', 'المفصل']
+        ]
+      },
+      {
+        title: '٢. السوابق الثماني (8 Prefixes)',
+        color: 'indigo',
+        items: [
+          ['Hyper-', 'مرتفع / زائد'], ['Hypo-', 'منخفض / ناقص'], ['Brady-', 'بطيء'], ['Tachy-', 'سريع'],
+          ['Poly-', 'متعدد / كثير'], ['An-', 'غياب / انعدام'], ['Peri-', 'حول'], ['Endo-', 'داخل']
+        ]
+      },
+      {
+        title: '٣. اللواحق الثماني (8 Suffixes)',
+        color: 'rose',
+        items: [
+          ['-itis', 'التهاب'], ['-algia', 'ألم'], ['-megaly', 'تضخم'], ['-ectomy', 'استئصال جراحي'],
+          ['-scopy', 'تنظير'], ['-logy', 'علم / دراسة'], ['-pathy', 'مرض / اعتلال'], ['-emia', 'حالة دموية']
+        ]
+      }
+    ];
+
+    function renderHomework() {
+      let globalIdx = 0;
+      document.getElementById('homework-tracker').innerHTML = hwGroups.map(g => {
+        const listHTML = g.items.map(([en, ar]) => {
+          const id = globalIdx++;
+          const done = hwChecked.has(id);
+          return `
+            <button onclick="toggleHw(${id})" class="w-full p-2.5 rounded-xl border text-xs font-bold flex items-center justify-between transition ${done ? 'bg-emerald-50 border-emerald-400 text-emerald-900 line-through' : 'bg-white border-slate-200 hover:border-teal-400 text-slate-800'}">
+              <span class="en font-extrabold">${en}</span>
+              <span class="flex items-center gap-2">
+                <span>${ar}</span>
+                <i class="fa-solid ${done ? 'fa-circle-check text-emerald-600' : 'fa-regular fa-circle text-slate-300'}"></i>
+              </span>
+            </button>`;
+        }).join('');
+        return `
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
+            <h3 class="font-extrabold text-sm text-[#0F2942] mb-2">${g.title}</h3>
+            ${listHTML}
+          </div>`;
+      }).join('');
+      document.getElementById('hw-counter-badge').textContent = `${hwChecked.size} / 26 محفوظ`;
+    }
+
+    function toggleHw(id) {
+      if (hwChecked.has(id)) hwChecked.delete(id);
+      else hwChecked.add(id);
+      renderHomework();
+    }
+
+    // =========================================================================
+    // INITIALIZE APPLICATION ON LOAD
+    // =========================================================================
+    window.onload = function () {
+      populateJumpSelect();
+      renderSlides();
+      buildMedicalWord();
+      selectBodyOrgan('cardi');
+      renderPlurals();
+      renderFlashcard();
+      renderQuestion();
+      renderHomework();
+      updateGlobalReadiness();
+    };
+  </script>
+</body>
+</html>

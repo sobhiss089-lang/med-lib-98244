@@ -1,0 +1,309 @@
+\documentclass[12pt, a4paper]{article}
+
+% --- UNIVERSAL PREAMBLE BLOCK ---
+\usepackage[a4paper, top=2cm, bottom=2cm, left=1.8cm, right=1.8cm]{geometry}
+\usepackage{fontspec}
+
+\usepackage[arabic, bidi=basic, provide=*]{babel}
+
+\babelprovide[import, onchar=ids fonts]{arabic}
+\babelprovide[import, onchar=ids fonts]{english}
+
+% Set default/Latin font to Sans Serif in the main (rm) slot
+\babelfont{rm}{Noto Sans}
+% Assign a specific font for Arabic text
+\babelfont[arabic]{rm}{Noto Sans Arabic}
+
+% Add because main language is not English
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+
+% --- STYLING & LAYOUT PACKAGES ---
+\usepackage[table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{array}
+
+% --- PSYCHOLOGY-INSPIRED MODERN COLOR PALETTE ---
+\definecolor{pagebg}{HTML}{F3F7F9}      % Soft calming psychology mist background
+\definecolor{navy}{HTML}{0F2942}        % Deep Clinical Navy
+\definecolor{indigo}{HTML}{274C77}      % Calm Academic Indigo
+\definecolor{teal}{HTML}{0F766E}        % Therapeutic Teal
+\definecolor{gold}{HTML}{C58940}        % Warm Gold Accent
+\definecolor{rose}{HTML}{9F1239}        % Subtle Alert Rose for key contrasts
+\definecolor{ink}{HTML}{1E293B}         % Crisp Slate Ink for main text
+\definecolor{muted}{HTML}{64748B}       % Muted Slate for headers & footers
+\definecolor{cardborder}{HTML}{D8E4EC}  % Delicate card border
+\definecolor{sourcebg}{HTML}{EEF5F7}    % Tinted box for citations
+\definecolor{warmbg}{HTML}{FDF8EE}      % Soft warm box for key takeaways
+\definecolor{tablehead}{HTML}{E6F2F4}   % Light teal tint for table accents
+
+% Apply calm psychology background and crisp text color
+\pagecolor{pagebg}
+\color{ink}
+
+% --- LINE SPACING & PARAGRAPH METRICS ---
+\setstretch{1.22}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+
+% --- HEADER & FOOTER CONFIGURATION ---
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{18pt}
+\fancyhead[R]{\small\color{muted} $\Psi$ \ اضطراب ما بعد الصدمة (\foreignlanguage{english}{PTSD})}
+\fancyhead[L]{\small\color{muted} علم النفس الإكلينيكي -- ملخّص مركّز}
+\fancyfoot[R]{\footnotesize\color{muted} بحث أكاديمي موجز للحفظ والمناقشة}
+\fancyfoot[L]{\small\color{navy}\textbf{صفحة \thepage\ من 5}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cardborder}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{cardborder}\leaders\hrule height \footrulewidth\hfill}}
+
+% --- CUSTOM DESIGN COMPONENTS ---
+
+% 1. Sleek Page Section Banner (for Pages 2 to 5)
+\newcommand{\sectionbanner}[3]{%
+  {\setlength{\fboxsep}{10pt}%
+  \noindent\colorbox{navy}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      {\footnotesize\color{gold}\textbf{$\Psi$ \ #1}}\par\vspace{0.15em}%
+      {\Large\bfseries\color{white} #2}\hfill{\large\bfseries\color{gold} #3}%
+    }%
+  }}\par\nointerlineskip
+  {\color{teal}\noindent\rule{\linewidth}{2.5pt}}\par\vspace{0.7em}%
+}
+
+% 2. Modern White Card with Top Color Accent Bar
+\newcommand{\psycard}[3]{%
+  \noindent{\color{#1}\rule{\linewidth}{2.2pt}}\par\nointerlineskip
+  {\setlength{\fboxsep}{9.5pt}\setlength{\fboxrule}{0.6pt}%
+  \noindent\fcolorbox{cardborder}{white}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      {\large\bfseries\color{#1} #2}\par\vspace{0.3em}%
+      #3%
+    }%
+  }}\par\vspace{0.6em}%
+}
+
+% 3. Highlighted Citation Strip inside each Card
+\newcommand{\source}[1]{%
+  \par\vspace{0.35em}%
+  {\setlength{\fboxsep}{5.5pt}%
+  \noindent\colorbox{sourcebg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \footnotesize\color{muted}\textbf{\color{navy}المصدر:} #1%
+    }%
+  }}%
+}
+
+% 4. Golden Discussion Callout Card
+\newcommand{\goldcard}[2]{%
+  \noindent{\color{gold}\rule{\linewidth}{2.2pt}}\par\nointerlineskip
+  {\setlength{\fboxsep}{9.5pt}\setlength{\fboxrule}{0.6pt}%
+  \noindent\fcolorbox{gold}{warmbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      {\normalsize\bfseries\color{navy} #1}\par\vspace{0.25em}%
+      {\small #2}%
+    }%
+  }}\par\vspace{0.55em}%
+}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE 1: PSYCHOLOGY HEADER BANNER + CONCEPT, COMPARISON, EXPOSURE WAYS
+% ==============================================================================
+\thispagestyle{plain}
+
+% Hero Academic Cover Banner
+{\setlength{\fboxsep}{14pt}%
+\noindent\colorbox{navy}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \centering
+    {\small\color{gold}\textbf{$\Psi$ \ بحث أكاديمي موجز في علم النفس الإكلينيكي \ $\Psi$}}\par\vspace{0.4em}
+    {\LARGE\bfseries\color{white} اضطراب ما بعد الصدمة (\foreignlanguage{english}{PTSD})}\par\vspace{0.35em}
+    {\normalsize\color{sourcebg} ملخّص علمي مبسّط، موثّق، ومركّز للحفظ والمناقشة الأكاديمية}\par\vspace{0.6em}
+    {\color{teal}\rule{0.75\linewidth}{0.8pt}}\par\vspace{0.45em}
+    {\footnotesize\color{white}
+      \textbf{إعداد:} \underline{\hspace{2.8cm}} \qquad
+      \textbf{إشراف الدكتورة:} \underline{\hspace{2.8cm}} \qquad
+      \textbf{المادة:} علم النفس الإكلينيكي
+    }%
+  }%
+}}\par\nointerlineskip
+{\color{gold}\noindent\rule{\linewidth}{2.8pt}}
+\vspace{0.7em}
+
+% Card 1: Definition & Prevalence
+\psycard{teal}{1. ما هو اضطراب ما بعد الصدمة ونسبة انتشاره؟}{%
+  هو اضطراب نفسي ينشأ بعد تعرّض الإنسان لحدث صادم أو مهدّد للحياة. من الطبيعي الشعور بالخوف والأرق بعد الأزمات، لكن في هذا الاضطراب يظل الدماغ عالقاً في حالة \textbf{الاستنفار والخطر} فتستمر الأعراض لأكثر من \textbf{شهر كامل} بعد زوال الخطر. وتُشير الإحصاءات العالمية إلى إصابة نحو \textbf{3.9\%} من سكان العالم به، وترتفع النسبة إلى \textbf{5.6\%} بين من تعرّضوا فعلياً لصدمات.
+  \source{منظمة الصحة العالمية (\foreignlanguage{english}{WHO}) -- صحيفة الوقائع حول اضطراب ما بعد الصدمة (\foreignlanguage{english}{PTSD Fact Sheet}).}
+}
+
+% Card 2: Historical Milestone + Natural vs PTSD Comparison
+\psycard{indigo}{2. لمحة تاريخية سريعة والفرق عن التوتر الطبيعي}{%
+  عُرف الاضطراب قديماً بأسماء ارتبطت بالحروب مثل \textbf{«قلب الجندي»} و\textbf{«صدمة القذيفة» (\foreignlanguage{english}{Shell Shock})}، ولم يُعتمد رسمياً كتشخيص مستقل إلا عام \textbf{1980} في الدليل التشخيصي (\foreignlanguage{english}{DSM-III}). والفرق الجوهري بينه وبين التوتر الطبيعي أن الاستجابة الطبيعية \textbf{تتلاشى تدريجياً} خلال أيام أو أسابيع، بينما في (\foreignlanguage{english}{PTSD}) \textbf{تستمر الأعراض وتشتدّ} وتُعيق الدراسة أو العمل أو العلاقات.
+  \source{المركز الوطني لاضطراب ما بعد الصدمة (\foreignlanguage{english}{National Center for PTSD})، والمعهد الوطني للصحة العقلية (\foreignlanguage{english}{NIMH}).}
+}
+
+% Card 3: 4 Ways of Trauma Exposure
+\psycard{navy}{3. طرق التعرّض الأربعة للصدمة (معلومة مميزة للمناقشة)}{%
+  لا يُشترط أن يعيش الشخص الحدث بنفسه ليُصاب، بل تحدث الصدمة بأربع طرق علمية:
+  \begin{itemize}[leftmargin=1.4em, itemsep=0.15em, topsep=0.25em]
+    \item \textbf{التجربة المباشرة} للحدث (كالحروب، الحوادث الخطيرة، أو الكوارث).
+    \item \textbf{مشاهدة الحدث} مباشرةً وهو يقع لشخص آخر.
+    \item \textbf{سماع خبر} حادث عنيف أو مفاجئ أصاب قريباً أو صديقاً مقرّباً.
+    \item \textbf{التعرّض المهني المتكرر} لتفاصيل مروّعة (مثل المسعفين والأطباء ورجال الإطفاء).
+  \end{itemize}
+  \source{الجمعية الأمريكية للطب النفسي (\foreignlanguage{english}{APA}) -- الدليل التشخيصي والإحصائي (\foreignlanguage{english}{DSM-5-TR}).}
+}
+
+% ==============================================================================
+% PAGE 2: NEUROBIOLOGY OF THE BRAIN (THE BRAIN TRIO TABLE & HORMONES)
+% ==============================================================================
+\newpage
+\sectionbanner{المحور الثاني • البيولوجيا العصبية}{ماذا يحدث داخل الدماغ أثناء الصدمة؟}{02}
+
+% Card 4: Brain Trio Table
+\psycard{teal}{4. ثلاثي الدماغ المتأثر بالصدمة (تشبيه سهل للحفظ)}{%
+  أثبتت صور الدماغ الحديثة أن الصدمة تُحدث تغيّراً وظيفياً في ثلاث مناطق رئيسية:
+  \par\vspace{0.4em}
+  \renewcommand{\arraystretch}{1.35}
+  \noindent\begin{tabular}{>{\bfseries\color{navy}}p{0.27\linewidth} >{\bfseries\color{teal}}p{0.20\linewidth} p{0.45\linewidth}}
+    \toprule
+    \rowcolor{tablehead}
+    \textbf{المنطقة الدماغية} & \textbf{التشبيه} & \textbf{ماذا يحدث فيها أثناء الاضطراب؟} \\
+    \midrule
+    اللوزة الدماغية (\foreignlanguage{english}{Amygdala}) & جهاز الإنذار & تفرط في النشاط وتُطلق إنذار الخطر حتى مع الأصوات والمواقف العادية الآمنة. \\
+    \rowcolor{pagebg}
+    القشرة الأمامية (\foreignlanguage{english}{Prefrontal}) & نظام الفرامل & يضعف نشاطها، فتعجز عن تهدئة اللوزة وإقناع الجسم بأن الخطر انتهى. \\
+    الحُصين (\foreignlanguage{english}{Hippocampus}) & مركز الأرشيف & ينكمش قليلاً ويضطرب، فلا يؤرشف الذكرى كماضٍ فيشعر المصاب أن الخطر الآن. \\
+    \bottomrule
+  \end{tabular}
+  \source{المعاهد الوطنية للصحة (\foreignlanguage{english}{NIH / PMC} -- دراسة \foreignlanguage{english}{J. Douglas Bremner})، وكتاب بيسل فان دير كولك.}
+}
+
+% Card 5: Stress Hormones & Physical Symptoms
+\psycard{indigo}{5. هرمونات التوتر والأعراض الجسدية}{%
+  يُؤدي اضطراب الدماغ السابق إلى خلل في إفراز هرمونَي \textbf{الكورتيزول} و\textbf{النورأدرينالين}، مما يُبقي الجسد عالقاً في استجابة \textbf{«الكرّ أو الفرّ أو التجمّد»}. ويفسّر ذلك ظهور أعراض جسدية حقيقية ومؤلمة مثل: تسارع نبضات القلب، ارتفاع ضغط الدم، الصداع المتكرر، الأرق، والشد العضلي المزمن.
+  \source{منظمة الصحة العالمية (\foreignlanguage{english}{WHO -- EMRO})، والمعاهد الوطنية للصحة (\foreignlanguage{english}{NIH / PMC3181836}).}
+}
+
+% Golden Discussion Point
+\goldcard{نقطة ذهبية تلفت انتباه الدكتورة أثناء المناقشة:}{%
+  «اضطراب ما بعد الصدمة ليس ضعفاً في الشخصية أبداً، بل هو \textbf{تغيّر بيولوجي حقيقي في دوائر الأمان والذاكرة داخل الدماغ}، والمبشّر علمياً أن الدماغ يمتلك \textbf{مرونة عصبية (\foreignlanguage{english}{Neuroplasticity})} تمكّنه من التعافي وإعادة بناء مسارات الأمان بالعلاج الصحيح».
+}
+
+% ==============================================================================
+% PAGE 3: DIAGNOSTIC CRITERIA & THE 4 SYMPTOM CLUSTERS (DSM-5)
+% ==============================================================================
+\newpage
+\sectionbanner{المحور الثالث • المعايير التشخيصية}{الأعراض الأربعة الأساسية حسب دليل (\foreignlanguage{english}{DSM-5})}{03}
+
+% Card 6: The One-Month Rule vs ASD
+\psycard{navy}{6. شرط التشخيص الزمني (قاعدة الشهر الواحد)}{%
+  للتمييز الدقيق في العيادة النفسية: إذا استمرت الأعراض بين \textbf{3 أيام وشهر واحد} تُشخّص كـ \textbf{اضطراب الكرب الحاد (\foreignlanguage{english}{ASD})}. أما إذا تجاوزت \textbf{شهراً كاملاً} مع تعطيل واضح لحياة الشخص (دراسياً أو مهنياً أو اجتماعياً)، فعندها يُشخّص رسمياً كـ \textbf{اضطراب ما بعد الصدمة (\foreignlanguage{english}{PTSD})}.
+  \source{الجمعية الأمريكية للطب النفسي (\foreignlanguage{english}{DSM-5-TR})، ودليل مايو كلينك الطبي (\foreignlanguage{english}{Mayo Clinic}).}
+}
+
+% Card 7: Clusters 1 & 2
+\psycard{teal}{7. المجموعة الأولى والثانية (إعادة المعايشة والتجنّب)}{%
+  \begin{itemize}[leftmargin=1.4em, itemsep=0.35em, topsep=0.2em]
+    \item \textbf{أولاً -- إعادة المعايشة (\foreignlanguage{english}{Intrusion}):} يشعر المصاب وكأنه يعيش الحدث من جديد عبر ذكريات اقتحامية مؤلمة، كوابيس متكررة، ونوبات استرجاع حيّة \textbf{(\foreignlanguage{english}{Flashbacks})} يصحبها تعرق وخفقان.
+    \item \textbf{ثانياً -- التجنّب (\foreignlanguage{english}{Avoidance}):} الهروب المستمر من الأماكن أو الأشخاص أو الأحاديث التي تذكّر بالصدمة، وقد يغيّر المصاب روتين حياته بالكامل لتفاديها (كرفض ركوب السيارة بعد حادث سير).
+  \end{itemize}
+  \source{المعهد الوطني للصحة العقلية الأمريكي (\foreignlanguage{english}{NIMH} -- دليل أعراض اضطراب ما بعد الصدمة).}
+}
+
+% Card 8: Clusters 3 & 4
+\psycard{rose}{8. المجموعة الثالثة والرابعة (المزاج وفرط الاستثارة)}{%
+  \begin{itemize}[leftmargin=1.4em, itemsep=0.35em, topsep=0.2em]
+    \item \textbf{ثالثاً -- تغيّرات التفكير والمزاج (\foreignlanguage{english}{Cognition \& Mood}):} أفكار سلبية مبالغ فيها («لا أحد آمن»)، الشعور الدائم بالذنب أو لوم الذات، فقدان الشغف، التبلّد العاطفي، والعزلة.
+    \item \textbf{رابعاً -- فرط الاستثارة والتيقّظ (\foreignlanguage{english}{Hyperarousal}):} البقاء الدائم «على الأعصاب»، الإجفال السريع من أي صوت مفاجئ، صعوبة النوم والتركيز، ونوبات الغضب السريعة.
+  \end{itemize}
+  \source{المعهد الوطني للصحة العقلية (\foreignlanguage{english}{NIMH})، والدليل التشخيصي (\foreignlanguage{english}{DSM-5-TR}).}
+}
+
+% ==============================================================================
+% PAGE 4: CHILDREN, RISK VS RESILIENCE, COMPLICATIONS & DELAYED ONSET
+% ==============================================================================
+\newpage
+\sectionbanner{المحور الرابع • الفروق الفردية ومسار الحالة}{الأطفال، عوامل الخطر، والمضاعفات}{04}
+
+% Card 9: PTSD in Children
+\psycard{teal}{9. كيف يظهر الاضطراب لدى الأطفال؟ (معلومة مميزة)}{%
+  الأطفال دون سن السادسة لا يملكون القدرة اللغوية الكافية لوصف مشاعرهم كالكبار، فتظهر لديهم الأعراض سلوكياً على شكل:
+  \begin{itemize}[leftmargin=1.4em, itemsep=0.2em, topsep=0.2em]
+    \item \textbf{التبول اللاإرادي} بعد أن كانوا قد تعلّموا استخدام الحمام.
+    \item \textbf{التوقف المفاجئ عن الكلام} أو نسيان بعض المهارات اللغوية.
+    \item \textbf{تمثيل الحدث المخيف وتكراره أثناء اللعب} بالدمى والألعاب.
+    \item \textbf{التعلّق الشديد وغير المعتاد} بالوالدين أو بأحد الكبار.
+  \end{itemize}
+  \source{المعهد الوطني للصحة العقلية الأمريكي (\foreignlanguage{english}{NIMH} -- أعراض الاضطراب لدى الأطفال والمراهقين).}
+}
+
+% Card 10: Why some develop PTSD and others don't
+\psycard{indigo}{10. لماذا يُصاب شخص ولا يُصاب آخر رغم نفس الحدث؟}{%
+  يعتمد الأمر على التوازن بين عاملَين:
+  \begin{itemize}[leftmargin=1.4em, itemsep=0.25em, topsep=0.2em]
+    \item \textbf{عوامل تزيد الخطورة:} شدة الصدمة، \textbf{غياب الدعم الاجتماعي} بعد الحدث، ووجود تاريخ سابق من القلق أو الصدمات.
+    \item \textbf{عوامل الحماية والمرونة النفسية (\foreignlanguage{english}{Resilience}):} الاحتواء الأسري السريع، التعبير الآمن عن المشاعر، وتقبّل الشخص لتصرفاته وقت الأزمة دون جلد للذات.
+  \end{itemize}
+  \source{المعهد الوطني للصحة العقلية (\foreignlanguage{english}{NIMH})، والمركز الوطني لاضطراب ما بعد الصدمة (\foreignlanguage{english}{VA}).}
+}
+
+% Card 11: Complications & Delayed Expression
+\psycard{navy}{11. المضاعفات وظاهرة «الظهور المتأخر»}{%
+  إذا تُرك الاضطراب دون علاج، فغالباً ما يترافق مع \textbf{الاكتئاب} و\textbf{اضطرابات القلق} وسوء استخدام المهدئات. وتبدأ الأعراض عادةً خلال الأشهر الثلاثة الأولى، لكنها قد تتأخر أحياناً ولا تكتمل إلا بعد \textbf{6 أشهر أو سنوات}، وهو ما يُعرف طبياً بـ \textbf{«الظهور المتأخر» (\foreignlanguage{english}{Delayed Expression})}.
+  \source{منظمة الصحة العالمية (\foreignlanguage{english}{WHO})، والدليل التشخيصي (\foreignlanguage{english}{DSM-5-TR}).}
+}
+
+% ==============================================================================
+% PAGE 5: TREATMENTS, PSYCHOLOGICAL FIRST AID, CONCLUSION & REFERENCES
+% ==============================================================================
+\newpage
+\setstretch{1.16}
+\sectionbanner{المحور الخامس • العلاج والتوثيق}{طرق العلاج الحديثة، الخاتمة، والمراجع}{05}
+
+% Card 12: Psychotherapy & Medication
+\psycard{teal}{12. العلاج النفسي (الخط الأول) والعلاج الدوائي}{%
+  \begin{itemize}[leftmargin=1.4em, itemsep=0.2em, topsep=0.15em]
+    \item \textbf{العلاج المعرفي السلوكي المركّز على الصدمة (\foreignlanguage{english}{TF-CBT}):} يشمل \textbf{التعرّض التدريجي} الآمن لتقليل الخوف، و\textbf{إعادة الهيكلة المعرفية} لتصحيح أفكار اللوم والذنب.
+    \item \textbf{علاج حركة العين (\foreignlanguage{english}{EMDR}):} أسلوب من \textbf{8 مراحل} يحفّز جانبي الدماغ بحركة العين أثناء استحضار الذكرى لمساعدة الدماغ على إعادة أرشفتها فتفقد شحنتها المؤلمة.
+    \item \textbf{العلاج الدوائي المساند:} أدوية \textbf{مثبطات استرداد السيروتونين (\foreignlanguage{english}{SSRIs})} المعتمدة من (\foreignlanguage{english}{FDA}) لتخفيف القلق والاكتئاب وتحسين النوم في الحالات الشديدة.
+  \end{itemize}
+  \source{الجمعية الأمريكية لعلم النفس (\foreignlanguage{english}{APA -- Clinical Guidelines})، والمعهد الوطني للصحة العقلية (\foreignlanguage{english}{NIMH}).}
+}
+
+% Card 13: Psychological First Aid & Grounding
+\psycard{indigo}{13. الإسعاف النفسي الأولي ودور الأسرة}{%
+  تقوم مساعدة المصاب على \textbf{الاستماع الآمن دون إجباره على سرد التفاصيل}، وتطمينه أثناء نوبات الاسترجاع بأنه في أمان الآن، واستخدام \textbf{تمرين التأريض (5-4-3-2-1)} عبر تسمية أشياء يراها ويلمسها ويسمعها لإعادة عقله إلى اللحظة الحاضرة، مع دعم أسري قائم على الصبر وعدم إطلاق الأحكام.
+  \source{منظمة الصحة العالمية (\foreignlanguage{english}{WHO}) -- دليل الإسعاف النفسي الأولي للعاملين الميدانيين.}
+}
+
+% Conclusion Callout
+\goldcard{الخاتمة:}{%
+  إن اضطراب ما بعد الصدمة استجابة بيولوجية ونفسية حقيقية لحدثٍ فاق قدرة الإنسان المعتادة على الاحتمال. وبفضل فهم آلية الدماغ، والتشخيص المبكر، والعلاجات النفسية الحديثة والدعم الإنساني الواعي، يصبح التعافي التام واستعادة الأمان حقيقة علمية ممكنة.
+}
+
+% Compact References Card
+\noindent{\color{navy}\rule{\linewidth}{2pt}}\par\nointerlineskip
+{\setlength{\fboxsep}{8pt}\setlength{\fboxrule}{0.6pt}%
+\noindent\fcolorbox{cardborder}{white}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+    {\normalsize\bfseries\color{navy} قائمة المصادر والمراجع العلمية المجمّعة:}\par\vspace{0.2em}
+    {\footnotesize
+    \begin{enumerate}[leftmargin=1.4em, itemsep=0.1em, topsep=0.1em]
+      \item \textbf{منظمة الصحة العالمية (\foreignlanguage{english}{WHO}):} صحيفة الوقائع حول اضطراب ما بعد الصدمة (\foreignlanguage{english}{PTSD}) ودليل الإسعاف النفسي الأولي.
+      \item \textbf{الجمعية الأمريكية للطب النفسي (\foreignlanguage{english}{APA}):} الدليل التشخيصي والإحصائي للاضطرابات النفسية (\foreignlanguage{english}{DSM-5-TR}).
+      \item \textbf{المعهد الوطني للصحة العقلية الأمريكي (\foreignlanguage{english}{NIMH}):} الدليل الشامل لاضطراب ما بعد الصدمة لدى الكبار والأطفال.
+      \item \textbf{المركز الوطني لاضطراب ما بعد الصدمة (\foreignlanguage{english}{National Center for PTSD -- VA}):} تاريخ الاضطراب وعوامل الخطر.
+      \item \textbf{المعاهد الوطنية للصحة (\foreignlanguage{english}{NIH / PMC}):} دراسة \foreignlanguage{english}{J. Douglas Bremner} حول تأثير الصدمة على الدماغ (\foreignlanguage{english}{PMC3181836}).
+      \item \textbf{الجمعية الأمريكية لعلم النفس (\foreignlanguage{english}{APA}):} المبادئ التوجيهية السريرية لعلاج (\foreignlanguage{english}{TF-CBT}) وعلاج حركة العين (\foreignlanguage{english}{EMDR}).
+    \end{enumerate}}
+  }%
+}}
+
+\end{document}
