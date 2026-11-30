@@ -1,1 +1,2034 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكتبة الطب الأساسي — منصة الدراسة التفاعلية</title>
+<style>
+:root {
+  --bg: #f1f5f9;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #f8fafc;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-soft: #64748b;
+  --primary: #0284c7;
+  --primary-hover: #0369a1;
+  --primary-soft: rgba(2, 132, 199, 0.12);
+  --accent: #10b981;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --warning: #d97706;
+  --warning-soft: rgba(217, 119, 6, 0.14);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.12);
+  --border: #e2e8f0;
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.1);
+  --radius: 14px;
+  --radius-sm: 10px;
+}
 
+body.dark {
+  --bg: #0b0f19;
+  --bg-elevated: #131a2a;
+  --bg-subtle: #182235;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-soft: #64748b;
+  --primary: #38bdf8;
+  --primary-hover: #7dd3fc;
+  --primary-soft: rgba(56, 189, 248, 0.14);
+  --accent: #34d399;
+  --accent-soft: rgba(52, 211, 153, 0.14);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.14);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --border: #1e293b;
+  --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  overflow-x: hidden;
+  font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* Slim Sticky Header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+
+.topbar-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0.65rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.brand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem 0.35rem;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.brand-btn:hover {
+  background: var(--bg-subtle);
+}
+
+.brand-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  height: 36px;
+  padding: 0 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.icon-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.icon-btn.active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.pomo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 36px;
+  padding: 0 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.pomo-pill.running {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Collapsible Panels under Topbar */
+.drawer-panel {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0.65rem 1rem 0.85rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.search-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.search-input {
+  flex: 1;
+  height: 40px;
+  padding: 0 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  font-size: 0.92rem;
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.pomo-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.pomo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* Main Container */
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3rem;
+}
+
+/* Demo / Status Banner */
+.notice-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.15rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow);
+  font-size: 0.88rem;
+}
+
+.notice-banner.info {
+  border-right: 4px solid var(--primary);
+}
+
+.notice-banner.warn {
+  border-right: 4px solid var(--warning);
+}
+
+.notice-actions {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  color: #fff;
+}
+
+.btn-accent {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-sm {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.8rem;
+  border-radius: 8px;
+}
+
+/* Cards */
+.card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow);
+}
+
+/* Hero / Stats Header */
+.hero-card {
+  background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-subtle) 100%);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1.35rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.subject-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+}
+
+.subject-sub {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.stat-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+}
+
+.stat-val {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.progress-track {
+  flex: 1;
+  height: 9px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.progress-text {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Lecture Grid */
+.lec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 0.9rem;
+}
+
+.lec-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.15rem;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  box-shadow: var(--shadow);
+  text-align: right;
+  width: 100%;
+}
+
+.lec-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-lg);
+}
+
+.lec-card.done {
+  border-right: 4px solid var(--accent);
+}
+
+.lec-card-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.45;
+  margin-bottom: 0.35rem;
+}
+
+.lec-card-doctor {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.lec-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+}
+
+.pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.pill.primary {
+  background: var(--primary-soft);
+  border-color: transparent;
+  color: var(--primary);
+}
+
+.pill.accent {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent);
+}
+
+/* Lecture Header & Single-Row Scrollable Tabs */
+.lec-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.tabs-bar {
+  display: flex;
+  gap: 0.45rem;
+  overflow-x: auto;
+  padding-bottom: 0.35rem;
+  margin-bottom: 1rem;
+  scrollbar-width: none;
+}
+
+.tabs-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+  flex-shrink: 0;
+}
+
+.tab-btn:hover {
+  border-color: var(--primary);
+  color: var(--text);
+}
+
+.tab-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.tab-count {
+  font-size: 0.74rem;
+  padding: 0.05rem 0.42rem;
+  border-radius: 999px;
+  background: rgba(127, 127, 127, 0.18);
+}
+
+.tab-btn.active .tab-count {
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+
+/* Sub-toolbar inside tabs */
+.sub-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+
+.seg-group {
+  display: inline-flex;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 0.32rem 0.65rem;
+  border-radius: 7px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.seg-btn.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* Content Typography */
+.en {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: plaintext;
+}
+
+.summary-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.summary-heading {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.45;
+}
+
+.summary-ar {
+  font-size: 0.98rem;
+  line-height: 1.8;
+  margin-bottom: 0.75rem;
+  white-space: pre-line;
+}
+
+.summary-en {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--border);
+  white-space: pre-line;
+}
+
+.recall-blur {
+  filter: blur(7px);
+  user-select: none;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.recall-blur.revealed {
+  filter: none;
+  user-select: text;
+}
+
+/* Slide Cards */
+.slide-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.slide-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.slide-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.slide-content {
+  white-space: pre-line;
+  line-height: 1.72;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.slide-img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  margin-top: 0.85rem;
+  display: block;
+}
+
+.focus-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+/* Quiz */
+.quiz-summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  margin-bottom: 1rem;
+}
+
+.q-title {
+  font-weight: 700;
+  font-size: 0.98rem;
+  margin-bottom: 0.8rem;
+  line-height: 1.55;
+}
+
+.opt-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  width: 100%;
+  text-align: left;
+  direction: ltr;
+  margin: 0.45rem 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text);
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.opt-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.opt-btn:disabled {
+  cursor: default;
+}
+
+.opt-btn.correct {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.opt-btn.wrong {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--text);
+}
+
+.opt-letter {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.quiz-exp {
+  margin-top: 0.75rem;
+  padding: 0.8rem 0.95rem;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  border-right: 3px solid var(--primary);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  direction: rtl;
+  text-align: right;
+}
+
+/* Flashcards */
+.flashcard-stage {
+  perspective: 1000px;
+  max-width: 680px;
+  margin: 0 auto 1rem;
+}
+
+.flashcard-box {
+  min-height: 260px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1.6rem 1.4rem;
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.flashcard-box:hover {
+  border-color: var(--primary);
+}
+
+.fc-face-tag {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.fc-body {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  white-space: pre-line;
+}
+
+.fc-hint {
+  font-size: 0.78rem;
+  color: var(--text-soft);
+  margin-top: 1.2rem;
+  text-align: center;
+}
+
+.fc-actions {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+/* Notes */
+.notes-area {
+  width: 100%;
+  min-height: 220px;
+  padding: 0.95rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  resize: vertical;
+  outline: none;
+}
+
+.notes-area:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+/* Toast & Modal */
+.toast {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 0.65rem 1.15rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.22s ease;
+  z-index: 60;
+}
+
+body.dark .toast {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.empty-box {
+  text-align: center;
+  padding: 2.2rem 1rem;
+  color: var(--text-muted);
+}
+
+.hidden {
+  display: none !important;
+}
+
+mark {
+  background: var(--warning-soft);
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .brand-text {
+    font-size: 0.92rem;
+  }
+  .hide-sm {
+    display: none;
+  }
+  .card {
+    padding: 1rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-group">
+      <button id="backBtn" class="icon-btn hidden" type="button" title="العودة للمحاضرات">↩ <span class="hide-sm">المحاضرات</span></button>
+      <button id="homeBrandBtn" class="brand-btn" type="button">
+        <span class="brand-icon">🔬</span>
+        <span class="brand-text">مكتبة الطب الأساسي</span>
+      </button>
+    </div>
+
+    <div class="toolbar-actions">
+      <button id="pomoToggleBtn" class="pomo-pill" type="button" title="مؤقت بومودورو للدراسة">
+        <span>⏱</span>
+        <span id="pomoTimeDisplay">25:00</span>
+      </button>
+      <button id="searchToggleBtn" class="icon-btn" type="button" title="بحث سريع">🔍</button>
+      <button id="uploadJsonBtn" class="icon-btn" type="button" title="تحميل ملف JSON محلي">📂 <span class="hide-sm">JSON</span></button>
+      <button id="themeToggleBtn" class="icon-btn" type="button" title="تبديل المظهر الداكن/الفاتح">🌙</button>
+      <input id="jsonFileInput" type="file" accept=".json,application/json" class="hidden">
+    </div>
+  </div>
+
+  <!-- Collapsible Search Bar -->
+  <div id="searchDrawer" class="drawer-panel hidden">
+    <div class="search-row">
+      <input id="searchInput" class="search-input" type="search" placeholder="ابحث في المحاضرات، الملخصات، الشرائح، أو المصطلحات الإنجليزية...">
+      <button id="clearSearchBtn" class="btn btn-sm" type="button">مسح</button>
+    </div>
+  </div>
+
+  <!-- Collapsible Pomodoro Drawer -->
+  <div id="pomoDrawer" class="drawer-panel hidden">
+    <div class="pomo-panel">
+      <div>
+        <strong id="pomoModeLabel">جلسة تركيز (25 دقيقة)</strong>
+        <div style="font-size:0.8rem;color:var(--text-muted)" id="pomoSubLabel">اختر النمط المناسب لجلسة دراستك</div>
+      </div>
+      <div class="pomo-controls">
+        <div class="seg-group">
+          <button class="seg-btn active" type="button" data-pomo-preset="25">25/5</button>
+          <button class="seg-btn" type="button" data-pomo-preset="60">60/10</button>
+          <button class="seg-btn" type="button" data-pomo-preset="5">استراحة 5د</button>
+        </div>
+        <button id="pomoStartBtn" class="btn btn-primary btn-sm" type="button">▶ بدء</button>
+        <button id="pomoResetBtn" class="btn btn-sm" type="button">↺ إعادة</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div id="noticeArea"></div>
+  <div id="loadingCard" class="card empty-box">جارٍ تحميل المكتبة...</div>
+
+  <!-- Home View -->
+  <section id="homeView" class="hidden"></section>
+
+  <!-- Lecture View -->
+  <section id="lectureView" class="hidden">
+    <div class="card">
+      <div class="lec-header">
+        <div>
+          <h2 id="lecTitle" style="font-size:1.2rem;font-weight:800;margin-bottom:0.3rem"></h2>
+          <div id="lecMeta" style="color:var(--text-muted);font-size:0.88rem"></div>
+        </div>
+        <button id="completeLecBtn" class="btn btn-sm" type="button">✓ تمييز كمكتملة</button>
+      </div>
+    </div>
+
+    <div class="tabs-bar" id="tabsBar">
+      <button class="tab-btn active" type="button" data-tab="summary">📖 الملخص <span class="tab-count" id="cntSummary">0</span></button>
+      <button class="tab-btn" type="button" data-tab="slides">🔬 الشرائح <span class="tab-count" id="cntSlides">0</span></button>
+      <button class="tab-btn" type="button" data-tab="quiz">📝 الاختبار <span class="tab-count" id="cntQuiz">0</span></button>
+      <button class="tab-btn" type="button" data-tab="flashcards">🗂️ البطاقات <span class="tab-count" id="cntCards">0</span></button>
+      <button class="tab-btn" type="button" data-tab="notes">🗒️ ملاحظاتي</button>
+    </div>
+
+    <div id="tabContent"></div>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+// Sample preview dataset shown ONLY when ./index.json is unavailable (e.g., local preview)
+const SAMPLE_DB = {
+  subject: "علم الأنسجة 1 (Histology 1) — نموذج معاينة",
+  lectures: [
+    {
+      id: "lec1",
+      title: "المحاضرة 1: الخلية والسيتوبلازم (The Cell and The Cytoplasm)",
+      doctor: "د. علياء العيتوني (Dr. Aliaa Alaitouni)",
+      summary: [
+        {
+          heading: "1. مقدمة في الخلية والأنسجة (Introduction to Cells & Tissues)",
+          ar: "الخلية هي الوحدة البنيوية والوظيفية الأساسية في جسم الإنسان. تجتمع الخلايا المتشابهة في البنية لتؤدي وظيفة مشتركة مشكّلةً النسيج (Tissue)، وتُصنّف الأنسجة الأساسية في الجسم إلى أربعة أنواع رئيسية: النسيج الظهاري، الضام، العضلي، والعصبي.",
+          en: "The cell is the basic structural and functional unit of the human body. Similar cells grouped together to perform a common function form a tissue. The four basic tissue types are epithelial, connective, muscular, and nervous tissues."
+        },
+        {
+          heading: "2. الغشاء البلازمي: التركيب والوظائف (Plasma Membrane)",
+          ar: "يتكوّن الغشاء البلازمي من طبقة مزدوجة من الفوسفوليبيدات (Phospholipid bilayer) ذات رؤوس محبّة للماء للخارج وذيول كارهة للماء للداخل، بالإضافة إلى الكوليسترول الذي ينظّم الميوعة والبروتينات المندمجة والطرفية. تبلغ سماكته نحو 7.5–10 نانومتر ويظهر بالمجهر الإلكتروني بثلاث طبقات (Trilaminar).",
+          en: "Composed of a phospholipid bilayer (hydrophilic heads outward, hydrophobic tails inward), cholesterol regulating membrane fluidity, and integral/peripheral proteins. Thickness is approximately 7.5-10 nm, appearing trilaminar under electron microscopy."
+        },
+        {
+          heading: "3. النقل الحويصلي: الإدخال والإخراج الخلوي (Vesicular Transport)",
+          ar: "يُدخل الإدخال الخلوي (Endocytosis) الجزيئات الكبيرة عبر البلعمة (Phagocytosis) أو الشرب الخلوي (Pinocytosis) أو الإدخال المتواسط بالمستقبلات (Receptor-mediated endocytosis)، بينما تطرح الخلية موادها للخارج بالإخراج الخلوي (Exocytosis) بنوعيه المستمر والمنظّم.",
+          en: "Endocytosis brings macromolecules into the cell via phagocytosis, pinocytosis, or receptor-mediated endocytosis, whereas exocytosis releases cellular products outward via constitutive or regulated pathways."
+        }
+      ],
+      slides: [
+        {
+          num: 1,
+          title: "The Cell & Cytoplasm - Overview",
+          content: "- Cell: basic structural and functional unit of all living organisms.\n- Cytoplasm consists of cytosol (aqueous gel), organelles (membranous & non-membranous), and inclusions.\n- Four basic tissues: Epithelial, Connective, Muscle, Nervous.",
+          image: null
+        },
+        {
+          num: 2,
+          title: "Plasma Membrane Structure",
+          content: "- Fluid Mosaic Model (thickness: 7.5 - 10 nm).\n- Phospholipid bilayer + Cholesterol (modulates fluidity) + Membrane proteins.\n- Glycocalyx: carbohydrate chains on outer surface involved in cell recognition and adhesion.",
+          image: null
+        },
+        {
+          num: 3,
+          title: "Vesicular Transport Mechanisms",
+          content: "- Endocytosis: Phagocytosis (solid particles), Pinocytosis (fluid), Receptor-mediated (clathrin-coated pits).\n- Exocytosis: Constitutive (continuous) vs. Regulated (triggered by Ca2+ signal).",
+          image: null
+        }
+      ],
+      quiz: [
+        {
+          q: "What is the approximate thickness of the plasma membrane as seen under electron microscopy?",
+          options: ["1 - 2 nm", "7.5 - 10 nm", "25 - 30 nm", "50 - 75 nm"],
+          ans: 1,
+          exp: "تبلغ سماكة الغشاء البلازمي نحو 7.5 إلى 10 نانومتر، ويظهر بالمجهر الإلكتروني النافذ (TEM) بمظهر ثلاثي الصفائح (Trilaminar)."
+        },
+        {
+          q: "Which membrane component primarily regulates the fluidity of the phospholipid bilayer?",
+          options: ["Glycogen granules", "Cholesterol", "Ribosomes", "Actin filaments"],
+          ans: 1,
+          exp: "يعمل الكوليسترول (Cholesterol) المندمج بين ذيول الفوسفوليبيدات على تنظيم ميوعة الغشاء البلازمي وثباته."
+        },
+        {
+          q: "Which pathway of exocytosis requires a specific extracellular signal and an increase in intracellular Ca2+?",
+          options: ["Constitutive exocytosis", "Simple diffusion", "Regulated exocytosis", "Pinocytosis"],
+          ans: 2,
+          exp: "الإخراج الخلوي المنظّم (Regulated exocytosis) يحتاج إلى إشارة محددة وارتفاع شوارد الكالسيوم لإفراز محتوى الحويصلات مثل الهرمونات والإنزيمات."
+        }
+      ]
+    }
+  ]
+};
+
+// Safe localStorage wrapper
+const STORAGE_KEY = "med_lib_state_v2";
+function loadSavedState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) {
+    return {};
+  }
+}
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.saved));
+  } catch (e) {
+    // Ignore storage errors in restricted environments
+  }
+}
+
+// App State
+const state = {
+  db: null,
+  isSampleMode: false,
+  currentLecIndex: null,
+  activeTab: "summary",
+  searchQuery: "",
+  summaryLang: "both", // both | ar | en
+  recallMode: false,
+  slideView: "list", // list | focus
+  slideFocusIdx: 0,
+  onlyBookmarkedSlides: false,
+  quizAnswers: {}, // keyed by lecId -> { qIdx: chosenIdx }
+  quizFilterWrong: false,
+  fcIndex: 0,
+  fcFlipped: false,
+  fcOrder: [],
+  pomoPresetMin: 25,
+  pomoRemainingSec: 25 * 60,
+  pomoRunning: false,
+  pomoInterval: null,
+  saved: Object.assign({
+    dark: false,
+    completedLecs: {},
+    bookmarkedSlides: {},
+    bookmarkedSummaries: {},
+    bestQuizScores: {},
+    masteredCards: {},
+    notes: {}
+  }, loadSavedState())
+};
+
+// Utilities
+function escapeHtml(str) {
+  if (str === null || str === undefined) return "";
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function highlightText(raw, query) {
+  const safe = escapeHtml(raw);
+  if (!query || !query.trim()) return safe;
+  const escapedQ = query.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  try {
+    return safe.replace(new RegExp("(" + escapedQ + ")", "gi"), "<mark>$1</mark>");
+  } catch (e) {
+    return safe;
+  }
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      showToast("تم النسخ إلى الحافظة");
+    }).catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand("copy");
+    showToast("تم النسخ إلى الحافظة");
+  } catch (e) {
+    showToast("تعذر النسخ التلقائي");
+  }
+  document.body.removeChild(ta);
+}
+
+// Normalize loaded JSON so missing arrays never crash the app
+function normalizeDatabase(raw) {
+  if (!raw || typeof raw !== "object") {
+    throw new Error("بنية ملف JSON غير صالحة");
+  }
+  // Support both { subject, lectures: [...] } and { subjects: [...] }
+  let subjectName = raw.subject || "مكتبة الطب الأساسي";
+  let lecturesRaw = Array.isArray(raw.lectures) ? raw.lectures : [];
+  if (!lecturesRaw.length && Array.isArray(raw.subjects)) {
+    subjectName = raw.title || "مكتبة الطب الأساسي";
+    raw.subjects.forEach((subj, sIdx) => {
+      const sName = subj.subject || ("مادة " + (sIdx + 1));
+      if (Array.isArray(subj.lectures)) {
+        subj.lectures.forEach((lec) => {
+          lecturesRaw.push(Object.assign({ _subject: sName }, lec));
+        });
+      }
+    });
+  }
+  const lectures = lecturesRaw.map((l, idx) => ({
+    id: l.id || ("lec_" + (idx + 1)),
+    subject: l._subject || subjectName,
+    title: l.title || ("المحاضرة " + (idx + 1)),
+    doctor: l.doctor || "غير محدد",
+    summary: Array.isArray(l.summary) ? l.summary.map((s) => ({
+      heading: s.heading || "",
+      ar: s.ar || "",
+      en: s.en || ""
+    })) : [],
+    slides: Array.isArray(l.slides) ? l.slides.map((sl, sIdx) => ({
+      num: sl.num !== undefined ? sl.num : (sIdx + 1),
+      title: sl.title || ("Slide " + (sIdx + 1)),
+      content: sl.content || "",
+      image: sl.image || null
+    })) : [],
+    quiz: Array.isArray(l.quiz) ? l.quiz.filter((q) => q && q.q && Array.isArray(q.options)).map((q) => ({
+      q: q.q,
+      options: q.options,
+      ans: typeof q.ans === "number" ? q.ans : 0,
+      exp: q.exp || ""
+    })) : []
+  }));
+  return { subject: subjectName, lectures };
+}
+
+function getCurrentLecture() {
+  if (!state.db || state.currentLecIndex === null) return null;
+  return state.db.lectures[state.currentLecIndex] || null;
+}
+
+// Theme
+function applyTheme() {
+  document.body.classList.toggle("dark", !!state.saved.dark);
+  document.getElementById("themeToggleBtn").textContent = state.saved.dark ? "☀️" : "🌙";
+}
+
+// Pomodoro Timer
+function formatSeconds(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+
+function updatePomoUI() {
+  document.getElementById("pomoTimeDisplay").textContent = formatSeconds(state.pomoRemainingSec);
+  document.getElementById("pomoToggleBtn").classList.toggle("running", state.pomoRunning);
+  document.getElementById("pomoStartBtn").textContent = state.pomoRunning ? "⏸ إيقاف مؤقت" : "▶ بدء";
+}
+
+function startPausePomo() {
+  if (state.pomoRunning) {
+    clearInterval(state.pomoInterval);
+    state.pomoInterval = null;
+    state.pomoRunning = false;
+    updatePomoUI();
+    return;
+  }
+  if (state.pomoRemainingSec <= 0) {
+    state.pomoRemainingSec = state.pomoPresetMin * 60;
+  }
+  state.pomoRunning = true;
+  clearInterval(state.pomoInterval);
+  state.pomoInterval = setInterval(() => {
+    state.pomoRemainingSec -= 1;
+    if (state.pomoRemainingSec <= 0) {
+      state.pomoRemainingSec = 0;
+      clearInterval(state.pomoInterval);
+      state.pomoInterval = null;
+      state.pomoRunning = false;
+      showToast("انتهت جلسة المؤقت! خذ استراحة قصيرة.");
+    }
+    updatePomoUI();
+  }, 1000);
+  updatePomoUI();
+}
+
+function resetPomo(presetMin) {
+  clearInterval(state.pomoInterval);
+  state.pomoInterval = null;
+  state.pomoRunning = false;
+  if (presetMin) {
+    state.pomoPresetMin = presetMin;
+    const label = presetMin === 5 ? "استراحة قصيرة (5 دقائق)" : ("جلسة تركيز (" + presetMin + " دقيقة)");
+    document.getElementById("pomoModeLabel").textContent = label;
+  }
+  state.pomoRemainingSec = state.pomoPresetMin * 60;
+  updatePomoUI();
+}
+
+// Notice Banner
+function renderNotice(type, textHtml, showRetry) {
+  const area = document.getElementById("noticeArea");
+  if (!textHtml) {
+    area.innerHTML = "";
+    return;
+  }
+  area.innerHTML = `
+    <div class="notice-banner ${type}">
+      <div>${textHtml}</div>
+      <div class="notice-actions">
+        <button class="btn btn-primary btn-sm" type="button" id="bannerUploadBtn">📂 فتح ملف index.json</button>
+        ${showRetry ? '<button class="btn btn-sm" type="button" id="bannerRetryBtn">↻ إعادة المحاولة</button>' : ""}
+      </div>
+    </div>
+  `;
+  const up = document.getElementById("bannerUploadBtn");
+  if (up) up.addEventListener("click", () => document.getElementById("jsonFileInput").click());
+  const ret = document.getElementById("bannerRetryBtn");
+  if (ret) ret.addEventListener("click", () => loadRemoteIndex());
+}
+
+// Render Home View
+function renderHome() {
+  state.currentLecIndex = null;
+  document.getElementById("homeView").classList.remove("hidden");
+  document.getElementById("lectureView").classList.add("hidden");
+  document.getElementById("backBtn").classList.add("hidden");
+
+  const db = state.db;
+  const totalLecs = db.lectures.length;
+  const totalSlides = db.lectures.reduce((acc, l) => acc + l.slides.length, 0);
+  const totalQuiz = db.lectures.reduce((acc, l) => acc + l.quiz.length, 0);
+  const completedCount = db.lectures.filter((l) => state.saved.completedLecs[l.id]).length;
+  const pct = totalLecs ? Math.round((completedCount / totalLecs) * 100) : 0;
+
+  const q = state.searchQuery.trim().toLowerCase();
+  const filtered = db.lectures
+    .map((lec, idx) => ({ lec, idx }))
+    .filter(({ lec }) => {
+      if (!q) return true;
+      const hay = [
+        lec.title, lec.doctor, lec.subject,
+        ...lec.summary.map((s) => s.heading + " " + s.ar + " " + s.en),
+        ...lec.slides.map((sl) => sl.title + " " + sl.content)
+      ].join(" ").toLowerCase();
+      return hay.includes(q);
+    });
+
+  const cardsHtml = filtered.length ? filtered.map(({ lec, idx }) => {
+    const isDone = !!state.saved.completedLecs[lec.id];
+    const best = state.saved.bestQuizScores[lec.id];
+    const bestBadge = best !== undefined
+      ? `<span class="pill accent">أفضل نتيجة: ${best}%</span>`
+      : "";
+    return `
+      <button class="lec-card ${isDone ? "done" : ""}" type="button" data-open-lec="${idx}">
+        <div>
+          <div class="lec-card-title">${highlightText(lec.title, state.searchQuery)}</div>
+          <div class="lec-card-doctor">👨‍⚕️ ${highlightText(lec.doctor, state.searchQuery)}</div>
+        </div>
+        <div class="lec-meta-row">
+          <div class="pill-group">
+            <span class="pill">📖 ${lec.summary.length} أقسام</span>
+            <span class="pill">🔬 ${lec.slides.length} شريحة</span>
+            <span class="pill">📝 ${lec.quiz.length} سؤال</span>
+            ${bestBadge}
+          </div>
+          <span class="pill ${isDone ? "accent" : "primary"}">${isDone ? "✓ مكتملة" : "فتح ←"}</span>
+        </div>
+      </button>
+    `;
+  }).join("") : `
+    <div class="card empty-box" style="grid-column:1/-1">
+      لا توجد محاضرات مطابقة للبحث «${escapeHtml(state.searchQuery)}».
+    </div>
+  `;
+
+  const home = document.getElementById("homeView");
+  home.innerHTML = `
+    <div class="hero-card">
+      <div class="hero-top">
+        <div>
+          <h1 class="subject-title">📚 ${escapeHtml(db.subject)}</h1>
+          <div class="subject-sub">مساحة دراسة تفاعلية متكاملة — ملخصات ثنائية اللغة، شرائح حرفية، اختبارات وبطاقات مراجعة</div>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-val">${totalLecs}</div><div class="stat-label">المحاضرات</div></div>
+        <div class="stat-box"><div class="stat-val">${totalSlides}</div><div class="stat-label">إجمالي الشرائح</div></div>
+        <div class="stat-box"><div class="stat-val">${totalQuiz}</div><div class="stat-label">أسئلة الاختبار</div></div>
+        <div class="stat-box"><div class="stat-val">${completedCount}/${totalLecs}</div><div class="stat-label">المحاضرات المنجزة</div></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <div class="progress-text">التقدم العام ${pct}%</div>
+      </div>
+    </div>
+    <div class="lec-grid">${cardsHtml}</div>
+  `;
+
+  home.querySelectorAll("[data-open-lec]").forEach((btn) => {
+    btn.addEventListener("click", () => openLecture(Number(btn.dataset.openLec)));
+  });
+}
+
+// Open Lecture
+function openLecture(idx) {
+  state.currentLecIndex = idx;
+  state.activeTab = "summary";
+  state.slideFocusIdx = 0;
+  state.fcIndex = 0;
+  state.fcFlipped = false;
+  state.fcOrder = [];
+  state.quizFilterWrong = false;
+
+  const lec = getCurrentLecture();
+  if (!lec) return;
+
+  document.getElementById("homeView").classList.add("hidden");
+  document.getElementById("lectureView").classList.remove("hidden");
+  document.getElementById("backBtn").classList.remove("hidden");
+
+  document.getElementById("lecTitle").textContent = lec.title;
+  document.getElementById("lecMeta").textContent = lec.subject + " • " + lec.doctor;
+
+  updateCompleteButton(lec);
+  updateTabCounts(lec);
+  renderActiveTab();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function updateCompleteButton(lec) {
+  const btn = document.getElementById("completeLecBtn");
+  const done = !!state.saved.completedLecs[lec.id];
+  btn.textContent = done ? "✓ محاضرة مكتملة" : "○ تمييز كمكتملة";
+  btn.classList.toggle("btn-accent", done);
+}
+
+function buildFlashcards(lec) {
+  const cards = [];
+  lec.summary.forEach((s, i) => {
+    cards.push({
+      id: lec.id + "_sum_" + i,
+      type: "ملخص",
+      front: s.heading,
+      backAr: s.ar,
+      backEn: s.en
+    });
+  });
+  lec.quiz.forEach((q, i) => {
+    const correctText = q.options[q.ans] !== undefined ? q.options[q.ans] : "";
+    cards.push({
+      id: lec.id + "_q_" + i,
+      type: "سؤال اختبار",
+      front: q.q,
+      backAr: q.exp,
+      backEn: "Answer: " + correctText
+    });
+  });
+  return cards;
+}
+
+function updateTabCounts(lec) {
+  document.getElementById("cntSummary").textContent = lec.summary.length;
+  document.getElementById("cntSlides").textContent = lec.slides.length;
+  document.getElementById("cntQuiz").textContent = lec.quiz.length;
+  document.getElementById("cntCards").textContent = buildFlashcards(lec).length;
+}
+
+function renderActiveTab() {
+  document.querySelectorAll("#tabsBar .tab-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.tab === state.activeTab);
+  });
+  const lec = getCurrentLecture();
+  if (!lec) return;
+  if (state.activeTab === "summary") renderSummaryTab(lec);
+  else if (state.activeTab === "slides") renderSlidesTab(lec);
+  else if (state.activeTab === "quiz") renderQuizTab(lec);
+  else if (state.activeTab === "flashcards") renderFlashcardsTab(lec);
+  else if (state.activeTab === "notes") renderNotesTab(lec);
+}
+
+// 1. Summary Tab
+function renderSummaryTab(lec) {
+  const box = document.getElementById("tabContent");
+  const q = state.searchQuery.trim().toLowerCase();
+  const items = lec.summary
+    .map((s, idx) => ({ s, idx }))
+    .filter(({ s }) => !q || (s.heading + " " + s.ar + " " + s.en).toLowerCase().includes(q));
+
+  const toolbar = `
+    <div class="sub-toolbar">
+      <div class="seg-group">
+        <button class="seg-btn ${state.summaryLang === "both" ? "active" : ""}" type="button" data-lang="both">عربي + إنجليزي</button>
+        <button class="seg-btn ${state.summaryLang === "ar" ? "active" : ""}" type="button" data-lang="ar">عربي فقط</button>
+        <button class="seg-btn ${state.summaryLang === "en" ? "active" : ""}" type="button" data-lang="en">إنجليزي فقط</button>
+      </div>
+      <button class="btn btn-sm ${state.recallMode ? "btn-primary" : ""}" type="button" id="toggleRecallBtn">
+        🧠 ${state.recallMode ? "إيقاف وضع التسميع" : "وضع التسميع (إخفاء الشرح)"}
+      </button>
+    </div>
+  `;
+
+  const cards = items.length ? items.map(({ s, idx }) => {
+    const bmKey = lec.id + "_" + idx;
+    const isBm = !!state.saved.bookmarkedSummaries[bmKey];
+    const blurCls = state.recallMode ? "recall-blur" : "";
+    const showAr = state.summaryLang === "both" || state.summaryLang === "ar";
+    const showEn = state.summaryLang === "both" || state.summaryLang === "en";
+    return `
+      <div class="card">
+        <div class="summary-card-head">
+          <h3 class="summary-heading">${highlightText(s.heading, state.searchQuery)}</h3>
+          <div style="display:flex;gap:0.35rem;flex-shrink:0">
+            <button class="btn btn-sm ${isBm ? "btn-accent" : ""}" type="button" data-bm-sum="${bmKey}" title="حفظ للمراجعة">${isBm ? "★" : "☆"}</button>
+            <button class="btn btn-sm" type="button" data-copy-sum="${idx}" title="نسخ القسم">📋</button>
+          </div>
+        </div>
+        <div class="${blurCls}" data-revealable="1">
+          ${showAr && s.ar ? `<p class="summary-ar">${highlightText(s.ar, state.searchQuery)}</p>` : ""}
+          ${showEn && s.en ? `<div class="summary-en en" ${!showAr ? 'style="border-top:none;padding-top:0;color:var(--text)"' : ""}>${highlightText(s.en, state.searchQuery)}</div>` : ""}
+        </div>
+      </div>
+    `;
+  }).join("") : `<div class="card empty-box">لا توجد أقسام ملخص مطابقة.</div>`;
+
+  box.innerHTML = toolbar + cards;
+
+  box.querySelectorAll("[data-lang]").forEach((b) => {
+    b.addEventListener("click", () => {
+      state.summaryLang = b.dataset.lang;
+      renderSummaryTab(lec);
+    });
+  });
+  document.getElementById("toggleRecallBtn").addEventListener("click", () => {
+    state.recallMode = !state.recallMode;
+    renderSummaryTab(lec);
+  });
+  box.querySelectorAll("[data-revealable]").forEach((el) => {
+    el.addEventListener("click", () => {
+      if (state.recallMode) el.classList.toggle("revealed");
+    });
+  });
+  box.querySelectorAll("[data-bm-sum]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const key = b.dataset.bmSum;
+      state.saved.bookmarkedSummaries[key] = !state.saved.bookmarkedSummaries[key];
+      saveState();
+      renderSummaryTab(lec);
+    });
+  });
+  box.querySelectorAll("[data-copy-sum]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const s = lec.summary[Number(b.dataset.copySum)];
+      copyText(s.heading + "\n\n" + s.ar + "\n\n" + s.en);
+    });
+  });
+}
+
+// 2. Slides Tab
+function renderSlidesTab(lec) {
+  const box = document.getElementById("tabContent");
+  const q = state.searchQuery.trim().toLowerCase();
+  const filtered = lec.slides.filter((sl) => {
+    const bmKey = lec.id + "_sl_" + sl.num;
+    if (state.onlyBookmarkedSlides && !state.saved.bookmarkedSlides[bmKey]) return false;
+    if (!q) return true;
+    return (sl.title + " " + sl.content + " slide " + sl.num).toLowerCase().includes(q);
+  });
+
+  const bmCount = lec.slides.filter((sl) => state.saved.bookmarkedSlides[lec.id + "_sl_" + sl.num]).length;
+
+  const toolbar = `
+    <div class="sub-toolbar">
+      <div class="seg-group">
+        <button class="seg-btn ${state.slideView === "list" ? "active" : ""}" type="button" data-sview="list">عرض القائمة</button>
+        <button class="seg-btn ${state.slideView === "focus" ? "active" : ""}" type="button" data-sview="focus">قراءة شريحة بشريحة</button>
+      </div>
+      <button class="btn btn-sm ${state.onlyBookmarkedSlides ? "btn-primary" : ""}" type="button" id="filterBmSlidesBtn">
+        ★ المحفوظة (${bmCount})
+      </button>
+    </div>
+  `;
+
+  function slideCardHtml(sl) {
+    const bmKey = lec.id + "_sl_" + sl.num;
+    const isBm = !!state.saved.bookmarkedSlides[bmKey];
+    const imgHtml = sl.image
+      ? `<img class="slide-img" src="${escapeHtml(sl.image)}" alt="Slide ${escapeHtml(sl.num)}" onerror="this.style.display='none'">`
+      : "";
+    return `
+      <div class="card en">
+        <div class="slide-head">
+          <span class="slide-badge">Slide ${escapeHtml(sl.num)}</span>
+          <div style="display:flex;gap:0.35rem">
+            <button class="btn btn-sm ${isBm ? "btn-accent" : ""}" type="button" data-bm-slide="${bmKey}">${isBm ? "★ Saved" : "☆ Save"}</button>
+            <button class="btn btn-sm" type="button" data-copy-slide="${escapeHtml(sl.num)}">📋</button>
+          </div>
+        </div>
+        <h4 class="slide-title">${highlightText(sl.title, state.searchQuery)}</h4>
+        <div class="slide-content">${highlightText(sl.content, state.searchQuery)}</div>
+        ${imgHtml}
+      </div>
+    `;
+  }
+
+  let body = "";
+  if (!filtered.length) {
+    body = `<div class="card empty-box">لا توجد شرائح مطابقة للفلتر الحالي.</div>`;
+  } else if (state.slideView === "list") {
+    body = filtered.map(slideCardHtml).join("");
+  } else {
+    if (state.slideFocusIdx >= filtered.length) state.slideFocusIdx = filtered.length - 1;
+    if (state.slideFocusIdx < 0) state.slideFocusIdx = 0;
+    const cur = filtered[state.slideFocusIdx];
+    const pct = Math.round(((state.slideFocusIdx + 1) / filtered.length) * 100);
+    body = `
+      <div class="progress-wrap" style="margin-bottom:0.85rem">
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <div class="progress-text">${state.slideFocusIdx + 1} / ${filtered.length}</div>
+      </div>
+      ${slideCardHtml(cur)}
+      <div class="focus-nav">
+        <button class="btn" type="button" id="prevSlideBtn" ${state.slideFocusIdx === 0 ? "disabled" : ""}>→ الشريحة السابقة</button>
+        <span style="font-size:0.85rem;color:var(--text-muted)">يمكنك استخدام أسهم لوحة المفاتيح</span>
+        <button class="btn btn-primary" type="button" id="nextSlideBtn" ${state.slideFocusIdx >= filtered.length - 1 ? "disabled" : ""}>الشريحة التالية ←</button>
+      </div>
+    `;
+  }
+
+  box.innerHTML = toolbar + body;
+
+  box.querySelectorAll("[data-sview]").forEach((b) => {
+    b.addEventListener("click", () => {
+      state.slideView = b.dataset.sview;
+      state.slideFocusIdx = 0;
+      renderSlidesTab(lec);
+    });
+  });
+  document.getElementById("filterBmSlidesBtn").addEventListener("click", () => {
+    state.onlyBookmarkedSlides = !state.onlyBookmarkedSlides;
+    state.slideFocusIdx = 0;
+    renderSlidesTab(lec);
+  });
+  box.querySelectorAll("[data-bm-slide]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const key = b.dataset.bmSlide;
+      state.saved.bookmarkedSlides[key] = !state.saved.bookmarkedSlides[key];
+      saveState();
+      renderSlidesTab(lec);
+    });
+  });
+  box.querySelectorAll("[data-copy-slide]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const target = lec.slides.find((sl) => String(sl.num) === String(b.dataset.copySlide));
+      if (target) copyText("Slide " + target.num + ": " + target.title + "\n\n" + target.content);
+    });
+  });
+  const prevBtn = document.getElementById("prevSlideBtn");
+  const nextBtn = document.getElementById("nextSlideBtn");
+  if (prevBtn) prevBtn.addEventListener("click", () => { state.slideFocusIdx--; renderSlidesTab(lec); });
+  if (nextBtn) nextBtn.addEventListener("click", () => { state.slideFocusIdx++; renderSlidesTab(lec); });
+}
+
+// 3. Quiz Tab
+function renderQuizTab(lec) {
+  const box = document.getElementById("tabContent");
+  if (!lec.quiz.length) {
+    box.innerHTML = `<div class="card empty-box">لا توجد أسئلة اختبار مضافة لهذه المحاضرة بعد.</div>`;
+    return;
+  }
+
+  if (!state.quizAnswers[lec.id]) state.quizAnswers[lec.id] = {};
+  const ansMap = state.quizAnswers[lec.id];
+  const answeredKeys = Object.keys(ansMap);
+  const correctCount = answeredKeys.filter((k) => ansMap[k] === lec.quiz[Number(k)].ans).length;
+  const wrongCount = answeredKeys.length - correctCount;
+  const scorePct = lec.quiz.length ? Math.round((correctCount / lec.quiz.length) * 100) : 0;
+
+  if (answeredKeys.length === lec.quiz.length) {
+    const prevBest = state.saved.bestQuizScores[lec.id] || 0;
+    if (scorePct > prevBest) {
+      state.saved.bestQuizScores[lec.id] = scorePct;
+      saveState();
+    }
+  }
+
+  const summaryBar = `
+    <div class="quiz-summary-bar">
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center">
+        <span class="pill primary">أُجيب: ${answeredKeys.length} / ${lec.quiz.length}</span>
+        <span class="pill accent">صحيح: ${correctCount}</span>
+        ${wrongCount ? `<span class="pill" style="background:var(--danger-soft);color:var(--danger);border-color:transparent">خطأ: ${wrongCount}</span>` : ""}
+      </div>
+      <div style="display:flex;gap:0.45rem;flex-wrap:wrap">
+        <button class="btn btn-sm ${state.quizFilterWrong ? "btn-primary" : ""}" type="button" id="filterWrongBtn">مراجعة الأخطاء (${wrongCount})</button>
+        <button class="btn btn-sm" type="button" id="resetQuizBtn">↺ إعادة الاختبار</button>
+      </div>
+    </div>
+  `;
+
+  const letters = ["A", "B", "C", "D", "E", "F"];
+  const visibleQs = lec.quiz
+    .map((q, qi) => ({ q, qi }))
+    .filter(({ q, qi }) => {
+      if (!state.quizFilterWrong) return true;
+      return ansMap[qi] !== undefined && ansMap[qi] !== q.ans;
+    });
+
+  const qHtml = visibleQs.length ? visibleQs.map(({ q, qi }) => {
+    const chosen = ansMap[qi];
+    const isAnswered = chosen !== undefined;
+    const optsHtml = q.options.map((opt, oi) => {
+      let cls = "opt-btn";
+      if (isAnswered) {
+        if (oi === q.ans) cls += " correct";
+        else if (oi === chosen) cls += " wrong";
+      }
+      return `
+        <button class="${cls}" type="button" data-q="${qi}" data-o="${oi}" ${isAnswered ? "disabled" : ""}>
+          <span class="opt-letter">${letters[oi] || (oi + 1)}</span>
+          <span>${escapeHtml(opt)}</span>
+        </button>
+      `;
+    }).join("");
+
+    return `
+      <div class="card en">
+        <div class="q-title">Q${qi + 1}. ${escapeHtml(q.q)}</div>
+        ${optsHtml}
+        ${isAnswered && q.exp ? `<div class="quiz-exp">💡 ${escapeHtml(q.exp)}</div>` : ""}
+      </div>
+    `;
+  }).join("") : `<div class="card empty-box">ممتاز! لا توجد أخطاء مسجلة حالياً.</div>`;
+
+  box.innerHTML = summaryBar + qHtml;
+
+  document.getElementById("filterWrongBtn").addEventListener("click", () => {
+    state.quizFilterWrong = !state.quizFilterWrong;
+    renderQuizTab(lec);
+  });
+  document.getElementById("resetQuizBtn").addEventListener("click", () => {
+    state.quizAnswers[lec.id] = {};
+    state.quizFilterWrong = false;
+    renderQuizTab(lec);
+    showToast("تمت إعادة ضبط الاختبار");
+  });
+  box.querySelectorAll("[data-q]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const qi = Number(btn.dataset.q);
+      const oi = Number(btn.dataset.o);
+      if (state.quizAnswers[lec.id][qi] !== undefined) return;
+      state.quizAnswers[lec.id][qi] = oi;
+      renderQuizTab(lec);
+    });
+  });
+}
+
+// 4. Flashcards Tab (Auto-generated + Anki Export)
+function renderFlashcardsTab(lec) {
+  const box = document.getElementById("tabContent");
+  const allCards = buildFlashcards(lec);
+  if (!allCards.length) {
+    box.innerHTML = `<div class="card empty-box">لا توجد بيانات كافية لتوليد بطاقات مراجعة.</div>`;
+    return;
+  }
+  if (state.fcOrder.length !== allCards.length) {
+    state.fcOrder = allCards.map((_, i) => i);
+  }
+  if (state.fcIndex >= state.fcOrder.length) state.fcIndex = 0;
+  if (state.fcIndex < 0) state.fcIndex = state.fcOrder.length - 1;
+
+  const card = allCards[state.fcOrder[state.fcIndex]];
+  const isMastered = !!state.saved.masteredCards[card.id];
+  const masteredTotal = allCards.filter((c) => state.saved.masteredCards[c.id]).length;
+
+  const toolbar = `
+    <div class="sub-toolbar">
+      <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap">
+        <span class="pill primary">بطاقة ${state.fcIndex + 1} من ${allCards.length}</span>
+        <span class="pill accent">متقنة: ${masteredTotal} / ${allCards.length}</span>
+      </div>
+      <div style="display:flex;gap:0.45rem;flex-wrap:wrap">
+        <button class="btn btn-sm" type="button" id="shuffleFcBtn">🔀 خلط البطاقات</button>
+        <button class="btn btn-sm" type="button" id="exportAnkiBtn">⬇ تصدير إلى Anki (.txt)</button>
+      </div>
+    </div>
+  `;
+
+  const faceHtml = !state.fcFlipped
+    ? `
+      <div>
+        <div class="fc-face-tag">${escapeHtml(card.type)} — الوجه الأمامي</div>
+        <div class="fc-body" style="font-weight:700;font-size:1.12rem">${escapeHtml(card.front)}</div>
+      </div>
+      <div class="fc-hint">اضغط على البطاقة لإظهار الإجابة</div>
+    `
+    : `
+      <div>
+        <div class="fc-face-tag" style="color:var(--accent)">الإجابة والتوضيح</div>
+        ${card.backAr ? `<div class="fc-body" style="margin-bottom:0.75rem">${escapeHtml(card.backAr)}</div>` : ""}
+        ${card.backEn ? `<div class="fc-body en" style="font-size:0.94rem;color:var(--text-muted);border-top:1px dashed var(--border);padding-top:0.65rem">${escapeHtml(card.backEn)}</div>` : ""}
+      </div>
+      <div class="fc-hint">اضغط مجدداً للعودة للسؤال</div>
+    `;
+
+  box.innerHTML = `
+    ${toolbar}
+    <div class="flashcard-stage">
+      <div class="flashcard-box" id="flashcardBox">${faceHtml}</div>
+    </div>
+    <div class="fc-actions">
+      <button class="btn" type="button" id="prevFcBtn">→ السابقة</button>
+      <button class="btn ${isMastered ? "btn-accent" : ""}" type="button" id="masterFcBtn">
+        ${isMastered ? "✓ تم إتقانها" : "○ أتقنت هذه البطاقة"}
+      </button>
+      <button class="btn btn-primary" type="button" id="nextFcBtn">التالية ←</button>
+    </div>
+  `;
+
+  document.getElementById("flashcardBox").addEventListener("click", () => {
+    state.fcFlipped = !state.fcFlipped;
+    renderFlashcardsTab(lec);
+  });
+  document.getElementById("prevFcBtn").addEventListener("click", () => {
+    state.fcIndex = (state.fcIndex - 1 + allCards.length) % allCards.length;
+    state.fcFlipped = false;
+    renderFlashcardsTab(lec);
+  });
+  document.getElementById("nextFcBtn").addEventListener("click", () => {
+    state.fcIndex = (state.fcIndex + 1) % allCards.length;
+    state.fcFlipped = false;
+    renderFlashcardsTab(lec);
+  });
+  document.getElementById("masterFcBtn").addEventListener("click", () => {
+    state.saved.masteredCards[card.id] = !state.saved.masteredCards[card.id];
+    saveState();
+    renderFlashcardsTab(lec);
+  });
+  document.getElementById("shuffleFcBtn").addEventListener("click", () => {
+    for (let i = state.fcOrder.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = state.fcOrder[i];
+      state.fcOrder[i] = state.fcOrder[j];
+      state.fcOrder[j] = tmp;
+    }
+    state.fcIndex = 0;
+    state.fcFlipped = false;
+    renderFlashcardsTab(lec);
+    showToast("تم خلط البطاقات");
+  });
+  document.getElementById("exportAnkiBtn").addEventListener("click", () => {
+    const clean = (t) => String(t || "").replace(/\t/g, " ").replace(/\r?\n/g, "<br>");
+    const lines = allCards.map((c) => {
+      const back = [c.backAr, c.backEn].filter(Boolean).join("<br><br>");
+      return clean(c.front) + "\t" + clean(back);
+    });
+    const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = (lec.id || "lecture") + "_anki.txt";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast("تم تصدير بطاقات Anki بنجاح");
+  });
+}
+
+// 5. Personal Notes Tab
+function renderNotesTab(lec) {
+  const box = document.getElementById("tabContent");
+  const currentNote = state.saved.notes[lec.id] || "";
+  box.innerHTML = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.75rem;flex-wrap:wrap">
+        <div>
+          <h3 style="font-size:1rem;font-weight:800">🗒️ ملاحظاتي الخاصة بهذه المحاضرة</h3>
+          <div style="font-size:0.8rem;color:var(--text-muted)">تُحفظ تلقائياً في متصفحك (LocalStorage)</div>
+        </div>
+        <button class="btn btn-sm" type="button" id="copyNotesBtn">📋 نسخ الملاحظات</button>
+      </div>
+      <textarea id="lecNotesInput" class="notes-area" placeholder="اكتب هنا ملاحظات الدكتور، فخاخ الامتحان، أو روابط الحفظ الخاصة بك...">${escapeHtml(currentNote)}</textarea>
+    </div>
+  `;
+  const ta = document.getElementById("lecNotesInput");
+  ta.addEventListener("input", () => {
+    state.saved.notes[lec.id] = ta.value;
+    saveState();
+  });
+  document.getElementById("copyNotesBtn").addEventListener("click", () => {
+    if (!ta.value.trim()) {
+      showToast("لا توجد ملاحظات لنسخها بعد");
+      return;
+    }
+    copyText(ta.value);
+  });
+}
+
+// Load Local JSON File
+function handleLocalJsonFile(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(String(reader.result));
+      state.db = normalizeDatabase(parsed);
+      state.isSampleMode = false;
+      renderNotice("", "", false);
+      renderHome();
+      showToast("تم تحميل الملف بنجاح (" + state.db.lectures.length + " محاضرة)");
+    } catch (err) {
+      showToast("خطأ في صيغة ملف JSON: تأكد من سلامة الأقواس والفواصل");
+    }
+  };
+  reader.readAsText(file, "UTF-8");
+}
+
+// Fetch ./index.json on startup with graceful sample fallback
+async function loadRemoteIndex() {
+  document.getElementById("loadingCard").classList.remove("hidden");
+  try {
+    const res = await fetch("./index.json?v=" + Date.now());
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    state.db = normalizeDatabase(data);
+    state.isSampleMode = false;
+    document.getElementById("loadingCard").classList.add("hidden");
+    renderNotice("", "", false);
+    renderHome();
+  } catch (e) {
+    state.db = normalizeDatabase(SAMPLE_DB);
+    state.isSampleMode = true;
+    document.getElementById("loadingCard").classList.add("hidden");
+    renderNotice(
+      "info",
+      "<strong>وضع المعاينة التجريبي:</strong> لم يُعثر على ملف <b>index.json</b> سليم بجانب الصفحة حالياً، لذا تُعرض محاضرة تجريبية. يمكنك رفع ملف <b>index.json</b> جاهز بجانب <b>index.html</b> على GitHub أو فتح ملف JSON محلياً من الزر المجاور.",
+      true
+    );
+    renderHome();
+  }
+}
+
+// Event Listeners
+document.getElementById("homeBrandBtn").addEventListener("click", () => {
+  if (state.db) renderHome();
+});
+document.getElementById("backBtn").addEventListener("click", () => {
+  if (state.db) renderHome();
+});
+document.getElementById("themeToggleBtn").addEventListener("click", () => {
+  state.saved.dark = !state.saved.dark;
+  saveState();
+  applyTheme();
+});
+document.getElementById("searchToggleBtn").addEventListener("click", () => {
+  const drawer = document.getElementById("searchDrawer");
+  const isOpen = !drawer.classList.contains("hidden");
+  drawer.classList.toggle("hidden", isOpen);
+  document.getElementById("searchToggleBtn").classList.toggle("active", !isOpen);
+  document.getElementById("pomoDrawer").classList.add("hidden");
+  if (!isOpen) document.getElementById("searchInput").focus();
+});
+document.getElementById("searchInput").addEventListener("input", (e) => {
+  state.searchQuery = e.target.value;
+  if (state.currentLecIndex === null) renderHome();
+  else renderActiveTab();
+});
+document.getElementById("clearSearchBtn").addEventListener("click", () => {
+  state.searchQuery = "";
+  document.getElementById("searchInput").value = "";
+  if (state.currentLecIndex === null) renderHome();
+  else renderActiveTab();
+});
+document.getElementById("pomoToggleBtn").addEventListener("click", () => {
+  const drawer = document.getElementById("pomoDrawer");
+  const isOpen = !drawer.classList.contains("hidden");
+  drawer.classList.toggle("hidden", isOpen);
+  document.getElementById("searchDrawer").classList.add("hidden");
+  document.getElementById("searchToggleBtn").classList.remove("active");
+});
+document.getElementById("pomoStartBtn").addEventListener("click", startPausePomo);
+document.getElementById("pomoResetBtn").addEventListener("click", () => resetPomo());
+document.querySelectorAll("[data-pomo-preset]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-pomo-preset]").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    resetPomo(Number(btn.dataset.pomoPreset));
+  });
+});
+document.getElementById("uploadJsonBtn").addEventListener("click", () => {
+  document.getElementById("jsonFileInput").click();
+});
+document.getElementById("jsonFileInput").addEventListener("change", (e) => {
+  const file = e.target.files && e.target.files[0];
+  handleLocalJsonFile(file);
+  e.target.value = "";
+});
+document.getElementById("completeLecBtn").addEventListener("click", () => {
+  const lec = getCurrentLecture();
+  if (!lec) return;
+  state.saved.completedLecs[lec.id] = !state.saved.completedLecs[lec.id];
+  saveState();
+  updateCompleteButton(lec);
+  showToast(state.saved.completedLecs[lec.id] ? "تم تمييز المحاضرة كمكتملة ✓" : "أُعيدت المحاضرة لقيد الدراسة");
+});
+document.querySelectorAll("#tabsBar .tab-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    state.activeTab = btn.dataset.tab;
+    renderActiveTab();
+  });
+});
+document.addEventListener("keydown", (e) => {
+  if (state.currentLecIndex === null || state.activeTab !== "slides" || state.slideView !== "focus") return;
+  if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+  const lec = getCurrentLecture();
+  if (!lec) return;
+  if (e.key === "ArrowLeft" && state.slideFocusIdx < lec.slides.length - 1) {
+    state.slideFocusIdx++;
+    renderSlidesTab(lec);
+  } else if (e.key === "ArrowRight" && state.slideFocusIdx > 0) {
+    state.slideFocusIdx--;
+    renderSlidesTab(lec);
+  }
+});
+
+// Init
+applyTheme();
+updatePomoUI();
+loadRemoteIndex();
+</script>
+</body>
+</html>
