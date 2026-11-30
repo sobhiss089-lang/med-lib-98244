@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المصطلحات التشريحية الطبية | Lecture 3: Anatomical Medical Terminology</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+    tailwind.config = {
+        darkMode: 'class',
+        theme: {
+            extend: {
+                fontFamily: {
+                    sans: ['Cairo', 'Inter', 'sans-serif'],
+                    en: ['Inter', 'sans-serif'],
+                },
+                colors: {
+                    hematoxylin: { 50: '#eef2ff', 100: '#e0e7ff', 400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 900: '#312e81' },
+                    eosin: { 50: '#fff1f2', 100: '#ffe4e6', 300: '#fda4af', 400: '#fb7185', 500: '#f43f5e', 600: '#e11d48', 700: '#be123c', 900: '#881337' },
+                    medteal: { 50: '#f0fdfa', 300: '#5eead4', 400: '#2dd4bf', 500: '#14b8a6', 600: '#0d9488', 700: '#0f766e', 800: '#115e59' }
+                }
+            }
+        }
+    }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Active Recall Mode */
+        .recall-active .med-term {
+            background-color: #4f46e5;
+            color: transparent !important;
+            border-radius: 6px;
+            padding: 0 6px;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.25s ease;
+        }
+        .recall-active .med-term:hover,
+        .recall-active .med-term.revealed {
+            background-color: rgba(79, 70, 229, 0.15);
+            color: inherit !important;
+        }
+
+        /* 3D Flashcards */
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        .backface-hidden { backface-visibility: hidden; }
+
+        /* Search highlight */
+        .search-hit { outline: 2px solid #14b8a6; outline-offset: 2px; }
+
+        /* Audio button pulse */
+        .speak-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.55rem;
+            height: 1.55rem;
+            border-radius: 0.5rem;
+            background: rgba(20, 184, 166, 0.14);
+            color: #0d9488;
+            transition: all 0.2s ease;
+            vertical-align: middle;
+            margin-inline-start: 0.25rem;
+            cursor: pointer;
+        }
+        .dark .speak-btn { color: #5eead4; background: rgba(20, 184, 166, 0.2); }
+        .speak-btn:hover { background: #0d9488; color: #fff; transform: scale(1.08); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 font-sans antialiased selection:bg-hematoxylin-500 selection:text-white">
+
+    <!-- Reading Progress Bar -->
+    <div class="fixed top-0 left-0 right-0 h-1 z-[60] bg-slate-200/60 dark:bg-slate-800">
+        <div id="readingProgress" class="h-full w-0 bg-gradient-to-l from-hematoxylin-600 via-eosin-500 to-medteal-500 transition-all duration-150"></div>
+    </div>
+
+    <!-- Slim Glassmorphic Sticky Header -->
+    <header class="sticky top-0 z-50 backdrop-blur-xl bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-9 h-9 shrink-0 rounded-xl bg-gradient-to-br from-hematoxylin-600 to-eosin-600 text-white flex items-center justify-center shadow-sm">
+                        <i class="fa-solid fa-book-medical text-sm"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <h1 class="text-sm sm:text-base font-black truncate text-slate-900 dark:text-white">المصطلحات التشريحية الطبية</h1>
+                        <p class="text-[11px] text-slate-500 font-en truncate">Lecture 3: Anatomical Medical Terminology</p>
+                    </div>
+                </div>
+
+                <!-- Compact Study Toolbar -->
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <!-- Instant Audio Speed Toggle -->
+                    <button id="speechRateBtn" title="سرعة النطق الصوتي الفوري" class="px-2 h-8 rounded-lg bg-medteal-50 dark:bg-medteal-900/30 border border-medteal-200 dark:border-medteal-800 text-medteal-700 dark:text-medteal-300 hover:bg-medteal-600 hover:text-white text-[11px] font-en font-bold flex items-center gap-1 transition">
+                        <i class="fa-solid fa-volume-high text-[10px]"></i>
+                        <span id="speechRateLabel">1.0x</span>
+                    </button>
+
+                    <!-- Collapsible Search -->
+                    <button id="searchToggle" title="بحث فوري" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-hematoxylin-100 dark:hover:bg-hematoxylin-900/50 text-slate-600 dark:text-slate-300 flex items-center justify-center transition">
+                        <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                    </button>
+
+                    <!-- Pomodoro Timer -->
+                    <div class="flex items-center bg-medteal-50 dark:bg-medteal-900/30 border border-medteal-200 dark:border-medteal-800 rounded-lg px-2 py-1 gap-1.5">
+                        <button id="pomoBtn" title="تشغيل/إيقاف المؤقت" class="text-medteal-700 dark:text-medteal-300 hover:opacity-80 text-xs font-bold flex items-center gap-1">
+                            <i id="pomoIcon" class="fa-solid fa-play text-[10px]"></i>
+                            <span id="pomoDisplay" class="font-en tabular-nums">25:00</span>
+                        </button>
+                        <button id="pomoModeBtn" title="تبديل 25/5 أو 60/10" class="text-[10px] font-en font-bold px-1.5 py-0.5 rounded bg-white/80 dark:bg-slate-800 text-medteal-700 dark:text-medteal-300 hover:bg-medteal-600 hover:text-white transition">25m</button>
+                    </div>
+
+                    <!-- Active Recall Toggle -->
+                    <button id="recallToggle" title="وضع الاستدعاء النشط" class="px-2.5 h-8 rounded-lg bg-hematoxylin-50 dark:bg-hematoxylin-900/40 text-hematoxylin-700 dark:text-hematoxylin-300 hover:bg-hematoxylin-600 hover:text-white text-xs font-bold flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-eye-slash text-xs"></i>
+                        <span class="hidden sm:inline">استدعاء نشط</span>
+                    </button>
+
+                    <!-- Font Size -->
+                    <div class="hidden md:flex items-center gap-1 bg-slate-100 dark:bg-slate-800 rounded-lg p-0.5">
+                        <button id="fontDec" title="تصغير الخط" class="w-7 h-7 rounded-md hover:bg-white dark:hover:bg-slate-700 text-xs font-bold">A-</button>
+                        <button id="fontInc" title="تكبير الخط" class="w-7 h-7 rounded-md hover:bg-white dark:hover:bg-slate-700 text-xs font-bold">A+</button>
+                    </div>
+
+                    <!-- Notes Drawer -->
+                    <button id="notesToggle" title="دفتر الملاحظات" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-eosin-100 dark:hover:bg-eosin-900/40 text-slate-600 dark:text-slate-300 flex items-center justify-center transition">
+                        <i class="fa-solid fa-note-sticky text-xs"></i>
+                    </button>
+
+                    <!-- Dark Mode -->
+                    <button id="themeToggle" title="تبديل الوضع الليلي" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-amber-400 flex items-center justify-center transition">
+                        <i id="themeIcon" class="fa-solid fa-moon text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Collapsible Search Bar -->
+            <div id="searchBarWrap" class="hidden pt-2.5">
+                <div class="relative flex items-center">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3 text-slate-400 text-xs"></i>
+                    <input id="searchInput" type="text" placeholder="ابحث عن مصطلح، جذر، بادئة، لاحقة، أو شريحة..." class="w-full pr-9 pl-24 py-2 text-xs sm:text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-hematoxylin-500">
+                    <span id="searchCount" class="absolute left-3 text-[11px] font-bold text-slate-400"></span>
+                </div>
+            </div>
+
+            <!-- Single-row Scrollable Quick Nav Pills -->
+            <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 pb-0.5 text-xs font-semibold">
+                <a href="#body-systems" class="shrink-0 px-3 py-1.5 rounded-lg bg-hematoxylin-50 text-hematoxylin-700 dark:bg-hematoxylin-900/40 dark:text-hematoxylin-300 hover:bg-hematoxylin-600 hover:text-white transition"><i class="fa-solid fa-sitemap ml-1"></i>أجهزة الجسم</a>
+<a href="#interactive-lab" class="shrink-0 px-3 py-1.5 rounded-lg bg-medteal-50 text-medteal-700 dark:bg-medteal-900/40 dark:text-medteal-300 hover:bg-medteal-600 hover:text-white transition"><i class="fa-solid fa-flask-vial ml-1"></i>مختبر البناء</a>
+<a href="#sec1-position" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-hematoxylin-600 hover:text-white transition">1. الوضع التشريحي</a>
+<a href="#sec2-regions" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-hematoxylin-600 hover:text-white transition">2. المناطق التشريحية</a>
+<a href="#sec3-directions" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-hematoxylin-600 hover:text-white transition">3. الاتجاهات التشريحية</a>
+<a href="#sec4-planes" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-hematoxylin-600 hover:text-white transition">4. المستويات والوضعيات</a>
+<a href="#sec5-movements" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-hematoxylin-600 hover:text-white transition">5. الحركات المفصلية</a>
+<a href="#sec6-cavities" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-hematoxylin-600 hover:text-white transition">6. التجاويف والأرباع</a>
+<a href="#sec7-clinical" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-hematoxylin-600 hover:text-white transition">7. التطبيق السريري والأخطاء</a>
+<a href="#usmle-step1" class="shrink-0 px-3 py-1.5 rounded-lg bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 hover:bg-amber-500 hover:text-white transition"><i class="fa-solid fa-award ml-1"></i>USMLE Step 1</a>
+<a href="#flashcards" class="shrink-0 px-3 py-1.5 rounded-lg bg-medteal-50 text-medteal-700 dark:bg-medteal-900/40 dark:text-medteal-300 hover:bg-medteal-600 hover:text-white transition"><i class="fa-solid fa-clone ml-1"></i>البطاقات</a>
+<a href="#quiz" class="shrink-0 px-3 py-1.5 rounded-lg bg-gradient-to-l from-hematoxylin-600 to-eosin-600 text-white hover:opacity-90 transition"><i class="fa-solid fa-clipboard-check ml-1"></i>بنك الأسئلة</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main id="contentRoot" class="max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-10">
+
+        <!-- Hero Section -->
+        <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-hematoxylin-900 to-slate-900 text-white p-6 sm:p-10 shadow-xl">
+            <div class="absolute -top-24 -left-24 w-72 h-72 bg-eosin-500/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -right-24 w-80 h-80 bg-medteal-500/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="relative z-10 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-bold text-medteal-300">
+                        <i class="fa-solid fa-graduation-cap"></i> المصطلحات الطبية — المحاضرة 3 (أ.د. أيمن البلخي)
+                    </span>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-medteal-500/25 border border-medteal-400/30 text-xs font-bold text-medteal-200">
+                            <i class="fa-solid fa-volume-high"></i> نطق صوتي فوري مفعّل
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-hematoxylin-500/30 border border-hematoxylin-400/30 text-xs font-bold">
+                            <i class="fa-solid fa-layer-group text-medteal-300"></i> تغطية كاملة: 54 شريحة
+                        </span>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="text-2xl sm:text-4xl font-black tracking-tight mb-2">المصطلحات التشريحية الطبية</h2>
+                    <p class="text-sm sm:text-base text-slate-300 font-en">Lecture 3: Anatomical Medical Terminology</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 searchable-item">
+    <div class="flex items-center gap-2 text-medteal-300 font-bold text-xs mb-1">
+        <i class="fa-solid fa-person"></i> الوضع التشريحي القياسي (Anatomical Position)
+    </div>
+    <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">الجسم واقف مستقيم، الرأس والعينان للأمام، الذراعان بجانب الجسم مع <strong>راحتي اليدين للأمام</strong> و<strong>الإبهامين للوحشي (الخارج)</strong>، والقدمان متوازيتان تقريباً وأصابعهما للأمام. يبقى هو المرجع الثابت حتى لو كان المريض مستلقياً أو جالساً.</p>
+</div>
+<div class="p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 searchable-item">
+    <div class="flex items-center gap-2 text-medteal-300 font-bold text-xs mb-1">
+        <i class="fa-solid fa-compass"></i> أزواج الاتجاهات والمستويات التشريحية
+    </div>
+    <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">ثنائيات متقابلة (<span class="med-term font-en font-bold">Anterior/Posterior</span>، <span class="med-term font-en font-bold">Superior/Inferior</span>، <span class="med-term font-en font-bold">Medial/Lateral</span>، <span class="med-term font-en font-bold">Proximal/Distal</span>، <span class="med-term font-en font-bold">Superficial/Deep</span>) تُقرأ عبر 3 مستويات رئيسية: السهمي والإكليلي والمعترض.</p>
+</div>
+<div class="p-4 rounded-2xl bg-eosin-500/20 backdrop-blur-md border border-eosin-400/30 searchable-item">
+    <div class="flex items-center gap-2 text-eosin-300 font-bold text-xs mb-1">
+        <i class="fa-solid fa-triangle-exclamation"></i> قاعدة اليمين واليسار والشعاعيات (R / L)
+    </div>
+    <p class="text-xs sm:text-sm text-slate-100 leading-relaxed">اليمين واليسار يعنيان دائماً <strong>يمين ويسار المريض</strong> لا الفاحص! وفي الصور الشعاعية (CT/MRI/X-ray) تحقّق دوماً من علامتي <strong>R</strong> و <strong>L</strong> ومن المستوى والاتجاه قبل وصف أي آفة.</p>
+</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature 1: Classification by Body Systems -->
+        <section id="body-systems" class="space-y-5 scroll-mt-28">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-hematoxylin-500/15 text-hematoxylin-600 dark:text-hematoxylin-400 flex items-center justify-center font-black">
+                        <i class="fa-solid fa-sitemap"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-black text-slate-900 dark:text-white">التصنيف حسب أجهزة الجسم</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 font-en">Body Systems Terminology Atlas + Instant Pronunciation</p>
+                    </div>
+                </div>
+                <span id="sysCountBadge" class="px-3 py-1.5 rounded-xl bg-hematoxylin-50 dark:bg-hematoxylin-900/30 text-hematoxylin-700 dark:text-hematoxylin-300 text-xs font-bold border border-hematoxylin-200 dark:border-hematoxylin-800"></span>
+            </div>
+            <div id="bodySystemFilters" class="flex flex-wrap gap-2"></div>
+            <div id="bodySystemGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- Feature 2: Interactive Word-Building Lab -->
+        <section id="interactive-lab" class="scroll-mt-28">
+            <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-700 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-medteal-500/20 text-medteal-300 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-flask-vial"></i>
+                        </span>
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-black">مختبر بناء المصطلحات الطبية التفاعلي</h2>
+                            <p class="text-xs sm:text-sm text-slate-300 font-en">Interactive Medical Word-Building Lab + Auto Combining-Vowel Rule</p>
+                        </div>
+                    </div>
+                    <button id="wbRandomBtn" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-wand-magic-sparkles text-medteal-300"></i> تركيب عشوائي
+                    </button>
+                </div>
+
+                <!-- Builder Selectors -->
+                <div class="grid sm:grid-cols-3 gap-4">
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-hematoxylin-300 block">1. البادئة (Prefix) — اختياري</label>
+                        <select id="wbPrefix" class="w-full p-3 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-hematoxylin-500"></select>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-medteal-300 block">2. الجذر / الصيغة الرابطة (Root / Combining Form)</label>
+                        <select id="wbRoot" class="w-full p-3 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-medteal-500"></select>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-eosin-300 block">3. اللاحقة (Suffix)</label>
+                        <select id="wbSuffix" class="w-full p-3 rounded-xl bg-slate-950/80 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-eosin-500"></select>
+                    </div>
+                </div>
+
+                <!-- Live Constructed Result -->
+                <div class="rounded-2xl bg-slate-950/70 border border-slate-700/80 p-5 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[11px] text-slate-400 block mb-1">المصطلح الطبي الناتج (Constructed Term)</span>
+                            <div class="flex items-center gap-3 flex-wrap">
+                                <span id="wbResultTerm" class="text-2xl sm:text-3xl font-black font-en text-white tracking-wide"></span>
+                                <button id="wbSpeakBtn" class="px-3.5 py-1.5 rounded-xl bg-medteal-600 hover:bg-medteal-500 text-white text-xs font-bold flex items-center gap-1.5 shadow transition">
+                                    <i class="fa-solid fa-volume-high"></i> انطق المصطلح
+                                </button>
+                            </div>
+                        </div>
+                        <div id="wbRuleBadge" class="px-3 py-1.5 rounded-xl bg-hematoxylin-500/20 border border-hematoxylin-400/30 text-xs font-bold text-hematoxylin-200"></div>
+                    </div>
+
+                    <div id="wbBreakdown" class="flex flex-wrap items-center gap-2 text-xs"></div>
+                    <div id="wbMeaning" class="p-3.5 rounded-xl bg-white/5 border border-white/10 text-sm text-slate-200 leading-relaxed"></div>
+                </div>
+
+                <!-- Quick Presets from Lecture -->
+                <div class="space-y-2">
+                    <span class="text-xs font-bold text-slate-400 block">أمثلة سريعة من المحاضرة (اضغط للتفكيك والنطق):</span>
+                    <div id="wbPresets" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                
+            </div>
+        </section>
+
+        <!-- Core University Lecture Sections -->
+        <div id="lectureSections" class="space-y-10">
+            <section id="sec1-position" class="space-y-5 scroll-mt-28">
+    <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-hematoxylin-500/15 text-hematoxylin-600 dark:text-hematoxylin-400 flex items-center justify-center font-black">01</div>
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">الوضع التشريحي القياسي وقاعدة اليمين واليسار</h2>
+                <p class="text-sm text-slate-500 font-en">Standard Anatomical Position, Reference Rules &amp; Radiology Markers</p>
+            </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-en font-bold text-slate-500">Slides 1–12</span>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+<div class="searchable-item bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 hover:shadow-md hover:border-hematoxylin-400 transition flex flex-col justify-between">
+    <div>
+        <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="w-10 h-10 rounded-xl bg-hematoxylin-100 dark:bg-hematoxylin-900/40 text-hematoxylin-600 dark:text-hematoxylin-400 flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-bullseye"></i>
+            </span>
+            <div class="flex items-center gap-1.5 min-w-0">
+                <span class="font-en text-xs font-bold text-slate-500 dark:text-slate-400 truncate">Learning Objectives</span>
+                <button type="button" class="speak-btn" data-speak="Learning Objectives" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button>
+                <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[10px] font-en font-bold text-slate-500">Slides 1–6</span>
+            </div>
+        </div>
+        <h3 class="font-bold text-base mb-1.5 text-slate-900 dark:text-white">أهداف المحاضرة وخريطة الطريق (6 مراحل)</h3>
+        <div class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">تعلّم اللغة المكانية للجسم: <strong>أين تقع البنية وكيف نصفها بدقة؟</strong><br>1) <span class="med-term font-en font-bold">Standard Position</span> الوضع القياسي.<br>2) <span class="med-term font-en font-bold">Directional Terms</span> الاتجاهات التشريحية.<br>3) <span class="med-term font-en font-bold">Planes & Sections</span> المستويات والمقاطع.<br>4) <span class="med-term font-en font-bold">Movements</span> الحركات المفصلية.<br>5) <span class="med-term font-en font-bold">Regions & Cavities</span> المناطق والتجاويف.<br>6) <span class="med-term font-en font-bold">Clinical Language</span> التطبيق السريري والشعاعي.</div>
+    </div>
+</div>
+<div class="searchable-item bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 hover:shadow-md hover:border-hematoxylin-400 transition flex flex-col justify-between">
+    <div>
+        <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="w-10 h-10 rounded-xl bg-hematoxylin-100 dark:bg-hematoxylin-900/40 text-hematoxylin-600 dark:text-hematoxylin-400 flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-shield-halved"></i>
+            </span>
+            <div class="flex items-center gap-1.5 min-w-0">
+                <span class="font-en text-xs font-bold text-slate-500 dark:text-slate-400 truncate">Why Standardized Language?</span>
+                <button type="button" class="speak-btn" data-speak="Why Standardized Language?" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button>
+                <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[10px] font-en font-bold text-slate-500">Slide 7</span>
+            </div>
+        </div>
+        <h3 class="font-bold text-base mb-1.5 text-slate-900 dark:text-white">لماذا نحتاج لغة تشريحية معيارية؟</h3>
+        <div class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">• <strong>الدقة (Precision):</strong> قول <span class="med-term font-en font-bold">Right upper quadrant pain</span> أدق بكثير من «ألم فوق البطن».<br>• <strong>تواصل الفريق (Team Communication):</strong> لغة مشتركة بين الأطباء والتمريض والأشعة والجراحة.<br>• <strong>التوثيق الآمن (Safe Documentation):</strong> يقلّل الغموض في الفحوصات والتقارير والإجراءات الجراحية.</div>
+    </div>
+</div>
+<div class="searchable-item bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 hover:shadow-md hover:border-hematoxylin-400 transition flex flex-col justify-between">
+    <div>
+        <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="w-10 h-10 rounded-xl bg-hematoxylin-100 dark:bg-hematoxylin-900/40 text-hematoxylin-600 dark:text-hematoxylin-400 flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-person"></i>
+            </span>
+            <div class="flex items-center gap-1.5 min-w-0">
+                <span class="font-en text-xs font-bold text-slate-500 dark:text-slate-400 truncate">Standard Anatomical Position</span>
+                <button type="button" class="speak-btn" data-speak="Standard Anatomical Position" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button>
+                <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[10px] font-en font-bold text-slate-500">Slides 8–10</span>
+            </div>
+        </div>
+        <h3 class="font-bold text-base mb-1.5 text-slate-900 dark:text-white">مواصفات الوضع التشريحي القياسي</h3>
+        <div class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">1. الجسم واقف مستقيم (<span class="med-term font-en font-bold">Body erect</span>)، والرأس والعينان متجهتان للأمام.<br>2. الذراعان بجانب الجسم.<br>3. راحتا اليدين متجهتان للأمام (<span class="med-term font-en font-bold">Palms face forward</span>) والإبهامان للخارج/الوحشي (<span class="med-term font-en font-bold">Thumbs pointing laterally</span>).<br>4. القدمان متوازيتان تقريباً ومتباعدتان قليلاً (<span class="med-term font-en font-bold">Feet slightly apart</span>) وأصابع القدمين للأمام.</div>
+    </div>
+</div>
+</div><div class="searchable-item rounded-2xl border p-4 bg-eosin-50 dark:bg-eosin-900/25 border-eosin-200 dark:border-eosin-800 text-eosin-900 dark:text-eosin-100">
+    <div class="flex items-center gap-2 font-bold text-sm mb-1">
+        <i class="fa-solid fa-triangle-exclamation text-eosin-600"></i> قاعدة ذهبية (Slides 11–12): الوضع المرجعي ليس وضعية المريض الفعلية!
+    </div>
+    <div class="text-sm leading-relaxed">• <strong>تذكّر:</strong> تُفسَّر اتجاهات الجسم دائماً كما لو أن المريض في الوضع التشريحي القياسي، حتى لو كان مستلقياً أو جالساً.<br>• <strong>يمين ويسار المريض (Patient's Right & Left):</strong> هما يمين المريض ويساره، <strong>لا</strong> يمين الشخص الذي يقف أمامه.<br>• <strong>في الصور الشعاعية:</strong> تحقّق دوماً من علامتي <strong>R</strong> و <strong>L</strong> قبل وصف الجهة.</div>
+</div>
+</section>
+<section id="sec2-regions" class="space-y-5 scroll-mt-28">
+    <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-hematoxylin-500/15 text-hematoxylin-600 dark:text-hematoxylin-400 flex items-center justify-center font-black">02</div>
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">المصطلحات الناحية: القسم المحوري والطرفي</h2>
+                <p class="text-sm text-slate-500 font-en">Regional Terms: Axial (Head, Neck, Trunk) vs. Appendicular (Limbs)</p>
+            </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-en font-bold text-slate-500">Slides 13–15, 35–36</span>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+<div class="searchable-item bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 hover:shadow-md hover:border-hematoxylin-400 transition flex flex-col justify-between">
+    <div>
+        <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="w-10 h-10 rounded-xl bg-hematoxylin-100 dark:bg-hematoxylin-900/40 text-hematoxylin-600 dark:text-hematoxylin-400 flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-arrows-up-down"></i>
+            </span>
+            <div class="flex items-center gap-1.5 min-w-0">
+                <span class="font-en text-xs font-bold text-slate-500 dark:text-slate-400 truncate">Axial Portion</span>
+                <button type="button" class="speak-btn" data-speak="Axial Portion" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button>
+                <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[10px] font-en font-bold text-slate-500">Slide 13</span>
+            </div>
+        </div>
+        <h3 class="font-bold text-base mb-1.5 text-slate-900 dark:text-white">القسم المحوري (Axial)</h3>
+        <div class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">الجزء الرئيسي من الجسم ويشمل: <strong>الرأس</strong> (<span class="med-term font-en font-bold">Head</span>)، <strong>العنق</strong> (<span class="med-term font-en font-bold">Neck</span>)، و<strong>الجذع</strong> (<span class="med-term font-en font-bold">Trunk</span>) الذي يضم الصدر (<span class="med-term font-en font-bold">Thorax</span>) والبطن (<span class="med-term font-en font-bold">Abdomen</span>) والحوض (<span class="med-term font-en font-bold">Pelvis</span>).</div>
+    </div>
+</div>
+<div class="searchable-item bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 hover:shadow-md hover:border-hematoxylin-400 transition flex flex-col justify-between">
+    <div>
+        <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="w-10 h-10 rounded-xl bg-hematoxylin-100 dark:bg-hematoxylin-900/40 text-hematoxylin-600 dark:text-hematoxylin-400 flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-hand"></i>
+            </span>
+            <div class="flex items-center gap-1.5 min-w-0">
+                <span class="font-en text-xs font-bold text-slate-500 dark:text-slate-400 truncate">Appendicular Portion</span>
+                <button type="button" class="speak-btn" data-speak="Appendicular Portion" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button>
+                <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[10px] font-en font-bold text-slate-500">Slide 13</span>
+            </div>
+        </div>
+        <h3 class="font-bold text-base mb-1.5 text-slate-900 dark:text-white">القسم الطرفي (Appendicular)</h3>
+        <div class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">الأطراف العلوية والسفلية (<span class="med-term font-en font-bold">Limbs</span>) المتصلة بالمحور (<span class="med-term font-en font-bold">Axis</span>). أمثلة: <span class="med-term font-en font-bold">Brachial</span> يشير للذراع، و<span class="med-term font-en font-bold">Pedal</span> يشير للقدم.</div>
+    </div>
+</div>
+<div class="searchable-item bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 hover:shadow-md hover:border-hematoxylin-400 transition flex flex-col justify-between">
+    <div>
+        <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="w-10 h-10 rounded-xl bg-hematoxylin-100 dark:bg-hematoxylin-900/40 text-hematoxylin-600 dark:text-hematoxylin-400 flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-stethoscope"></i>
+            </span>
+            <div class="flex items-center gap-1.5 min-w-0">
+                <span class="font-en text-xs font-bold text-slate-500 dark:text-slate-400 truncate">Clinical Usage</span>
+                <button type="button" class="speak-btn" data-speak="Clinical Usage" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button>
+                <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[10px] font-en font-bold text-slate-500">Slides 35–36</span>
+            </div>
+        </div>
+        <h3 class="font-bold text-base mb-1.5 text-slate-900 dark:text-white">تطبيقات سريرية يومية لمصطلحات المناطق</h3>
+        <div class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">تُستخدم في الفحص السريري الدقيق: <span class="med-term font-en font-bold">Cervical lymph nodes</span>، <span class="med-term font-en font-bold">Axillary lymph nodes</span>، <span class="med-term font-en font-bold">Brachial artery</span>، <span class="med-term font-en font-bold">Cubital fossa</span>، <span class="med-term font-en font-bold">Carpal tunnel</span>، <span class="med-term font-en font-bold">Femoral pulse</span>، <span class="med-term font-en font-bold">Patellar reflex</span>.</div>
+    </div>
+</div>
+</div><div class="searchable-item bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+    <div class="px-5 py-3 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 font-bold text-sm text-slate-800 dark:text-slate-100">جدول المصطلحات الناحية للرأس والعنق والجذع — القسم المحوري (Slides 14 &amp; 35)</div>
+    <div class="overflow-x-auto">
+        <table class="w-full text-sm text-right">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold">
+                <tr><th class="px-5 py-3.5">المصطلح العلمي (Scientific)</th><th class="px-5 py-3.5">الاسم الشائع (Common)</th><th class="px-5 py-3.5">المعنى بالعربية</th><th class="px-5 py-3.5">مثال سريري</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Cephalic</span> <button type="button" class="speak-btn" data-speak="Cephalic" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Head</td><td class="px-5 py-3.5">الرأس</td><td class="px-5 py-3.5">Cephalic region</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Occipital</span> <button type="button" class="speak-btn" data-speak="Occipital" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Back of head</td><td class="px-5 py-3.5">القفوي (خلف الرأس)</td><td class="px-5 py-3.5">Occipital headache</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Frontal</span> <button type="button" class="speak-btn" data-speak="Frontal" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Forehead</td><td class="px-5 py-3.5">الجبهي (الجبهة)</td><td class="px-5 py-3.5">Frontal sinus</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Orbital</span> <button type="button" class="speak-btn" data-speak="Orbital" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Eye cavity</td><td class="px-5 py-3.5">الحجاجي (جوف العين)</td><td class="px-5 py-3.5">Orbital rim</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Buccal</span> <button type="button" class="speak-btn" data-speak="Buccal" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Cheek</td><td class="px-5 py-3.5">الشدقي (الخد)</td><td class="px-5 py-3.5">Buccal mucosa</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Mental</span> <button type="button" class="speak-btn" data-speak="Mental" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Chin</td><td class="px-5 py-3.5">الذقني (الذقن)</td><td class="px-5 py-3.5">Mental nerve</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Otic</span> <button type="button" class="speak-btn" data-speak="Otic" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Ear</td><td class="px-5 py-3.5">الأذني (الأذن)</td><td class="px-5 py-3.5">Otic drops</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Nasal</span> <button type="button" class="speak-btn" data-speak="Nasal" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Nose</td><td class="px-5 py-3.5">الأنفي (الأنف)</td><td class="px-5 py-3.5">Nasal septum</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Oral</span> <button type="button" class="speak-btn" data-speak="Oral" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Mouth</td><td class="px-5 py-3.5">الفموي (الفم)</td><td class="px-5 py-3.5">Oral cavity</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Cervical</span> <button type="button" class="speak-btn" data-speak="Cervical" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Neck</td><td class="px-5 py-3.5">العنقي (العنق)</td><td class="px-5 py-3.5">Cervical lymph nodes</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Thoracic / Pectoral</span> <button type="button" class="speak-btn" data-speak="Thoracic / Pectoral" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Chest</td><td class="px-5 py-3.5">الصدري (الصدر)</td><td class="px-5 py-3.5">Thoracic cavity</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Sternum</span> <button type="button" class="speak-btn" data-speak="Sternum" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Breastbone</td><td class="px-5 py-3.5">عظم القص</td><td class="px-5 py-3.5">Sternal angle</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Mammary</span> <button type="button" class="speak-btn" data-speak="Mammary" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Breast</td><td class="px-5 py-3.5">الثديي (الثدي)</td><td class="px-5 py-3.5">Mammary gland</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Abdominal</span> <button type="button" class="speak-btn" data-speak="Abdominal" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Abdomen</td><td class="px-5 py-3.5">البطني (البطن)</td><td class="px-5 py-3.5">Abdominal pain</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Umbilical</span> <button type="button" class="speak-btn" data-speak="Umbilical" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Navel</td><td class="px-5 py-3.5">السُرّي (السرة)</td><td class="px-5 py-3.5">Umbilical region</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Pelvic</span> <button type="button" class="speak-btn" data-speak="Pelvic" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Pelvis</td><td class="px-5 py-3.5">الحوضي (الحوض)</td><td class="px-5 py-3.5">Pelvic organs</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Inguinal</span> <button type="button" class="speak-btn" data-speak="Inguinal" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Groin</td><td class="px-5 py-3.5">الإربي / المغبني</td><td class="px-5 py-3.5">Inguinal canal</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Coxal</span> <button type="button" class="speak-btn" data-speak="Coxal" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Hip</td><td class="px-5 py-3.5">الوركي (الورك)</td><td class="px-5 py-3.5">Hip joint (Coxal)</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Genital</span> <button type="button" class="speak-btn" data-speak="Genital" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Reproductive organs</td><td class="px-5 py-3.5">الأعضاء التناسلية (التكاثرية)</td><td class="px-5 py-3.5">Genital tract</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Dorsum / Dorsal</span> <button type="button" class="speak-btn" data-speak="Dorsum / Dorsal" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Back</td><td class="px-5 py-3.5">الظهر / السطح الخلفي</td><td class="px-5 py-3.5">Dorsal surface</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Vertebra</span> <button type="button" class="speak-btn" data-speak="Vertebra" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Spinal column</td><td class="px-5 py-3.5">فقرة (العمود الفقري)</td><td class="px-5 py-3.5">Vertebral canal</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Lumbar</span> <button type="button" class="speak-btn" data-speak="Lumbar" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Lower back</td><td class="px-5 py-3.5">القطني (أسفل الظهر)</td><td class="px-5 py-3.5">Lumbar puncture</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Sacrum</span> <button type="button" class="speak-btn" data-speak="Sacrum" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Between hips</td><td class="px-5 py-3.5">العجز (بين الوركين)</td><td class="px-5 py-3.5">Sacral region</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Gluteus</span> <button type="button" class="speak-btn" data-speak="Gluteus" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Buttocks</td><td class="px-5 py-3.5">الإلية (الأرداف)</td><td class="px-5 py-3.5">Gluteal injection</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div><div class="searchable-item bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+    <div class="px-5 py-3 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 font-bold text-sm text-slate-800 dark:text-slate-100">جدول المصطلحات الناحية للأطراف العلوية والسفلية — القسم الطرفي (Slides 15, 35 &amp; 36)</div>
+    <div class="overflow-x-auto">
+        <table class="w-full text-sm text-right">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold">
+                <tr><th class="px-5 py-3.5">المصطلح العلمي (Scientific)</th><th class="px-5 py-3.5">الاسم الشائع (Common)</th><th class="px-5 py-3.5">المعنى بالعربية</th><th class="px-5 py-3.5">مثال من المحاضرة</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Acromial / Deltoid</span> <button type="button" class="speak-btn" data-speak="Acromial / Deltoid" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Point of shoulder / Shoulder</td><td class="px-5 py-3.5">الناتئ الأخرمي / الدالي (الكتف)</td><td class="px-5 py-3.5">Shoulder pain</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Axillary</span> <button type="button" class="speak-btn" data-speak="Axillary" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Armpit</td><td class="px-5 py-3.5">الإبطي (الإبط)</td><td class="px-5 py-3.5">Axillary lymph nodes</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Brachium / Brachial</span> <button type="button" class="speak-btn" data-speak="Brachium / Brachial" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Upper arm</td><td class="px-5 py-3.5">الذراع / العضد</td><td class="px-5 py-3.5">Brachial artery</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Cubital / Olecranal</span> <button type="button" class="speak-btn" data-speak="Cubital / Olecranal" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Elbow</td><td class="px-5 py-3.5">المرفقي / الزُّجّي (المرفق)</td><td class="px-5 py-3.5">Cubital fossa</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Antecubital</span> <button type="button" class="speak-btn" data-speak="Antecubital" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Front of elbow</td><td class="px-5 py-3.5">أمام المرفق</td><td class="px-5 py-3.5">Antecubital vein (سحب الدم)</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Antebrachial</span> <button type="button" class="speak-btn" data-speak="Antebrachial" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Forearm</td><td class="px-5 py-3.5">الساعدي (الساعد)</td><td class="px-5 py-3.5">Antebrachial muscles</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Carpus / Carpal</span> <button type="button" class="speak-btn" data-speak="Carpus / Carpal" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Wrist</td><td class="px-5 py-3.5">الرسغ (المعصم)</td><td class="px-5 py-3.5">Carpal tunnel</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Palmar</span> <button type="button" class="speak-btn" data-speak="Palmar" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Palm</td><td class="px-5 py-3.5">راحة اليد</td><td class="px-5 py-3.5">Palmar surface</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Digital</span> <button type="button" class="speak-btn" data-speak="Digital" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Finger</td><td class="px-5 py-3.5">أصابع اليد</td><td class="px-5 py-3.5">Digital pulse</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Femur / Femoral</span> <button type="button" class="speak-btn" data-speak="Femur / Femoral" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Thigh</td><td class="px-5 py-3.5">الفخذ</td><td class="px-5 py-3.5">Femoral pulse</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Patellar</span> <button type="button" class="speak-btn" data-speak="Patellar" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Front of knee</td><td class="px-5 py-3.5">الرضفي (أمام الركبة)</td><td class="px-5 py-3.5">Patellar reflex</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Popliteal</span> <button type="button" class="speak-btn" data-speak="Popliteal" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Back of knee</td><td class="px-5 py-3.5">المأبضي (خلف الركبة)</td><td class="px-5 py-3.5">Popliteal artery</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Crural</span> <button type="button" class="speak-btn" data-speak="Crural" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Leg</td><td class="px-5 py-3.5">الساق</td><td class="px-5 py-3.5">Crural region</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Tarsal</span> <button type="button" class="speak-btn" data-speak="Tarsal" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Instep / Ankle</td><td class="px-5 py-3.5">الرصغ (الكاحل)</td><td class="px-5 py-3.5">Tarsal bones</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Pedal</span> <button type="button" class="speak-btn" data-speak="Pedal" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Foot</td><td class="px-5 py-3.5">القدم</td><td class="px-5 py-3.5">Pedal edema</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Plantar</span> <button type="button" class="speak-btn" data-speak="Plantar" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">Sole</td><td class="px-5 py-3.5">أخمص القدم</td><td class="px-5 py-3.5">Plantar surface</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</section>
+<section id="sec3-directions" class="space-y-5 scroll-mt-28">
+    <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-hematoxylin-500/15 text-hematoxylin-600 dark:text-hematoxylin-400 flex items-center justify-center font-black">03</div>
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">أزواج الاتجاهات التشريحية الأساسية والإضافية</h2>
+                <p class="text-sm text-slate-500 font-en">Anatomical Directional Terms, Midline Rules &amp; Quick Check</p>
+            </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-en font-bold text-slate-500">Slides 16–24</span>
+    </div>
+    <div class="searchable-item bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+    <div class="px-5 py-3 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 font-bold text-sm text-slate-800 dark:text-slate-100">أزواج الاتجاهات التشريحية الأساسية (Slides 16–21)</div>
+    <div class="overflow-x-auto">
+        <table class="w-full text-sm text-right">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold">
+                <tr><th class="px-5 py-3.5">المصطلح (Term)</th><th class="px-5 py-3.5">المرادف / العربي</th><th class="px-5 py-3.5">المعنى الدقيق</th><th class="px-5 py-3.5">مثال من المحاضرة</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Anterior</span> / Ventral <button type="button" class="speak-btn" data-speak="Anterior / Ventral" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">أمامي / بطني</td><td class="px-5 py-3.5">نحو السطح الأمامي للجسم</td><td class="px-5 py-3.5">The sternum is anterior to the heart (القص أمام القلب)</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Posterior</span> / Dorsal <button type="button" class="speak-btn" data-speak="Posterior / Dorsal" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">خلفي / ظهري</td><td class="px-5 py-3.5">نحو السطح الخلفي للجسم</td><td class="px-5 py-3.5">The vertebral column is posterior to the heart (العمود الفقري خلف القلب)</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Superior</span> / Cranial <button type="button" class="speak-btn" data-speak="Superior / Cranial" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">أعلى / قحفي</td><td class="px-5 py-3.5">أقرب إلى الرأس أو أعلى نسبياً</td><td class="px-5 py-3.5">The head is superior to the chest; chest superior to abdomen</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Inferior</span> / Caudal <button type="button" class="speak-btn" data-speak="Inferior / Caudal" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">أسفل / ذيلي</td><td class="px-5 py-3.5">أقرب إلى القدمين أو أدنى نسبياً</td><td class="px-5 py-3.5">The bladder is inferior to the kidneys; stomach inferior to diaphragm</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Medial</span> <button type="button" class="speak-btn" data-speak="Medial" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">إنسي</td><td class="px-5 py-3.5">أقرب إلى الخط الناصف (Midline)</td><td class="px-5 py-3.5">The nose is medial to the eyes (الأنف إنسي بالنسبة للعينين)</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Lateral</span> <button type="button" class="speak-btn" data-speak="Lateral" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">وحشي (جانبي)</td><td class="px-5 py-3.5">أبعد عن الخط الناصف</td><td class="px-5 py-3.5">The ears are lateral to the nose (الأذنان وحشيتان بالنسبة للأنف)</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Intermediate</span> <button type="button" class="speak-btn" data-speak="Intermediate" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">متوسط</td><td class="px-5 py-3.5">بين بنيتين (إنسية ووحشية)</td><td class="px-5 py-3.5">الترقوة متوسطة بين القص والكتف</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Proximal</span> <button type="button" class="speak-btn" data-speak="Proximal" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">أقرب (داني)</td><td class="px-5 py-3.5">أقرب لمنشأ الطرف أو نقطة اتصاله بالجذع (للأطراف والأوعية والأعصاب)</td><td class="px-5 py-3.5">The elbow is proximal to the wrist relative to the shoulder</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Distal</span> <button type="button" class="speak-btn" data-speak="Distal" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">أبعد (قاصي)</td><td class="px-5 py-3.5">أبعد عن منشأ الطرف</td><td class="px-5 py-3.5">The fingers are distal to the wrist relative to the shoulder</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Superficial</span> / External <button type="button" class="speak-btn" data-speak="Superficial / External" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">سطحي / خارجي</td><td class="px-5 py-3.5">أقرب إلى سطح الجسم</td><td class="px-5 py-3.5">The skin is superficial to the muscles (الجلد سطحي بالنسبة للعضلات)</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Deep</span> / Internal <button type="button" class="speak-btn" data-speak="Deep / Internal" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">عميق / داخلي</td><td class="px-5 py-3.5">أبعد عن سطح الجسم (العمق وحده لا يحدد الأمامي/الخلفي)</td><td class="px-5 py-3.5">The bones are deep to the skin (العظام عميقة بالنسبة للجلد)</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div><div class="searchable-item bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+    <div class="px-5 py-3 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 font-bold text-sm text-slate-800 dark:text-slate-100">الاتجاهات التشريحية الإضافية (Slide 22)</div>
+    <div class="overflow-x-auto">
+        <table class="w-full text-sm text-right">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold">
+                <tr><th class="px-5 py-3.5">المصطلح (Term)</th><th class="px-5 py-3.5">المعنى بالعربية</th><th class="px-5 py-3.5">مثال سريري من المحاضرة</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Ipsilateral</span> <button type="button" class="speak-btn" data-speak="Ipsilateral" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">في نفس الجهة (مماثل الجانب)</td><td class="px-5 py-3.5">Right arm and right leg (الذراع اليمنى والساق اليمنى)</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Contralateral</span> <button type="button" class="speak-btn" data-speak="Contralateral" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">في الجهة المقابلة (مقابل الجانب)</td><td class="px-5 py-3.5">Motor deficit opposite a brain lesion (عجز حركي مقابل لآفة دماغية)</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Bilateral</span> <button type="button" class="speak-btn" data-speak="Bilateral" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">ثنائي الجانب (على الجهتين)</td><td class="px-5 py-3.5">Bilateral knee pain (ألم في الركبتين معاً)</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Unilateral</span> <button type="button" class="speak-btn" data-speak="Unilateral" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">أحادي الجانب (على جهة واحدة)</td><td class="px-5 py-3.5">Swelling in one leg (تورم في ساق واحدة)</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Central</span> <button type="button" class="speak-btn" data-speak="Central" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">مركزي / قرب المركز</td><td class="px-5 py-3.5">Central nervous system (الجهاز العصبي المركزي)</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Peripheral</span> <button type="button" class="speak-btn" data-speak="Peripheral" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">محيطي / بعيداً عن المركز</td><td class="px-5 py-3.5">Peripheral nerves (الأعصاب المحيطية)</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div><div class="searchable-item rounded-2xl border p-4 bg-hematoxylin-50 dark:bg-hematoxylin-900/25 border-hematoxylin-200 dark:border-hematoxylin-800 text-hematoxylin-900 dark:text-hematoxylin-100">
+    <div class="flex items-center gap-2 font-bold text-sm mb-1">
+        <i class="fa-solid fa-lightbulb text-hematoxylin-600"></i> الخط الناصف والبنى المزدوجة + مراجعة سريعة (Slides 23–24: Quick Check 1)
+    </div>
+    <div class="text-sm leading-relaxed">• <strong>الخط الناصف (Midline):</strong> خط وهمي يقسم الجسم إلى نصفين أيمن وأيسر؛ لا تخلط بين <span class="med-term font-en font-bold">Medial/Lateral</span> وبين <strong>Right/Left</strong>، وقارن دائماً بين بنيتين محددتين.<br>• <strong>Quick Check 1 (تأكيد الفهم):</strong> (1) في الوضع التشريحي، الإبهام <strong>وحشي (Lateral)</strong> بالنسبة للخنصر. (2) الجلد <strong>سطحي (Superficial)</strong> بالنسبة للعضلات. (3) الأصابع <strong>أبعد (Distal)</strong> عن منشأ الطرف مقارنة بالكتف. (4) المثانة <strong>أسفل (Inferior)</strong> من الكليتين.</div>
+</div>
+</section>
+<section id="sec4-planes" class="space-y-5 scroll-mt-28">
+    <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-hematoxylin-500/15 text-hematoxylin-600 dark:text-hematoxylin-400 flex items-center justify-center font-black">04</div>
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">المستويات التشريحية، المقاطع، ووضعيات المريض السريرية</h2>
+                <p class="text-sm text-slate-500 font-en">Anatomical Planes, Section Terminology &amp; Patient Positions</p>
+            </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-en font-bold text-slate-500">Slides 25–30</span>
+    </div>
+    <div class="searchable-item bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+    <div class="px-5 py-3 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 font-bold text-sm text-slate-800 dark:text-slate-100">مصطلحات المقاطع التشريحية والشعاعية (Slide 29: Section Terminology)</div>
+    <div class="overflow-x-auto">
+        <table class="w-full text-sm text-right">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold">
+                <tr><th class="px-5 py-3.5">المصطلح (Term)</th><th class="px-5 py-3.5">المعنى الدقيق (Meaning)</th><th class="px-5 py-3.5">التطبيق العملي (Application)</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Longitudinal section</span> <button type="button" class="speak-btn" data-speak="Longitudinal section" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">مقطع على طول المحور الطويل للبنية</td><td class="px-5 py-3.5">Along the long axis of a structure (مثل مقطع طولي لعظم أو وعاء)</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Cross-section</span> <button type="button" class="speak-btn" data-speak="Cross-section" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">مقطع عمودي تقريباً على المحور الطويل</td><td class="px-5 py-3.5">Across a structure (مقطع عرضي عبر البنية)</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Oblique section</span> <button type="button" class="speak-btn" data-speak="Oblique section" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">مقطع مائل بزاوية بالنسبة للمحاور الرئيسية</td><td class="px-5 py-3.5">Angled relative to the main axes</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Axial image</span> <button type="button" class="speak-btn" data-speak="Axial image" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">صورة محورية، شائعة كمقطع معترض في CT/MRI</td><td class="px-5 py-3.5">Often corresponds to the transverse plane (توافق المستوى المعترض)</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div><div class="searchable-item bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+    <div class="px-5 py-3 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 font-bold text-sm text-slate-800 dark:text-slate-100">وضعيات المريض السريرية (Slide 30: Patient Positions)</div>
+    <div class="overflow-x-auto">
+        <table class="w-full text-sm text-right">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold">
+                <tr><th class="px-5 py-3.5">الوضعية (Position)</th><th class="px-5 py-3.5">الوصف (Description)</th><th class="px-5 py-3.5">الملاحظة السريرية (Clinical Note)</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Supine</span> <button type="button" class="speak-btn" data-speak="Supine" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">استلقاء ظهري: على الظهر والوجه للأعلى</td><td class="px-5 py-3.5">وضعية الفحص السريري الشائعة (Common examination position)</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Prone</span> <button type="button" class="speak-btn" data-speak="Prone" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">استلقاء بطني: على البطن والوجه للأسفل</td><td class="px-5 py-3.5">قد تُستخدم في حالات مختارة من نقص الأكسجة (Selected cases of hypoxemia)</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Lateral decubitus</span> <button type="button" class="speak-btn" data-speak="Lateral decubitus" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">الاضطجاع الجانبي (على أحد الجانبين)</td><td class="px-5 py-3.5">وضعية جانبية يمنى أو يسرى (Right or left lateral position)</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Fowler's position</span> <button type="button" class="speak-btn" data-speak="Fowler&#x27;s position" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">نصف جالس أو جالس مع رفع الرأس</td><td class="px-5 py-3.5">قد تحسّن الراحة التنفسية (May improve respiratory comfort)</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Trendelenburg</span> <button type="button" class="speak-btn" data-speak="Trendelenburg" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">الرأس أخفض من القدمين</td><td class="px-5 py-3.5">تُستخدم في ظروف محددة؛ وليست إجراءً روتينياً لكل حالة صدمة (Not routine for every shock state)</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div><div class="searchable-item bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+        <div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">مقارنة تفاعلية: المستويات التشريحية الأربعة (Slides 25–28)</h3>
+            <p class="text-xs text-slate-500">المستوى (Plane) هو سطح مستوٍ وهمي يمر عبر الجسم — اختر كل مستوى لمشاهدة تقسيمه وتطبيقه في CT/MRI</p>
+        </div>
+        <div class="flex flex-wrap gap-2"><button data-tab-group="tabs_sec4-planes" data-tab-key="sagittal" class="px-3.5 py-2 rounded-xl text-xs font-bold transition">السهمي (Sagittal)</button><button data-tab-group="tabs_sec4-planes" data-tab-key="midsagittal" class="px-3.5 py-2 rounded-xl text-xs font-bold transition">السهمي الناصف (Midsagittal)</button><button data-tab-group="tabs_sec4-planes" data-tab-key="coronal" class="px-3.5 py-2 rounded-xl text-xs font-bold transition">الإكليلي / الجبهي (Coronal)</button><button data-tab-group="tabs_sec4-planes" data-tab-key="transverse" class="px-3.5 py-2 rounded-xl text-xs font-bold transition">المعترض / الأفقي (Transverse)</button></div>
+    </div>
+    <div id="tabDisplay_tabs_sec4-planes" class="grid md:grid-cols-12 gap-6 items-center bg-slate-50 dark:bg-slate-950/60 rounded-2xl p-5 border border-slate-200/70 dark:border-slate-800"></div>
+</div>
+</section>
+<section id="sec5-movements" class="space-y-5 scroll-mt-28">
+    <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-hematoxylin-500/15 text-hematoxylin-600 dark:text-hematoxylin-400 flex items-center justify-center font-black">05</div>
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">مصطلحات الحركات المفصلية والعضلية</h2>
+                <p class="text-sm text-slate-500 font-en">Joint, Forearm &amp; Foot/Ankle Movement Terminology</p>
+            </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-en font-bold text-slate-500">Slides 31–34</span>
+    </div>
+    <div class="searchable-item bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+        <div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">مقارنة تفاعلية: مجموعات الحركات التشريحية (Slides 31–34)</h3>
+            <p class="text-xs text-slate-500">تصف هذه المصطلحات الحركة النسبية عند المفاصل — استعرض كل مجموعة مع مثالها العملي</p>
+        </div>
+        <div class="flex flex-wrap gap-2"><button data-tab-group="tabs_sec5-movements" data-tab-key="flex_ext" class="px-3.5 py-2 rounded-xl text-xs font-bold transition">العطف والبسط</button><button data-tab-group="tabs_sec5-movements" data-tab-key="abd_add" class="px-3.5 py-2 rounded-xl text-xs font-bold transition">التبعيد والتقريب</button><button data-tab-group="tabs_sec5-movements" data-tab-key="rot_circ" class="px-3.5 py-2 rounded-xl text-xs font-bold transition">الدوران والساعد</button><button data-tab-group="tabs_sec5-movements" data-tab-key="foot_ankle" class="px-3.5 py-2 rounded-xl text-xs font-bold transition">حركات القدم والكاحل</button></div>
+    </div>
+    <div id="tabDisplay_tabs_sec5-movements" class="grid md:grid-cols-12 gap-6 items-center bg-slate-50 dark:bg-slate-950/60 rounded-2xl p-5 border border-slate-200/70 dark:border-slate-800"></div>
+</div>
+</section>
+<section id="sec6-cavities" class="space-y-5 scroll-mt-28">
+    <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-hematoxylin-500/15 text-hematoxylin-600 dark:text-hematoxylin-400 flex items-center justify-center font-black">06</div>
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">تجاويف الجسم، الأغشية، الأرباع الأربعة والمناطق التسع</h2>
+                <p class="text-sm text-slate-500 font-en">Dorsal &amp; Ventral Cavities, Thoracic Divisions, 4 Quadrants &amp; 9 Regions</p>
+            </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-en font-bold text-slate-500">Slides 37–46</span>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+<div class="searchable-item bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 hover:shadow-md hover:border-hematoxylin-400 transition flex flex-col justify-between">
+    <div>
+        <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="w-10 h-10 rounded-xl bg-hematoxylin-100 dark:bg-hematoxylin-900/40 text-hematoxylin-600 dark:text-hematoxylin-400 flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-brain"></i>
+            </span>
+            <div class="flex items-center gap-1.5 min-w-0">
+                <span class="font-en text-xs font-bold text-slate-500 dark:text-slate-400 truncate">Posterior (Dorsal) Cavity</span>
+                <button type="button" class="speak-btn" data-speak="Posterior (Dorsal) Cavity" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button>
+                <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[10px] font-en font-bold text-slate-500">Slides 38–41</span>
+            </div>
+        </div>
+        <h3 class="font-bold text-base mb-1.5 text-slate-900 dark:text-white">التجويف الخلفي / الظهري (Dorsal Cavity)</h3>
+        <div class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">يضم تجويفين فرعيين:<br>1. <strong>جوف القحف (<span class="med-term font-en font-bold">Cranial cavity</span>):</strong> يحوي الدماغ.<br>2. <strong>الجوف الفقري/الشوكي (<span class="med-term font-en font-bold">Vertebral/spinal canal</span>):</strong> يحوي النخاع الشوكي.<br>يبطَّن بـ <strong>3 طبقات غشائية</strong> تُدعى <strong>السحايا (<span class="med-term font-en font-bold">Meninges</span>)</strong>.</div>
+    </div>
+</div>
+<div class="searchable-item bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 hover:shadow-md hover:border-hematoxylin-400 transition flex flex-col justify-between">
+    <div>
+        <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="w-10 h-10 rounded-xl bg-hematoxylin-100 dark:bg-hematoxylin-900/40 text-hematoxylin-600 dark:text-hematoxylin-400 flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-lungs"></i>
+            </span>
+            <div class="flex items-center gap-1.5 min-w-0">
+                <span class="font-en text-xs font-bold text-slate-500 dark:text-slate-400 truncate">Anterior (Ventral) Cavity</span>
+                <button type="button" class="speak-btn" data-speak="Anterior (Ventral) Cavity" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button>
+                <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[10px] font-en font-bold text-slate-500">Slides 38–42</span>
+            </div>
+        </div>
+        <h3 class="font-bold text-base mb-1.5 text-slate-900 dark:text-white">التجويف الأمامي / البطني (Ventral Cavity)</h3>
+        <div class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">يضم الأحشاء (<span class="med-term font-en font-bold">Viscera</span>) في تجويفين يفصل بينهما <strong>الحجاب الحاجز (<span class="med-term font-en font-bold">Diaphragm</span>)</strong>:<br>• <strong>الجوف الصدري (<span class="med-term font-en font-bold">Thoracic cavity</span>):</strong> الرئتان، القلب، الرغامى، المريء.<br>• <strong>الجوف البطني الحوضي (<span class="med-term font-en font-bold">Abdominopelvic cavity</span>):</strong> أعضاء الهضم والتكاثر والبول.</div>
+    </div>
+</div>
+<div class="searchable-item bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 hover:shadow-md hover:border-hematoxylin-400 transition flex flex-col justify-between">
+    <div>
+        <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="w-10 h-10 rounded-xl bg-hematoxylin-100 dark:bg-hematoxylin-900/40 text-hematoxylin-600 dark:text-hematoxylin-400 flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </span>
+            <div class="flex items-center gap-1.5 min-w-0">
+                <span class="font-en text-xs font-bold text-slate-500 dark:text-slate-400 truncate">Thoracic Subdivisions</span>
+                <button type="button" class="speak-btn" data-speak="Thoracic Subdivisions" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button>
+                <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[10px] font-en font-bold text-slate-500">Slide 42</span>
+            </div>
+        </div>
+        <h3 class="font-bold text-base mb-1.5 text-slate-900 dark:text-white">أقسام الجوف الصدري (Slide 42)</h3>
+        <div class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">• <strong><span class="med-term font-en font-bold">Pleural cavities</span> (التجويفان الجنبيان):</strong> يحيط كل منهما برئة (مثال: <span class="med-term font-en font-bold">Pleural effusion</span> انصباب الجنب).<br>• <strong><span class="med-term font-en font-bold">Mediastinum</span> (المَنصِف):</strong> المنطقة المركزية بين الرئتين (مثال: <span class="med-term font-en font-bold">Mediastinal mass</span>).<br>• <strong><span class="med-term font-en font-bold">Pericardial cavity</span> (التجويف التاموري):</strong> الحيز المحيط بالقلب داخل التامور.</div>
+    </div>
+</div>
+</div><div class="searchable-item bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+    <div class="px-5 py-3 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 font-bold text-sm text-slate-800 dark:text-slate-100">شبكة المناطق البطنية التسع (Slide 46: The Nine Abdominal Regions)</div>
+    <div class="overflow-x-auto">
+        <table class="w-full text-sm text-right">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold">
+                <tr><th class="px-5 py-3.5">الصف (Row)</th><th class="px-5 py-3.5">الجهة اليمنى (Right)</th><th class="px-5 py-3.5">الوسط (Middle)</th><th class="px-5 py-3.5">الجهة اليسرى (Left)</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><strong>الصف العلوي (Upper)</strong> <button type="button" class="speak-btn" data-speak="الصف العلوي (Upper)" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5"><span class="med-term font-en font-bold">Right hypochondriac</span><br>(المراقية اليمنى)</td><td class="px-5 py-3.5"><span class="med-term font-en font-bold">Epigastric</span><br>(الشرسوفية)</td><td class="px-5 py-3.5"><span class="med-term font-en font-bold">Left hypochondriac</span><br>(المراقية اليسرى)</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><strong>الصف الأوسط (Middle)</strong> <button type="button" class="speak-btn" data-speak="الصف الأوسط (Middle)" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5"><span class="med-term font-en font-bold">Right lumbar</span><br>(القطنية اليمنى)</td><td class="px-5 py-3.5"><span class="med-term font-en font-bold">Umbilical</span><br>(السُرّية)</td><td class="px-5 py-3.5"><span class="med-term font-en font-bold">Left lumbar</span><br>(القطنية اليسرى)</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><strong>الصف السفلي (Lower)</strong> <button type="button" class="speak-btn" data-speak="الصف السفلي (Lower)" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5"><span class="med-term font-en font-bold">Right iliac / inguinal</span><br>(الحرقفية / الإربية اليمنى)</td><td class="px-5 py-3.5"><span class="med-term font-en font-bold">Hypogastric / pubic</span><br>(الخثلية / العانية)</td><td class="px-5 py-3.5"><span class="med-term font-en font-bold">Left iliac / inguinal</span><br>(الحرقفية / الإربية اليسرى)</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div><div class="searchable-item bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+        <div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">التقسيم السريري للبطن: الأرباع الأربعة (Slides 43–45)</h3>
+            <p class="text-xs text-slate-500">تساعد الأرباع الأطباء في تحديد موقع الأعراض؛ قد يمتد العضو لأكثر من ربع فهي إطار وصفي سريري</p>
+        </div>
+        <div class="flex flex-wrap gap-2"><button data-tab-group="tabs_sec6-cavities" data-tab-key="ruq" class="px-3.5 py-2 rounded-xl text-xs font-bold transition">الربع العلوي الأيمن (RUQ)</button><button data-tab-group="tabs_sec6-cavities" data-tab-key="luq" class="px-3.5 py-2 rounded-xl text-xs font-bold transition">الربع العلوي الأيسر (LUQ)</button><button data-tab-group="tabs_sec6-cavities" data-tab-key="rlq" class="px-3.5 py-2 rounded-xl text-xs font-bold transition">الربع السفلي الأيمن (RLQ)</button><button data-tab-group="tabs_sec6-cavities" data-tab-key="llq" class="px-3.5 py-2 rounded-xl text-xs font-bold transition">الربع السفلي الأيسر (LLQ)</button></div>
+    </div>
+    <div id="tabDisplay_tabs_sec6-cavities" class="grid md:grid-cols-12 gap-6 items-center bg-slate-50 dark:bg-slate-950/60 rounded-2xl p-5 border border-slate-200/70 dark:border-slate-800"></div>
+</div>
+</section>
+<section id="sec7-clinical" class="space-y-5 scroll-mt-28">
+    <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-hematoxylin-500/15 text-hematoxylin-600 dark:text-hematoxylin-400 flex items-center justify-center font-black">07</div>
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">التطبيق السريري، العصبي، الشعاعي، والأخطاء الشائعة</h2>
+                <p class="text-sm text-slate-500 font-en">Clinical Documentation Pipeline, Neuroanatomy, Radiology &amp; Pitfalls</p>
+            </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-en font-bold text-slate-500">Slides 47–54</span>
+    </div>
+    <div class="searchable-item bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+    <div class="px-5 py-3 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 font-bold text-sm text-slate-800 dark:text-slate-100">الاتجاهات في الجهاز العصبي والتقارير الشعاعية (Slides 48–49)</div>
+    <div class="overflow-x-auto">
+        <table class="w-full text-sm text-right">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold">
+                <tr><th class="px-5 py-3.5">المجال / المصطلح</th><th class="px-5 py-3.5">المعنى الدقيق</th><th class="px-5 py-3.5">مثال تطبيقي من المحاضرة</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Rostral</span> (عصبي) <button type="button" class="speak-btn" data-speak="Rostral (عصبي)" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">نحو الأمام / منطقة الأنف في الوصف العصبي التشريحي</td><td class="px-5 py-3.5">Rostral brain region (منطقة دماغية منقارية/أمامية)</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Caudal</span> (عصبي) <button type="button" class="speak-btn" data-speak="Caudal (عصبي)" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">نحو الذيل / النهاية السفلية للمحور العصبي (Neuraxis)</td><td class="px-5 py-3.5">Caudal spinal cord (النخاع الشوكي الذيلي/السفلي)</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Ipsilateral / Contralateral</span> <button type="button" class="speak-btn" data-speak="Ipsilateral / Contralateral" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">نفس الجهة / الجهة المقابلة</td><td class="px-5 py-3.5">Ipsilateral weakness vs. Contralateral motor deficit</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Bilateral / Unilateral</span> <button type="button" class="speak-btn" data-speak="Bilateral / Unilateral" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">على الجهتين / على جهة واحدة</td><td class="px-5 py-3.5">Bilateral findings vs. Unilateral facial weakness</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3.5 font-bold text-hematoxylin-600 dark:text-hematoxylin-400"><span class="med-term font-en font-bold">Axial / Coronal / Sagittal</span> (شعاعي) <button type="button" class="speak-btn" data-speak="Axial / Coronal / Sagittal (شعاعي)" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3.5">المحوري (شائع في CT/MRI)، الإكليلي (أمامي-خلفي)، السهمي (يمين-يسار)</td><td class="px-5 py-3.5">يمين/يسار التقرير يخص المريض دوماً؛ تحقّق من المستوى والاتجاه وعلامات الجهة</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div><div class="searchable-item bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+    <h3 class="text-lg font-bold text-slate-900 dark:text-white">خطوات صياغة وصف تشريحي دقيق لآفة سريرية (Slide 50: Clinical Report Checklist)</h3>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"><button data-pipe-group="pipe_sec7-clinical" class="p-3 rounded-2xl border text-center transition">
+    <span class="block text-xs font-black opacity-80">1</span>
+    <span class="block text-xs sm:text-sm font-bold mt-0.5">العمق (Depth)</span>
+</button><button data-pipe-group="pipe_sec7-clinical" class="p-3 rounded-2xl border text-center transition">
+    <span class="block text-xs font-black opacity-80">2</span>
+    <span class="block text-xs sm:text-sm font-bold mt-0.5">الاتجاه النسبي (Direction)</span>
+</button><button data-pipe-group="pipe_sec7-clinical" class="p-3 rounded-2xl border text-center transition">
+    <span class="block text-xs font-black opacity-80">3</span>
+    <span class="block text-xs sm:text-sm font-bold mt-0.5">الجهة والمنطقة (Side &amp; Region)</span>
+</button><button data-pipe-group="pipe_sec7-clinical" class="p-3 rounded-2xl border text-center transition">
+    <span class="block text-xs font-black opacity-80">4</span>
+    <span class="block text-xs sm:text-sm font-bold mt-0.5">البنية المرجعية والقياس</span>
+</button></div>
+    <div id="pipeDetail_pipe_sec7-clinical" class="p-4 rounded-2xl bg-medteal-50/70 dark:bg-medteal-900/20 border border-medteal-200 dark:border-medteal-800 text-slate-700 dark:text-slate-200"></div>
+</div><div class="searchable-item rounded-2xl border p-4 bg-eosin-50 dark:bg-eosin-900/25 border-eosin-200 dark:border-eosin-800 text-eosin-900 dark:text-eosin-100">
+    <div class="flex items-center gap-2 font-bold text-sm mb-1">
+        <i class="fa-solid fa-triangle-exclamation text-eosin-600"></i> الأخطاء الستة الشائعة التي يجب تجنبها (Slides 51–52: Common Pitfalls)
+    </div>
+    <div class="text-sm leading-relaxed">1. استخدام <strong>يمين المشاهد</strong> بدلاً من يمين المريض.<br>2. الخلط بين <span class="med-term font-en font-bold">Medial/Lateral</span> وبين <span class="med-term font-en font-bold">Anterior/Posterior</span>.<br>3. افتراض أن كل مستوى سهمي هو <span class="med-term font-en font-bold">Midsagittal</span>.<br>4. استخدام <span class="med-term font-en font-bold">Proximal/Distal</span> دون تحديد البنية أو الطرف المرجعي.<br>5. وصف صورة شعاعية دون التأكد من <strong>علامات الجهة (R/L)</strong>.<br>6. استخدام مصطلح تشريحي (مثل RLQ pain) وكأنه <strong>تشخيص نهائي</strong>.</div>
+</div><div class="searchable-item rounded-2xl border p-4 bg-hematoxylin-50 dark:bg-hematoxylin-900/25 border-hematoxylin-200 dark:border-hematoxylin-800 text-hematoxylin-900 dark:text-hematoxylin-100">
+    <div class="flex items-center gap-2 font-bold text-sm mb-1">
+        <i class="fa-solid fa-lightbulb text-hematoxylin-600"></i> الرسائل الست الأساسية للخلاصة (Slides 53–54: Key Take-Home Messages)
+    </div>
+    <div class="text-sm leading-relaxed">1) الوضع التشريحي القياسي هو المرجع لجميع الاتجاهات. 2) كل مصطلح يصف علاقة محددة؛ لا تخلط بين الاتجاهات. 3) المستويات التشريحية تصف المقاطع والصور الشعاعية. 4) مصطلحات الحركة تصف وظيفة المفاصل والأطراف. 5) التوثيق الجيد يحدد: <strong>الجهة + المنطقة + الاتجاه + العمق + البنية المرجعية</strong>. 6) <strong>افهم العلاقة التشريحية، ولا تحفظ قائمة المصطلحات حفظاً أصم!</strong></div>
+</div>
+</section>
+        </div>
+
+        <!-- Visually Separated USMLE Step 1 Enrichment Section -->
+        <section id="usmle-step1" class="scroll-mt-28 rounded-3xl border-2 border-dashed border-amber-400/70 dark:border-amber-600/60 bg-amber-50/40 dark:bg-amber-950/15 p-5 sm:p-7 space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-sm">
+                <i class="fa-solid fa-award"></i>
+            </div>
+            <div>
+                <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">قسم الإثراء السريري - USMLE Step 1</h2>
+                <p class="text-xs sm:text-sm text-amber-800 dark:text-amber-300">محتوى إثرائي منفصل بصرياً عن سلايدات المحاضرة الجامعية لبناء أساس سريري عميق</p>
+            </div>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-400/40 text-xs font-en font-bold">USMLE Step 1 High-Yield</span>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-4"><div class="searchable-item bg-white dark:bg-slate-900 rounded-2xl border border-amber-200 dark:border-amber-800/60 p-5 shadow-sm">
+    <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 text-[11px] font-en font-bold mb-2">GI &amp; Physical Exam</span>
+    <h3 class="font-bold text-base text-slate-900 dark:text-white mb-1.5">التوطين السريري لألم الأرباع البطنية (RUQ / RLQ / LUQ / LLQ)</h3>
+    <div class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">• <strong>RUQ:</strong> التهاب المرارة الحاد (Acute cholecystitis — علامة <span class="med-term font-en font-bold">Murphy sign</span>)، القولنج الصفراوي، التهاب الكبد.<br>• <strong>RLQ:</strong> التهاب الزائدة الدودية (<span class="med-term font-en font-bold">McBurney point</span>)، التواء المبيض الأيمن، حمل هاجر.<br>• <strong>LUQ:</strong> تمزّق الطحال (ألم راجع للكتف الأيسر — <span class="med-term font-en font-bold">Kehr sign</span>)، قرحة معدية.<br>• <strong>LLQ:</strong> التهاب الرتوج السينية (<span class="med-term font-en font-bold">Diverticulitis</span>) لدى كبار السن.</div>
+</div><div class="searchable-item bg-white dark:bg-slate-900 rounded-2xl border border-amber-200 dark:border-amber-800/60 p-5 shadow-sm">
+    <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 text-[11px] font-en font-bold mb-2">Anatomy — Retroperitoneum</span>
+    <h3 class="font-bold text-base text-slate-900 dark:text-white mb-1.5">الأعضاء خلف الصفاق — مفتاح الحفظ الشهير (SAD PUCKER)</h3>
+    <div class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">تقع هذه الأعضاء <strong>خلف الصفاق (<span class="med-term font-en font-bold">Retroperitoneal</span>)</strong> لذا يمتد ألمها غالباً نحو الظهر (Dorsal/Lumbar) ولا يعطي بطناً خشبية باكراً:<br><strong>S</strong>uprarenal (الكظر)، <strong>A</strong>orta & IVC، <strong>D</strong>uodenum (الأجزاء 2–4)، <strong>P</strong>ancreas (عدا الذيل)، <strong>U</strong>reters (الحالبان)، <strong>C</strong>olon (الصاعد والنازل)، <strong>K</strong>idneys (الكليتان)، <strong>E</strong>sophagus (الثلث السفلي)، <strong>R</strong>ectum (الجزء السفلي).</div>
+</div><div class="searchable-item bg-white dark:bg-slate-900 rounded-2xl border border-amber-200 dark:border-amber-800/60 p-5 shadow-sm">
+    <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 text-[11px] font-en font-bold mb-2">Radiology — CT / MRI</span>
+    <h3 class="font-bold text-base text-slate-900 dark:text-white mb-1.5">قاعدة التوجيه الشعاعي في الصور المعترضة (Axial CT/MRI)</h3>
+    <div class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">تُقرأ الصور المحورية (<span class="med-term font-en font-bold">Axial CT/MRI</span>) وكأنك تنظر إلى المريض <strong>من جهة القدمين صعوداً نحو الرأس</strong> وهو مستلقٍ (<span class="med-term font-en font-bold">Supine</span>):<br>• <strong>يسار الصورة</strong> = <strong>يمين المريض (Patient's Right — R)</strong> (هنا يظهر الكبد).<br>• <strong>يمين الصورة</strong> = <strong>يسار المريض (Patient's Left — L)</strong> (هنا يظهر الطحال والمعدة).<br>• أعلى الصورة = أمامي (Anterior)، وأسفلها = خلفي (Posterior — العمود الفقري).</div>
+</div><div class="searchable-item bg-white dark:bg-slate-900 rounded-2xl border border-amber-200 dark:border-amber-800/60 p-5 shadow-sm">
+    <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 text-[11px] font-en font-bold mb-2">Clinical Procedures</span>
+    <h3 class="font-bold text-base text-slate-900 dark:text-white mb-1.5">التجاويف المصلية والمعالم السريرية (Thoracentesis &amp; Lumbar Puncture)</h3>
+    <div class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">• <strong>انصباب الجنب (<span class="med-term font-en font-bold">Pleural effusion</span>):</strong> يتجمع السائل في الجوف الجنبي؛ عند البزل الصدري ندخل الإبرة فوق الحافة العلوية للضلع لتجنب الحزمة الوعائية العصبية.<br>• <strong>البزل القطني (<span class="med-term font-en font-bold">Lumbar puncture</span>):</strong> يُجرى في المنطقة القطنية (<span class="med-term font-en font-bold">L3–L4 or L4–L5</span>) أسفل نهاية النخاع الشوكي (L1–L2 عند البالغين) لسحب السائل الدماغي الشوكي من الحيز تحت العنكبوتية داخل السحايا (<span class="med-term font-en font-bold">Meninges</span>).</div>
+</div></div>
+    <div class="space-y-3"><div class="searchable-item bg-white dark:bg-slate-900 rounded-2xl border border-amber-200/80 dark:border-amber-800/60 p-5 space-y-3">
+    <h4 class="font-black text-sm text-amber-700 dark:text-amber-400 flex items-center gap-2">
+        <i class="fa-solid fa-stethoscope"></i> USMLE Vignette 1: ألم بطني ينتقل للربع السفلي الأيمن
+    </h4>
+    <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">مريض عمره 22 عاماً راجع الإسعاف بألم بدأ حول السرة (Umbilical region) ثم توضّع خلال 12 ساعة في الربع السفلي الأيمن (RLQ) مع إيلام ارتدادي عند الجس وحمى خفيفة.</p>
+    <p class="text-sm font-bold text-slate-900 dark:text-white">ما البنية التشريحية الأرجح إصابتها، وهل عبارة «RLQ pain» تُعد تشخيصاً نهائياً؟</p>
+    <details class="rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 p-3">
+        <summary class="cursor-pointer text-xs font-bold text-amber-800 dark:text-amber-300">إظهار الإجابة والتفسير السريري</summary>
+        <div class="mt-2 pt-2 border-t border-amber-200/60 dark:border-amber-800/50 text-xs sm:text-sm space-y-1.5">
+            <p class="font-bold text-medteal-700 dark:text-medteal-300">الزائدة الدودية (Appendix) في RLQ؛ وعبارة RLQ pain هي وصف موقعي فقط وليست تشخيصاً نهائياً.</p>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">يبدأ ألم التهاب الزائدة حشويّاً حول السرة (عبر الجلدوم T10) ثم يصبح جداريّاً محدداً في RLQ عند تخريش الصفاق الجداري. التمييز بين «الموقع التشريحي» و«التشخيص النهائي» قاعدة أساسية في المحاضرة (Slide 47).</p>
+        </div>
+    </details>
+</div><div class="searchable-item bg-white dark:bg-slate-900 rounded-2xl border border-amber-200/80 dark:border-amber-800/60 p-5 space-y-3">
+    <h4 class="font-black text-sm text-amber-700 dark:text-amber-400 flex items-center gap-2">
+        <i class="fa-solid fa-stethoscope"></i> USMLE Vignette 2: عجز حركي مقابل لآفة دماغية
+    </h4>
+    <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">مريض عمره 64 عاماً أصيب بضعف مفاجئ في الذراع اليسرى والساق اليسرى. أظهر التصوير الطبقي المحوري المعترض (Axial CT) احتشاءً إقفارياً في نصف الكرة المخية الأيمن.</p>
+    <p class="text-sm font-bold text-slate-900 dark:text-white">ما المصطلح الاتجاهي الدقيق لوصف علاقة الضعف الحركي بالآفة الدماغية، وأين تظهر الآفة على شاشة الـ CT؟</p>
+    <details class="rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 p-3">
+        <summary class="cursor-pointer text-xs font-bold text-amber-800 dark:text-amber-300">إظهار الإجابة والتفسير السريري</summary>
+        <div class="mt-2 pt-2 border-t border-amber-200/60 dark:border-amber-800/50 text-xs sm:text-sm space-y-1.5">
+            <p class="font-bold text-medteal-700 dark:text-medteal-300">عجز حركي مقابل الجانب (Contralateral motor deficit)، وتظهر الآفة الدماغية اليمنى على الجانب الأيسر من صورة الـ Axial CT.</p>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">تتصالَب الألياف القشرية الشوكية في البصلة السيسائية، لذا تُسبب آفة نصف الكرة الأيمن ضعفاً في الجانب المقابل (Contralateral). وفي Axial CT يكون يمين المريض على يسار الشاشة.</p>
+        </div>
+    </details>
+</div><div class="searchable-item bg-white dark:bg-slate-900 rounded-2xl border border-amber-200/80 dark:border-amber-800/60 p-5 space-y-3">
+    <h4 class="font-black text-sm text-amber-700 dark:text-amber-400 flex items-center gap-2">
+        <i class="fa-solid fa-stethoscope"></i> USMLE Vignette 3: تمييز Proximal/Distal في كسر طرف علوي
+    </h4>
+    <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">سقط طفل على يده الممدودة فأُصيب بكسر قرب المعصم (Carpal region)، بينما بقي مفصل المرفق (Cubital region) سليماً.</p>
+    <p class="text-sm font-bold text-slate-900 dark:text-white">صف موقع الكسر بالنسبة للمرفق والكتف باستخدام المصطلحات التشريحية الدقيقة.</p>
+    <details class="rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 p-3">
+        <summary class="cursor-pointer text-xs font-bold text-amber-800 dark:text-amber-300">إظهار الإجابة والتفسير السريري</summary>
+        <div class="mt-2 pt-2 border-t border-amber-200/60 dark:border-amber-800/50 text-xs sm:text-sm space-y-1.5">
+            <p class="font-bold text-medteal-700 dark:text-medteal-300">الكسر قاصٍ (Distal) بالنسبة للمرفق والكتف، بينما المرفق دانٍ (Proximal) بالنسبة للرسغ وموقع الكسر.</p>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">تُستخدم Proximal و Distal لوصف قرب أو بُعد بنية على الطرف عن نقطة اتصاله بالجذع (الكتف للطرف العلوي)، ويجب دائماً تحديد البنية المرجعية.</p>
+        </div>
+    </details>
+</div></div>
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-amber-200 dark:border-amber-800/60 overflow-hidden">
+    <div class="px-5 py-3 bg-amber-50 dark:bg-amber-900/30 font-bold text-xs sm:text-sm text-amber-900 dark:text-amber-200">كلمات مفتاحية كلاسيكية في الامتحان (USMLE Step 1 Buzzwords)</div>
+    <div class="overflow-x-auto">
+        <table class="w-full text-sm text-right">
+            <tbody class="divide-y divide-amber-100 dark:divide-amber-900/40"><tr class="hover:bg-amber-50/50 dark:hover:bg-amber-900/10"><td class="px-5 py-3 font-en font-bold text-amber-700 dark:text-amber-300">Anatomical Position <button type="button" class="speak-btn" data-speak="Anatomical Position" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3 text-slate-700 dark:text-slate-200">المرجع الثابت لجميع الاتجاهات (راحتا اليدين للأمام والإبهامان للوحشي)</td></tr><tr class="hover:bg-amber-50/50 dark:hover:bg-amber-900/10"><td class="px-5 py-3 font-en font-bold text-amber-700 dark:text-amber-300">Midsagittal vs Parasagittal <button type="button" class="speak-btn" data-speak="Midsagittal vs Parasagittal" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3 text-slate-700 dark:text-slate-200">نصفان يمين ويسار متساويان تماماً مقابل جزأين غير متساويين</td></tr><tr class="hover:bg-amber-50/50 dark:hover:bg-amber-900/10"><td class="px-5 py-3 font-en font-bold text-amber-700 dark:text-amber-300">Axial CT / MRI <button type="button" class="speak-btn" data-speak="Axial CT / MRI" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3 text-slate-700 dark:text-slate-200">مقطع معترض (Transverse) يظهر فيه يمين المريض على يسار الصورة</td></tr><tr class="hover:bg-amber-50/50 dark:hover:bg-amber-900/10"><td class="px-5 py-3 font-en font-bold text-amber-700 dark:text-amber-300">Contralateral Deficit <button type="button" class="speak-btn" data-speak="Contralateral Deficit" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3 text-slate-700 dark:text-slate-200">عجز عصبي في الجهة المقابلة للآفة الدماغية (تصالُب السبل)</td></tr><tr class="hover:bg-amber-50/50 dark:hover:bg-amber-900/10"><td class="px-5 py-3 font-en font-bold text-amber-700 dark:text-amber-300">SAD PUCKER <button type="button" class="speak-btn" data-speak="SAD PUCKER" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3 text-slate-700 dark:text-slate-200">اختصار الأعضاء خلف الصفاق (Retroperitoneal organs)</td></tr><tr class="hover:bg-amber-50/50 dark:hover:bg-amber-900/10"><td class="px-5 py-3 font-en font-bold text-amber-700 dark:text-amber-300">Meninges <button type="button" class="speak-btn" data-speak="Meninges" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3 text-slate-700 dark:text-slate-200">السحايا الثلاث المبطنة للتجويف الظهري (القحف + القناة الفقرية)</td></tr><tr class="hover:bg-amber-50/50 dark:hover:bg-amber-900/10"><td class="px-5 py-3 font-en font-bold text-amber-700 dark:text-amber-300">Mediastinum <button type="button" class="speak-btn" data-speak="Mediastinum" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3 text-slate-700 dark:text-slate-200">المَنصِف — الحيز المركزي بين التجويفين الجنبيين في الصدر</td></tr><tr class="hover:bg-amber-50/50 dark:hover:bg-amber-900/10"><td class="px-5 py-3 font-en font-bold text-amber-700 dark:text-amber-300">Supination / Pronation <button type="button" class="speak-btn" data-speak="Supination / Pronation" title="استمع للنطق"><i class="fa-solid fa-volume-high text-[11px]"></i></button></td><td class="px-5 py-3 text-slate-700 dark:text-slate-200">استلقاء الساعد (راحة اليد للأمام/الأعلى) مقابل كبّ الساعد (للخلف/الأسفل)</td></tr></tbody>
+        </table>
+    </div>
+</div>
+</section>
+
+        <!-- Feature 3: Smart 3D Flashcards + Instant Audio + Anki Export -->
+        <section id="flashcards" class="space-y-5 scroll-mt-28">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-medteal-500/15 text-medteal-600 dark:text-medteal-400 flex items-center justify-center font-black">
+                        <i class="fa-solid fa-clone"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-black text-slate-900 dark:text-white">البطاقات التعليمية الذكية (3D Flashcards)</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 font-en">Smart Active Recall + Instant Audio + Anki Export</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span id="fcMasteryBadge" class="px-3 py-1.5 rounded-xl bg-medteal-50 dark:bg-medteal-900/30 text-medteal-700 dark:text-medteal-300 text-xs font-bold border border-medteal-200 dark:border-medteal-800">
+                        المُتقَنة: 0 / 0
+                    </span>
+                    <button id="exportAnkiBtn" class="px-3.5 py-1.5 rounded-xl bg-hematoxylin-600 hover:bg-hematoxylin-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+                        <i class="fa-solid fa-file-export"></i> تصدير Anki (.txt)
+                    </button>
+                </div>
+            </div>
+
+            <div id="fcTagFilters" class="flex flex-wrap gap-2"></div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                <div class="max-w-2xl mx-auto space-y-5">
+                    <!-- Mastery Progress Bar -->
+                    <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                        <div id="fcMasteryBar" class="h-full w-0 bg-gradient-to-l from-medteal-500 to-hematoxylin-500 transition-all duration-300"></div>
+                    </div>
+
+                    <div class="perspective-1000">
+                        <div id="flashcardInner" class="relative w-full min-h-[235px] cursor-pointer transform-style-3d">
+                            <!-- Front -->
+                            <div class="absolute inset-0 backface-hidden rounded-2xl bg-gradient-to-br from-hematoxylin-600 to-hematoxylin-900 text-white p-6 flex flex-col justify-between shadow-lg">
+                                <div class="flex items-center justify-between text-xs text-hematoxylin-100">
+                                    <span id="fcTag" class="px-2.5 py-0.5 rounded-full bg-white/15 font-bold">بطاقة</span>
+                                    <div class="flex items-center gap-2">
+                                        <button id="fcSpeakBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-1 transition">
+                                            <i class="fa-solid fa-volume-high"></i> نطق
+                                        </button>
+                                        <span id="fcCounter" class="font-en font-bold">1 / 1</span>
+                                    </div>
+                                </div>
+                                <p id="fcFront" class="text-base sm:text-lg font-bold text-center leading-relaxed my-4"></p>
+                                <p class="text-[11px] text-center text-hematoxylin-100/80"><i class="fa-solid fa-rotate ml-1"></i>اضغط لقلب البطاقة</p>
+                            </div>
+                            <!-- Back -->
+                            <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 text-white p-6 flex flex-col justify-between border border-medteal-500/40 shadow-lg">
+                                <div class="flex items-center justify-between text-xs text-medteal-300">
+                                    <span class="font-bold"><i class="fa-solid fa-check-double ml-1"></i>الإجابة العلمية</span>
+                                    <span class="font-en text-slate-400">Back</span>
+                                </div>
+                                <p id="fcBack" class="text-sm sm:text-base text-slate-100 text-center leading-relaxed my-4"></p>
+                                <p class="text-[11px] text-center text-slate-400">اضغط للعودة للسؤال</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-2.5">
+                        <button id="fcPrev" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
+                            <i class="fa-solid fa-arrow-right ml-1"></i>السابق
+                        </button>
+                        <button id="fcMasterBtn" class="px-4 py-2 rounded-xl bg-medteal-600 hover:bg-medteal-700 text-white text-xs font-bold transition">
+                            <i class="fa-solid fa-check ml-1"></i>أتقنتها
+                        </button>
+                        <button id="fcShuffle" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition" title="خلط البطاقات">
+                            <i class="fa-solid fa-shuffle"></i>
+                        </button>
+                        <button id="fcNext" class="px-4 py-2 rounded-xl bg-hematoxylin-600 hover:bg-hematoxylin-700 text-white text-xs font-bold transition">
+                            التالي<i class="fa-solid fa-arrow-left mr-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature 4: Smart Interactive MCQ Quiz Bank -->
+        <section id="quiz" class="space-y-5 scroll-mt-28">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-eosin-500/15 text-eosin-600 dark:text-eosin-400 flex items-center justify-center font-black">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-black text-slate-900 dark:text-white">بنك الأسئلة الذكي (اختيار من متعدد)</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 font-en">Smart MCQ Bank — University + Word Building + USMLE Step 1</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs font-bold" id="quizFilters">
+                        <button data-filter="all" class="quiz-filter-btn px-3 py-1 rounded-lg bg-hematoxylin-600 text-white transition">الكل</button>
+                        <button data-filter="university" class="quiz-filter-btn px-3 py-1 rounded-lg text-slate-600 dark:text-slate-300 transition">المحاضرة</button>
+                        <button data-filter="usmle" class="quiz-filter-btn px-3 py-1 rounded-lg text-slate-600 dark:text-slate-300 transition">USMLE</button>
+                    </div>
+                    <span id="quizScoreBadge" class="px-3 py-1.5 rounded-xl bg-eosin-50 dark:bg-eosin-900/30 text-eosin-700 dark:text-eosin-300 text-xs font-bold border border-eosin-200 dark:border-eosin-800">
+                        النتيجة: 0 / 0
+                    </span>
+                    <button id="quizResetBtn" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-bold transition">
+                        <i class="fa-solid fa-rotate-right ml-1"></i>إعادة
+                    </button>
+                </div>
+            </div>
+
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div id="quizProgressBar" class="h-full w-0 bg-gradient-to-l from-eosin-500 to-medteal-500 transition-all duration-300"></div>
+            </div>
+
+            <div id="quizContainer" class="space-y-4"></div>
+        </section>
+
+    </main>
+
+    <!-- LocalStorage Notes Drawer -->
+    <aside id="notesDrawer" class="fixed top-0 left-0 h-full w-80 max-w-[90vw] bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shadow-2xl z-[70] transform -translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <h3 class="font-black text-sm flex items-center gap-2">
+                <i class="fa-solid fa-note-sticky text-eosin-500"></i> دفتر ملاحظاتي (حفظ تلقائي)
+            </h3>
+            <button id="notesClose" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="p-4 flex-1 flex flex-col gap-3">
+            <textarea id="notesArea" placeholder="اكتب ملاحظاتك الامتحانية، قواعد الحفظ، أو أسئلتك للدكتور هنا..." class="w-full flex-1 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-hematoxylin-500 resize-none"></textarea>
+            <div class="flex items-center justify-between text-[11px] text-slate-400">
+                <span id="notesStatus">محفوظ محلياً</span>
+                <button id="notesClear" class="text-eosin-600 hover:underline font-bold">مسح الملاحظات</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="fixed bottom-5 left-5 z-[80] space-y-2 pointer-events-none"></div>
+
+    <!-- Embedded Structured Data -->
+    <script id="flashcardsData" type="application/json">[{"tag": "الوضعية والاتجاهات", "front": "في الوضع التشريحي القياسي (Anatomical Position)، أين يتجه كلٌّ من راحتَي اليدين والإبهامين؟", "back": "راحتا اليدين متجهتان <strong>للأمام (Anteriorly / Forward)<\/strong>، والإبهامان متجهان <strong>للخارج / الوحشي (Laterally)<\/strong>، لذا يكون الإبهام وحشياً بالنسبة للخنصر.", "speak": "Standard anatomical position palms forward thumbs lateral"}, {"tag": "الوضعية والاتجاهات", "front": "إذا كان المريض مستلقياً على ظهره (Supine) ووجهه إليك، هل «الربع العلوي الأيمن» يقع على يمينك أم يسارك؟", "back": "يقع على <strong>يسارك أنت<\/strong> (المشاهد)، لأن الاتجاهات تُنسب دائماً إلى <strong>يمين ويسار المريض<\/strong> لا الفاحص.", "speak": "Patient right and left"}, {"tag": "الوضعية والاتجاهات", "front": "قارن بين Anterior/Ventral و Posterior/Dorsal مع مثال القلب والقص والعمود الفقري.", "back": "<strong>Anterior/Ventral:<\/strong> نحو الأمام (عظم القص أمام القلب).<br><strong>Posterior/Dorsal:<\/strong> نحو الخلف (العمود الفقري خلف القلب).", "speak": "Anterior ventral posterior dorsal"}, {"tag": "الوضعية والاتجاهات", "front": "ما الفرق بين Medial/Lateral وبين Proximal/Distal؟", "back": "<strong>Medial/Lateral:<\/strong> القرب أو البعد عن <strong>الخط الناصف<\/strong> (الأنف إنسي للعينين).<br><strong>Proximal/Distal:<\/strong> القرب أو البعد عن <strong>منشأ الطرف<\/strong> واتصاله بالجذع (المرفق داني للرسغ).", "speak": "Medial lateral proximal distal"}, {"tag": "الوضعية والاتجاهات", "front": "ما معنى Ipsilateral و Contralateral و Bilateral و Unilateral؟", "back": "• <strong>Ipsilateral:<\/strong> نفس الجهة.<br>• <strong>Contralateral:<\/strong> الجهة المقابلة.<br>• <strong>Bilateral:<\/strong> على الجهتين.<br>• <strong>Unilateral:<\/strong> على جهة واحدة.", "speak": "Ipsilateral contralateral bilateral unilateral"}, {"tag": "المستويات والحركات", "front": "ما الفرق بين Sagittal و Midsagittal و Parasagittal؟", "back": "<strong>Sagittal:<\/strong> يقسم الجسم لأيمن وأيسر (عموماً).<br><strong>Midsagittal (Median):<\/strong> يمر بالخط الناصف ويعطي نصفين متساويين.<br><strong>Parasagittal:<\/strong> موازٍ للناصف ويعطي جزأين غير متساويين.", "speak": "Sagittal midsagittal parasagittal plane"}, {"tag": "المستويات والحركات", "front": "كيف يقسم كل من Coronal (Frontal) و Transverse (Horizontal) الجسم؟", "back": "• <strong>Coronal/Frontal:<\/strong> يقسم الجسم إلى أمامي وخلفي.<br>• <strong>Transverse/Horizontal:<\/strong> يقسم الجسم إلى علوي وسفلي (يوافق Axial CT/MRI).", "speak": "Coronal frontal transverse horizontal plane"}, {"tag": "المستويات والحركات", "front": "ميّز بين وضعيات المريض: Supine و Prone و Fowler's و Trendelenburg.", "back": "• <strong>Supine:<\/strong> على الظهر.<br>• <strong>Prone:<\/strong> على البطن.<br>• <strong>Fowler's:<\/strong> نصف جالس (للراحة التنفسية).<br>• <strong>Trendelenburg:<\/strong> الرأس أخفض من القدمين (ليس روتينياً لكل صدمة).", "speak": "Supine prone Fowler position Trendelenburg"}, {"tag": "المستويات والحركات", "front": "ما الفرق بين Abduction و Adduction و Circumduction؟", "back": "• <strong>Abduction:<\/strong> تبعيد عن الخط الناصف.<br>• <strong>Adduction:<\/strong> تقريب نحو الخط الناصف.<br>• <strong>Circumduction:<\/strong> حركة دائرية مخروطية للطرف.", "speak": "Abduction adduction circumduction"}, {"tag": "المستويات والحركات", "front": "ما الفرق بين Dorsiflexion/Plantar flexion وبين Inversion/Eversion؟", "back": "• <strong>Dorsiflexion:<\/strong> رفع القدم نحو الظنبوب؛ <strong>Plantar flexion:<\/strong> توجيه القدم للأسفل.<br>• <strong>Inversion:<\/strong> قلب أخمص القدم للداخل؛ <strong>Eversion:<\/strong> قلب أخمص القدم للخارج.", "speak": "Dorsiflexion plantar flexion inversion eversion"}, {"tag": "المناطق التشريحية", "front": "ما الفرق بين Axial و Appendicular في تقسيم مناطق الجسم؟", "back": "<strong>Axial (محوري):<\/strong> الرأس والعنق والجذع (الصدر والبطن والحوض).<br><strong>Appendicular (طرفي):<\/strong> الأطراف العلوية والسفلية المتصلة بالمحور.", "speak": "Axial appendicular"}, {"tag": "المناطق التشريحية", "front": "أعطِ المصطلح التشريحي لـ: الإبط، أمام المرفق، خلف الركبة، الساق، أخمص القدم.", "back": "• الإبط: <strong>Axillary<\/strong><br>• أمام المرفق: <strong>Antecubital<\/strong><br>• خلف الركبة: <strong>Popliteal<\/strong><br>• الساق: <strong>Crural<\/strong><br>• أخمص القدم: <strong>Plantar<\/strong>", "speak": "Axillary antecubital popliteal crural plantar"}, {"tag": "المناطق التشريحية", "front": "أعطِ المصطلح التشريحي لـ: خلف الرأس، الخد، الذقن، المغبن، الورك، الإلية.", "back": "• خلف الرأس: <strong>Occipital<\/strong><br>• الخد: <strong>Buccal<\/strong><br>• الذقن: <strong>Mental<\/strong><br>• المغبن: <strong>Inguinal<\/strong><br>• الورك: <strong>Coxal<\/strong><br>• الإلية: <strong>Gluteal<\/strong>", "speak": "Occipital buccal mental inguinal coxal gluteal"}, {"tag": "التجاويف والأرباع", "front": "ما مكونات التجويف الظهري (Dorsal) وما الأغشية المبطنة له؟ وما الذي يفصل الصدري عن البطني الحوضي؟", "back": "التجويف الظهري = <strong>Cranial cavity<\/strong> + <strong>Vertebral canal<\/strong>، وتبطنه <strong>السحايا (Meninges)<\/strong>.<br>ويفصل <strong>الحجاب الحاجز (Diaphragm)<\/strong> بين الصدري والبطني الحوضي.", "speak": "Dorsal cavity meninges diaphragm"}, {"tag": "التجاويف والأرباع", "front": "اذكر الأعضاء الرئيسية في الأرباع الأربعة للبطن (RUQ, LUQ, RLQ, LLQ).", "back": "• <strong>RUQ:<\/strong> الكبد والمرارة.<br>• <strong>LUQ:<\/strong> المعدة والطحال.<br>• <strong>RLQ:<\/strong> الأعور والزائدة.<br>• <strong>LLQ:<\/strong> القولون النازل والسيني والمستقيم.", "speak": "Right upper quadrant left upper quadrant right lower quadrant left lower quadrant"}, {"tag": "التجاويف والأرباع", "front": "رتّب المناطق البطنية التسع في 3 صفوف (علوي، أوسط، سفلي).", "back": "• <strong>علوي:<\/strong> Right hypochondriac | Epigastric | Left hypochondriac<br>• <strong>أوسط:<\/strong> Right lumbar | Umbilical | Left lumbar<br>• <strong>سفلي:<\/strong> Right iliac/inguinal | Hypogastric/pubic | Left iliac/inguinal", "speak": "Epigastric umbilical hypogastric hypochondriac lumbar iliac"}, {"tag": "USMLE", "front": "ما العناصر الخمسة لقائمة التحقق (Checklist) عند توثيق وصف آفة سريرية بدقة؟", "back": "<strong>الجهة (Side) + المنطقة (Region) + الاتجاه النسبي (Direction) + العمق (Depth) + البنية المرجعية (Reference structure)<\/strong>.<br>مثال: A superficial swelling on the lateral aspect of the right leg, 5 cm above the ankle.", "speak": "Superficial swelling lateral aspect right leg"}, {"tag": "USMLE", "front": "ما معنى Rostral و Caudal في الوصف العصبي التشريحي؟", "back": "• <strong>Rostral:<\/strong> نحو الأمام / منطقة الأنف (Rostral brain region).<br>• <strong>Caudal:<\/strong> نحو الذيل / النهاية السفلية للمحور العصبي (Caudal spinal cord).", "speak": "Rostral caudal neuraxis"}]</script>
+    <script id="quizData" type="application/json">[{"source": "university", "q": "في الوضع التشريحي القياسي (Standard Anatomical Position)، أيّ مما يلي يصف وضعية الإبهامين وراحتَي اليدين بدقة؟", "options": ["راحتا اليدين للخلف والإبهامان للإنسي", "راحتا اليدين للأمام والإبهامان للوحشي (الخارج)", "راحتا اليدين باتجاه الفخذين والإبهامان للأمام", "تتغير الوضعية المرجعية إذا استلقى المريض على ظهره"], "answer_index": 1, "explanation": "في الوضع التشريحي القياسي تكون راحتا اليدين للأمام والإبهامان للخارج/الوحشي، وتبقى هذه الوضعية المرجع الثابت مهما كانت وضعية المريض الفعلية (Slides 8–12)."}, {"source": "university", "q": "أيّ العبارات التالية صحيحة تشريحياً عند استخدام مصطلحات الاتجاه؟", "options": ["عظم القص خلفي (Posterior) بالنسبة للقلب", "المثانة أعلى (Superior) من الكليتين", "الأنف إنسي (Medial) بالنسبة للعينين", "الجلد عميق (Deep) بالنسبة للعضلات"], "answer_index": 2, "explanation": "الأنف أقرب إلى الخط الناصف من العينين فهو Medial to the eyes. أما القص فأمامي للقلب، والمثانة أسفل من الكليتين، والجلد سطحي بالنسبة للعضلات (Slides 18–21)."}, {"source": "university", "q": "عند وصف موقع المرفق بالنسبة للرسغ والكتف في الطرف العلوي، ما المصطلح الأدق؟", "options": ["المرفق قاصٍ (Distal) بالنسبة للرسغ", "المرفق دانٍ (Proximal) بالنسبة للرسغ نسبةً للكتف", "المرفق سطحي (Superficial) بالنسبة للرسغ", "المرفق إكليلي (Coronal) بالنسبة للرسغ"], "answer_index": 1, "explanation": "تُستخدم Proximal و Distal للأطراف والأوعية والأعصاب؛ وبما أن المرفق أقرب لمنشأ الطرف (الكتف) من الرسغ، فهو Proximal to the wrist (Slide 20)."}, {"source": "university", "q": "ما المصطلح الناحي (Regional Term) الذي يشير إلى «خلف الركبة» (Back of knee)؟", "options": ["Patellar", "Popliteal", "Crural", "Antecubital"], "answer_index": 1, "explanation": "Popliteal تعني المأبضي (خلف الركبة)، بينما Patellar تعني أمام الركبة (الرضفة)، وCrural الساق، وAntecubital أمام المرفق (Slide 15)."}, {"source": "university", "q": "أيّ المصطلحات التالية ينتمي إلى القسم المحوري (Axial) وليس الطرفي (Appendicular)؟", "options": ["Brachial", "Carpal", "Cervical", "Tarsal"], "answer_index": 2, "explanation": "القسم المحوري (Axial) يشمل الرأس والعنق (Cervical) والجذع، بينما Brachial وCarpal وTarsal تتبع الأطراف (Appendicular) (Slides 13–15)."}, {"source": "university", "q": "ما المستوى التشريحي الذي يقسم الجسم إلى جزأين أمامي (Anterior) وخلفي (Posterior)؟", "options": ["Sagittal plane", "Midsagittal plane", "Frontal / Coronal plane", "Transverse / Horizontal plane"], "answer_index": 2, "explanation": "المستوى الجبهي/الإكليلي (Frontal / Coronal) يقسم الجسم إلى أمامي وخلفي، بينما السهمي إلى أيمن وأيسر، والمعترض إلى علوي وسفلي (Slide 25)."}, {"source": "university", "q": "أيّ عبارة تُعد من الأخطاء الشائعة (Common Pitfalls) التي حذّرت منها المحاضرة حول المستويات؟", "options": ["المستوى المعترض يوافق عادةً الصورة المحورية (Axial) في CT/MRI", "كل مستوى سهمي (Sagittal) هو بالضرورة مستوى سهمي ناصف (Midsagittal)", "المقطع المائل (Oblique) يصنع زاوية مع المحاور الرئيسية", "الصورة السهمية في MRI تُظهر الفقرات والأقراص بين الفقرات"], "answer_index": 1, "explanation": "ليس كل مستوى سهمي ناصفاً! فقط المستوى المار بالخط الناصف هو Midsagittal، أما الموازي له فيُدعى Parasagittal (Slides 26 & 51)."}, {"source": "university", "q": "ما الوضعية السريرية التي يكون فيها المريض نصف جالس مع رفع الرأس لتحسين الراحة التنفسية؟", "options": ["Supine position", "Prone position", "Fowler's position", "Trendelenburg position"], "answer_index": 2, "explanation": "وضعية فاولر (Fowler's position) هي وضعية نصف الجلوس مع رفع الرأس وقد تحسّن الراحة التنفسية (Slide 30)."}, {"source": "university", "q": "عندما يقف الشخص على رؤوس أصابع قدميه موجّهاً القدم نحو الأسفل، ما اسم هذه الحركة؟", "options": ["Dorsiflexion", "Plantar flexion", "Inversion", "Supination"], "answer_index": 1, "explanation": "Plantar flexion هي توجيه القدم للأسفل كما في الوقوف على رؤوس الأصابع، بينما Dorsiflexion هي رفع مقدمة القدم نحو الظنبوب (Slides 33–34)."}, {"source": "university", "q": "أيّ بنية تشريحية تفصل بين الجوف الصدري (Thoracic cavity) والجوف البطني الحوضي (Abdominopelvic cavity)؟", "options": ["Meninges (السحايا)", "Mediastinum (المَنصِف)", "Diaphragm (الحجاب الحاجز)", "Pericardium (التامور)"], "answer_index": 2, "explanation": "يفصل الحجاب الحاجز (Diaphragm) بين الجوف الصدري والجوف البطني الحوضي ضمن التجويف البطني/الأمامي (Slide 39)."}, {"source": "university", "q": "في شبكة المناطق البطنية التسع، ما اسم المنطقة الواقعة في الصف العلوي الأوسط مباشرة فوق السُرّية؟", "options": ["Hypogastric region", "Epigastric region", "Right hypochondriac region", "Left lumbar region"], "answer_index": 1, "explanation": "الصف الأوسط العمودي من الأعلى للأسفل هو: Epigastric (علوي) ← Umbilical (أوسط) ← Hypogastric/Pubic (سفلي) (Slide 46)."}, {"source": "university", "q": "ما الوصف التشريحي الأكثر دقة واكتمالاً لتقرير سريري حسب قائمة التحقق (Slide 50)؟", "options": ["تورم في الساق", "تورم على يمين المشاهد قرب القدم", "تورم سطحي على الوجه الوحشي للساق اليمنى، 5 سم فوق الكاحل", "التهاب حاد في الساق اليمنى"], "answer_index": 2, "explanation": "التوثيق الدقيق يجمع 5 عناصر: العمق (سطحي) + الاتجاه (وحشي) + الجهة والمنطقة (الساق اليمنى) + البنية المرجعية والقياس (5 سم فوق الكاحل) (Slide 50)."}, {"source": "usmle", "q": "مريض عمره 58 عاماً يُعاني من ألم حاد في الربع السفلي الأيسر (LLQ) مع حمى وارتفاع كريات بيض. أيّ بنية تشريحية تُعد السبب الكلاسيكي الأرجح؟", "options": ["المرارة (Gallbladder)", "الزائدة الدودية (Appendix)", "القولون السيني (Sigmoid colon — Diverticulitis)", "الطحال (Spleen)"], "answer_index": 2, "explanation": "يقع القولون السيني في LLQ، ويُعد التهاب الرتوج السينية (Sigmoid diverticulitis) السبب الكلاسيكي لألم LLQ مع حمى لدى البالغين الأكبر سناً."}, {"source": "usmle", "q": "أُصيب مريض بجلطة في نصف الكرة المخية الأيسر أدت إلى ضعف في الذراع والساق اليمنى. كيف يُوصف هذا الضعف عصبياً، وأين تظهر الجلطة في صورة Axial CT؟", "options": ["Ipsilateral weakness؛ وتظهر الجلطة على يسار صورة الـ CT", "Contralateral motor deficit؛ وتظهر الجلطة على يمين صورة الـ CT", "Contralateral motor deficit؛ وتظهر الجلطة على يسار صورة الـ CT", "Bilateral deficit؛ وتظهر الجلطة أسفل صورة الـ CT"], "answer_index": 1, "explanation": "الضعف في الجهة المقابلة للآفة الدماغية يُدعى Contralateral motor deficit؛ وبما أن الآفة في نصف الكرة الأيسر للمريض، فهي تظهر على الجانب الأيمن من شاشة Axial CT."}, {"source": "usmle", "q": "أيّ من الأعضاء التالية يقع خلف الصفاق (Retroperitoneal) ضمن قاعدة SAD PUCKER بحيث يمتد ألمه نحو المنطقة القطنية (Lumbar) في الظهر؟", "options": ["الطحال (Spleen)", "المعدة (Stomach)", "الكليتان والحالبان (Kidneys & Ureters)", "القولون المعترض (Transverse colon)"], "answer_index": 2, "explanation": "الكليتان والحالبان عضوان خلف الصفاق (K و U في SAD PUCKER)، لذا يظهر ألم الحصيات أو التهاب الحويضة والكلية في الخاصرة والمنطقة القطنية."}, {"source": "usmle", "q": "عند إجراء بزل قطني (Lumbar puncture) للحصول على السائل الدماغي الشوكي بأمان لدى بالغ، في أيّ مستوى تشريحي تُدخل الإبرة ولماذا؟", "options": ["عند T12–L1 لأن النخاع الشوكي ينتهي فوق T10", "عند L3–L4 أو L4–L5 لأنه أسفل نهاية النخاع الشوكي (L1–L2) داخل كيس السحايا", "في المَنصِف (Mediastinum) للوصول للتجويف الظهري", "في الحيز الجنبي (Pleural cavity) فوق الضلع"], "answer_index": 1, "explanation": "ينتهي النخاع الشوكي لدى البالغين عند L1–L2 بينما يستمر كيس السحايا (Meninges) حتى S2، لذا يُجرى البزل القطني بأمان عند L3–L4 أو L4–L5 لتجنب أذية النخاع."}]</script>
+    <script id="tabsDataScript" type="application/json">{"tabs_sec4-planes": [{"key": "sagittal", "label": "السهمي (Sagittal)", "icon": "fa-arrows-left-right", "color": "text-hematoxylin-600", "tag": "Right & Left Portions", "title": "المستوى السهمي (Sagittal Plane)", "html": "يقسم الجسم إلى جزأين <strong>أيمن وأيسر<\/strong>. يُستخدم في الرنين المغناطيسي (<span class=\"med-term font-en font-bold\">Sagittal MRI<\/span>) لإظهار الفقرات والأقراص بين الفقرات والقناة الشوكية. <strong>ملاحظة:<\/strong> ليس كل مستوى سهمي ناصفاً! المستوى غير الناصف يُسمى <span class=\"med-term font-en font-bold\">Parasagittal<\/span> (جانب السهمي)."}, {"key": "midsagittal", "label": "السهمي الناصف (Midsagittal)", "icon": "fa-grip-lines-vertical", "color": "text-medteal-600", "tag": "Equal Right & Left Halves", "title": "المستوى السهمي الناصف / المتوسط (Midsagittal / Median Plane)", "html": "يمرّ عبر <strong>الخط الناصف تماماً<\/strong> ويقسم الجسم إلى نصفين أيمن وأيسر <strong>متساويين<\/strong>. يُميَّز بدقة عن المستوى جانب السهمي (Parasagittal) الذي يعطي جزأين غير متساويين."}, {"key": "coronal", "label": "الإكليلي / الجبهي (Coronal)", "icon": "fa-user", "color": "text-eosin-600", "tag": "Anterior & Posterior Portions", "title": "المستوى الإكليلي / الجبهي (Frontal / Coronal Plane)", "html": "يقسم الجسم إلى جزأين <strong>أمامي (Anterior) وخلفي (Posterior)<\/strong>. يُظهر في الصور الشعاعية (<span class=\"med-term font-en font-bold\">Coronal CT/MRI<\/span>) العلاقات عبر المحور الأمامي–الخلفي بوضوح (مثل الكليتين أو الرئتين والقلب معاً في منظر أمامي)."}, {"key": "transverse", "label": "المعترض / الأفقي (Transverse)", "icon": "fa-layer-group", "color": "text-amber-600", "tag": "Superior & Inferior Portions", "title": "المستوى المعترض / الأفقي (Transverse / Horizontal Plane)", "html": "يقسم الجسم إلى جزأين <strong>علوي (Superior) وسفلي (Inferior)<\/strong>. يوافق عادةً <strong>الصورة المحورية (<span class=\"med-term font-en font-bold\">Axial image<\/span>)<\/strong> الأكثر شيوعاً في التصوير الطبقي المحوري (CT) والرنين المغناطيسي (MRI) لمقاطع الدماغ والصدر والفخذ."}], "tabs_sec5-movements": [{"key": "flex_ext", "label": "العطف والبسط", "icon": "fa-angles-up", "color": "text-hematoxylin-600", "tag": "Angle Change", "title": "العطف (Flexion) والبسط (Extension)", "html": "• <strong><span class=\"med-term font-en font-bold\">Flexion<\/span> (العطف/الثني):<\/strong> يُنقص الزاوية بين عظمين (مثال: ثني المرفق ينقص الزاوية بين العضد والساعد).<br>• <strong><span class=\"med-term font-en font-bold\">Extension<\/span> (البسط/المد):<\/strong> يزيد الزاوية أو يعيد المفصل من وضعية العطف نحو الاستقامة."}, {"key": "abd_add", "label": "التبعيد والتقريب", "icon": "fa-arrows-left-right-to-line", "color": "text-medteal-600", "tag": "Midline Movement", "title": "التبعيد (Abduction) والتقريب (Adduction)", "html": "• <strong><span class=\"med-term font-en font-bold\">Abduction<\/span> (التبعيد):<\/strong> حركة جزء من الجسم <strong>بعيداً عن الخط الناصف<\/strong>، مثل رفع الذراع جانبياً.<br>• <strong><span class=\"med-term font-en font-bold\">Adduction<\/span> (التقريب):<\/strong> حركة جزء من الجسم <strong>نحو الخط الناصف<\/strong>، مثل إعادة الذراع إلى جانب الجسم."}, {"key": "rot_circ", "label": "الدوران والساعد", "icon": "fa-arrows-spin", "color": "text-eosin-600", "tag": "Axis & Forearm", "title": "الدوران، الدوران المخروطي، الكبّ والاستلقاء", "html": "• <strong><span class=\"med-term font-en font-bold\">Rotation<\/span> (الدوران):<\/strong> حركة حول محور (تدوير الرأس يميناً ويساراً).<br>• <strong><span class=\"med-term font-en font-bold\">Circumduction<\/span> (الدوران المخروطي):<\/strong> حركة دائرية مخروطية الشكل للطرف (تحريك الذراع بدائرة).<br>• <strong><span class=\"med-term font-en font-bold\">Pronation<\/span> (الكبّ):<\/strong> تدوير الساعد بحيث تتجه راحة اليد للخلف/للأسفل.<br>• <strong><span class=\"med-term font-en font-bold\">Supination<\/span> (الاستلقاء):<\/strong> تدوير الساعد بحيث تتجه راحة اليد للأمام/للأعلى (كما في الوضع التشريحي القياسي)."}, {"key": "foot_ankle", "label": "حركات القدم والكاحل", "icon": "fa-shoe-prints", "color": "text-amber-600", "tag": "Ankle ROM", "title": "حركات القدم الخاصة (Dorsiflexion/Plantar flexion & Inversion/Eversion)", "html": "• <strong><span class=\"med-term font-en font-bold\">Dorsiflexion<\/span> (العطف الظهري):<\/strong> ثني القدم للأعلى نحو الظنبوب (رفع الأصابع).<br>• <strong><span class=\"med-term font-en font-bold\">Plantar flexion<\/span> (العطف الأخمصي):<\/strong> توجيه القدم للأسفل (الوقوف على رؤوس الأصابع).<br>• <strong><span class=\"med-term font-en font-bold\">Inversion<\/span> (الشتر الداخلي/القلب للداخل) / <span class=\"med-term font-en font-bold\">Eversion<\/span> (الشتر الخارجي/القلب للخارج):<\/strong> توجيه أخمص القدم للداخل أو للخارج عند الكاحل.<br>• <strong>التطبيق السريري:<\/strong> التوثيق الدقيق لمدى حركة الكاحل (Ankle ROM) ضروري لوصف الإصابات والموجودات العصبية العضلية."}], "tabs_sec6-cavities": [{"key": "ruq", "label": "الربع العلوي الأيمن (RUQ)", "icon": "fa-square-up-right", "color": "text-hematoxylin-600", "tag": "Right Upper Quadrant", "title": "الربع العلوي الأيمن (RUQ)", "html": "يحوي: <strong>الكبد (<span class=\"med-term font-en font-bold\">Liver<\/span>)<\/strong>، <strong>المرارة (<span class=\"med-term font-en font-bold\">Gallbladder<\/span>)<\/strong>، وأجزاء من العفج/الاثني عشر (<span class=\"med-term font-en font-bold\">Duodenum<\/span>) والقولون (<span class=\"med-term font-en font-bold\">Colon<\/span>)."}, {"key": "luq", "label": "الربع العلوي الأيسر (LUQ)", "icon": "fa-square-arrow-up-right", "color": "text-medteal-600", "tag": "Left Upper Quadrant", "title": "الربع العلوي الأيسر (LUQ)", "html": "يحوي: <strong>المعدة (<span class=\"med-term font-en font-bold\">Stomach<\/span>)<\/strong>، <strong>الطحال (<span class=\"med-term font-en font-bold\">Spleen<\/span>)<\/strong>، وأجزاء من البنكرياس (<span class=\"med-term font-en font-bold\">Pancreas<\/span>) والقولون."}, {"key": "rlq", "label": "الربع السفلي الأيمن (RLQ)", "icon": "fa-location-crosshairs", "color": "text-eosin-600", "tag": "Right Lower Quadrant", "title": "الربع السفلي الأيمن (RLQ)", "html": "يحوي عادةً: <strong>الأعور (<span class=\"med-term font-en font-bold\">Cecum<\/span>)<\/strong> و<strong>الزائدة الدودية (<span class=\"med-term font-en font-bold\">Appendix<\/span>)<\/strong> — الموقع الكلاسيكي لتوضّع ألم التهاب الزائدة."}, {"key": "llq", "label": "الربع السفلي الأيسر (LLQ)", "icon": "fa-circle-dot", "color": "text-amber-600", "tag": "Left Lower Quadrant + Pelvic", "title": "الربع السفلي الأيسر (LLQ) والجوف الحوضي", "html": "• <strong>LLQ:<\/strong> أجزاء من القولون النازل (<span class=\"med-term font-en font-bold\">Descending colon<\/span>) والقولون السيني (<span class=\"med-term font-en font-bold\">Sigmoid colon<\/span>) والمستقيم (<span class=\"med-term font-en font-bold\">Rectum<\/span>).<br>• <strong>الجوف الحوضي (<span class=\"med-term font-en font-bold\">Pelvic cavity<\/span> — Slide 44):<\/strong> المستقيم، المثانة البولية (<span class=\"med-term font-en font-bold\">Urinary bladder<\/span>)، الأعضاء التناسلية الداخلية، وبقية الأمعاء الغليظة."}]}</script>
+    <script id="pipelinesDataScript" type="application/json">{"pipe_sec7-clinical": [{"num": 1, "title": "العمق (Depth)", "en": "Superficial vs Deep", "detail": "ابدأ بتحديد عمق الآفة بالنسبة لسطح الجسم. في مثال المحاضرة: <strong>«A superficial swelling...»<\/strong> (تورّم سطحي)."}, {"num": 2, "title": "الاتجاه النسبي (Direction)", "en": "Relative Direction", "detail": "حدّد الوجه التشريحي الدقيق للآفة (إنسي، وحشي، أمامي، خلفي). في المثال: <strong>«...on the lateral aspect...»<\/strong> (على الوجه الوحشي)."}, {"num": 3, "title": "الجهة والمنطقة (Side & Region)", "en": "Patient's Side + Region", "detail": "اذكر جهة المريض (لا المشاهد) والمنطقة التشريحية الدقيقة. في المثال: <strong>«...of the right leg...»<\/strong> (من الساق اليمنى للمريض)."}, {"num": 4, "title": "البنية المرجعية والقياس", "en": "Reference Structure", "detail": "اربط الموقع بمسافة وبنية مرجعية واضحة: <strong>«...5 cm above the ankle.»<\/strong> (على بُعد 5 سم فوق الكاحل). تذكّر (Slide 47): المصطلح يصف الموقع ولا يُثبت التشخيص وحده!"}]}</script>
+    <script id="bodySystemsData" type="application/json">[{"system": "الرأس والعنق (المحوري)", "term": "Cephalic", "meaning_ar": "رأسي (الرأس)", "example": "Cephalic region", "example_ar": "المنطقة الرأسية"}, {"system": "الرأس والعنق (المحوري)", "term": "Occipital", "meaning_ar": "قفوي (خلف الرأس)", "example": "Occipital bone", "example_ar": "العظم القفوي في مؤخرة الرأس"}, {"system": "الرأس والعنق (المحوري)", "term": "Orbital / Frontal", "meaning_ar": "حجاجي (العين) / جبهي (الجبهة)", "example": "Orbital cavity", "example_ar": "جوف الحجاج المحيط بالعين"}, {"system": "الرأس والعنق (المحوري)", "term": "Buccal / Mental", "meaning_ar": "شدقي (الخد) / ذقني (الذقن)", "example": "Buccal mucosa", "example_ar": "مخاطية الخد"}, {"system": "الرأس والعنق (المحوري)", "term": "Otic / Nasal / Oral", "meaning_ar": "أذني / أنفي / فموي", "example": "Otic canal", "example_ar": "القناة الأذنية"}, {"system": "الرأس والعنق (المحوري)", "term": "Cervical", "meaning_ar": "عنقي (العنق)", "example": "Cervical lymph nodes", "example_ar": "العقد اللمفية العنقية"}, {"system": "الجذع والصدر والبطن والحوض", "term": "Thoracic / Pectoral", "meaning_ar": "صدري (الصدر)", "example": "Thoracic cavity", "example_ar": "الجوف الصدري"}, {"system": "الجذع والصدر والبطن والحوض", "term": "Sternal / Mammary", "meaning_ar": "قصّي (عظم القص) / ثديي (الثدي)", "example": "Sternum", "example_ar": "عظم القص أمام القلب"}, {"system": "الجذع والصدر والبطن والحوض", "term": "Abdominal / Umbilical", "meaning_ar": "بطني (البطن) / سُرّي (السرة)", "example": "Abdominal pain", "example_ar": "ألم بطني"}, {"system": "الجذع والصدر والبطن والحوض", "term": "Pelvic / Inguinal", "meaning_ar": "حوضي (الحوض) / إربي-مغبني (المغبن)", "example": "Inguinal hernia", "example_ar": "فتق إربي (مغبني)"}, {"system": "الجذع والصدر والبطن والحوض", "term": "Dorsal / Lumbar / Sacral", "meaning_ar": "ظهري / قطني (أسفل الظهر) / عجزي (العجز)", "example": "Lumbar vertebrae", "example_ar": "الفقرات القطنية أسفل الظهر"}, {"system": "الجذع والصدر والبطن والحوض", "term": "Gluteal / Coxal / Genital", "meaning_ar": "إليوي (الإلية) / وركي (الورك) / تناسلي", "example": "Coxal joint", "example_ar": "مفصل الورك"}, {"system": "الأطراف العلوية والسفلية (الطرفي)", "term": "Acromial / Axillary", "meaning_ar": "أخرمي (قمة الكتف) / إبطي (الإبط)", "example": "Axillary lymph nodes", "example_ar": "العقد اللمفية الإبطية"}, {"system": "الأطراف العلوية والسفلية (الطرفي)", "term": "Brachial / Antebrachial", "meaning_ar": "عضدي (الذراع) / ساعدي (الساعد)", "example": "Brachial artery", "example_ar": "الشريان العضدي"}, {"system": "الأطراف العلوية والسفلية (الطرفي)", "term": "Cubital / Antecubital", "meaning_ar": "مرفقي (المرفق) / أمام المرفق", "example": "Cubital fossa", "example_ar": "الحفرة المرفقية"}, {"system": "الأطراف العلوية والسفلية (الطرفي)", "term": "Carpal / Palmar / Digital", "meaning_ar": "رسغي (المعصم) / راحي (راحة اليد) / إصبعي", "example": "Carpal tunnel", "example_ar": "النفق الرسغي"}, {"system": "الأطراف العلوية والسفلية (الطرفي)", "term": "Femoral / Patellar / Popliteal", "meaning_ar": "فخذي (الفخذ) / رضفي (أمام الركبة) / مأبضي (خلف الركبة)", "example": "Femoral pulse", "example_ar": "النبض الفخذي"}, {"system": "الأطراف العلوية والسفلية (الطرفي)", "term": "Crural / Tarsal / Pedal / Plantar", "meaning_ar": "ساقي / رصغي (الكاحل) / قدمي / أخمصي (أخمص القدم)", "example": "Tarsal bones", "example_ar": "عظام الرصغ في الكاحل"}, {"system": "تجاويف الجسم والأغشية المصلية", "term": "Cranial & Vertebral Cavities", "meaning_ar": "جوف القحف والجوف الفقري (التجويف الظهري)", "example": "Meninges", "example_ar": "السحايا (3 طبقات غشائية تبطّن التجويف الظهري)"}, {"system": "تجاويف الجسم والأغشية المصلية", "term": "Pleural Cavities", "meaning_ar": "التجويفان الجنبيان (تحيط كل منهما برئة)", "example": "Pleural effusion", "example_ar": "انصباب الجنب"}, {"system": "تجاويف الجسم والأغشية المصلية", "term": "Mediastinum", "meaning_ar": "المَنصِف (المنطقة المركزية بين الرئتين)", "example": "Mediastinal mass", "example_ar": "كتلة منصِفية"}, {"system": "تجاويف الجسم والأغشية المصلية", "term": "Pericardial Cavity", "meaning_ar": "التجويف التاموري (يحيط بالقلب داخل التامور)", "example": "Pericardial space", "example_ar": "الحيز التاموري حول القلب"}, {"system": "تجاويف الجسم والأغشية المصلية", "term": "Abdominopelvic Cavity", "meaning_ar": "الجوف البطني الحوضي (تحت الحجاب الحاجز)", "example": "Epigastric region", "example_ar": "المنطقة الشرسوفية (فوق المعدة)"}, {"system": "الاتجاهات والمستويات التشريحية", "term": "Medial / Lateral", "meaning_ar": "إنسي (نحو الخط الناصف) / وحشي (بعيداً عنه)", "example": "Medial to the eyes", "example_ar": "الأنف إنسي بالنسبة للعينين"}, {"system": "الاتجاهات والمستويات التشريحية", "term": "Proximal / Distal", "meaning_ar": "أقرب (لمنشأ الطرف) / أبعد (عن منشأ الطرف)", "example": "Proximal to the wrist", "example_ar": "المرفق أقرب (داني) من الرسغ بالنسبة للكتف"}, {"system": "الاتجاهات والمستويات التشريحية", "term": "Sagittal / Coronal / Transverse", "meaning_ar": "سهمي (يمين/يسار) / إكليلي (أمام/خلف) / معترض (أعلى/أسفل)", "example": "Midsagittal plane", "example_ar": "المستوى السهمي الناصف (نصفان متساويان)"}, {"system": "الحركات المفصلية والعضلية", "term": "Flexion / Extension", "meaning_ar": "عطف (تقليل الزاوية) / بسط (زيادة الزاوية)", "example": "Elbow flexion", "example_ar": "عطف مفصل المرفق"}, {"system": "الحركات المفصلية والعضلية", "term": "Abduction / Adduction", "meaning_ar": "تبعيد (عن الخط الناصف) / تقريب (نحوه)", "example": "Arm abduction", "example_ar": "رفع الذراع جانبياً بعيداً عن الخط الناصف"}, {"system": "الحركات المفصلية والعضلية", "term": "Pronation / Supination", "meaning_ar": "كبّ (راحة اليد للخلف/الأسفل) / استلقاء (للأمام/الأعلى)", "example": "Forearm supination", "example_ar": "استلقاء الساعد (وضعية راحة اليد للأمام)"}, {"system": "الحركات المفصلية والعضلية", "term": "Dorsiflexion / Plantar flexion", "meaning_ar": "عطف ظهري للقدم (رفع الأصابع) / عطف أخمصي (الوقوف على رؤوس الأصابع)", "example": "Ankle dorsiflexion", "example_ar": "رفع مقدمة القدم نحو الظنبوب"}]</script>
+    <script id="wordBuilderData" type="application/json">{"prefixes": [{"form": "", "ar": "بدون بادئة", "en": "None"}, {"form": "ab-", "ar": "بعيداً عن", "en": "away from"}, {"form": "ad-", "ar": "نحو / باتجاه", "en": "toward"}, {"form": "epi-", "ar": "فوق / على", "en": "above / upon"}, {"form": "hypo-", "ar": "تحت / دون", "en": "below / under"}, {"form": "sub-", "ar": "تحت", "en": "under / beneath"}, {"form": "supra-", "ar": "فوق / أعلى", "en": "above / over"}, {"form": "retro-", "ar": "خلف / وراء", "en": "behind / backward"}, {"form": "inter-", "ar": "بين", "en": "between"}, {"form": "intra-", "ar": "داخل", "en": "within / inside"}, {"form": "peri-", "ar": "حول / محيط بـ", "en": "around"}, {"form": "circum-", "ar": "دائري حول", "en": "around (circular)"}], "roots": [{"form": "cephal/o", "ar": "رأس", "en": "head"}, {"form": "cervic/o", "ar": "عنق", "en": "neck"}, {"form": "thorac/o", "ar": "صدر", "en": "chest / thorax"}, {"form": "abdomin/o", "ar": "بطن", "en": "abdomen"}, {"form": "pelv/i", "ar": "حوض", "en": "pelvis"}, {"form": "brachi/o", "ar": "ذراع / عضد", "en": "arm"}, {"form": "femor/o", "ar": "فخذ", "en": "thigh / femur"}, {"form": "ped/o", "ar": "قدم", "en": "foot"}, {"form": "crani/o", "ar": "جمجمة / قحف", "en": "skull / cranium"}, {"form": "spin/o", "ar": "عمود فقري / شوك", "en": "spine"}, {"form": "gastr/o", "ar": "معدة", "en": "stomach"}, {"form": "chondr/o", "ar": "غضروف", "en": "cartilage"}, {"form": "dors/o", "ar": "ظهر / خلفي", "en": "back / posterior"}, {"form": "ventr/o", "ar": "بطن / أمامي", "en": "belly / anterior"}, {"form": "later/o", "ar": "جانب / وحشي", "en": "side / lateral"}, {"form": "medi/o", "ar": "وسط / إنسي", "en": "middle / medial"}], "suffixes": [{"form": "-al", "ar": "متعلق بـ", "en": "pertaining to"}, {"form": "-ic", "ar": "متعلق بـ", "en": "pertaining to"}, {"form": "-ar", "ar": "متعلق بـ", "en": "pertaining to"}, {"form": "-ior", "ar": "متعلق باتجاه", "en": "pertaining to (directional)"}, {"form": "-ion", "ar": "عملية / فعل", "en": "process / action"}, {"form": "-itis", "ar": "التهاب", "en": "inflammation"}, {"form": "-scopy", "ar": "تنظير", "en": "visual examination"}, {"form": "-tomy", "ar": "شق / قطع جراحي", "en": "incision / cutting"}, {"form": "-pathy", "ar": "اعتلال / مرض", "en": "disease"}, {"form": "-logy", "ar": "علم / دراسة", "en": "study of"}], "presets": [{"term": "Epigastric", "parts": "epi- (فوق) + gastr/o (معدة) + -ic (متعلق بـ)", "rule": "حُذف حرف الربط (o) لأن اللاحقة (-ic) تبدأ بحرف علّة", "meaning_ar": "فوق المعدة (المنطقة الشرسوفية — الصف العلوي الأوسط من مناطق البطن التسع)", "meaning_en": "Pertaining to above the stomach (middle-upper abdominal region)"}, {"term": "Hypochondriac", "parts": "hypo- (تحت) + chondr/o (غضروف) + -iac (متعلق بـ)", "rule": "حُذف حرف الربط (o) قبل اللاحقة (-iac)؛ تشير للمنطقة تحت غضاريف الأضلاع", "meaning_ar": "المراقية (تحت الغضاريف الضلعية — يمنى ويسرى في الصف العلوي للبطن)", "meaning_en": "Pertaining to beneath the costal cartilages (right/left upper regions)"}, {"term": "Retroperitoneal", "parts": "retro- (خلف) + peritone/o (صفاق/بريتوان) + -al (متعلق بـ)", "rule": "بقيت e/o في الجذر peritone- وأُضيفت -al لوصف الأعضاء خلف الصفاق كالكليتين", "meaning_ar": "خلف الصفاق (البريتوان) — موقع تشريحي حاسم للكلية والبنكرياس والأبهر", "meaning_en": "Pertaining to behind the peritoneum"}, {"term": "Intracranial", "parts": "intra- (داخل) + crani/o (قحف) + -al (متعلق بـ)", "rule": "حُذف حرف الربط (o) لأن اللاحقة (-al) تبدأ بحرف علّة", "meaning_ar": "داخل القحف (داخل جوف الجمجمة الحاوي على الدماغ)", "meaning_en": "Pertaining to within the cranium / skull"}, {"term": "Abduction", "parts": "ab- (بعيداً عن) + duct (سحب/قيادة) + -ion (عملية)", "rule": "بادئة اتجاهية (ab-) تعني الابتعاد عن الخط الناصف", "meaning_ar": "تبعيد الطرف بعيداً عن الخط الناصف (مثل رفع الذراع جانبياً)", "meaning_en": "Movement away from the midline"}, {"term": "Adduction", "parts": "ad- (نحو) + duct (سحب/قيادة) + -ion (عملية)", "rule": "بادئة اتجاهية (ad-) تعني الاقتراب نحو الخط الناصف (تذكّر Add = إضافة للجسم)", "meaning_ar": "تقريب الطرف نحو الخط الناصف (إعادة الذراع إلى جانب الجسم)", "meaning_en": "Movement toward the midline"}, {"term": "Circumduction", "parts": "circum- (حول/دائري) + duct (سحب/قيادة) + -ion (عملية)", "rule": "بادئة circum- تصف حركة دائرية مخروطية كاملة للطرف", "meaning_ar": "الدوران المخروطي (تحريك الذراع بشكل دائري مخروطي)", "meaning_en": "Circular, cone-shaped movement of a limb"}, {"term": "Subcutaneous", "parts": "sub- (تحت) + cutane/o (جلد) + -ous (متعلق بـ)", "rule": "بادئة عمق (sub-) تشير لما يقع مباشرة تحت الجلد (أعمق من السطحي)", "meaning_ar": "تحت الجلد — طبقة تشريحية مهمة في الحقن ووصف عمق الآفات", "meaning_en": "Pertaining to beneath the skin"}]}</script>
+
+    <!-- Core Study Engines -->
+    <script>
+    (function() {
+        const LECTURE_ID = "medterm_lec3_anatomical";
+
+        // 1. Toast Notification System
+        window.showToast = function(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const colors = {
+                info: 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900',
+                success: 'bg-medteal-600 text-white',
+                warning: 'bg-eosin-600 text-white'
+            };
+            const el = document.createElement('div');
+            el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold flex items-center gap-2 transform transition-all duration-300 ${colors[type] || colors.info}`;
+            el.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : type === 'warning' ? 'fa-triangle-exclamation' : 'fa-circle-info'}"></i><span>${message}</span>`;
+            container.appendChild(el);
+            setTimeout(() => { el.classList.add('opacity-0', 'translate-y-2'); setTimeout(() => el.remove(), 300); }, 2800);
+        };
+
+        // 2. Instant Audio Pronunciation Engine (Web Speech API)
+        let speechRate = parseFloat(localStorage.getItem('medterm_speech_rate') || '1.0');
+        const speechRateLabel = document.getElementById('speechRateLabel');
+        if (speechRateLabel) speechRateLabel.textContent = `${speechRate}x`;
+
+        window.speakTerm = function(rawText) {
+            const text = String(rawText || '').replace(/<[^>]+>/g, '').replace(/[()\/]/g, ' ').replace(/\s+/g, ' ').trim();
+            if (!text) return;
+            if (!('speechSynthesis' in window)) {
+                showToast('متصفحك لا يدعم النطق الصوتي الفوري', 'warning');
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'en-US';
+            utter.rate = speechRate;
+            const voices = window.speechSynthesis.getVoices();
+            const enVoice = voices.find(v => /en-US/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
+            if (enVoice) utter.voice = enVoice;
+            window.speechSynthesis.speak(utter);
+            showToast(`نطق: ${text}`, 'info');
+        };
+
+        document.getElementById('speechRateBtn')?.addEventListener('click', () => {
+            speechRate = speechRate === 1.0 ? 0.75 : 1.0;
+            localStorage.setItem('medterm_speech_rate', String(speechRate));
+            speechRateLabel.textContent = `${speechRate}x`;
+            showToast(speechRate === 0.75 ? 'سرعة النطق: بطيئة (0.75x) للتدريب' : 'سرعة النطق: عادية (1.0x)', 'info');
+        });
+
+        // Delegate click on any .speak-btn
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('.speak-btn');
+            if (btn && btn.dataset.speak) {
+                e.stopPropagation();
+                window.speakTerm(btn.dataset.speak);
+            }
+        });
+
+        // 3. Reading Progress Bar
+        const progressEl = document.getElementById('readingProgress');
+        window.addEventListener('scroll', () => {
+            const h = document.documentElement;
+            const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+            progressEl.style.width = `${Math.min(100, Math.max(0, scrolled))}%`;
+        }, { passive: true });
+
+        // 4. Dark Mode
+        const themeBtn = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        function applyTheme(dark) {
+            document.documentElement.classList.toggle('dark', dark);
+            themeIcon.className = dark ? 'fa-solid fa-sun text-xs' : 'fa-solid fa-moon text-xs';
+            localStorage.setItem('histo_theme', dark ? 'dark' : 'light');
+        }
+        applyTheme(localStorage.getItem('histo_theme') === 'dark');
+        themeBtn.addEventListener('click', () => applyTheme(!document.documentElement.classList.contains('dark')));
+
+        // 5. Font Size Controls
+        let fontScale = parseFloat(localStorage.getItem('histo_font_scale') || '1');
+        const contentRoot = document.getElementById('contentRoot');
+        function applyFontScale() {
+            contentRoot.style.fontSize = `${fontScale}rem`;
+            localStorage.setItem('histo_font_scale', String(fontScale));
+        }
+        applyFontScale();
+        document.getElementById('fontInc')?.addEventListener('click', () => { fontScale = Math.min(1.25, +(fontScale + 0.05).toFixed(2)); applyFontScale(); showToast('تم تكبير الخط', 'info'); });
+        document.getElementById('fontDec')?.addEventListener('click', () => { fontScale = Math.max(0.85, +(fontScale - 0.05).toFixed(2)); applyFontScale(); showToast('تم تصغير الخط', 'info'); });
+
+        // 6. Active Recall Mode
+        const recallToggle = document.getElementById('recallToggle');
+        recallToggle.addEventListener('click', () => {
+            const active = document.body.classList.toggle('recall-active');
+            recallToggle.classList.toggle('bg-hematoxylin-600', active);
+            recallToggle.classList.toggle('text-white', active);
+            showToast(active ? 'تم تفعيل وضع الاستدعاء النشط - اضغط على المصطلح لكشفه' : 'تم إيقاف وضع الاستدعاء النشط', 'info');
+        });
+        document.addEventListener('click', (e) => {
+            if (document.body.classList.contains('recall-active') && e.target.classList.contains('med-term')) {
+                e.target.classList.toggle('revealed');
+            }
+        });
+
+        // 7. Collapsible Instant Search
+        const searchToggle = document.getElementById('searchToggle');
+        const searchBarWrap = document.getElementById('searchBarWrap');
+        const searchInput = document.getElementById('searchInput');
+        const searchCount = document.getElementById('searchCount');
+        searchToggle.addEventListener('click', () => {
+            searchBarWrap.classList.toggle('hidden');
+            if (!searchBarWrap.classList.contains('hidden')) searchInput.focus();
+        });
+        searchInput.addEventListener('input', () => {
+            const q = searchInput.value.trim().toLowerCase();
+            const cards = document.querySelectorAll('.searchable-item');
+            let hits = 0;
+            cards.forEach(card => {
+                card.classList.remove('search-hit');
+                if (!q) { card.classList.remove('opacity-35'); return; }
+                const match = card.textContent.toLowerCase().includes(q);
+                card.classList.toggle('opacity-35', !match);
+                if (match) { card.classList.add('search-hit'); hits++; }
+            });
+            searchCount.textContent = q ? `${hits} نتيجة` : '';
+        });
+
+        // 8. Pomodoro Timer (25/5 & 60/10)
+        let pomoMode = 25;
+        let pomoSeconds = 25 * 60;
+        let pomoInterval = null;
+        const pomoDisplay = document.getElementById('pomoDisplay');
+        const pomoIcon = document.getElementById('pomoIcon');
+        const pomoModeBtn = document.getElementById('pomoModeBtn');
+        function renderPomo() {
+            const m = String(Math.floor(pomoSeconds / 60)).padStart(2, '0');
+            const s = String(pomoSeconds % 60).padStart(2, '0');
+            pomoDisplay.textContent = `${m}:${s}`;
+        }
+        document.getElementById('pomoBtn').addEventListener('click', () => {
+            if (pomoInterval) {
+                clearInterval(pomoInterval); pomoInterval = null;
+                pomoIcon.className = 'fa-solid fa-play text-[10px]';
+            } else {
+                pomoIcon.className = 'fa-solid fa-pause text-[10px]';
+                pomoInterval = setInterval(() => {
+                    pomoSeconds--;
+                    renderPomo();
+                    if (pomoSeconds <= 0) {
+                        clearInterval(pomoInterval); pomoInterval = null;
+                        pomoIcon.className = 'fa-solid fa-play text-[10px]';
+                        showToast('انتهت جلسة البومودورو! خذ استراحة قصيرة.', 'success');
+                        pomoSeconds = pomoMode * 60;
+                        renderPomo();
+                    }
+                }, 1000);
+            }
+        });
+        pomoModeBtn.addEventListener('click', () => {
+            if (pomoInterval) { clearInterval(pomoInterval); pomoInterval = null; pomoIcon.className = 'fa-solid fa-play text-[10px]'; }
+            pomoMode = pomoMode === 25 ? 60 : 25;
+            pomoSeconds = pomoMode * 60;
+            pomoModeBtn.textContent = `${pomoMode}m`;
+            renderPomo();
+            showToast(`تم ضبط المؤقت على ${pomoMode} دقيقة`, 'info');
+        });
+
+        // 9. Notes Drawer (LocalStorage)
+        const notesDrawer = document.getElementById('notesDrawer');
+        const notesArea = document.getElementById('notesArea');
+        const notesStatus = document.getElementById('notesStatus');
+        const notesKey = `histo_notes_${LECTURE_ID}`;
+        notesArea.value = localStorage.getItem(notesKey) || '';
+        document.getElementById('notesToggle').addEventListener('click', () => notesDrawer.classList.toggle('-translate-x-full'));
+        document.getElementById('notesClose').addEventListener('click', () => notesDrawer.classList.add('-translate-x-full'));
+        notesArea.addEventListener('input', () => {
+            localStorage.setItem(notesKey, notesArea.value);
+            notesStatus.textContent = 'تم الحفظ الآن';
+        });
+        document.getElementById('notesClear').addEventListener('click', () => {
+            notesArea.value = '';
+            localStorage.removeItem(notesKey);
+            showToast('تم مسح الملاحظات', 'warning');
+        });
+
+        // 10. Body Systems Classification Atlas Engine
+        const bodySystems = JSON.parse(document.getElementById('bodySystemsData').textContent || '[]');
+        let activeSystem = 'ALL';
+        const sysFiltersEl = document.getElementById('bodySystemFilters');
+        const sysGridEl = document.getElementById('bodySystemGrid');
+        const sysCountEl = document.getElementById('sysCountBadge');
+
+        function renderBodySystems() {
+            if (!bodySystems.length) return;
+            const systems = ['ALL', ...Array.from(new Set(bodySystems.map(x => x.system)))];
+            sysFiltersEl.innerHTML = systems.map(s => {
+                const active = s === activeSystem;
+                const label = s === 'ALL' ? `الكل (${bodySystems.length})` : s;
+                return `<button data-sys="${s}" class="sys-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${active ? 'bg-hematoxylin-600 text-white shadow' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-hematoxylin-400'}">${label}</button>`;
+            }).join('');
+
+            const filtered = activeSystem === 'ALL' ? bodySystems : bodySystems.filter(x => x.system === activeSystem);
+            sysCountEl.textContent = `عرض ${filtered.length} مصطلح`;
+            sysGridEl.innerHTML = filtered.map(item => `
+                <div class="searchable-item bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 hover:shadow-md hover:border-medteal-400 transition space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full bg-hematoxylin-50 dark:bg-hematoxylin-900/40 text-hematoxylin-700 dark:text-hematoxylin-300 text-[11px] font-bold">${item.system}</span>
+                        <button type="button" class="speak-btn" data-speak="${(item.example || item.term).replace(/"/g, '&quot;')}" title="استمع للنطق">
+                            <i class="fa-solid fa-volume-high text-[11px]"></i>
+                        </button>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-2">
+                        <h3 class="font-en font-black text-base text-slate-900 dark:text-white"><span class="med-term">${item.term}</span></h3>
+                        <span class="text-xs font-bold text-medteal-700 dark:text-medteal-300">${item.meaning_ar}</span>
+                    </div>
+                    ${item.example ? `<p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"><strong class="text-slate-800 dark:text-slate-100">مثال:</strong> <span class="font-en font-semibold text-hematoxylin-600 dark:text-hematoxylin-400">${item.example}</span> — ${item.example_ar || ''}</p>` : ''}
+                </div>
+            `).join('');
+
+            sysFiltersEl.querySelectorAll('.sys-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => { activeSystem = btn.dataset.sys; renderBodySystems(); });
+            });
+        }
+        renderBodySystems();
+
+        // 11. Interactive Medical Word-Building Lab Engine
+        const wbData = JSON.parse(document.getElementById('wordBuilderData').textContent || '{}');
+        const wbPrefix = document.getElementById('wbPrefix');
+        const wbRoot = document.getElementById('wbRoot');
+        const wbSuffix = document.getElementById('wbSuffix');
+        const wbResultTerm = document.getElementById('wbResultTerm');
+        const wbRuleBadge = document.getElementById('wbRuleBadge');
+        const wbBreakdown = document.getElementById('wbBreakdown');
+        const wbMeaning = document.getElementById('wbMeaning');
+        const wbPresets = document.getElementById('wbPresets');
+
+        function assembleMedicalTerm(prefixObj, rootObj, suffixObj) {
+            const p = (prefixObj && prefixObj.form) ? prefixObj.form.replace(/-$/, '') : '';
+            const rawRoot = (rootObj && rootObj.form) ? rootObj.form : '';
+            const s = (suffixObj && suffixObj.form) ? suffixObj.form.replace(/^-/, '') : '';
+            const parts = rawRoot.split('/');
+            const rootStem = parts[0] || '';
+            const combVowel = parts[1] || '';
+            const startsWithVowel = /^[aeiouy]/i.test(s);
+            let usedVowel = '';
+            let ruleText = '';
+            if (!s) {
+                usedVowel = '';
+                ruleText = 'جذر بدون لاحقة';
+            } else if (combVowel && startsWithVowel) {
+                usedVowel = '';
+                ruleText = `حُذف حرف الربط (${combVowel}) لأن اللاحقة (-${s}) تبدأ بحرف علّة`;
+            } else if (combVowel && !startsWithVowel) {
+                usedVowel = combVowel;
+                ruleText = `أُبقي حرف الربط (${combVowel}) لأن اللاحقة (-${s}) تبدأ بحرف ساكن`;
+            } else {
+                ruleText = 'دمج مباشر دون حرف ربط';
+            }
+            const term = (p + rootStem + usedVowel + s).replace(/--+/g, '');
+            const cap = term ? term.charAt(0).toUpperCase() + term.slice(1) : '';
+            return { term: cap, ruleText, p, rootStem, usedVowel, s };
+        }
+
+        function updateWordBuilder() {
+            if (!wbData.roots || !wbData.roots.length) return;
+            const pObj = (wbData.prefixes || [])[wbPrefix.selectedIndex] || { form: '', ar: '', en: '' };
+            const rObj = (wbData.roots || [])[wbRoot.selectedIndex] || { form: '', ar: '', en: '' };
+            const sObj = (wbData.suffixes || [])[wbSuffix.selectedIndex] || { form: '', ar: '', en: '' };
+            const res = assembleMedicalTerm(pObj, rObj, sObj);
+            wbResultTerm.textContent = res.term;
+            wbRuleBadge.textContent = res.ruleText;
+
+            const chips = [];
+            if (pObj.form) chips.push(`<span class="px-2.5 py-1 rounded-lg bg-hematoxylin-500/25 border border-hematoxylin-400/40 text-hematoxylin-200 font-en font-bold">${pObj.form} (${pObj.ar})</span>`);
+            if (rObj.form) chips.push(`<span class="px-2.5 py-1 rounded-lg bg-medteal-500/25 border border-medteal-400/40 text-medteal-200 font-en font-bold">${rObj.form} (${rObj.ar})</span>`);
+            if (sObj.form) chips.push(`<span class="px-2.5 py-1 rounded-lg bg-eosin-500/25 border border-eosin-400/40 text-eosin-200 font-en font-bold">${sObj.form} (${sObj.ar})</span>`);
+            wbBreakdown.innerHTML = chips.join(' <i class="fa-solid fa-plus text-slate-500 text-[10px]"></i> ');
+
+            const arParts = [sObj.ar, pObj.ar, rObj.ar].filter(Boolean).join(' — ');
+            const enParts = [sObj.en, pObj.en, rObj.en].filter(Boolean).join(' / ');
+            wbMeaning.innerHTML = `<strong>المعنى التركيبي (يُقرأ من اللاحقة ← البادئة ← الجذر):</strong> ${arParts} <span class="block text-xs text-slate-400 font-en mt-1">${enParts}</span>`;
+        }
+
+        if (wbData.roots && wbData.roots.length) {
+            wbPrefix.innerHTML = (wbData.prefixes || [{ form: '', ar: 'بدون بادئة', en: 'None' }]).map(x => `<option>${x.form ? `${x.form} — ${x.ar} (${x.en})` : '— بدون بادئة (None) —'}</option>`).join('');
+            wbRoot.innerHTML = wbData.roots.map(x => `<option>${x.form} — ${x.ar} (${x.en})</option>`).join('');
+            wbSuffix.innerHTML = (wbData.suffixes || []).map(x => `<option>${x.form} — ${x.ar} (${x.en})</option>`).join('');
+
+            [wbPrefix, wbRoot, wbSuffix].forEach(el => el.addEventListener('change', updateWordBuilder));
+            document.getElementById('wbSpeakBtn')?.addEventListener('click', () => window.speakTerm(wbResultTerm.textContent));
+            document.getElementById('wbRandomBtn')?.addEventListener('click', () => {
+                wbPrefix.selectedIndex = Math.floor(Math.random() * wbPrefix.options.length);
+                wbRoot.selectedIndex = Math.floor(Math.random() * wbRoot.options.length);
+                wbSuffix.selectedIndex = Math.floor(Math.random() * wbSuffix.options.length);
+                updateWordBuilder();
+                window.speakTerm(wbResultTerm.textContent);
+            });
+
+            if (wbData.presets && wbData.presets.length) {
+                wbPresets.innerHTML = wbData.presets.map((pr, idx) => `
+                    <button type="button" data-preset="${idx}" class="wb-preset-btn px-3 py-1.5 rounded-xl bg-white/10 hover:bg-medteal-600 text-xs font-en font-bold text-slate-100 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-volume-high text-[10px] text-medteal-300"></i> ${pr.term}
+                    </button>
+                `).join('');
+                wbPresets.querySelectorAll('.wb-preset-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const pr = wbData.presets[Number(btn.dataset.preset)];
+                        wbResultTerm.textContent = pr.term;
+                        wbRuleBadge.textContent = pr.rule || 'مثال معتمد من المحاضرة';
+                        wbBreakdown.innerHTML = `<span class="px-3 py-1 rounded-lg bg-medteal-500/25 border border-medteal-400/40 text-medteal-200 font-en font-bold">${pr.parts}</span>`;
+                        wbMeaning.innerHTML = `<strong>المعنى السريري:</strong> ${pr.meaning_ar} <span class="block text-xs text-slate-400 font-en mt-1">${pr.meaning_en || ''}</span>`;
+                        window.speakTerm(pr.term);
+                    });
+                });
+            }
+            updateWordBuilder();
+        }
+
+        // 12. Dynamic Comparison Tabs Engine
+        const allTabs = JSON.parse(document.getElementById('tabsDataScript').textContent || '{}');
+        Object.keys(allTabs).forEach(groupId => {
+            const items = allTabs[groupId];
+            function renderTab(key) {
+                const item = items.find(x => x.key === key) || items[0];
+                if (!item) return;
+                document.querySelectorAll(`[data-tab-group="${groupId}"]`).forEach(btn => {
+                    const active = btn.dataset.tabKey === item.key;
+                    btn.className = `px-3.5 py-2 rounded-xl text-xs font-bold transition ${
+                        active ? 'bg-hematoxylin-600 text-white shadow' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                    }`;
+                });
+                const display = document.getElementById(`tabDisplay_${groupId}`);
+                if (display) {
+                    display.innerHTML = `
+                        <div class="md:col-span-3 flex justify-center">
+                            <div class="w-20 h-20 rounded-2xl bg-white dark:bg-slate-900 shadow-md flex items-center justify-center text-3xl ${item.color || 'text-hematoxylin-600'}">
+                                <i class="fa-solid ${item.icon || 'fa-microscope'}"></i>
+                            </div>
+                        </div>
+                        <div class="md:col-span-9 space-y-2">
+                            <span class="inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-hematoxylin-100 dark:bg-hematoxylin-900/50 text-hematoxylin-700 dark:text-hematoxylin-300 font-en">${item.tag || ''}</span>
+                            <h4 class="text-lg font-black text-slate-900 dark:text-white">${item.title || ''}</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${item.html || ''}</p>
+                        </div>
+                    `;
+                }
+            }
+            document.querySelectorAll(`[data-tab-group="${groupId}"]`).forEach(btn => {
+                btn.addEventListener('click', () => renderTab(btn.dataset.tabKey));
+            });
+            if (items.length) renderTab(items[0].key);
+        });
+
+        // 13. Step-by-Step Pipeline Engine
+        const allPipelines = JSON.parse(document.getElementById('pipelinesDataScript').textContent || '{}');
+        Object.keys(allPipelines).forEach(pipeId => {
+            const steps = allPipelines[pipeId];
+            function selectStep(idx) {
+                const s = steps[idx];
+                if (!s) return;
+                document.querySelectorAll(`[data-pipe-group="${pipeId}"]`).forEach((b, i) => {
+                    b.className = `p-3 rounded-2xl border text-center transition ${
+                        i === idx
+                            ? 'bg-medteal-600 text-white border-medteal-600 shadow-md'
+                            : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-medteal-400'
+                    }`;
+                });
+                const detail = document.getElementById(`pipeDetail_${pipeId}`);
+                if (detail) {
+                    detail.innerHTML = `<strong class="text-medteal-800 dark:text-medteal-300 block mb-1">${s.num}. ${s.title} <span class="font-en text-xs opacity-80">(${s.en || ''})</span></strong><p class="text-sm leading-relaxed">${s.detail}</p>`;
+                }
+            }
+            document.querySelectorAll(`[data-pipe-group="${pipeId}"]`).forEach((b, i) => {
+                b.addEventListener('click', () => selectStep(i));
+            });
+            if (steps.length) selectStep(0);
+        });
+
+        // 14. Smart 3D Flashcards + Tag Filter + Audio + Anki Export Engine
+        const allFlashcards = JSON.parse(document.getElementById('flashcardsData').textContent || '[]');
+        let activeFcTag = 'ALL';
+        let flashcards = [...allFlashcards];
+        let fcIndex = 0;
+        const masteredSet = new Set(JSON.parse(localStorage.getItem(`histo_fc_${LECTURE_ID}`) || '[]'));
+        const fcInner = document.getElementById('flashcardInner');
+        const fcTagFilters = document.getElementById('fcTagFilters');
+
+        function renderFcFilters() {
+            const tags = ['ALL', ...Array.from(new Set(allFlashcards.map(c => c.tag || 'محاضرة')))];
+            fcTagFilters.innerHTML = tags.map(t => {
+                const active = t === activeFcTag;
+                return `<button data-fctag="${t}" class="fc-tag-btn px-3 py-1 rounded-xl text-xs font-bold transition ${active ? 'bg-medteal-600 text-white shadow' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300'}">${t === 'ALL' ? 'جميع البطاقات' : t}</button>`;
+            }).join('');
+            fcTagFilters.querySelectorAll('.fc-tag-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeFcTag = btn.dataset.fctag;
+                    flashcards = activeFcTag === 'ALL' ? [...allFlashcards] : allFlashcards.filter(c => (c.tag || 'محاضرة') === activeFcTag);
+                    fcIndex = 0;
+                    renderFcFilters();
+                    renderFlashcard();
+                });
+            });
+        }
+
+        function renderFlashcard() {
+            if (!flashcards.length) return;
+            const c = flashcards[fcIndex];
+            fcInner.classList.remove('rotate-y-180');
+            document.getElementById('fcTag').textContent = c.tag || 'بطاقة';
+            document.getElementById('fcCounter').textContent = `${fcIndex + 1} / ${flashcards.length}`;
+            document.getElementById('fcFront').innerHTML = c.front;
+            document.getElementById('fcBack').innerHTML = c.back;
+            document.getElementById('fcMasteryBadge').textContent = `المُتقَنة: ${masteredSet.size} / ${allFlashcards.length}`;
+            const pct = allFlashcards.length ? Math.round((masteredSet.size / allFlashcards.length) * 100) : 0;
+            document.getElementById('fcMasteryBar').style.width = `${pct}%`;
+        }
+
+        fcInner.addEventListener('click', () => fcInner.classList.toggle('rotate-y-180'));
+        document.getElementById('fcSpeakBtn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!flashcards.length) return;
+            const c = flashcards[fcIndex];
+            const enMatch = (c.speak || c.front || '').match(/[A-Za-z][A-Za-z0-9\-\/\s]+/g);
+            window.speakTerm(c.speak || (enMatch ? enMatch.join(' ') : c.front));
+        });
+        document.getElementById('fcNext').addEventListener('click', () => { fcIndex = (fcIndex + 1) % flashcards.length; renderFlashcard(); });
+        document.getElementById('fcPrev').addEventListener('click', () => { fcIndex = (fcIndex - 1 + flashcards.length) % flashcards.length; renderFlashcard(); });
+        document.getElementById('fcMasterBtn').addEventListener('click', () => {
+            if (!flashcards.length) return;
+            masteredSet.add(flashcards[fcIndex].front);
+            localStorage.setItem(`histo_fc_${LECTURE_ID}`, JSON.stringify([...masteredSet]));
+            showToast('تمت إضافة البطاقة لقائمة الإتقان!', 'success');
+            fcIndex = (fcIndex + 1) % flashcards.length;
+            renderFlashcard();
+        });
+        document.getElementById('fcShuffle').addEventListener('click', () => {
+            flashcards.sort(() => Math.random() - 0.5);
+            fcIndex = 0;
+            renderFlashcard();
+            showToast('تم خلط البطاقات', 'info');
+        });
+        document.getElementById('exportAnkiBtn').addEventListener('click', function exportAnki() {
+            const clean = (s) => String(s || '').replace(/<[^>]+>/g, '').replace(/\t|\r|\n/g, ' ').trim();
+            const lines = allFlashcards.map(c => `${clean(c.front)}\t${clean(c.back)}\t${LECTURE_ID} ${clean(c.tag || '')}`);
+            const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `${LECTURE_ID}_anki.txt`;
+            a.click();
+            URL.revokeObjectURL(a.href);
+            showToast('تم تصدير ملف Anki بنجاح!', 'success');
+        });
+        renderFcFilters();
+        renderFlashcard();
+
+        // 15. Smart Interactive MCQ Quiz Bank Engine
+        const quizData = JSON.parse(document.getElementById('quizData').textContent || '[]');
+        let currentFilter = 'all';
+        let answeredMap = {};
+        const quizContainer = document.getElementById('quizContainer');
+
+        function updateScoreBadge(filtered) {
+            let correct = 0;
+            let answered = 0;
+            filtered.forEach(item => {
+                if (answeredMap[item._idx] !== undefined) {
+                    answered++;
+                    if (answeredMap[item._idx] === item.answer_index) correct++;
+                }
+            });
+            document.getElementById('quizScoreBadge').textContent = `النتيجة: ${correct} / ${filtered.length}`;
+            const pct = filtered.length ? Math.round((answered / filtered.length) * 100) : 0;
+            document.getElementById('quizProgressBar').style.width = `${pct}%`;
+        }
+
+        function renderQuiz() {
+            const indexed = quizData.map((q, i) => ({ ...q, _idx: i }));
+            const filtered = currentFilter === 'all' ? indexed : indexed.filter(q => (q.source || 'university') === currentFilter);
+            quizContainer.innerHTML = '';
+            filtered.forEach((item, displayIdx) => {
+                const isUsmle = item.source === 'usmle';
+                const chosen = answeredMap[item._idx];
+                const card = document.createElement('div');
+                card.className = 'bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 shadow-sm';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-black text-hematoxylin-600 dark:text-hematoxylin-400">سؤال ${displayIdx + 1}</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isUsmle ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300' : 'bg-hematoxylin-50 text-hematoxylin-700 dark:bg-hematoxylin-900/40 dark:text-hematoxylin-300'}">${isUsmle ? 'USMLE Step 1' : 'المحاضرة الجامعية'}</span>
+                    </div>
+                    <p class="font-bold text-sm sm:text-base leading-relaxed">${item.q}</p>
+                    <div class="grid sm:grid-cols-2 gap-2.5">
+                        ${item.options.map((opt, oi) => {
+                            let cls = 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-hematoxylin-400';
+                            if (chosen !== undefined) {
+                                if (oi === item.answer_index) cls = 'bg-medteal-50 dark:bg-medteal-900/40 border-medteal-500 text-medteal-800 dark:text-medteal-200 font-bold';
+                                else if (oi === chosen) cls = 'bg-eosin-50 dark:bg-eosin-900/40 border-eosin-500 text-eosin-700 dark:text-eosin-300';
+                            }
+                            return `<button data-qidx="${item._idx}" data-oidx="${oi}" ${chosen !== undefined ? 'disabled' : ''} class="quiz-opt text-right p-3 rounded-xl border text-xs sm:text-sm transition ${cls}">${opt}</button>`;
+                        }).join('')}
+                    </div>
+                    ${chosen !== undefined ? `<div class="p-3 rounded-xl text-xs sm:text-sm leading-relaxed ${chosen === item.answer_index ? 'bg-medteal-50 dark:bg-medteal-900/30 text-medteal-800 dark:text-medteal-200' : 'bg-eosin-50 dark:bg-eosin-900/30 text-eosin-800 dark:text-eosin-200'}"><strong>التفسير العلمي:</strong> ${item.explanation}</div>` : ''}
+                `;
+                quizContainer.appendChild(card);
+            });
+            quizContainer.querySelectorAll('.quiz-opt').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const qi = Number(btn.dataset.qidx);
+                    const oi = Number(btn.dataset.oidx);
+                    answeredMap[qi] = oi;
+                    renderQuiz();
+                });
+            });
+            updateScoreBadge(filtered);
+        }
+
+        document.querySelectorAll('.quiz-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentFilter = btn.dataset.filter;
+                document.querySelectorAll('.quiz-filter-btn').forEach(b => {
+                    const active = b.dataset.filter === currentFilter;
+                    b.className = `quiz-filter-btn px-3 py-1 rounded-lg transition ${active ? 'bg-hematoxylin-600 text-white' : 'text-slate-600 dark:text-slate-300'}`;
+                });
+                renderQuiz();
+            });
+        });
+        document.getElementById('quizResetBtn').addEventListener('click', () => {
+            answeredMap = {};
+            renderQuiz();
+            showToast('تمت إعادة تعيين الاختبار', 'info');
+        });
+        renderQuiz();
+    })();
+    </script>
+
+    <!-- Optional Lecture-Specific Interactive Lab JS -->
+    <script>
+    
+    </script>
+</body>
+</html>
